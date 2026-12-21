@@ -46,5 +46,5 @@ try{
 $sheet=Join-Path $scratch 'book-info.pdf'
 $book=Join-Path $out 'control-printed-001-325.pdf'
 $sha=(Get-BookSha $inputPdf)
-& $py -X utf8 (Join-Path $here 'tools\insert-book-information.py') --input $inputPdf --sheet $sheet --output $book --input-sha $sha --info-physical 333
+& $py -X utf8 (Join-Path $here 'tools\insert-book-information.py') --input $inputPdf --sheet $sheet --output $book --input-sha $sha --info-physical 2
 if($LASTEXITCODE -ne 0){throw 'The validated information leaf could not be inserted without changing the old page labels and objects.'}

@@ -78,8 +78,8 @@ def add_one(source,companion,output,expected_sha,info_physical,label="开源信�
     n=len(r.pages); i=info_physical-1
     if not 0<i<=n: raise ValueError("The insertion must be at a confirmed book-end physical location.")
     oldx=page_xrefs(r); lbl=r.page_labels
-    if n != 333 or info_physical != 333 or len(lbl) != 333 or lbl[-1] != "封底" or lbl[-2] != "325":
-        raise ValueError("The information leaf belongs before the true control-book cover, after original print 325.")
+    if n != 333 or info_physical != 2 or len(lbl) != 333 or lbl[0] != "封面" or lbl[1] != "扉页" or lbl[-1] != "封底" or lbl[-2] != "325":
+        raise ValueError("The information leaf belongs immediately after the real front cover, before the original title page.")
     with source.open("rb") as infile, output.open("xb") as outfile:
         shutil.copyfileobj(infile,outfile,1<<20)
     with fitz.open(companion) as leaf, fitz.open(output) as d:
