@@ -1,0 +1,12 @@
+% 图 3-1 曲线分段；原图只有四个位置标记及一条虚弦。
+\begin{tikzpicture}[x=8.8mm,y=7.65mm,>=latex,thick,font=\small]
+  \draw[->] (0,0)--(4.80,0) node[below left] {$x$};
+  \draw[->] (0,0)--(0,3.68) node[left] {$y$};
+  \node[below left] at (0,0) {$O$};
+  \draw (0.39,1.09) node[above] {\(\mathrm a\)} -- (1.61,1.09) node[below] {\(\mathrm b\)}
+        -- (2.42,2.48) node[left] {\(\mathrm c\)}
+        .. controls (2.81,2.91) and (3.43,3.16) .. (3.64,2.99)
+        .. controls (3.93,2.79) and (4.06,2.25) .. (4.19,1.91) node[right] {\(\mathrm d\)};
+  \draw[dashed,thin] (2.42,2.48)--(4.19,1.91);
+\end{tikzpicture}
+

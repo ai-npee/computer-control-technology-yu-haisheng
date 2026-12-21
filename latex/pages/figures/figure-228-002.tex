@@ -1,0 +1,31 @@
+\begin{tikzpicture}[cc soft picture,x=1mm,y=-1mm]
+\path[use as bounding box] (-.1,-.3) rectangle(84,86.4);
+\node[cc soft box,minimum width=15.7mm,minimum height=6.5mm] (seqA) at (17.1,12){A};
+\node[cc soft box,minimum width=15.7mm,minimum height=6.5mm] (seqB) at (17.1,25.9){B};
+\draw[cc soft arrow] (17.1,0)--(seqA.north);
+\draw[cc soft arrow] (seqA.south)--(seqB.north);
+\draw[cc soft arrow] (seqB.south)--(17.1,35.2);
+\node[inner sep=.1mm] at (17.1,38){\booksubcaption{fig0702a}\bookref{figcall0702a}{顺序结构}};
+\node[cc soft choice,minimum width=22mm,minimum height=9.0mm] (choose) at (61.3,12){EXP};
+\node[cc soft box,minimum width=15.8mm,minimum height=6.5mm] (ifB) at (50.2,22.4){B};
+\node[cc soft box,minimum width=15.8mm,minimum height=6.5mm] (ifA) at (72.4,22.4){A};
+\draw[cc soft arrow] (61.3,.4)--(choose.north);
+\draw[cc soft arrow] (choose.west)-|(ifB.north);
+\draw[cc soft arrow] (choose.east)-|(ifA.north);
+\draw[cc soft wire] (ifB.south)--(50.2,29.9)--(72.4,29.9)--(ifA.south);
+\draw[cc soft arrow] (61.3,29.9)--(61.3,34.2);
+\node[inner sep=.1mm] at (61.3,38){\booksubcaption{fig0702b}\bookref{figcall0702b}{选择结构}};
+\node[cc soft box,minimum width=14.6mm,minimum height=6.5mm] (loopA) at (9.7,57.6){A};
+\node[cc soft choice,minimum width=22.1mm,minimum height=9.5mm] (loopD) at (32,66.5){EXP};
+\draw[cc soft arrow] (32,48.6)--(loopD.north);
+\draw[cc soft arrow] (loopD.south)--(32,78.6);
+\draw[cc soft arrow] (loopD.west)-|(loopA.south);
+\draw[cc soft arrow] (loopA.north)--(9.7,50.8)--(32,50.8);
+\node[cc soft choice,minimum width=22.1mm,minimum height=9.5mm] (whileD) at (64,56.5){EXP};
+\node[cc soft box,minimum width=15.4mm,minimum height=6.45mm] (whileA) at (64,69){A};
+\draw[cc soft arrow] (64,45.2)--(whileD.north);
+\draw[cc soft arrow] (whileD.south)--(whileA.north);
+\draw[cc soft arrow] (whileD.east)--(81.0,56.5)--(81.0,76.8);
+\draw[cc soft arrow] (whileA.south)--(64,79.3)--(49,79.3)--(49,46.7)--(64,46.7);
+\node[inner sep=.1mm] at (40.0,84){\booksubcaption{fig0702c}\bookref{figcall0702c}{循环结构}};
+\end{tikzpicture}

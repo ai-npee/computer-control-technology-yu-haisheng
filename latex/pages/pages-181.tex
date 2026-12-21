@@ -1,0 +1,60 @@
+% 原印181（物理188）：(5-67)--(5-75)，图5-7与5-8，页末“通”续182。
+\bookpage{181}
+\bookpace{14.94}
+\optDisplay{1.72}\optTightMath{.85}{1.1}
+\begin{equation}\label{eq0567}
+ \begin{cases}
+ \ov y(k+1)=\ov y(k)+\ov C\ov F\Delta\ov x(k)+\ov C\ov G\Delta\ov u(k),\quad k\geq1\\
+ \Delta\ov x(k+1)=\ov F\Delta\ov x(k)+\ov G\Delta\ov u(k)
+ \end{cases}
+\end{equation}
+\noindent 令
+\begin{equation}\label{eq0568}
+ \ov m(k)=\begin{pmatrix}\ov y(k)\\\Delta\ov x(k)\end{pmatrix}
+ \quad\overline{\ov F}=\begin{pmatrix}\ov I&\ov C\ov F\\\ov 0&\ov F\end{pmatrix}
+ \quad\overline{\ov G}=\begin{pmatrix}\ov C\ov G\\\ov G\end{pmatrix}
+\end{equation}
+\noindent 则有
+\begin{equation}\label{eq0569}
+ \ov m(k+1)=\overline{\ov F}\ov m(k)+\overline{\ov G}\Delta\ov u(k)
+\end{equation}
+仍按极点配置设计控制规律的算法，针对式\optEq{69}设计如下的状态反馈控制规律
+\begin{equation}\label{eq0570}
+ % 原印为 L_2Δu(k)，照录。
+ \Delta\ov u(k)=-\ov L\ov m(k)=-\ov L_1\ov y(k)-\ov L_2\Delta\ov u(k)
+\end{equation}
+\noindent 其中
+\begin{equation}\label{eq0571}
+ \ov L=\begin{pmatrix}\ov L_1&\ov L_2\end{pmatrix}
+\end{equation}
+\noindent 再对式\optEq{70}两边作求和运算得
+\begin{equation}\label{eq0572}
+ \ov u(k)=-\ov L_1\sum_{i=1}^{k}\ov y(i)-\ov L_2\ov x(k)
+\end{equation}
+\noindent 显然，式\optEq{72}中 \(\ov u(k)\) 由两部分组成：前项代表积分控制，由于假设 \(r(k)=0\)，平衡状态又取为零状态，所以式\optEq{72}是输出量的积分控制；后项代表状态的比例控制，并要求全部状态直接反馈。式\optEq{72}称为按极点配置设计的PI控制规律。\optFigMention{07}所示为采用PI控制规律的系统结构。
+
+\begin{bookfigure}{fig0507}{\bookref{fig0507call}{按极点配置设计的PI控制规律}}
+ \input{controlfig-b05p177/figure-181-0507.tex}
+\end{bookfigure}
+
+下面说明为什么这样的控制规律能够抑制阶跃型干扰而无稳态误差。将式\optEq{70}代入\newline 式\optEq{69}得
+\begin{equation}\label{eq0573}
+ \ov m(k+1)=(\overline{\ov F}-\overline{\ov G}\ov L)\ov m(k)
+\end{equation}
+\noindent 矩阵 \((\overline{\ov F}-\overline{\ov G}\ov L)\) 的特征值即为给定的闭环极点，显然它们都应在单位圆内，也即式\optEq{73}所示的闭环系统一定是渐近稳定的。从而对于任何初始条件均有
+\begin{equation}\label{eq0574}
+ \lim_{k\to\infty}\ov m(k)=0
+\end{equation}
+\noindent 由于 \(\ov y(k)\) 是 \(\ov m(k)\) 的一个状态，显然也应有
+\begin{optside}{.465}{.526}
+\begin{equation}\label{eq0575}
+ \lim_{k\to\infty}\ov y(k)=0
+\end{equation}
+式\optEq{75}表明，尽管存在常值干扰 \(\ov v(k)\)，输出的稳态值终将回到零，也即不存在稳态误差。
+
+在\optFigRef{07}中，PI控制规律要求全部状态直接反馈，这在实际上往往是不现实的。因此可仿照前面类似的方法，通
+\optaside
+\begin{bookfigure}{fig0508}{\bookref{fig0508call}{含有观测器的PI控制器的系统结构}}
+ \input{controlfig-b05p177/figure-181-0508.tex}
+\end{bookfigure}
+\end{optside}

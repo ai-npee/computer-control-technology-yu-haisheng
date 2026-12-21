@@ -1,0 +1,70 @@
+\bookpage{174}
+\CCFivePace{10.91}{15.25}{2.36}
+\[
+ \begin{cases}
+ \CCFiveV x(k+1)=\begin{pmatrix}1&T\\0&1\end{pmatrix}\CCFiveV x(k)
+       +\begin{pmatrix}T^2/2\\T\end{pmatrix}u(k)\\[1.5ex]
+ y(k)=(1\quad0)\CCFiveV x(k)
+ \end{cases}
+\]
+\noindent 代入 \(T=0.1\,\mathrm s\) 得
+\[
+ \begin{cases}
+ \CCFiveV x(k+1)=\begin{pmatrix}1&0.1\\0&1\end{pmatrix}\CCFiveV x(k)
+       +\begin{pmatrix}0.005\\0.1\end{pmatrix}u(k)\\[1.1ex]
+ y(k)=(1\quad0)\CCFiveV x(k)
+ \end{cases}
+\]
+\noindent 且
+\[
+ (\CCFiveV G\quad\CCFiveV F\CCFiveV G)
+ =\begin{pmatrix}0.005&0.015\\0.1&0.1\end{pmatrix}
+\]
+\noindent 因为 \(\displaystyle \begin{vmatrix}0.005&0.015\\0.1&0.1\end{vmatrix}\ne0\)，所以系统能控。
+
+根据要求，求得 \(S\) 平面上两个期望的极点为
+\[
+ s_{1,2}=-\xi\omega_n\pm\mathrm j\sqrt{1-\xi^2}\,\omega_n=-1.8\pm\mathrm j3.12
+\]
+\noindent 利用 \(z=\mathrm e^{ST}\) 的关系，可求得 \(Z\) 平面上的两个期望的极点为
+\[
+ z_{1,2}=0.835\mathrm e^{\pm\mathrm j0.312}
+\]
+\noindent 于是得到期望的闭环系统特征方程为
+\begin{equation}\label{eq0531}
+ \beta(z)=(z-z_1)(z-z_2)=z^2-1.6z+0.7
+\end{equation}
+
+若状态反馈控制规律为
+\[
+ \CCFiveV L=(L_1\quad L_2)
+\]
+\noindent 则闭环系统的特征方程为
+\begin{equation}\label{eq0532}
+\begin{aligned}[b]
+ \lvert z\CCFiveV I-\CCFiveV F+\CCFiveV G\CCFiveV L\rvert
+  &=\left\lvert\begin{pmatrix}z&0\\0&z\end{pmatrix}
+      -\begin{pmatrix}1&0.1\\0&1\end{pmatrix}
+      +\begin{pmatrix}0.005\\0.1\end{pmatrix}(L_1\quad L_2)\right\rvert\\
+  &=z^2+(0.1L_2+0.005L_1-2)z+0.005L_1-0.1L_2+1
+\end{aligned}
+\end{equation}
+\noindent 比较式\CCFiveEq{31}和式\CCFiveEq{32}，可得
+\[
+ \begin{cases}
+ 0.1L_2+0.005L_1-2=-1.6\\
+ 0.005L_1-0.1L_2+1=0.7
+ \end{cases}
+\]
+\noindent 求解上式，得 \(L_1=10,\ L_2=3.5\)，即 \(\CCFiveV L=(10\quad3.5)\)
+
+\noindent 则\hfill \(\CCFiveV u(k)=-\CCFiveV L\CCFiveV x(k)=-(10\quad3.5)\CCFiveV x(k)\)\hfill\mbox{}
+\end{booksolution}\end{bookexample}
+\CCFivePace{10.91}{15.25}{2.36}
+
+\booksubsection{按极点配置设计状态观测器}{sub050202}
+前面讨论的按点配置设计控制规律时，假定全部状态均可直接用于反馈，而实际上这是难以做到的，因为有些状态无法量测。因此必须设计状态观测器，根据所量测的输出 \(\CCFiveV y(k)\) 和 \(\CCFiveV u(k)\) 重构全部状态。因此实际反馈的是重构状态 \(\hat{\CCFiveV x}(k)\)，而不是真实的状态 \(\CCFiveV x(k)\)，即 \(\CCFiveV u(k)=-\CCFiveV L\hat{\CCFiveV x}(k)\)，如\CCFiveFigRef{02}所示。常用的状态观测器有3种：预报观测器、现时观测器和降阶观测器。
+
+\bookmajoritem{预报观测器}{major05020201}
+常用的观测器方程为
+\par\normalsize

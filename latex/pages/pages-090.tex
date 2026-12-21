@@ -1,0 +1,44 @@
+% 原印90。承前批大项2，小项(1)及式(3-9)(3-10)已在89。
+\bookpage{90}
+\bookpace{15.0}
+\begin{cncside}{.475}{.495}
+\bookparenitem{4个象限的圆弧插补}{par0302020202}
+\mbox{式\cnceqcompact{eq0306}、式\cnceqcompact{eq0308}、式\cnceqcompact{eq0309}、式\cnceqcompact{eq0310}}给出了第一象限逆、顺圆弧的插补计算公式，其他象限的圆弧插补可与第一象限的情况相比较而得出，因为其他象限的所有圆弧总是与第一象限中的逆圆弧或顺圆弧互为对称，且动点 \(m\) 的坐标和所在象限有关，如\cnccall{callfig0311}{\bookfigref{fig0311}}所示。这里，用SR和NR分别表示顺圆弧和逆圆弧，所以可用8种圆弧 \(\mathrm{SR}_1\)、\(\mathrm{SR}_2\)、\(\mathrm{SR}_3\)、\(\mathrm{SR}_4\) 和 \(\mathrm{NR}_1\)、\(\mathrm{NR}_2\)、\(\mathrm{NR}_3\)、\(\mathrm{NR}_4\) 分别表示第一至第四象限的顺圆弧和逆圆弧。
+
+对于\bookfigref{fig0311}，\(\mathrm{SR}_1\) 与 \(\mathrm{NR}_2\) 对称于 \(+y\) 轴，\(\mathrm{SR}_3\) 与 \(\mathrm{NR}_4\) 对称于 \(-y\) 轴，\(\mathrm{NR}_1\) 与 \(\mathrm{SR}_4\)
+\cncaside
+\begin{bookfigure}{fig0311}{\bookref{callfig0311}{4个象限圆弧插补的对称关系}}
+\input{controlfig-b02/figure-090-0311.tex}
+\end{bookfigure}
+\end{cncside}
+\noindent 对称于 \(+x\) 轴，\(\mathrm{NR}_3\) 与 \(\mathrm{SR}_2\) 对称于 \(-x\) 轴，\(\mathrm{SR}_1\) 与 \(\mathrm{NR}_4\) 对称于 \(+x\) 轴，\(\mathrm{SR}_3\) 与 \(\mathrm{NR}_2\) 对称于 \(-x\) 轴，\(\mathrm{NR}_1\) 与 \(\mathrm{SR}_2\) 对称于 \(+y\) 轴，\(\mathrm{NR}_3\) 与 \(\mathrm{SR}_4\) 对称于 \(-y\) 轴。所有4个象限，8种圆弧插补时的偏差计算公式和坐标进给方向列于\cnccall{calltab0304}{\booktabref{tab0304}}。这里，同\mbox{\bookfigref{fig0306}}所示的直线插补一样，4个象限的起点坐标、终点坐标和动点坐标值取绝对值后，再代入偏差计算公式和坐标计算公式。
+
+\begin{booktable}{tab0304}{\bookref{calltab0304}{圆弧插补的偏差计算公式和坐标进给方向}}
+\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.22}
+\begin{tabular}{@{}>{\centering\arraybackslash}p{.145\linewidth}|>{\centering\arraybackslash}p{.185\linewidth}|>{\centering\arraybackslash}p{.191\linewidth}|>{\centering\arraybackslash}p{.223\linewidth}|>{\centering\arraybackslash}p{.189\linewidth}@{}}
+\hline
+偏差 & 圆弧种类 & 进给方向 & 偏差计算 & 坐标计算\\ \hline
+\multirow{4}{*}{\(F_m\geq0\)}
+ & \(\mathrm{SR}_1,\mathrm{NR}_2\)&\(-y\)&\multirow{2}{*}{\(F_{m+1}=F_m-2y_m+1\)}&
+ \multirow{2}{*}{\(\begin{gathered}x_{m+1}=x_m\\y_{m+1}=y_m-1\end{gathered}\)}\\ \cline{2-3}
+ & \(\mathrm{SR}_3,\mathrm{NR}_4\)&\(+y\)&&\\ \cline{2-5}
+ & \(\mathrm{NR}_1,\mathrm{SR}_4\)&\(-x\)&\multirow{2}{*}{\(F_{m+1}=F_m-2x_m+1\)}&
+ \multirow{2}{*}{\(\begin{gathered}x_{m+1}=x_m-1\\y_{m+1}=y_m\end{gathered}\)}\\ \cline{2-3}
+ & \(\mathrm{NR}_3,\mathrm{SR}_2\)&\(+x\)&&\\ \hline
+\multirow{4}{*}{\(F_m<0\)}
+ & \(\mathrm{SR}_1,\mathrm{NR}_4\)&\(+x\)&\multirow{2}{*}{\(F_{m+1}=F_m+2x_m+1\)}&
+ \multirow{2}{*}{\(\begin{gathered}x_{m+1}=x_m+1\\y_{m+1}=y_m\end{gathered}\)}\\ \cline{2-3}
+ & \(\mathrm{SR}_3,\mathrm{NR}_2\)&\(-x\)&&\\ \cline{2-5}
+ & \(\mathrm{NR}_1,\mathrm{SR}_2\)&\(+y\)&\multirow{2}{*}{\(F_{m+1}=F_m+2y_m+1\)}&
+ \multirow{2}{*}{\(\begin{gathered}x_{m+1}=x_m\\y_{m+1}=y_m+1\end{gathered}\)}\\ \cline{2-3}
+ & \(\mathrm{NR}_3,\mathrm{SR}_4\)&\(-y\)&&\\ \hline
+\end{tabular}
+\end{booktable}
+
+\bookmajoritem{圆弧插补计算的程序实现}{major03020203}
+\bookparenitem{数据的输入及存放}{par0302020301}
+在计算机的内存中开辟8个单元X0、Y0、NXY、FM、RNS、XM、YM和ZF，分别存放起点的横坐标 \(x_0\)、起点的纵坐标 \(y_0\)、总步数 \(N_{xy}\)、加工点偏差 \(F_m\)、圆弧种类值RNS、\(x_m\)、\(y_m\) 和走步方向标志。这里 \(N_{xy}=|x_e-x_0|+|y_e-y_0|\)，RNS等于1、2、3、4和5、6、7、8分别代表 \(\mathrm{SR}_1\)、\(\mathrm{SR}_2\)、\(\mathrm{SR}_3\)、\(\mathrm{SR}_4\) 和 \(\mathrm{NR}_1\)、\(\mathrm{NR}_2\)、\(\mathrm{NR}_3\)、\(\mathrm{NR}_4\)，RNS的值可由起点和终点的坐标的正、负符号来确定，\(F_m\) 的初值为 \(F_0=0\)，\(x_m\) 和 \(y_m\) 的初值为 \(x_0\) 和 \(y_0\)，\(\mathrm{ZF}=1\)、2、3、4分别表示 \(+x\)、\(-x\)、\(+y\)、\(-y\) 走步方向。
+
+\bookparenitem{圆弧插补计算的程序流程}{par0302020302}
+\cnccall{callfig0312}{\bookfigref{fig0312}}为圆弧插补的程序流程，该图按照插补计算的5个步骤即偏差判别、坐标进给、偏差计算、坐标计算、终点判断来实现插补计算程序。
+

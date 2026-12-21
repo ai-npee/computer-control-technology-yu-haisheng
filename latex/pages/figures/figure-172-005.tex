@@ -1,0 +1,21 @@
+\begin{tikzpicture}[x=9.72mm,y=8mm,cc5diagram]
+ \node[cc5node,minimum width=18.6mm] (law) at (2.17,2.13){控制规律};
+ \node[cc5held] (hold) at (5.68,2.13){零阶\\保持器};
+ \node[cc5node,minimum width=18.2mm] (plant) at (8.17,2.13){\(\dot{\CCFiveV x}=\CCFiveV A\CCFiveV x+\CCFiveV B\CCFiveV u\)};
+ \node[cc5node,minimum width=8.45mm,minimum height=5.75mm] (cam) at (10.24,2.13){\(\CCFiveV C\)};
+ \draw (law.east)--(3.79,2.13)--(4.25,2.58);
+ \draw (4.00,2.62)--(4.28,2.13);
+ \draw[cc5drawarrow] (4.28,2.13)--(hold.west);
+ \node[above] at (3.51,2.16){\(\CCFiveV u(k)\)};
+ \node[below] at (4.01,2.14){\(T\)};
+ \draw[cc5drawarrow] (hold.east)--node[above,yshift=.40mm,font=\fontsize{7.9bp}{9.4bp}\selectfont]{\(\CCFiveV u(t)\)}(plant.west);
+ \draw[cc5drawarrow] (plant.east)--node[above,yshift=.42mm,font=\fontsize{7.4bp}{9.4bp}\selectfont]{\(\CCFiveV x(t)\)}(cam.west);
+ \draw[cc5drawarrow] (cam.east)--(11.65,2.13);
+ \node[anchor=south west] at (11.12,2.23){\(\CCFiveV y(t)\)};
+ \draw (10.97,2.13)--(10.97,.72)--(5.71,.72);
+ \draw (5.75,1.20)--(5.22,.72);
+ \draw (5.47,1.19)--(5.71,.72);
+ \draw[cc5drawarrow] (5.22,.72)--(.36,.72)--(.36,2.13)--(law.west);
+ \node[anchor=south west] at (.50,.76){\(\CCFiveV y(k)\)};
+ \node[below] at (5.52,.73){\(T\)};
+\end{tikzpicture}

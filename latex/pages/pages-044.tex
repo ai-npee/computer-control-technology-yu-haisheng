@@ -1,0 +1,40 @@
+
+% 原印 44；真 12 位采集示例两程序段，随后 2.3.3 新小节。
+\bookpage{44}
+若片选信号有效时，高位地址为 BASE，则 12 位 A-D 启动控制端口地址为 BASE+0。A-D 转换结束后进入中断服务程序，A-D 数据输出高 8 位端口地址为 BASE+2，低 4 位端口地址为 BASE+3。
+
+A-D 转换的子程序段如下：
+
+\bookcircstart
+\bookcircitem{circAD12StartProgram}启动子程序
+\begin{analogasm}
+ADSTART: & MOV & DX, BASE+0\\
+ & OUT & DX, AL\\
+ & NOP & \\
+ & RET &
+\end{analogasm}
+
+\bookcircitem{circAD12ReadProgram}读数子程序
+\begin{analogasm}
+ADREAD: & MOV & DX, BASE+2\\
+ & IN & AL, DX\\
+ & MOV & AH, AL\\
+ & MOV & DX, BASE+3\\
+ & IN & AL, DX\\
+ & RET &
+\end{analogasm}
+
+\booksubsection{模拟量输出接口与过程通道}{sub020303}
+模拟量输出接口与过程通道是计算机控制系统实现控制输出的关键，它的任务是把计算机输出的数字量转换成模拟电压或电流信号，以便驱动相应的执行机构，达到控制的目的。模拟量输出通道一般由接口电路、D-A 转换器、V/I 变换等组成。
+
+\bookmajoritem{模拟量输出接口与过程通道的结构型式}{itemAnalogOutputStructures}
+模拟量输出接口与过程通道的结构型式，主要取决于输出保持器的构成方式。输出保持器的作用主要是在新的控制信号来到之前，使本次控制信号维持不变。保持器一般有数字保持方案和模拟保持方案两种，这就决定了模拟量输出通道的两种基本结构型式。
+
+\bookparenitem{一个通道设置一个 D-A 转换器的型式}{itemOneDACEach}
+\CCAFirstFig{fig0235}{figcall0235}给出了一个通道设置一个 D-A 转换器的结构型式，微处理器和通道之间通过独立的接口缓冲器传送信息，这是一种数字保持的方案。它的优点是转换速度快、工作可靠，即使某一路 D-A 转换器有故障，也不会影响其他通道的工作。缺点是使用了较多的 D-A 转换器。但随着大规模集成电路技术的发展，这个缺点正在逐步得到克服，这种方案较易实现。
+\begin{bookfigure}{fig0235}{\bookref{figcall0235}{一个通道设置一个 D-A 转换器的结构型式}}
+  \input{art/fig0235.tex}
+\end{bookfigure}
+
+\bookparenitem{多个通道共用一个 D-A 转换器的型式}{itemSharedDAC}
+\CCAFirstFig{fig0236}{figcall0236}给出了多个通道共用一个 D-A 转换器的结构型式。因为共用一个 D-A 转换器，故它必须在微型机控制下分时工作，即依次把 D-A 转换器转换成的模拟电压（或电流），通

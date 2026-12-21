@@ -1,0 +1,47 @@
+
+\bookpage{199}
+\begingroup\bookpace{15.84}
+\[
+ \mathbf R=\begin{pmatrix}
+   0.2&0.4&0.6&0.8&1\\
+   0.2&0.4&0.6&0.8&0.8\\
+   0.4&0.4&0.6&0.6&0.6\\
+   0.6&0.6&0.6&0.4&0.4\\
+   0.8&0.8&0.64&0.36&0.2
+ \end{pmatrix}
+\]
+矩阵中各元素的值是按照隶属函数计算而得出的。如矩阵中第 5 行第 4 列的 0.36 是这样得到的：
+\[
+ \mu_{(A\to B)\vee(\overline A\to C)}
+ =[\mu_{\text{轻}}(5)\wedge\mu_{\text{重}}(4)]
+   \vee[(1-\mu_{\text{轻}}(5))\wedge\mu_{\text{不很重}}(4)]
+\]
+\noindent 于是
+\[
+ B'=A'\circ(A\to B)\vee(\overline A\to C)=A'\circ\mathbf R
+ =(0.36\quad0.4\quad0.6\quad0.8\quad1)
+\]
+\noindent 即
+\[
+ B'=\frac{0.36}{1}+\frac{0.4}{2}+\frac{0.6}{3}+\frac{0.8}{4}+\frac15
+\]
+\noindent 用模糊语言来说，就是近似于 \([\text{重}]\)。
+
+条件语句在模糊控制中得到了广泛的应用，实际上模糊控制规律都是模糊条件语句。
+
+\booksubsection{模糊控制原理}{sub060102}
+模糊控制系统通常由模糊控制器、输入/输出接口、执行机构、测量装置和被控对象 5 个部分组成，如\CCFCallFig{fig0601}所示。
+\begin{bookfigure}{fig0601}{\bookref{callfig0601}{模糊控制系统的组成}}
+  \input{art/fig0601.tex}
+\end{bookfigure}
+
+根据\bookfigref{fig0601}可知，模糊控制系统与通常的计算机控制系统的主要区别是采用了模糊控制器。模糊控制器是模糊控制系统的核心，一个模糊系统的性能优劣，主要取决于模糊控制器的结构、所采用的模糊规则、合成推理算法以及模糊决策的方法等因素。下面来讨论模糊控制器的组成和各部分的工作原理。
+
+模糊控制器主要包括输入量模糊化接口、知识库、推理机、输出量清晰化接口 4 个部分，如\CCFCallFig{fig0602}所示。
+\begin{bookfigure}{fig0602}{\bookref{callfig0602}{模糊控制器的组成}}
+  \input{art/fig0602.tex}
+\end{bookfigure}
+
+\bookmajoritem{模糊化接口}{itemFuzzificationInterface}
+模糊控制器的确定量输入必须经过模糊化接口模糊化后，转换成一个模糊矢量才能用于
+\par\endgroup

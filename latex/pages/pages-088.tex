@@ -1,0 +1,49 @@
+% 原印 88。先续表 3-3 与解，真结束后才打开 3.2.2。
+\bookpage{88}
+\controlcontinuedtable
+\begin{controlstepgrid}
+\controltabrow & \(F_1<0\) & \(+y\) & \(F_2=F_1+x_e=2\) & \(N_{xy}=8\)\\ \hline
+\controltabrow & \(F_2>0\) & \(+x\) & \(F_3=F_2-y_e=-2\) & \(N_{xy}=7\)\\ \hline
+\controltabrow & \(F_3<0\) & \(+y\) & \(F_4=F_3+x_e=4\) & \(N_{xy}=6\)\\ \hline
+\controltabrow & \(F_4>0\) & \(+x\) & \(F_5=F_4-y_e=0\) & \(N_{xy}=5\)\\ \hline
+\controltabrow & \(F_5=0\) & \(+x\) & \(F_6=F_5-y_e=-4\) & \(N_{xy}=4\)\\ \hline
+\controltabrow & \(F_6<0\) & \(+y\) & \(F_7=F_6+x_e=2\) & \(N_{xy}=3\)\\ \hline
+\controltabrow & \(F_7>0\) & \(+x\) & \(F_8=F_7-y_e=-2\) & \(N_{xy}=2\)\\ \hline
+\controltabrow & \(F_8<0\) & \(+y\) & \(F_9=F_8+x_e=4\) & \(N_{xy}=1\)\\ \hline
+\controltabrow & \(F_9>0\) & \(+x\) & \(F_{10}=F_9-y_e=0\) & \(N_{xy}=0\)\\ \hline
+\end{controlstepgrid}
+\end{booktable}
+
+直线插补的走步轨迹图如\controlcall{callfig0308}{\bookfigref{fig0308}}所示。
+\controlholdfigure{fig0308}{\bookref{callfig0308}{直线插补走步轨迹图}}{\input{controlfig/figure-088-0308.tex}}
+\end{booksolution}
+\end{bookexample}
+\bookpace{14.93}
+
+\booksubsection{逐点比较法圆弧插补}{sub030202}
+\bookmajoritem{第一象限内的圆弧插补}{major03020201}
+\bookparenitem{偏差计算公式}{par0302020101}
+设要加工逆圆弧 \(\controlarc{AB}\)，如\controlcall{callfig0309}{\bookfigref{fig0309}}所示，圆弧的圆心在坐标原点，并已知起点为 \(A\,(x_0,y_0)\)，终点为 \(B\,(x_e,y_e)\)，圆弧半径为 \(R\)。令瞬时加工点为 \(m\,(x_m,y_m)\)，它与圆心的距离为 \(R_m\)，显然，可以比较 \(R_m\) 和 \(R\) 来反映加工偏差。比较 \(R_m\) 和 \(R\)，实际上是比较它们的二次方值。
+
+\begin{controlside}{.48}{.48}
+\centering\controlplacefigure
+\controlaside
+\begin{bookfigure}{fig0309}{\bookref{callfig0309}{第一象限逆圆弧}}
+\input{controlfig/figure-088-0309.tex}
+\end{bookfigure}
+\end{controlside}
+
+由第一象限逆圆弧 \(\controlarc{AB}\) 可知
+\[
+ R_m^2=x_m^2+y_m^2,\quad R_0^2=x_0^2+y_0^2
+\]
+\noindent 因此，可定义偏差判别式为
+\begin{equation}
+ F_m=R_m^2-R^2=x_m^2+y_m^2-R^2
+ \label{eq0304}
+\end{equation}
+
+\noindent 若 \(F_m=0\)，表明加工点 \(m\) 在圆弧上；\(F_m>0\)，表明加工点在圆弧外；\(F_m<0\)，表明加工点在圆弧内。
+
+由此可得第一象限逆圆弧逐点比较插补的原理是：从圆弧的起点出发，当 \(F_m\geq 0\)，为了逼近圆弧，下一步向 \(-x\) 方向进给一步，并计算新的偏差；若 \(F_m<0\)，为了逼近圆弧，下一步向 \(+y\) 方向进给一步，并计算新的偏差。如此逐步计算和逐步进给，并在到达终点后停止计算，就可插补出\bookfigref{fig0309}所示的第一象限逆圆弧。
+

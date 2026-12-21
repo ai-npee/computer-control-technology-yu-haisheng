@@ -1,0 +1,41 @@
+\bookpage{238}
+\bookpace{15.98}\CCSevenDisplays{2.7}
+\bookmajoritem{量化误差}{major07030501}
+设计算机字长为 $n_1$，采用定点无符号整数，则机内数的最小单位
+\[
+q=\frac{1}{2^{n_1}-1}\approx 2^{-n_1}
+\]
+\CCSevenNo{称为量化单位。为了便于理解 $q$，下面举例说明。设模拟电压是 $0\sim5\,\mathrm V$，采用 $8$ 位、$12$ 位 A-D 转换器，则可表示的最小单位分别是}
+\[
+\begin{aligned}
+q_1&=\frac{5000}{2^8-1}=19.6078\,\mathrm{mV}\\
+q_2&=\frac{5000}{2^{12}-1}=1.2210\,\mathrm{mV}
+\end{aligned}
+\]
+通过 A-D 转换可计算出模拟电压 $x$ 相当于多少个整量化单位，即
+\begin{equation}\label{eq0716}
+x=Lq+\varepsilon
+\end{equation}
+\CCSevenNo{式中，$L$ 为整数，对于余数 $\varepsilon(\varepsilon<q)$ 可以用截尾或舍入来处理。}
+
+所谓截尾就是舍掉数值中小于 $q$ 的余数 $\varepsilon(\varepsilon<q)$，其截尾误差 $\varepsilon_t$ 为
+\begin{equation}\label{eq0717}
+\varepsilon_t=x_t-x
+\end{equation}
+\CCSevenNo{式中，$x$ 为实际数值；$x_t$ 为截尾后的数值。显然 $-q<\varepsilon_t\le 0$。}
+
+所谓舍入是指，当被舍掉的余数 $\varepsilon$ 大于或等于量化单位的一半时，则最小有效位加 $1$；而当余数 $\varepsilon$ 小于量化单位的一半时，则舍掉 $\varepsilon$。这时舍入误差为
+\begin{equation}\label{eq0718}
+\varepsilon_r=x_r-x
+\end{equation}
+\CCSevenNo{式中，$x$ 为实际数值；$x_r$ 为舍入后的数值。显然，$-q/2\le\varepsilon_r\le q/2$。}
+
+在计算机控制系统中数值误差源有 $3$ 个：首先被测参数（模拟量）经 A-D 转换器变成数字量时产生了第一次量化误差。在运算之前，运算式的参数（如 PID 算式中的 $K_{\mathrm P}$、$T_{\mathrm I}$、$T_{\mathrm D}$ 等）必须预先置入指定的内存单元。由于字长有限，对参数可采用截尾或舍入来处理。另外在运算过程中，也会产生误差，这些是在 CPU 内产生的第二次量化误差。计算机输出的数字控制量经 D-A 转换器变成模拟量，在模拟量输出装置内产生了第三次量化误差。
+
+\bookmajoritem{量化误差来源}{major07030502}
+从\CCSevenCall{fig0706}可以看出，产生量化误差的原因主要有以下几个方面。
+\begin{bookfigure}{fig0706}{\CCSevenBack{fig0706}{A-D 转换器的输出关系}}
+\input{controlfig-b07p237/figure-238-0706.tex}
+\end{bookfigure}
+\bookparenitem{A-D 转换的量化效应}{subitem0703050201}
+经过 A-D 转换，它将模拟信号变换为时间上离散、幅值上量化的数字信号，根据 A-D\par

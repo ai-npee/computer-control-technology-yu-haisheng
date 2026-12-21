@@ -1,0 +1,23 @@
+\begin{tikzpicture}[x=1mm,y=.840mm]
+\draw[opt frame] (0,0) rectangle (54,26);
+\node[opt label] at (27,2.4) {PI控制规律};
+\node[opt block,minimum width=9.45mm] (sig) at (11,19.7) {\(\Sigma\)};
+\node[opt block,minimum width=9.45mm] (l1) at (25,19.7) {\(-\ov L_1\)};
+\optSum{sum}{(38.5,19.7)}
+\node[opt block,minimum width=9.5mm] (l2) at (47.1,10.5) {\(-\ov L_2\)};
+\node[opt block,minimum width=34mm] (plant) at (78,19.7) {\optPlantFit{32mm}};
+\node[opt block,minimum width=8mm] (c) at (105.85,19.7) {\(\ov C\)};
+\draw[control arrow] (2.4,19.7)--(sig.west);
+\draw[control arrow] (sig.east)--(l1.west);
+\draw[control arrow] (l1.east)--(sum.west);
+\node[opt label] at (34.95,21.65) {\(+\)};
+\node[opt label] at (36.55,16.2) {\(+\)};
+\draw[control arrow] (sum.east)--node[opt label,above,pos=.78,xshift=.98mm,font=\fontsize{7.7bp}{9.15bp}\selectfont]{\(\ov u(k)\)}(plant.west);
+\draw[control arrow] (79,28.5)--(79,23.7);
+\node[opt label,anchor=west] at (79.45,27.85) {\(\ov v(k)\)};
+\draw[control arrow] (plant.east)--node[opt label,above,pos=.51,yshift=.72mm,inner sep=.20mm]{\(\ov x(k)\)}(c.west);
+\draw[control arrow] (c.east)--node[opt label,above,pos=.66]{\(\ov y(k)\)}(118,19.7);
+\draw[control arrow] (97.2,19.7)--(97.2,10.5)--(l2.east);
+\draw[control arrow] (l2.west)--(38.5,10.5)--(sum.south);
+\draw[control wire] (112.1,19.7)--(112.1,5.1)--(2.4,5.1)--(2.4,19.7);
+\end{tikzpicture}

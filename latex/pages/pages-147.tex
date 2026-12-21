@@ -1,0 +1,81 @@
+\bookpage{147}
+\CCEPage{15.10}{2.5}
+\bookmajoritem{调整时间的增加}{itm04030405}
+无纹波系统的调整时间要增加若干拍，增加的拍数等于 \(G(z)\) 在单位圆内的零点数。
+
+\begin{bookexample}{ex0402}
+在\CCEEx{ex0401}{4-1}中，广义对象为（\(T=1\,\mathrm s\)）
+\[
+ G(z)=\frac{3.679z^{-1}(1+0.718z^{-1})}{(1-z^{-1})(1-0.3679z^{-1})}
+\]
+\noindent 试针对单位速度输入函数，设计最少拍无纹波系统，并绘出数字控制器和系统的输出波形图。
+
+\bookmarklocal{sol0402}
+\begin{booksolution}
+在\CCEEx{ex0401}{4-1}中，由 \(G(z)\) 的表达式和 \(G_{\mathrm c}(s)\) 知，满足无纹波设计的必要条件，且 \(d=0\)，\(n=2\)，\(m=1\)，\(q=2\)，\(w=1\)，\(v=1\)，\(j=1\)，且 \(j<q\)。
+
+由于根据式\bookeqref{eq0494}选择 \(k=0\) 时，按式\bookeqref{eq0495}写出 \(\Phi_{\mathrm e}(z)\) 和按式\bookeqref{eq04107}写出 \(\Phi(z)\) 的表达式，且很容易验证 \(1-\Phi(z)\ne\Phi_{\mathrm e}(z)\)，因此，根据式\bookeqref{eq0494}只能选择最小的 \(k\) 为 \(k=1\)。
+
+选择 \(k=1\)（如不满足要求，\(k\) 可不断递增直至满足要求），则由式\bookeqref{eq0494}得
+\[
+ F_1(z)=1+f_{11}z^{-1}
+\]
+\noindent 对于 \(k=1\)，由式\bookeqref{eq0495}得
+\[
+ \begin{aligned}
+ \Phi_{\mathrm e}(z)
+ &=\left[\prod_{i=1}^{v-j}(1-a_i z^{-1})\right](1-z^{-1})^q F_1(z)\\
+ &=(1-z^{-1})^2(1+f_{11}z^{-1})
+   =1+(f_{11}-2)z^{-1}+(1-2f_{11})z^{-2}+f_{11}z^{-3}
+ \end{aligned}
+\]
+\noindent 依式\bookeqref{eq04108}及式\bookeqref{eq04109}有
+\[
+ F_2(z)=f_{20}+f_{21}z^{-1}
+\]
+\noindent 由式\bookeqref{eq04107}得
+\[
+ \begin{aligned}
+ \Phi(z)&=z^{-(d+n-m)}\left[\prod_{i=1}^{\omega}(1-b_i z^{-1})\right]F_2(z)\\
+ &=z^{-1}(1+0.718z^{-1})(f_{20}+f_{21}z^{-1})
+   =f_{20}z^{-1}+(f_{21}+0.718f_{20})z^{-2}+0.718f_{21}z^{-3}
+ \end{aligned}
+\]
+\noindent\makebox[\linewidth][l]{因有恒等式}\llap{\makebox[\linewidth][c]{\(\displaystyle 1-\Phi(z)=\Phi_{\mathrm e}(z)\)}}\par
+
+\noindent 故
+\[
+ 1-f_{20}z^{-1}-(f_{21}+0.718f_{20})z^{-2}-0.718f_{21}z^{-3}
+  =1+(f_{11}-2)z^{-1}+(1-2f_{11})z^{-2}+f_{11}z^{-3}
+\]
+\[
+ \left\{\begin{aligned}
+ f_{11}-2&=-f_{20}\\
+ 1-2f_{11}&=-(f_{21}+0.718f_{20})\\
+ f_{11}&=-0.718 f_{21}
+ \end{aligned}\right.
+ \Rightarrow
+ \left\{\begin{aligned}
+ f_{11}&=0.592\\
+ f_{20}&=1.408\\
+ f_{21}&=-0.825
+ \end{aligned}\right.
+\]
+\noindent 于是
+\begin{gather*}
+ \Phi(z)=(1+0.718z^{-1})(1.408z^{-1}-0.852z^{-2})\\
+ \Phi_{\mathrm e}(z)=(1-z^{-1})^2(1+0.592z^{-1})\\
+ D(z)=\frac1{G(z)}\frac{\Phi(z)}{1-\Phi(z)}
+ =\frac{0.272(1-0.3679z^{-1})(1.408-0.825z^{-1})}
+        {(1-z^{-1})(1+0.592z^{-1})}
+\end{gather*}
+\[
+ \begin{aligned}
+ Y(z)&=R(z)\Phi(z)=\frac{Tz^{-1}}{(1-z^{-1})^2}
+       (1+0.718z^{-1})(1.408z^{-1}-0.825z^{-2})\\
+ &=1.41z^{-2}+3z^{-3}+4z^{-4}+5z^{-5}+\cdots
+ \end{aligned}
+\]
+\[
+ U(z)=\frac{Y(z)}{G(z)}=\frac{R(z)\Phi(z)}{G(z)}
+\]

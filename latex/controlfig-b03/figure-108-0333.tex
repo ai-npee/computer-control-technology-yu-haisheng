@@ -1,0 +1,26 @@
+\begin{tikzpicture}[x=1mm,y=1mm,
+ b/.style={control block,minimum width=0mm,minimum height=4.6mm,inner xsep=.95mm}]
+\node[control sum,minimum size=6mm] (compare) at (21.6,15) {};
+\draw[control wire] (19.48,17.12)--(23.72,12.88) (19.48,12.88)--(23.72,17.12);
+\node[control graph label] at (21.6,20.3) {比较环节};
+\node[b,minimum width=8.8mm] (da) at (37,15) {D-A};
+\node[b,minimum width=16.1mm] (amp) at (56.1,15) {功率放大器};
+\node[control wire,circle,minimum size=9.2mm,inner sep=0,control graph label] (motor) at (74.5,15) {M};
+\node[control graph label] at (74.5,21.45) {伺服电动机};
+\node[b,minimum width=14.25mm] (table) at (91,21.55) {工作机械};
+\draw[control wire] (84.3,25.55) rectangle (97.7,27.5);
+\foreach \x in {85.8,87.3,88.8,90.3,91.8,93.3,94.8,96.3}{\draw[control wire,line width=.33bp] (\x,25.55)--(\x,27.5);}
+\node[control graph label] at (91,30.15) {光栅尺};
+\draw[control wire] (89.9,19.25) rectangle (92.1,9.85);
+\draw[control wire] (89.9,14.3)--(92.1,14.3) (89.9,15.8)--(92.1,15.8);
+\node[b,minimum width=14.4mm] (proc) at (54,2.8) {脉冲处理};
+\draw[control arrow] (0.2,15)--node[control graph label,above,pos=.38,inner ysep=.75mm]{指令脉冲\(F\)}(compare.west);
+\node[control graph label,anchor=north,inner sep=.5mm] at (17.15,14.65) {\(+\)};
+\node[control graph label,anchor=east,inner sep=.43mm] at (21.2,11.1) {\(-\)};
+\draw[control arrow] (compare.east)--node[control graph label,above,inner ysep=.55mm]{\(e\)}(da.west);
+\draw[control arrow] (da.east)--(amp.west);
+\draw[control arrow] (amp.east)--(motor.west);
+\draw[control wire] (motor.east)--(96.7,15);
+\draw[control arrow] (97.7,26.52)--(102.55,26.52)--(102.55,2.8)--node[control graph label,above,pos=.73]{位置信息}(proc.east);
+\draw[control arrow] (proc.west)--node[control graph label,above,pos=.485]{反馈脉冲\(P_f\)}(21.6,2.8)--(compare.south);
+\end{tikzpicture}

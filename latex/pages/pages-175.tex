@@ -1,0 +1,64 @@
+\bookpage{175}
+\CCFivePace{10.65}{15.0}{2.0}
+\CCFiveSide{.535}{.434}{%
+ \begin{equation}\label{eq0533}
+  \hat{\CCFiveV x}(k+1)=\CCFiveV F\hat{\CCFiveV x}(k)+\CCFiveV G\CCFiveV u(k)
+   +\CCFiveV K\bigl[\CCFiveV y(x)-\CCFiveV C\hat{\CCFiveV x}(k)\bigr]
+ \end{equation}
+ \noindent 其中 \(\hat{\CCFiveV x}\) 是 \(\CCFiveV x\) 的状态重构，\(\CCFiveV K\) 为观测器的增益矩阵。由于 \((k+1)\) 时刻的状态重构只用到了 \(kT\) 时刻的量测量 \(\CCFiveV y(k)\)，因此称式\CCFiveEq{33}为预报观测器，其结构如\CCFiveFigMention{06}所示。
+
+ 设计观测器的关键在于如何合理地选择观测器的增益矩阵 \(\CCFiveV K\)。定义状态重构误差为
+}{\CCFiveFig{06}{预报观测器}{figure-175-006}}
+\begin{equation}\label{eq0534}
+ \widetilde{\CCFiveV x}=\CCFiveV x-\hat{\CCFiveV x}
+\end{equation}
+\noindent 则
+\begin{equation}\label{eq0535}
+\raisetag{10bp}\begin{aligned}[b]
+ \widetilde{\CCFiveV x}(k+1)&=\CCFiveV x(k+1)-\hat{\CCFiveV x}(k+1)
+ =\CCFiveV F\CCFiveV x(k)+\CCFiveV G\CCFiveV u(k)
+ -\CCFiveV F\hat{\CCFiveV x}(k)-\CCFiveV G\CCFiveV u(k)
+ -\CCFiveV K\bigl[\CCFiveV C\CCFiveV x(k)-\CCFiveV C\hat{\CCFiveV x}(k)\bigr]\\
+ &=\bigl[\CCFiveV F-\CCFiveV K\CCFiveV C\bigr]\bigl[\CCFiveV x(k)-\hat{\CCFiveV x}(k)\bigr]
+ =\bigl[\CCFiveV F-\CCFiveV K\CCFiveV C\bigr]\widetilde{\CCFiveV x}(k)
+\end{aligned}
+\end{equation}
+\noindent 因此，如果选择 \(\CCFiveV K\) 使系统［式\CCFiveEq{35}］渐近稳定，那么重构误差必定会收敛到零，即使系统［式\CCFiveEq{35}］是不稳定的，在重构中引入观测量反馈，也能使误差趋于零。式\CCFiveEq{35}称为观测器的误差动态方程，该式表明，可以通过选择 \(\CCFiveV K\)，使状态重构误差动态方程的极点配置在期望的位置上。
+
+如果出现观测器期望的极点 \(z_i\)（\(i=1,2,\ldots,n\)），那么求得观测器期望的特征方程为
+\begin{equation}\label{eq0536}
+ \alpha(z)=(z-z_1)(z-z_2)\cdots(z-z_n)=z^n+\alpha_1 z^{n-1}+\cdots+\alpha_n=0
+\end{equation}
+\noindent 由式\CCFiveEq{35}可得观测器的特征方程（即状态重构误差的特征方程）为
+\begin{equation}\label{eq0537}
+ \lvert z\CCFiveV I-\CCFiveV F+\CCFiveV K\CCFiveV C\rvert=0
+\end{equation}
+\noindent 为了获得期望的状态重构性能，由式\CCFiveEq{36}和式\CCFiveEq{37}可得
+\begin{equation}\label{eq0538}
+ \alpha(z)=\lvert z\CCFiveV I-\CCFiveV F+\CCFiveV K\CCFiveV C\rvert
+\end{equation}
+\noindent 对于单输入单输出系统，通过比较式\CCFiveEq{38}两边 \(z\) 的同次幂的系数，可求得 \(\CCFiveV K\) 中 \(n\) 个未知数。对于任意的极点配置，\(\CCFiveV K\) 具有唯一解的充分必要条件是系统完全能观，即
+\begin{equation}\label{eq0539}
+ \operatorname{rank}\begin{pmatrix}\CCFiveV C\\\CCFiveV C\CCFiveV F\\\vdots\\\CCFiveV C\CCFiveV F^{n-1}\end{pmatrix}=n
+\end{equation}
+
+\bookmajoritem{现时观测器}{major05020202}
+采用预报观测器时，现时的状态重构 \(\hat{\CCFiveV x}(k)\) 只用了前一时刻的输出量 \(\CCFiveV y(k-1)\)，使得现时的控制信号 \(\CCFiveV u(k)\) 中也包含了前一时刻的输出量。当采样周期较长时，这种控制方式将影响系统的性能。为此，可采用如下的观测器方程
+\begin{equation}\label{eq0540}
+ \begin{cases}
+ \overline{\CCFiveV x}(k+1)=\CCFiveV F\hat{\CCFiveV x}(k)+\CCFiveV G\CCFiveV u(k)\\
+ \hat{\CCFiveV x}(k+1)=\overline{\CCFiveV x}(k+1)+
+ \CCFiveV K[\CCFiveV y(k+1)-\CCFiveV C\overline{\CCFiveV x}(k+1)]
+ \end{cases}
+\end{equation}
+\noindent 由于 \((k+1)T\) 时刻的状态重构 \(\hat{\CCFiveV x}(k+1)\) 用到了现时刻的量测量 \(\CCFiveV y(k+1)\)，因此称式\CCFiveEq{40}为现时观测器。
+
+由式\CCFiveEq{23}和式\CCFiveEq{40}可得状态重构误差为
+\par\bookmarklocal{eq0541lead}
+\[
+ \bookref{eq0541}{\ensuremath{\widetilde{\CCFiveV x}(k+1)}}=\CCFiveV x(k+1)-\hat{\CCFiveV x}(k+1)
+ =[\CCFiveV F\CCFiveV x(k)+\CCFiveV G\CCFiveV u(k)]
+ -\left\{\overline{\CCFiveV x}(k+1)+\CCFiveV K\bigl[\CCFiveV C\CCFiveV x(k+1)
+   -\CCFiveV C\overline{\CCFiveV x}(k+1)\bigr]\right\}
+\]
+\par\normalsize

@@ -1,0 +1,54 @@
+\bookpage{152}
+\CCEPage{15.55}{3.05}
+\noindent 其中
+\begin{equation}\label{eq04120}
+ \left\{\begin{aligned}
+ C_1&=1+\frac1{T_2-T_1}(T_1\mathrm{e}^{-T/T_1}-T_2\mathrm{e}^{-T/T_2})\\[.45ex]
+ C_2&=\mathrm{e}^{-T(1/T_1+1/T_2)}
+  +\frac1{T_2-T_1}(T_1\mathrm{e}^{-T/T_2}-T_2\mathrm{e}^{-T/T_1})
+ \end{aligned}\right.
+\end{equation}
+\noindent 将式\bookeqref{eq04119}代入式\bookeqref{eq04117}得
+\begin{equation}\label{eq04121}
+ D(z)=\frac{(1-\mathrm{e}^{-T/T_\tau})(1-\mathrm{e}^{T/T_1}z^{-1})(1-\mathrm{e}^{-T/T_2}z^{-1})}
+      {K(C_1+C_2z^{-1})[\,1-\mathrm{e}^{T/T_\tau}z^{-1}-(1-\mathrm{e}^{-T/T_\tau})z^{-N-1}\,]}
+\end{equation}
+
+\bookmajoritem{振铃现象及其消除}{itm04040202}
+所谓振铃（Ringing）现象，是指数字控制器的输出以 \(1/2\) 采样频率大幅度衰减的振荡。这与前面所介绍的快速有纹波系统中的纹波是不一样的。纹波是由于控制器输出一直是振荡的，影响到系统的输出一直有纹波。而振铃现象中的振荡是衰减的。由于被控对象中惯性环节的低通特性，使得这种振荡对系统的输出几乎无任何影响。但是振铃现象却会增加执行机构的磨损，在有交互作用的多参数控制系统中，振铃现象还有可能影响到系统的稳定性。
+
+\bookparenitem{振铃现象的分析}{itm0404020201}
+如\bookfigref{fig0416}所示，系统的输出 \(Y(z)\) 和数字控制器的输出 \(U(z)\) 间有下列关系：
+\[
+ Y(z)=U(z)G(z)
+\]
+\noindent 系统的输出 \(Y(z)\) 和输入 \(R(z)\) 之间有下列关系：
+\[
+ Y(z)=R(z)\Phi(z)
+\]
+\noindent 由上面两式得到数字控制器的输出 \(U(z)\) 与输入 \(R(z)\) 之间的关系为
+\begin{equation}\label{eq04122}
+ \frac{U(z)}{R(z)}=\frac{\Phi(z)}{G(z)}
+\end{equation}
+
+令
+\begin{equation}\label{eq04123}
+ \Phi_u(z)=\frac{\Phi(z)}{G(z)}
+\end{equation}
+\noindent 显然可由式\bookeqref{eq04122}得到
+\[
+ U(z)=\Phi_u(z)R(z)
+\]
+\noindent \(\Phi_u(z)\) 表达了数字控制器的输出与输入函数在闭环时的关系，是分析振铃现象的基础。
+
+对于单位阶跃输入函数 \(R(z)=1/(1-z^{-1})\)，含有极点 \(z=1\)，如果 \(\Phi_u(z)\) 的极点在 \(z\) 平面的负实轴上，且与 \(z=-1\) 点相近，那么数字控制器的输出序列 \(u(k)\) 中将含有这两种幅值相近的瞬态项，而且瞬态项的符号在不同时刻是不相同的。当两瞬态项符号相同时，数字控制器的输出控制作用加强，符号相反时，控制作用减弱，从而造成数字控制器的输出序列大幅度波动。分析 \(\Phi_u(z)\) 在 \(z\) 平面负实轴上的极点分布情况，就可得出振铃现象的有关结论。下面分析带纯滞后的一阶或二阶惯性环节系统中的振铃现象。
+
+\bookstepstart
+\bookstepitem{itm040402020101} 带纯滞后的一阶惯性环节
+
+被控对象为带纯滞后的一阶惯性环节时，其脉冲传递函数 \(G(z)\) 为式\bookeqref{eq04118}，闭环系统的期望传递函数为式\bookeqref{eq04116}，将 \(G(z)\) 和 \(\Phi(z)\) 代入式\bookeqref{eq04123}，有
+\begin{equation}\label{eq04124}
+ \Phi_u(z)=\frac{\Phi(z)}{G(z)}
+ =\frac{(1-\mathrm{e}^{-T/T_\tau})(1-\mathrm{e}^{-T/T_1}z^{-1})}
+        {K(1-\mathrm{e}^{-T/T_1})(1-\mathrm{e}^{-T/T_\tau}z^{-1})}
+\end{equation}

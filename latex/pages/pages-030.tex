@@ -1,0 +1,23 @@
+% 原印第30页。图2-9、图2-10均在原印本页。
+\bookpage{30}
+\begingroup\fontsize{11.48bp}{17.10bp}\selectfont
+\booksubsection{数字量输入/输出接口与过程通道}{sub020301}
+\bookmajoritem{数字量输入接口与过程通道}{it020301A}
+工业控制机用于生产过程的自动控制，需要处理一类最基本的输入/输出信号，即数字量（开关量）信号，这些信号包括：开关的闭合与断开、指示灯的亮与灭、继电器或接触器的吸合与释放、电动机的起动与停止、阀门的打开与关闭等，这些信号的共同特征是以二进制的逻辑“1”和“0”出现的。在计算机控制系统中，数字量的二进制数码的每一位都可以代表生产过程的一个状态，这些状态作为控制的依据。下面主要阐述数字量输入接口与过程通道的设计原理。
+
+\bookparenitem{数字量输入接口与过程通道的结构}{it020301AA}
+数字量输入接口与通道主要由输入信号调理电路、数字量输入接口、输入口地址译码器等组成，如\bookmarklocal{callFig0209}\bookfigref{fig0209}所示。
+\begin{bookfigure}{fig0209}{\bookref{callFig0209}{数字量输入接口与过程通道结构}}
+\input{pages/figures/figure-030-009.tex}
+\end{bookfigure}
+
+\bookparenitem{输入信号调理电路}{it020301AB}
+数字量（开关量）输入通道的基本功能就是接收外部装置或生产过程的状态信号。这些状态信号的形式可能是电压、电流、开关的触点，因此引起瞬时高压、过电压、接触抖动等现象。为了将外部开关量信号输入计算机，必须将现场输入的状态信号经转换、保护、滤波、隔离等措施转换成计算机能够接收的逻辑信号，这些功能称为数字量（开关量）输入信号调理。下面针对不同情况分别介绍相应的信号调理技术。
+
+\bookcircstart
+\bookcircitem{it020301ABa} 小功率输入调理电路。\bookmarklocal{callFig0210}\bookfigref{fig0210}所示为从开关、继电器等触点输入信号的电路。它将触点的接通和断开动作，转换成 TTL 电平信号与计算机相连。为了清除由于触点的机械抖动而产生的振荡信号，一般都应加入有较长时间常数的积分电路来消除这种振荡。\bookmarklocal{callFig0210A}\bookfigref{fig0210a}所示为一种简单的、采用积分电路消除开关抖动的方法。\bookmarklocal{callFig0210B}\bookfigref{fig0210b}所示为 R-S 触发器消除开关两次反跳的方法。
+
+\begin{bookfigure}{fig0210}{\bookref{callFig0210}{小功率输入调理电路}}
+\input{pages/figures/figure-030-010.tex}
+\end{bookfigure}
+\par\endgroup

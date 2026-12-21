@@ -1,0 +1,38 @@
+% 图3-11，四象限八条示意弧，符号分支与表3-4相对应。
+\begin{tikzpicture}[x=7.55mm,y=7.55mm,>=latex,font=\scriptsize]
+ \draw[->] (-5.13,0) node[below right] {$-x$} -- (5.15,0) node[below left] {$x$};
+ \draw[->] (0,-4.54) node[right] {$-y$} -- (0,4.49) node[left] {$y$};
+ \node[above right,inner sep=1pt] at (0,0) {$O$};
+ \node at (1.56,1.92) {$m(x_m,y_m)$};
+ \node at (-1.56,1.92) {$m(-x_m,y_m)$};
+ \node at (1.40,-1.47) {$m(x_m,-y_m)$};
+ \node at (-1.42,-1.96) {$m(-x_m,-y_m)$};
+ \foreach \a/\b in {84/49,7/39,95/130,176/144,184/218,266/227,276/313,356/320}{
+   \draw[->] (\a:4.21) arc[start angle=\a,end angle=\b,radius=4.21];
+ }
+ \node[right] at (2.76,3.46) {$\mathrm{SR}_1$};
+ \node[right] at (4.22,.53) {$\mathrm{NR}_1$};
+ \node[left] at (-2.72,3.64) {$\mathrm{NR}_2$};
+ \node[left] at (-4.17,.69) {$\mathrm{SR}_2$};
+ \node[left] at (-4.18,-.88) {$\mathrm{NR}_3$};
+ \node[left] at (-2.69,-3.57) {$\mathrm{SR}_3$};
+ \node[right] at (4.19,-.93) {$\mathrm{SR}_4$};
+ \node[right] at (2.70,-3.63) {$\mathrm{NR}_4$};
+ \draw[->] (1.58,4.44)--(1.58,3.62) node[pos=.31,right] {$F\geq0$};
+ \draw[->] (1.58,3.62)--(2.38,3.62) node[pos=.53,below] {$F<0$};
+ \draw[->] (-1.50,4.44)--(-1.50,3.67) node[pos=.29,left] {$F\geq0$};
+ \draw[->] (-1.50,3.67)--(-2.36,3.67) node[pos=.55,below] {$F<0$};
+ \draw[->] (-4.76,1.11)--(-3.88,1.11) node[pos=.35,above,xshift=-1.65mm] {$F\geq0$};
+ \draw[->] (-3.88,1.11)--(-3.88,1.90) node[pos=.35,right] {$F<0$};
+ \draw[->] (4.75,1.03)--(3.91,1.03) node[pos=.37,above,xshift=1.65mm] {$F\geq0$};
+ \draw[->] (3.91,1.03)--(3.91,1.92) node[pos=.40,left] {$F<0$};
+ \draw[->] (-4.77,-1.15)--(-3.76,-1.15) node[pos=.39,below,xshift=-2.20mm] {$F\geq0$};
+ \draw[->] (-3.76,-1.15)--(-3.76,-2.01) node[pos=.42,right] {$F<0$};
+ \draw[->] (4.78,-1.24)--(3.85,-1.24) node[pos=.40,below,xshift=2.20mm] {$F\geq0$};
+ \draw[->] (3.85,-1.24)--(3.85,-2.03) node[pos=.41,left] {$F<0$};
+ \draw[->] (-1.41,-4.38)--(-1.41,-3.58) node[pos=.34,left] {$F\geq0$};
+ \draw[->] (-1.41,-3.58)--(-2.36,-3.58) node[pos=.47,above] {$F<0$};
+ \draw[->] (1.61,-4.38)--(1.61,-3.61) node[pos=.32,right] {$F\geq0$};
+ \draw[->] (1.61,-3.61)--(2.46,-3.61) node[pos=.39,above] {$F<0$};
+\end{tikzpicture}
+

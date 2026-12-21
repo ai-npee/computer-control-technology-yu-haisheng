@@ -1,0 +1,18 @@
+
+\begin{tikzpicture}[ccf art,yscale=0.93]
+ \draw[ccf shell] (9.45,0) rectangle (83.2,27.4);
+ \CCFBox{12.50}{7.76}{33.10}{14.05}{模糊化接口}
+ \CCFBox{41.60}{7.76}{56.17}{14.05}{推理机}
+ \CCFBox{61.0}{7.76}{80.65}{14.05}{清晰化接口}
+ \CCFBox{41.60}{18.55}{56.17}{24.65}{知识库}
+ \draw[ccf flow] (.35,10.90)--(12.5,10.90);
+ \draw[ccf flow] (33.10,10.90)--(41.60,10.90);
+ \draw[ccf flow] (48.88,18.55)--(48.88,14.05);
+ \draw[ccf flow] (56.17,10.90)--(61.0,10.90);
+ \draw[ccf flow] (80.65,10.90)--(94.45,10.90);
+ \node[anchor=south] at (4.32,11.18) {偏差};
+ \node[anchor=north] at (4.32,10.75) {\(e\)};
+ \node[anchor=south] at (89.20,11.18) {控制量};
+ \node[anchor=north] at (89.20,10.75) {\(u\)};
+ \node at (48.94,2.35) {模糊控制器};
+\end{tikzpicture}

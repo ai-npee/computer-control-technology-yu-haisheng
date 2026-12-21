@@ -1,0 +1,59 @@
+% 原印第24页：原图位置与接线重建，不含扫描位图。
+% 三个左侧逻辑块各接74HCT138的真实使能脚。
+\begin{tikzpicture}[x=1mm,y=-1mm,wire/.style={control wire},
+ term/.style={font=\fontsize{8.05bp}{9.5bp}\selectfont,inner sep=0pt},
+ inputtip/.style={wire,-{Stealth[length=1.14mm,width=.74mm]}}]
+\path[use as bounding box] (0,0) rectangle (93.5,78.15);
+% U3A and U3B: the first three signal wires are independent, not a common bus.
+\foreach \top/\bot/\grade in {10.55/27.65/U3A,34.35/49.95/U3B}{
+ \draw[wire](16.1,\top) rectangle (25.25,\bot);
+ \node[term,above=1pt]at(20.675,\top){\grade};
+ \node[term,below=1pt]at(20.675,\bot){74HCT32};
+ \node[term,below=.9mm]at(20.15,\top){$\geqslant 1$};
+}
+\draw[wire](16.65,55.95)rectangle(27.7,75.55);
+\node[term,above=1pt]at(22.0,55.95){U2A};
+\node[term,below=.9mm]at(22.0,55.95){\&};
+\node[term,below=1pt]at(22.0,75.55){74HCT21};
+\foreach \y/\sig/\pin/\gatex in {16.85/{\mathrm A_3}/1/16.1,24.85/{\mathrm{AEN}}/2/16.1,
+ 39.35/{\mathrm A_4}/4/16.1,47.65/{\mathrm A_6}/5/16.1,
+ 58.35/{\mathrm A_5}/1/16.65,62.2/{\mathrm A_7}/2/16.65,
+ 69.95/{\mathrm A_8}/4/16.65,73.85/{\mathrm A_9}/5/16.65}{
+ \draw[wire](.7,\y)--(\gatex,\y);
+ \draw[inputtip](9.4,\y)--(12.7,\y);
+ \node[term,above right=.28mm and 0mm]at(.82,\y){$\sig$};
+ \node[term,above=.22mm]at(10.95,\y){\pin};
+}
+% U1 and its independent address lines.
+\draw[wire](60.45,3.25)rectangle(76.20,39.45);
+\node[term,above=1pt]at(68.325,3.25){U1};
+\node[term,below=1pt]at(68.325,39.45){74HCT138};
+\foreach \row/\name/\labelname/\pin in {7.2/0/A/1,11.2/1/B/2,15.2/2/C/3}{
+ \draw[inputtip](40.2,\row)--(60.45,\row);
+ \node[term,above=.28mm]at(43.2,\row){$\mathrm A_{\name}$};
+ \node[term,above=.24mm]at(56.2,\row){\pin};
+ \node[term,right=.58mm]at(60.45,\row){\labelname};
+}
+\foreach \y/\sig/\pin in {27.3/{\overline{\mathrm G}_{2\mathrm A}}/4,
+ 31.35/{\overline{\mathrm G}_{2\mathrm B}}/5,35.4/{\mathrm G_1}/6}{
+ \node[term,right=.65mm]at(60.45,\y){$\sig$};
+ \node[term,above=.21mm]at(56.6,\y){\pin};
+}
+\draw[wire](60.00,27.3)circle[radius=.44mm](60.00,31.35)circle[radius=.44mm];
+\draw[inputtip](25.25,20.9)--(40.45,20.9)|-(59.55,27.3);
+\draw[inputtip](25.25,43.45)--(40.45,43.45)|-(59.55,31.35);
+\draw[inputtip](27.7,66.25)--(48.38,66.25)|-(60.45,35.4);
+\foreach \x/\y/\pin in {30.48/20.9/3,30.48/43.45/6,34.0/66.25/6}{
+ \draw[inputtip]({\x-1.45},\y)--({\x+1.55},\y);
+ \node[term,above=.24mm]at(\x,\y){\pin};
+}
+\foreach \i/\pin in {0/15,1/14,2/13,3/12,4/11,5/10,6/9,7/7}{
+ \pgfmathsetmacro{\y}{7.2+4.03*\i}
+ \node[term,left=.47mm]at(76.20,\y){$\overline{\mathrm Y}_{\i}$};
+ \draw[wire](76.64,\y)circle[radius=.44mm];
+ \draw[wire](77.08,\y)--(92.55,\y);
+ \draw[inputtip](77.10,\y)--(79.15,\y);
+ \node[term,above=.17mm]at(81.5,\y){\pin};
+ \node[term,above=.17mm]at(88.55,\y){3A\i H};
+}
+\end{tikzpicture}

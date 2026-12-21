@@ -1,0 +1,20 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{computercontrol-0247-0249}[2026/12/21 Chapter 7 tail, source-folio typesetting]
+\RequirePackage{computercontrol-exercises}
+\newenvironment{CCSevenTailPage}[2]{%
+ \bookpage{#1}\bookpace{#2}\setlength{\jot}{3pt}%
+}{\par}
+\newcommand{\CCSevenSafeInstruction}[2]{%
+ \par\noindent\hspace*{\dimexpr.5\linewidth-3.60mm\relax}%
+ \bookmarklocal{#1}\textup{#2}\par}
+\newenvironment{CCSevenTrapSites}{%
+ \par\leftskip=2\ccwd\setlength{\parindent}{0pt}\bookstepstart%
+}{\par}
+\newcommand{\CCSevenTailDisplaySpace}{%
+ \setlength{\abovedisplayskip}{6bp plus 1.5bp minus 1.5bp}%
+ \setlength{\belowdisplayskip}{6bp plus 1.5bp minus 1.5bp}%
+ \setlength{\abovedisplayshortskip}{5.2bp plus 1bp}%
+ \setlength{\belowdisplayshortskip}{5.2bp plus 1bp}}
+\newenvironment{CCSevenPrintedExercises}{\par\fontsize{9.95bp}{14.70bp}\selectfont}{\par}
+\newcommand{\CCSevenExerciseContinuation}{\hangindent=0pt\relax}
+\endinput

@@ -1,0 +1,19 @@
+
+\begin{tikzpicture}[cc analog picture,yscale=.93]
+ \draw[cc analog dash] (0,0) rectangle (47,-54.1);
+ \draw (22.1,-8.8) rectangle (29.1,-50.4);
+ \draw (35.35,-8.8) rectangle (42.35,-50.4);
+ \node at (25.6,-31.3) {译\\[2mm]码\\[2mm]驱\\[2mm]动};
+ \node at (38.85,-31.3) {电\\[2mm]平\\[2mm]转\\[2mm]换};
+ \draw (15.56,-47.62)--(15.56,-5.35)--(52.65,-5.35) node[right] {\(\mathrm S_{\mathrm m}\)};
+ \foreach \idx in {0,...,7}{
+   \pgfmathsetmacro\y{-18.45-\idx*4.13}
+   \draw (-5,\y)--(4.0,\y)--(8.08,\y-.94)--(15.56,\y-.94);
+   \draw (4.0,\y)--(7.35,\y+1.44);
+   \draw[dashed] (8.1,\y+.05)--(22.1,\y+.05);
+   \node[anchor=east] at (-5.45,\y) {\(\mathrm S_{\idx}\)};
+ }
+ \foreach \y/\pin in {-16.55/A,-26.30/B,-35.55/C,-45.4/{\CCABar{INH}}}{
+   \draw (29.1,\y)--(35.35,\y) (42.35,\y)--(52.9,\y) node[right=.25mm]{\pin};
+ }
+\end{tikzpicture}

@@ -1,0 +1,28 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{computercontrol-p0250-p0259}[2026/12/21 local civil industrial networks diagrams]
+\newcommand\CCEightPace[2]{\fontsize{11.05bp}{#1bp}\selectfont%
+ \abovedisplayskip=#2bp\relax\belowdisplayskip=#2bp\relax
+ \abovedisplayshortskip=.65\abovedisplayskip\relax\belowdisplayshortskip=.8\belowdisplayskip\relax}
+\newcommand\CCEightFigureRef[1]{\mbox{\bookfigref{fig08#1}}}
+\newcommand\CCEightFigureMention[1]{\bookmarklocal{callfig08#1}\CCEightFigureRef{#1}}
+\newcommand\CCEightSubRef[2]{\mbox{\bookfigref{fig08#1#2}}}
+\newcommand\CCEightSubMention[2]{\bookmarklocal{callfig08#1#2}\CCEightSubRef{#1}{#2}}
+\newcommand\CCEightFigure[3]{\begin{bookfigure}{fig08#1}{\bookref{callfig08#1}{#2}}\input{pages/figures/#3}\end{bookfigure}}
+\newcommand\CCEightSubPart[3]{\refstepcounter{bookfigpart}\label{fig08#1#2}%
+ \bookref{callfig08#1#2}{{\fontsize{8.85bp}{10.5bp}\selectfont\alph{bookfigpart})\ifstrempty{#3}{}{\enspace#3}}}}
+\newcommand\CCEightTableMention[1]{\bookmarklocal{calltab08#1}\mbox{\booktabref{tab08#1}}}
+\newcommand\CCEightSide[4]{%
+ \par\noindent\begin{minipage}[t]{#1\linewidth}\vspace{0pt}\setlength\parindent{2\ccwd}\setlength\parskip{0pt}#3\end{minipage}\hfill
+ \begin{minipage}[t]{#2\linewidth}\vspace{0pt}#4\end{minipage}\par}
+\newcommand\CCEightStandard[3]{\par\bookmarklocal{#2}\leavevmode IEEE 802.#1：#3\par}
+\newcommand\CCEightDCS[2]{\bookmarklocal{callDCS#1}\bookref{partDCS#1}{#2}}
+\newcommand\CCEightOSITitle[2]{\bookmajoritem{\texorpdfstring{\bookref{fig0803#1}{#2}}{#2}}{itemOSI#1}}
+\newcommand\CCEightOSIFigureLayer[2]{\bookmarklocal{fig0803#1}\bookref{itemOSI#1}{#2}}
+\tikzset{
+ cc8graph/.style={draw=ControlInk,text=ControlInk,line width=.45bp,inner sep=.7pt,outer sep=0pt,
+  align=center,font=\fontsize{8.45bp}{10.2bp}\selectfont},
+ cc8point/.style={draw=ControlInk,fill=white,circle,minimum size=2.27mm,inner sep=0pt,outer sep=0pt,line width=.48bp},
+ cc8arr/.style={-{Stealth[length=1.6mm,width=1.02mm]}},
+ cc8min/.style={font=\fontsize{7.5bp}{9.2bp}\selectfont,inner sep=.35pt}
+}
+\endinput

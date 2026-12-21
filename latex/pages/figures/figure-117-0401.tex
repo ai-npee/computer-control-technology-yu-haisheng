@@ -1,0 +1,21 @@
+\begin{tikzpicture}[ccloop,x=1mm,y=1mm]
+ \path[use as bounding box](-.3,-17) rectangle (130,21.5);
+ \node[ccblock,minimum width=13.1mm,minimum height=11mm](control)at(47,0){数字\\控制器};
+ \node[ccblock,minimum width=13.1mm,minimum height=11mm](hold)at(85.5,0){零阶\\保持器};
+ \node[ccblock,minimum width=13.1mm,minimum height=11mm](plant)at(112.8,0){被控\\对象};
+ \CCSumming{sum}{(13,0)}
+ \draw[ccsignal] (2.3,0) -- node[cctext,pos=.24]{$r(t)$} (sum.west);
+ \draw (sum.east) -- node[cctext]{$e(t)$} (25.3,0);
+ \CCSwitch{25.3}{29}{0}
+ \draw[ccsignal] (30.5,0) -- node[cctext]{$e(k)$} (control.west);
+ \draw (control.east) -- node[cctext]{$u(k)$} (63,0);
+ \CCSwitch{63}{67}{0}
+ \draw[ccsignal] (69.0,0) -- (hold.west);
+ \draw[ccsignal] (hold.east) -- node[cctext]{$u(t)$} (plant.west);
+ \draw[ccsignal] (plant.east) -- node[cctext]{$y(t)$} (132,0);
+ \draw[ccsignal] (126,0) |- (13,-16) -- (sum.south);
+ \draw[ccsignal] (112.8,17) -- (plant.north);
+ \node[ccdiagramfont,anchor=west,inner sep=1pt]at(113.4,13){扰动 \(v(t)\)};
+ \node[ccdiagramfont]at(9.5,2.05){\(+\)};
+ \node[ccdiagramfont]at(11,-3.26){\(-\)};
+\end{tikzpicture}

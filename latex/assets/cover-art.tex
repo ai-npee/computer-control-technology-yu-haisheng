@@ -1,0 +1,128 @@
+% Editable vector redrawing of the cover ornament, without any scannable or anti-counterfeit mark.
+\definecolor{ControlCoverInk}{HTML}{414143}
+\definecolor{ControlCoverRust}{HTML}{9D504A}
+\definecolor{ControlCoverEmber}{HTML}{C25945}
+\definecolor{ControlCoverDark}{HTML}{4C4140}
+\definecolor{ControlCoverWine}{HTML}{733734}
+\definecolor{ControlCoverWarm}{HTML}{E88A61}
+\definecolor{ControlCoverGold}{HTML}{FBE1A0}
+\definecolor{ControlPressMark}{HTML}{CE5150}
+\newcommand\ControlCoverRays{%
+ \begin{scope}
+ \clip (0,0)rectangle(184,160.3);
+ % A very light diagonal fan is visible principally up and right in the source.
+ \fill[black!2.0](92,-3)--(103,-3)--(45,56)--(39,59)--cycle;
+ \fill[black!2.2](115,-3)--(130,-3)--(58,78)--(52,80)--cycle;
+ \fill[black!2.4](140,-3)--(157,-3)--(77,94)--(70,94)--cycle;
+ \fill[black!2.6](168,-3)--(185,-3)--(94,111)--(86,111)--cycle;
+ \fill[black!2.5](189,12)--(189,36)--(110,126)--(101,127)--cycle;
+ \fill[black!1.9](189,49)--(190,73)--(129,134)--(119,134)--cycle;
+ \fill[black!1.7](189,83)--(190,100)--(145,142)--(135,142)--cycle;
+ \fill[black!1.45](189,109)--(190,126)--(162,151)--(152,151)--cycle;
+ \shade[inner color=white,outer color=white,opacity=.35] (93,104)circle[radius=70mm];
+ \end{scope}}
+\newcommand\ControlDblRing{%
+ \tikz[baseline=-.42ex,x=1ex,y=1ex]{\draw[line width=.077ex](0,0)circle[radius=.59];
+ \draw[line width=.065ex](0,0)circle[radius=.405];}}
+\newcommand\ControlCoverBadge{%
+ \begin{scope}[shift={(16.9,19.2)}]
+  \shade[left color=blue!31!black,right color=violet!53!black] (0,0)circle[radius=6.65mm];
+  \begin{scope}\clip(0,0)circle[radius=6.65mm];
+   \draw[blue!42!white,line width=.45mm] (3.7,-6.5)..controls(-6.7,-6.3)and(-7.2,3.7)..(-2.7,7.5);
+   \draw[violet!54!white,line width=.30mm] (4.3,-6.4)..controls(-5.0,-6.3)and(-4.9,4.0)..(-1.8,7.3);
+   \foreach \x/\y in {-4.15/-3.9,-4.95/-2.6,-5.05/-1.0,-4.55/.6,-4.15/2.2,-3.35/3.8,-2.6/5.15,-.9/5.46}{%
+    \fill[yellow!76!white] (\x,\y)circle[radius=.165mm];}
+   \node[anchor=center,inner sep=0pt,text=white,font=\ControlKaiCJK\fontsize{9.0bp}{10bp}\selectfont]at(1.7,-.4){十一五};
+  \end{scope}
+ \end{scope}}
+\newcommand\ControlSmallVectorStar[3]{%
+ \begin{scope}[shift={(#1,#2)},scale=#3]
+  \fill[ControlPressMark] (90:1)--(126:.44)--(162:1)--(198:.44)--(234:1)--
+    (270:.44)--(306:1)--(342:.44)--(18:1)--(54:.44)--cycle;
+ \end{scope}}
+\newcommand\ControlCoverPublisher{%
+ \begin{scope}[shift={(72.6,247.6)}]
+ \draw[ControlPressMark,line width=.37mm] (0,0)circle[radius=2.76mm];
+ \foreach \a in {0,20,...,340}{\draw[ControlPressMark,line width=.30mm] (\a:2.68)--(\a:3.25);}
+ \ControlSmallVectorStar{0}{-.18}{.94}
+ \draw[ControlPressMark,line width=.27mm] (-2.4,2.35)--(-1.32,2.88)--(0,2.58)--(1.32,2.88)--(2.4,2.35)
+  (-2.4,2.35)--(-2.4,4.0)--(-1.12,3.72)--(0,4.0)--(1.12,3.72)--(2.4,4.0)--(2.4,2.35);
+ \draw[ControlPressMark,line width=.24mm] (0,2.61)--(0,4.0);
+ \end{scope}
+ \node[anchor=base west,inner sep=0pt,text=ControlCoverInk,
+  font=\ControlHeadingCJK\fontsize{12.0bp}{13bp}\selectfont]at(77.4,249.45)
+  {机\,械\,工\,业\,出\,版\,社};
+ \node[anchor=base west,inner sep=0pt,text=ControlCoverInk,
+  font=\sffamily\fontsize{7.15bp}{8.0bp}\selectfont]at(77.4,253.9)
+  {\scalebox{1.17}{CHINA MACHINE PRESS}};}
+\newcommand\ControlCoverBinary[4]{%
+ \begin{scope}[shift={(#1,#2)},opacity=#4]
+ \foreach \i [evaluate=\i as \cyc using {mod(3*\i+7,9)}] in {0,...,#3}{
+  \pgfmathsetmacro{\tx}{3.2+\i*5.1}
+  \pgfmathtruncatemacro{\h}{4+mod(2*\i+5,12)}
+  \foreach \j in {0,...,7}{%
+   \ifnum\j<\h
+    \pgfmathtruncatemacro{\v}{mod(\i+floor(\i/3)+\j+floor(\j/3),2)}
+    \node[inner sep=0pt,text=ControlCoverWarm!70!white,
+      font=\ttfamily\fontsize{7.2bp}{8pt}\selectfont]at(\tx,{\cyc+4.8*\j}){\v};
+   \fi}
+ }
+ \end{scope}}
+\newcommand\ControlFrontStrip{%
+ \begin{scope}
+  \clip(13,160.3)rectangle(184,204.0);
+  \shade[left color=ControlCoverDark,middle color=ControlCoverRust,right color=ControlCoverEmber!76!ControlCoverWine]
+   (13,160.3)rectangle(184,204.0);
+  \fill[ControlCoverDark,opacity=.42] (13,174)--(38,175)--(63,197)--(89,204)--(13,205)--cycle;
+  \shade[left color=ControlCoverEmber!90!ControlCoverDark,right color=ControlCoverRust,
+   opacity=.67] (41,170)..controls (54,163)and(75,163)..(99,165)--
+   (101,205)--(69,205)--(38,195)--cycle;
+  \foreach \x/\y/\r in {72/174/26,105/185/24,142/173/20,171/190/24,57/200/19}{%
+   \shade[inner color=ControlCoverWarm,outer color=ControlCoverRust,opacity=.095] (\x,\y)circle[radius=\r mm];}
+  \begin{scope}[shift={(24,177)},rotate=-7]
+   \fill[ControlCoverDark!84!ControlCoverWine,opacity=.67] (0,1)--(64,0)--(68,27)--(-1,29)--cycle;
+   \fill[ControlCoverWine,opacity=.56] (4,3)--(62,3)--(65,24)--(2,26)--cycle;
+   \draw[ControlCoverWarm!70!ControlCoverWine,opacity=.59,line width=.48mm] (4,24)--(36,21)--(50,5)--(61,6);
+   \foreach \x/\y/\rr in {8/9/2,21/7/2.1,32/10/2.7,43/13/2.1,54/8/2.7,58/18/3.0}{
+    \fill[ControlCoverDark] (\x,\y)circle[radius=\rr mm];
+    \fill[ControlCoverWarm,opacity=.48] (\x,\y)circle[radius=.65mm];}
+   \draw[ControlCoverEmber!45!ControlCoverWine,line width=1.4mm,opacity=.68] (16,27)--(17,13)--(19,8);
+   \fill[ControlCoverWarm,opacity=.56] (29,28)..controls(22,22)and(24,18)..(29,15)--(35,16)
+     --(39,8)..controls(41,7)and(42,9)..(41,12)--(39,18)--(47,17)
+      ..controls(49,18)and(47,23)..(44,25)--(39,29)--cycle;
+  \end{scope}
+  \begin{scope}[shift={(98,169)}]
+   \path[draw=ControlCoverWarm!80!ControlCoverWine,fill=ControlCoverDark!85!ControlCoverWine,
+     line width=.9mm,opacity=.65,rounded corners=.8mm](0,0)rectangle(33,22);
+   \fill[ControlCoverWine,opacity=.55](1.7,2)rectangle(31.3,19.4);
+   \draw[ControlCoverWarm,opacity=.43,line width=.7mm]
+    (3.9,16.0)--(10.6,16.0)--(13.7,7.7)--(21.2,7.7)--(22.8,13.5)--(29.3,13.5);
+   \draw[ControlCoverDark,opacity=.55,line width=1mm]
+    (4,11)..controls(12,4)and(23,19)..(30,8);
+  \end{scope}
+  \begin{scope}[shift={(140,174)},opacity=.37]
+   \fill[ControlCoverWine] (0,0)rectangle(15,10.5);
+   \fill[ControlCoverDark] (15,10.5)rectangle(35,28.6);
+   \fill[ControlCoverEmber!70!ControlCoverWine] (1,12)rectangle(14.2,26.7);
+   \draw[ControlCoverWarm,line width=.12mm] (2,23)--(6,23)--(6,16)--(9,16)--(9,21)--(13,21);
+  \end{scope}
+  \ControlCoverBinary{11}{159.1}{34}{.31}
+ \end{scope}}
+\newcommand\ControlBackStrip{%
+ \begin{scope}
+  \clip(0,159.0)rectangle(177,203.8);
+  \shade[top color=ControlCoverDark!93!black,bottom color=ControlCoverRust!77!ControlCoverDark]
+   (0,159.0)rectangle(177,203.8);
+  \fill[ControlCoverEmber!78!ControlCoverWine,opacity=.61]
+   (0,202)--(23,193)--(57,190)--(105,184)--(158,194)--(177,201)--(177,204)--(0,204)--cycle;
+  \fill[ControlCoverWarm,opacity=.57] (23,193)--(57,191)--(101,187)--(142,194)--(154,203)--(47,203)--cycle;
+  \foreach \i in {0,...,20}{%
+   \pgfmathsetmacro{\tx}{7.1+8.25*\i}
+   \pgfmathsetmacro{\ty}{165+mod(17*\i+8,25)}
+   \pgfmathsetmacro{\te}{194.3+mod(3*\i+4,8)}
+   \draw[ControlCoverEmber!60!ControlCoverDark,opacity=.55,line width=.65mm]
+    (\tx,\ty)--(\tx,\te)--({\tx+.15*\i},{\te+2.4});
+   \shade[inner color=ControlCoverWarm,outer color=ControlCoverRust,opacity=.45]
+    (\tx,\ty)circle[radius=.99mm];}
+  \ControlCoverBinary{4}{161.4}{34}{.21}
+ \end{scope}}

@@ -1,0 +1,10 @@
+\begin{tikzpicture}[x=1mm,y=-.90mm]
+ \node[cc9box,minimum width=25.2mm](a)at(0,2.7){现场安装调试};
+ \node[cc9box,minimum width=18.4mm](b)at(0,15.3){试运行};
+ \node[cc9box,minimum width=12.3mm](c)at(0,27.6){验收};
+ \node[cc9pill,minimum width=18.4mm](d)at(0,40.9){结束};
+ \draw[control arrow](0,-6.6)--(a.north);
+ \draw[control arrow](a.south)--(b.north);
+ \draw[control arrow](b.south)--(c.north);
+ \draw[control arrow](c.south)--(d.north);
+\end{tikzpicture}

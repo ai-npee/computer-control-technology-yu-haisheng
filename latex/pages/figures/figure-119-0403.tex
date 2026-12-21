@@ -1,0 +1,13 @@
+\begin{tikzpicture}[ccloop,x=1mm,y=1mm]
+ \path[use as bounding box](0,-14)rectangle(92,6);
+ \node[ccblock,minimum width=12.35mm,minimum height=10.15mm](control)at(35,0){\(D(s)\)};
+ \node[ccblock,minimum width=12.35mm,minimum height=10.15mm](plant)at(64.2,0){\(G(s)\)};
+ \CCSumming{sum}{(18.6,0)}
+ \draw[ccsignal] (1,0) -- node[cctext,pos=.26]{$r(t)$} (sum.west);
+ \draw[ccsignal] (sum.east) -- node[cctext]{$e(t)$} (control.west);
+ \draw[ccsignal] (control.east) -- node[cctext]{$u(t)$} (plant.west);
+ \draw[ccsignal] (plant.east) -- node[cctext,pos=.75]{$y(t)$} (88.5,0);
+ \draw[ccsignal] (79.4,0) |- (18.6,-13.4) -- (sum.south);
+ \node[ccdiagramfont]at(15.55,2.1){\(+\)};
+ \node[ccdiagramfont]at(16.3,-3){\(-\)};
+\end{tikzpicture}

@@ -1,0 +1,28 @@
+% 原印52，先续51末，另开2.4和2.4.1；末为原53 C例引语。
+\bookpage{52}
+\begingroup\fontsize{11.48bp}{16.65bp}\selectfont
+\noindent 与计算机总线接口，芯片内容和程序设计可参考有关 DSP 的资料和产品手册，这里不再赘述。
+
+\vspace{2.0mm}
+\booksection{基于系统总线的计算机控制系统硬件设计}{sec0204}
+本节以研华公司推出的系统总线板卡为例，介绍数字量输入/输出板卡、模拟量输入/输出板卡和脉冲量输入/输出板卡的设计技术。
+
+\booksubsection{数字量输入/输出接口与过程通道模板设计}{sub020401}
+PCL-730 是研华公司推出的 32 通道隔离型 I/O 板卡，提供 16 路数字量（开关量）隔离输入通道和 16 路数字量（开关量）隔离输出通道，组成框图如\bookmarklocal{figcall0247}\bookfigref{fig0247}所示，由总线接口、地址译码及控制电路、光电隔离电路、输出锁存器和输入缓冲器及连接器等部分组成。
+
+\bookCCRange{D}{7}{0}（对应 ISA 总线的 \bookCCRange{SD}{7}{0}）为数据线，\bookCCRange{A}{9}{0}（对应 ISA 总线的 \bookCCRange{SA}{9}{0}）为地址线，\bookCCLow{IOR}、\bookCCLow{IOW} 和 RESET 分别为 I/O 读、I/O 写和复位信号，\ccPB{CS}{1} 用来选通隔离开关量输入低 8 位寄存器，\ccPB{CS}{2} 选通隔离开关量输入高 8 位寄存器，\bookCCRange{IDI}{0}{15} 为 16 路隔离开关量输入通道，\bookCCRange{IDO}{0}{15} 为 16 路隔离开关量输出通道。
+\begin{bookfigure}{fig0247}{\bookref{figcall0247}{PCL-730 板卡组成框图}}
+\input{pages/figures/figure-052-047.tex}
+\end{bookfigure}
+
+\bookparenitem{寄存器地址}{it020401A}
+PCL-730 寄存器地址分配如\bookmarklocal{tabcall0208}\booktabref{tab0208}所示。
+\begin{booktable}{tab0208}{\bookref{tabcall0208}{PCL-730 寄存器地址分配}}
+\input{pages/tables/table-052-008.tex}
+\end{booktable}
+
+\bookparenitem{程序设计举例（基地址设为 220H）}{it020401B}
+PCL-730 板卡的开关量输入/输出都只需要两条指令就可以完成。下面的程序段实现了隔离开关量输出的奇数通道输出低电平并读入 16 路隔离开关量输入通道的输入电平的功能。
+
+\bookmarklocal{progPCL730Lead}\bookref{progPCL730Resume}{C 语言程序如下：}
+\par\endgroup

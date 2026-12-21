@@ -1,0 +1,48 @@
+\bookpage{240}
+\bookpace{16.6}\CCSevenDisplays{2.95}
+\CCSevenNo{虑的因素是：输入信号 $x$ 的动态范围和分辨率。}
+\bookparenitem{输入信号的动态范围}{subitem0703060101}
+设输入信号的最大值和最小值之差为
+\begin{equation}\label{eq0720}
+x_{\max}-x_{\min}=(2^{n_1}-1)\lambda
+\end{equation}
+\CCSevenNo{式中，$n_1$ 为 A-D 转换器的字长；$\lambda$ 为转换当量（mV/bit）。则动态范围为}
+\begin{equation}\label{eq0721}
+2^{n_1}-1=\frac{x_{\max}-x_{\min}}{\lambda}
+\end{equation}
+因此，A-D 转换器字长
+\begin{equation}\label{eq0722}
+n_1\ge\log_2\CCSevenMedParen{1+\frac{x_{\max}-x_{\min}}{\lambda}}
+\end{equation}
+\bookparenitem{分辨率}{subitem0703060102}
+有时对 A-D 转换器的字长要求以分辨率形式给出。分辨率定义为
+\begin{equation}\label{eq0723}
+D=\frac{1}{2^{n_1}-1}
+\end{equation}
+例如，$8$ 位的分辨率为
+\[
+D=\frac{1}{2^8-1}\approx0.0039215
+\]
+\CCSevenNo{$16$ 位的分辨率为}
+\[
+D=\frac{1}{2^{16}-1}\approx0.0000152
+\]
+如果所要求的分辨率为 $D_0$，则字长
+\begin{equation}\label{eq0724}
+n_1\ge\log_2\CCSevenTallParen{1+\frac{1}{D_0}}
+\end{equation}
+例如，某温度控制系统的温度范围为 $0\sim200\,^{\circ}\mathrm C$，要求分辨为 $0.005$（即相当于 $1\,^{\circ}\mathrm C$），可求出 A-D 转换器字长
+\[
+n_1\ge\log_2\CCSevenTallParen{1+\frac{1}{D_0}}=\log_2\CCSevenTallParen{1+\frac{1}{0.005}}\approx7.65
+\]
+\CCSevenNo{因此，取 A-D 转换器字长 $n_1$ 为 $8$ 位。}
+\bookmajoritem{D-A 转换器的字长选择}{major07030602}
+D-A 转换器输出一般都通过功率放大器后驱动执行机构。设执行机构的最大输入值为 $u_{\max}$（或 $i_{\max}$），最小输入值为 $u_{\min}$（或 $i_{\min}$），灵敏度为 $\lambda$，参照式\CCSevenEq{22}可得 D-A 转换器的字长
+\begin{equation}\label{eq0725}
+n_1\ge\log_2\CCSevenTallParen{1+\frac{u_{\max}-u_{\min}}{\lambda}}
+\end{equation}
+\CCSevenNo{或}
+\begin{equation}\label{eq0726}
+n_1\ge\log_2\CCSevenTallParen{1+\frac{i_{\max}-i_{\min}}{\lambda}}
+\end{equation}
+\CCSevenNo{即 D-A 转换器的输出经过功率放大器后应满足执行机构输入动态范围的要求。一般情况下，可选 D-A 字长小于或等于 A-D 字长。}

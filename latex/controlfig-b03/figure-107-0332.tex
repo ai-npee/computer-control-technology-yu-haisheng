@@ -1,0 +1,32 @@
+\begin{tikzpicture}[x=1mm,y=1mm,
+ b/.style={control block,inner sep=.7mm,minimum height=4.4mm,minimum width=0mm},
+ sep/.style={control wire,dash pattern=on 7bp off 2bp on .65bp off 2bp}]
+\draw[sep] (8.2,27.5) rectangle (32.75,57);
+\draw[sep] (34.8,37.55) rectangle (59.3,57);
+\draw[sep] (61.45,37.55) rectangle (79,57);
+\draw[sep] (81.45,37.55) rectangle (117.9,57);
+\draw[sep] (34.8,4.9) rectangle (59.3,35.2);
+\foreach \x/\y/\q in {21/60/控制器,47.15/60/功率放大器,70.15/60/执行机构,99.7/60/被控对象,47.15/1.7/传感器}{
+ \node[control graph label] at (\x,\y) {\q};
+}
+\node[b,minimum width=18.4mm,minimum height=13mm] (control) at (21.7,47) {位置、速度、\\电流（转矩）\\控制};
+\node[b,minimum width=19mm,minimum height=9.75mm] (power) at (47.3,47.2) {电力电子\\功率变换器};
+\node[b,minimum width=11.8mm,minimum height=9.75mm] (motor) at (71.3,47.2) {伺服\\电动机};
+\node[b,minimum width=14.8mm] (trans) at (92.4,47.2) {传动机构};
+\node[b,minimum width=11.8mm,minimum height=9.75mm] (body) at (110.1,47.2) {工作机\\械本体};
+\node[b,minimum width=16.5mm] (current) at (46.1,30.7) {电流传感器};
+\node[b,minimum width=16.5mm] (speed) at (46.1,21.2) {速度传感器};
+\node[b,minimum width=16.5mm] (position) at (46.1,11.45) {位置传感器};
+\draw[control arrow] (.25,47.2)--node[control graph label,above,pos=.20]{\(R(t)\)} (12.5,47.2);
+\draw[control arrow] (30.9,47.2)--(power.west);
+\draw[control arrow] (power.east)--(motor.west);
+\draw[control arrow] (motor.east)--(trans.west);
+\draw[control arrow] (trans.east)--(body.west);
+\draw[control arrow] (body.east)--node[control graph label,above,pos=.62,xshift=.33mm]{\(C(t)\)} (124.45,47.2);
+\draw[control arrow] (61,47.2)--(61,30.7)--node[control graph label,above,pos=.69]{\(i\)}(current.east);
+\draw[control arrow] (80.5,47.2)--(80.5,21.2)--node[control graph label,above,pos=.91]{\(n\)}(speed.east);
+\draw[control arrow] (119.5,47.2)--(119.5,11.45)--node[control graph label,above,pos=.97]{\(\theta_{\mathrm m}\)}(position.east);
+\draw[control arrow] (current.west)--(26.7,30.7)--(26.7,40.5);
+\draw[control arrow] (speed.west)--(20.6,21.2)--(20.6,40.5);
+\draw[control arrow] (position.west)--(4.2,11.45)--(4.2,43.3)--(12.5,43.3);
+\end{tikzpicture}

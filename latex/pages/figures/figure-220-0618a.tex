@@ -1,0 +1,23 @@
+\begin{tikzpicture}[x=1mm,y=.946mm]
+ \draw[cch axis](0,0)--(54.8,0);
+ \draw[cch axis](0,0)--(0,43);
+ \draw[cch dash](0,35.4)--(38.8,35.4) (0,32.7)--(24.9,32.7)--(24.9,0)
+  (0,11.3)--(8.4,11.3)--(8.4,0);
+ \draw[cch curve](0,0)
+  ..controls(2.1,1.45)and(4.25,3.7)..(5.9,6.4)
+  ..controls(6.75,8.02)and(7.56,9.31)..(8.4,11.3)
+  ..controls(12.15,18.9)and(18.05,29.25)..(24.9,32.7)
+  ..controls(29.0,34.7)and(32.3,35.4)..(36.5,35.4)
+  ..controls(40.4,35.45)and(47.0,35.18)..(52.1,35.2);
+ \draw[cch wire](2.7,0)--(2.7,1.18) (5.45,0)--(5.45,1.18);
+ \node[cch label,below left]at(0,0){\(0\)};
+ \node[cch label,below]at(2.7,0){\(1\)};
+ \node[cch label,below]at(5.45,0){\(2\)};
+ \node[cch label,below]at(8.4,0){\(3\)};
+ \node[cch label,below]at(24.9,0){\(N\)};
+ \node[cch label,below right]at(49.8,0){\(t(nT)\)};
+ \node[cch label,left]at(0,41.15){\(y(t)\)};
+ \node[cch label,left]at(0,35.75){\(\hat a_{\mathrm s}\)};
+ \node[cch label,left]at(0,31.7){\(\hat a_N\)};
+ \node[cch label,left]at(0,11.45){\(\hat a_3\)};
+\end{tikzpicture}

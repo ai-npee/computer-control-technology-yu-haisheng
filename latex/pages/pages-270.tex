@@ -1,0 +1,23 @@
+% 原印270（扫描物理277），首“层”承269“最底”；以下首节主目1延续。
+\begin{CCFieldPage}{270}{16.82}
+\noindent 层的现场仪表或现场设备互连的通信网络。现场总线控制系统将通信线一直延伸到生产现场或生产设备，在生产现场直接构成现场通信网络，是现场通信网络与控制系统的集成。现场总线的体系结构主要表现在以下\(6\)个方面。
+
+\bookparenitem{现场通信网络}{partFieldbusCommunication}
+现场总线把通信一直延伸到生产现场或生产设备，用于过程自动化和制造自动化的现场\linebreak 设备或现场仪表互连的现场通信网络，如\CCFieldCall{0808}所示，该图代表了FF现场总线控制系统的\linebreak 网络结构。
+
+\begin{CCFieldFigure}{0808}{FF现场总线控制系统网络结构}
+ \input{pages/figures/figure-270-0808.tex}
+\end{CCFieldFigure}
+
+\bookparenitem{现场设备互连}{partFieldbusDevices}
+现场设备或现场仪表是指变送器、执行器、服务器和网桥、辅助设备、监控设备等。这些设备通过一对传输线互连（见\bookfigref{fig0808}），传输线可使用双绞线、同轴电缆、光纤和电源线等，并可根据需要因地制宜地选择不同类型的传输介质。
+\bookstepstart
+\CCFieldStep{stepFieldbusDeviceTx}变送器。常用的变送器有温度、压力、流量、物位和分析\(5\)大类，每类又有多个品种。变送器既有检测、变换和补偿功能，又有PID控制和运算功能。
+\CCFieldStep{stepFieldbusDeviceAct}执行器。常用的执行器有电动和气动两大类，每类又有多个品种。执行器的基本功能是控制信号的驱动和执行，还内含调节阀输出特性补偿、PID控制和运算功能，另外有阀门特性自动校验和自诊断功能。
+\CCFieldStep{stepFieldbusDeviceBridge}服务器和网桥。服务器下接\CCFieldH{1}和\CCFieldH{2}，上接局域网（Local Area Network，LAN）；网桥上接\CCFieldH{2}，下接\CCFieldH{1}（见\bookfigref{fig0808}）。
+\CCFieldStep{stepFieldbusDeviceAssist}辅助设备。辅助设备有\CCFieldH{1}/气压转换器、\CCFieldH{1}/电流转换器、电流/\CCFieldH{1}转换器、安全栅、总线电源、便携式编程器等。
+\CCFieldStep{stepFieldbusDeviceMonitor}监控设备。监控设备主要有工程师站、操作员站和计算机站。工程师站提供现场总线控制系统组态，操作员站提供工艺操作与监视，计算机站用于优化控制和建模。
+
+\bookparenitem{互操作性}{partFieldbusInteroperation}
+现场设备或现场仪表种类繁多，没有任何一家制造商可以提供一个工厂所需的全部现场设备，所以，不同厂商产品的交互操作与互换是不可避免的。用户不希望为选用不同的产品
+\end{CCFieldPage}

@@ -1,0 +1,95 @@
+% 原印186（物理193）：(5-103)--(5-115)。原末「且」接187(5-116)，不制造开放环境。
+\bookpage{186}
+\bookpace{15.30}
+\optDisplay{1.45}\optTightMath{.87}{1.0}
+\begin{equation}\label{eq05103}
+ \begin{aligned}[b]
+ \ov S(k)={}&[\ov F-\ov G\ov L(k)]^{\mathrm T}\ov S(k+1)
+ [\ov F-\ov G\ov L(k)]+\ov L^{\mathrm T}(k)\ov Q_2\ov L(k)+{}\\
+ &\ov Q_1-\ov L^{\mathrm T}(k)\ov Q_{12}^{\mathrm T}-\ov Q_{12}\ov L(k)
+ \end{aligned}
+\end{equation}
+\begin{equation}\label{eq05104}
+ \ov S(N)=\ov Q_0
+\end{equation}
+\noindent 并有
+\begin{equation}\label{eq05105}
+ J_{\min}=\ov x^{\mathrm T}(0)\ov S(0)\ov x(0)
+\end{equation}
+\noindent 式中，\(k=N-1,\ N-2,\ \cdots\)。
+
+下面用离散动态规划证明以上的结论。在证明以上结论之前，可利用配方的方法求下式的最小值
+\begin{equation}\label{eq05106}
+ F(\ov u)=\ov u^{\mathrm T}\ov s\ov u+\ov r^{\mathrm T}\ov u+\ov u^{\mathrm T}\ov r
+\end{equation}
+\noindent 其中 \(\ov s\) 是对称正定的 \(n\times n\) 阶矩阵，而 \(\ov u\) 和 \(\ov r\) 都是 \(n\) 维向量。把 \(F(\ov u)\) 重写成
+\begin{equation}\label{eq05107}
+ \begin{aligned}[b]
+ F(\ov u)&=\ov u^{\mathrm T}\ov s\ov u+\ov r^{\mathrm T}\ov u+\ov u^{\mathrm T}\ov r\\
+ &=\ov u^{\mathrm T}\ov s\ov u+\ov r^{\mathrm T}\ov u+\ov u^{\mathrm T}\ov r
+    +\ov r^{\mathrm T}\ov s^{-1}\ov r-\ov r^{\mathrm T}\ov s^{-1}\ov r\\
+ &=(\ov u+\ov s^{-1}\ov r)^{\mathrm T}\ov s(\ov u+\ov s^{-1}\ov r)
+    -\ov r^{\mathrm T}\ov s^{-1}\ov r
+ \end{aligned}
+\end{equation}
+\noindent 就可以求出函数的最小值。
+
+式\optEq{107}第一项总是非负的，因此当
+\begin{equation}\label{eq05108}
+ \ov u=-\ov s^{-1}\ov r
+\end{equation}
+\noindent 时就得到 \(F(\ov u)\) 的最小值为
+\begin{equation}\label{eq05109}
+ % 本式 s 上无逆幂，忠实于原扫；与前式不一致是原印疑误。
+ F_{\min}=-\ov r^{\mathrm T}\ov s\ov r
+\end{equation}
+\noindent 利用以上配方的方法，就可证明式\optEq{101}～式\optEq{105}的成立。
+
+令
+\begin{equation}\label{eq05110}
+ \begin{aligned}[b]
+ &J_i=\ov x^{\mathrm T}(N)\ov Q_0\ov x(N)
+  +\sum_{k=0}^{N-1}\bigl[\ov x^{\mathrm T}(k)\ov Q_1\ov x(k)
+  +2\ov x^{\mathrm T}(k)\ov Q_{12}\ov u(k)+\ov u^{\mathrm T}(k)\ov Q_2\ov u(k)\bigr]\\[-.08em]
+ &\phantom{J}
+ \end{aligned}
+\end{equation}
+\noindent 当 \(i=N\) 时，由式\optEq{110}可得
+\begin{equation}\label{eq05111}
+ J_N=\ov x^{\mathrm T}(N)\ov s(N)\ov x(N)
+\end{equation}
+\[
+ \optLead{其中} \ov S(N)=\ov Q_0
+\]
+\noindent 当 \(i=N-1\) 时，由式\optEq{110}和式\optEq{111}有
+\begin{equation}\label{eq05112}
+ \begin{aligned}[b]
+ J(N-1)={}&J_N+\ov x^{\mathrm T}(N-1)\ov Q_1\ov x(N-1)+2\ov x^{\mathrm T}(N-1)\ov Q_{12}\ov u(N-1)+{}\\
+ &\ov u^{\mathrm T}(N-1)\ov Q_2\ov u(N-1)
+ \end{aligned}
+\end{equation}
+利用式\optEq{89}和式\optEq{111}得
+\begin{equation}\label{eq05113}
+ \begin{aligned}[b]
+ J(N-1)={}&[\ov F\ov x(N-1)+\ov G\ov u(N-1)]^{\mathrm T}\ov S(N)
+          [\ov F\ov x(N-1)+\ov G\ov u(N-1)]+{}\\
+ &\ov x^{\mathrm T}(N-1)\ov Q_1\ov x(N-1)+\ov x^{\mathrm T}(N-1)\ov Q_{12}\ov u(N-1)+{}\\
+ &\ov u^{\mathrm T}(N-1)\ov Q_{12}^{\mathrm T}\ov x(N-1)+\ov u^{\mathrm T}(N-1)\ov Q_2\ov u(N-1)
+ \end{aligned}
+\end{equation}
+\noindent 式\optEq{113}进一步表示为
+\begingroup\fontsize{10.16bp}{13.8bp}\selectfont
+\begin{equation}\label{eq05114}
+ \begin{aligned}[b]
+ J(N-1)={}&\ov x^{\mathrm T}(N-1)[\ov Q_1+\ov F^{\mathrm T}\ov S(N)\ov F]\ov x(N-1)
+   +\ov u^{\mathrm T}(N-1)[\ov Q_2+\ov G^{\mathrm T}\ov S(N)\ov G]\ov u(N-1)+{}\\
+ &\ov x^{\mathrm T}(N-1)[\ov Q_{12}+\ov F^{\mathrm T}\ov S(N)\ov G]\ov u(N-1)
+   +\ov u^{\mathrm T}(N-1)[\ov Q_{12}^{\mathrm T}+\ov G^{\mathrm T}\ov S(N)\ov F]\ov x(N-1)
+ \end{aligned}
+\end{equation}
+\endgroup
+利用式\optEq{108}和式\optEq{109}，可求得控制规律为
+\begin{equation}\label{eq05115}
+ \ov u(N-1)=-\ov L(N-1)\ov x(N-1)
+\end{equation}
+\noindent 且

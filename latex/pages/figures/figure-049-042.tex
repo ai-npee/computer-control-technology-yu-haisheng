@@ -1,0 +1,16 @@
+\begin{tikzpicture}[x=1mm,y=-1mm]
+\path[use as bounding box](0,0)rectangle(87.9,35.5);
+\ccClosedBlock{19.6}{3.35}{46.4}{16.50}{计数器/定时器\\与输入接口}
+\ccClosedBlock{54.1}{3.85}{73.15}{16.50}{脉冲量\\输入信号\\调理电路}
+\ccClosedBlock{1.45}{26.62}{46.1}{34.70}{地址译码器与接口控制逻辑}
+\ccBusBi{3.75}{9.75}{15.85}{0}
+\node[cc board lab,align=center,left=.65mm]at(3.75,9.75){总\\线};
+\ccBusBi{13.50}{10.42}{16.20}{-90}
+\draw[cc bidir](33.54,16.50)--(33.54,26.62);
+\foreach \y in {5.25,8.02,14.72}{
+ \draw[cc dir](54.1,\y)--(46.4,\y);
+ \draw[cc dir](80.98,\y)--(73.15,\y);
+}
+\ccVdots{50.56}{10.27}\ccVdots{77.12}{10.27}
+\node[cc board lab,align=center,right=.67mm]at(81.20,9.98){生\\产\\过\\程};
+\end{tikzpicture}

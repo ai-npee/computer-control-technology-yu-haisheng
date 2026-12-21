@@ -1,0 +1,13 @@
+\begin{tikzpicture}[x=6.0mm,y=2.35mm]
+ \draw[ccd axis] (0,0) rectangle (6,14);
+ \foreach \x in {0,2,4,6}{
+  \draw[ccd axis] (\x,0)--(\x,.47);
+  \node[ccd tick,below] at (\x,0) {\(\x\)};}
+ \foreach \y in {2,4,6,8,10,12,14}{
+  \draw[ccd axis] (0,\y)--(.23,\y);
+  \node[ccd tick,left] at (0,\y) {\(\y\)};}
+ \draw[ccd plotted,samples=48,domain=0:5]
+   plot(\x,{.5*\x*\x});
+ \draw[ccd compare,samples=44,domain=1.415:5.00]
+   plot(\x,{.5*\x*\x-1});
+\end{tikzpicture}

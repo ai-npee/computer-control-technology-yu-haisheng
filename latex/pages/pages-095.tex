@@ -1,0 +1,43 @@
+% 原印95。源印 f_y 分式及 v_x/v_y 的倒数约定不作编辑性改写。
+\bookpage{95}
+\bookpace{15.35}
+\(y\) 方向的溢出频率 \(f_y\) 等于时钟脉冲频率 \(f_C\) 与 \(\dfrac{n}{y_e-y_0}\) 之积，即
+\[
+ f_y=\frac{f_Cn}{y_e-y_0}
+\]
+\(x\)、\(y\) 方向的溢出速度分别为 \(v_x=1/f_x\)，\(v_y=1/f_y\)，则
+\[
+ \frac{v_y}{v_x}=\frac{y_e-y_0}{x_e-x_0}
+\]
+\noindent 由上式可以看出，累加器溢出脉冲的速度与其中的数值成正比。
+
+在累加器累加之前，需把 \(J_x\)、\(J_y\) 中的被积函数 \((x_e-x_0)\)、\((y_e-y_0)\) 左移作规格化处理，由于被积函数的位长常常小于 \(J_x\)、\(J_y\) 寄存器的位长，只有有效位处于累加器的最左端（高位）时，才能及时地溢出脉冲，\(n\) 次累加后才能完成插补工作。例如，若 \(J_x\)、\(J_y\)、\(J_{\mathrm{RX}}\)、\(J_{\mathrm{RY}}\) 是8位，\((x_e-x_0)=101\mathrm{B}\)，\((y_e-y_0)=010\mathrm{B}\)，\(J_{\mathrm{RX}}\)、\(J_{\mathrm{RY}}\) 中的有效位为3位，若没有作左移规格化处理，则 \(J_x\)、\(J_y\) 中的数据情况如\cnccall{callfig0316a}{\bookfigref{fig0316a}}所示，这样的数据格式，需进行 \(2^N\)（\(N=\)寄存器位数）次累加才能溢出正确的脉冲数。若 \(N=8\)，需累加 \(2^8=256\) 次。在这256次累加中，\((2^8-2^3)=248\) 次累加溢出为零，只有最后的 \(2^3\) 次累加才能溢出需要的脉冲，这显然是不行的。左移规格化处理，是把有效位移到被积函数寄存器的最左端，使它们占据高位。如\cnccall{callfig0316b}{\bookfigref{fig0316b}}所示，由于被积函数处在高位端，因而累加 \(n\) 次后就能完成积分插补计算。左移的位数 \(M\) 等于寄存器位数 \(N\) 减去被积函数有效位数 \(N_1\)，即 \(M=N-N_1\)。对其他象限的直线加工，可通过对电动机转向的控制来实现。
+
+\begin{bookfigure}{fig0316}{左移规格化处理}
+\input{controlfig-b02/figure-095-0316.tex}
+\end{bookfigure}
+
+\begin{cncside}{.609}{.361}
+\bookmajoritem{数字积分法的圆弧插补}{major03020303}
+假设在 \(xy\) 平面内加工第一象限逆圆弧 \(\cncarc{AB}\)，如\cnccall{callfig0317}{\bookfigref{fig0317}}所示，圆心为 \(O'\)，\(A\) 点对圆心 \(O'\) 的坐标为 \(I_A\)、\(J_A\)。\(P_i\) 点为圆上任意一点，相对 \(O'\) 点的坐标为 \(I_i\)、\(J_i\)。圆的方程为
+\[
+ I^2+J^2=R^2
+\]
+\noindent 参数方程为
+\[
+ \begin{cases}
+  I_i=R\cos t\\
+  J_i=R\sin t
+ \end{cases}
+\]
+\cncaside
+\begin{bookfigure}{fig0317}{\bookref{callfig0317}{数字积分圆弧插补}}
+\input{controlfig-b02/figure-095-0317.tex}
+\end{bookfigure}
+\end{cncside}
+
+在 \(P_i\) 点刀具沿各坐标方向的速度分量为
+\[
+ v_x=\frac{\mathrm{d}I_i}{\mathrm{d}t}=-R\sin t=-J_i
+\]
+

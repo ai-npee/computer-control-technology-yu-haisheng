@@ -1,0 +1,92 @@
+
+\begin{tikzpicture}[cc analog picture]
+ \draw[cc analog dash] (0,0) rectangle (97,-57.45);
+ \draw[cc analog dash] (0,-35.9)--(97,-35.9);
+ \node at (11.85,-4.45) {数字芯片};
+ \node at (59.2,-52.95) {模拟芯片};
+ \draw (24.6,-4.8) rectangle (45.2,-11.95);
+ \node at (34.9,-8.4) {逻辑控制};
+ \foreach \x/\pin/\name in {27.37/2/{$12/\overline 8$},31.35/3/{\CCABar{CS}},34.63/4/{$\mathrm A_0$},38.6/5/{$\mathrm R/\overline{\mathrm C}$},42.43/6/CE}{
+    \draw[cc analog arrow] (\x,4.1)--(\x,-4.8);
+    \node[anchor=south east,inner sep=.12mm] at (\x-.26,.28) {\pin};
+    \node[anchor=south,font=\fontsize{7.15bp}{8.05bp}\selectfont,inner sep=.03mm] at ({\x+(\pin==2?-.99:0)+(\pin==6?.97:0)+(\pin==4?-.13:0)},4.53) {\name};
+ }
+ \draw (52.57,-3.47) rectangle (88.8,-12.85);
+ \node at (58.9,-5.65) {A组};
+ \node at (71.1,-5.65) {B组};
+ \node at (82.9,-5.65) {C组};
+ \node at (70.71,-9.85) {三态输出数据锁存器};
+ \foreach \idx in {0,...,11}{
+    \pgfmathsetmacro\xx{54.11+2.95*\idx}
+    \draw[cc analog arrow] (\xx,-3.47)--(\xx,4.76);
+ }
+ \node[anchor=south east] at (54.38,4.91) {MSB};
+ \node[anchor=south] at (70.65,5.1) {12 位数字量输出};
+ \node[anchor=south west] at (85.65,4.91) {LSB};
+ \node[anchor=south east,inner sep=.14mm] at (53.83,.22) {27};
+ \node[anchor=south east,inner sep=.14mm] at (87.02,.22) {16};
+ \draw (45.2,-6.75)--(50.7,-6.75)--(50.7,-5.8)--(52.57,-7.68)--(50.7,-9.52)--(50.7,-8.59)--(45.2,-8.59);
+ \draw[cc analog arrow] (65.2,-23.5)--(65.2,-17.0)--(49.45,-17.0)--(49.45,-10.32)--(45.2,-10.32);
+ \node[anchor=base] at (57.55,-16.5) {转换结束};
+ \draw (27.7,-16.1) rectangle (41.78,-21.43);
+ \node at (34.74,-18.77) {时钟电路};
+ \draw[cc analog arrow] (34.7,-11.95)--(34.7,-16.1);
+ \node[anchor=south east,inner sep=.1mm] at (34.32,-15.8) {启/停};
+ \draw[cc analog arrow] (41.78,-19.0)--(60.2,-19.0)--(60.2,-23.5);
+ \draw (56.34,-23.5) rectangle (87.55,-33.05);
+ \node at (71.95,-27.1) {逐位逼近寄存器};
+ \node at (71.95,-30.58) {（SAR）};
+ \draw (69.63,-23.5)--(69.63,-15)--(68.74,-15)--(70.5,-12.85)--(72.28,-15)--(71.4,-15)--(71.4,-23.5);
+ \draw (68.2,-19.55)--(72.7,-16.75);
+ \node[anchor=west] at (72.1,-19.35) {12位};
+ \draw (69.63,-33.05)--(69.63,-39.45)--(68.74,-39.45)--(70.5,-41.55)--(72.28,-39.45)--(71.4,-39.45)--(71.4,-33.05);
+ \draw (68.2,-37.87)--(72.7,-35.1);
+ \node[anchor=west] at (72.1,-38.7) {12位};
+ \draw[cc analog arrow] (87.55,-28.68)--(102.5,-28.68);
+ \node[anchor=south] at (99,-28.45) {28};
+ \node[anchor=north west,align=left] at (103.0,-27.47) {STS\\[-.75mm]转换完成\\[-.75mm]状态输出};
+ \draw (32.85,-41.55) rectangle (88.1,-49.7);
+ \node[anchor=west] at (33.45,-43.74) {参考};
+ \node[anchor=west] at (33.45,-47.13) {AGND};
+ \node at (65.75,-46.15) {A-D 转换器（AD565）};
+ \draw (31.45,-26.25)--(31.45,-34.05)--(38.8,-30.05)--cycle;
+ \node at (34.35,-30.14) {A};
+ \node[anchor=north west] at (35.15,-32.7) {比较器};
+ \draw[cc analog arrow] (38.8,-30.05)--(56.34,-30.05);
+ \node[anchor=south] at (45.45,-29.8) {留码/去码};
+ \draw[cc analog arrow] (43.55,-11.95)--(43.55,-25.27)--(56.34,-25.27);
+ \node[anchor=south] at (49.35,-25.15) {复位};
+ \draw[cc analog arrow] (34.7,-21.43)--(34.7,-27.95) node[pos=.6,right=.45mm] {锁定};
+ \draw (0,-9.25)--(14.7,-9.25)--(14.7,-35.9)
+       (-4.95,-16.15)--(6.03,-16.15)--(6.03,-19.55) (6.03,-23.95)--(6.03,-27.85)
+       (-4.95,-27.85)--(8.52,-27.85) (12.55,-27.85)--(31.45,-27.85);
+ \draw (5.31,-19.55) rectangle (6.75,-23.95) (8.52,-28.58) rectangle (12.55,-27.12);
+ \node[anchor=west,inner sep=.1mm] at (7.0,-21.75) {5k\(\Omega\)};
+ \node[anchor=south] at (10.56,-27.0) {5k\(\Omega\)};
+ \foreach \ya/\np/\tx in {-16.15/14/{$20\mathrm V_{\mathrm{IN}}$},-27.85/13/{$10\mathrm V_{\mathrm{IN}}$},-37.25/12/{BIP OFF},-40.25/9/AGND,-43.12/10/{REF IN},-47.2/8/{REF OUT}}{
+   \node[anchor=south east,inner sep=.06mm] at (0,\ya) {\np};
+   \node[anchor=east] at (-5.18,\ya) {\tx};
+ }
+ \draw (-4.95,-37.25)--(8.4,-37.25) (12.9,-37.25)--(53.4,-37.25)--(53.4,-41.55);
+ \draw (8.4,-37.98) rectangle (12.9,-36.52);
+ \node[anchor=south] at (10.65,-36.55) {10k\(\Omega\)};
+ \draw (-4.95,-40.25)--(17.65,-40.25)--(17.65,-27.85);
+ \draw (-4.95,-43.12)--(32.85,-43.12)
+       (-4.95,-47.2)--(5.9,-47.2);
+ \draw (5.9,-44.15) rectangle (20.1,-51.65);
+ \node at (13,-47.9) {10V 参考\\[-.56mm]电压源};
+ \draw (20.1,-47.9)--(25.7,-47.9)--(25.7,-47.9) (25.7,-43.5)--(25.7,-32.0)--(31.45,-32.0);
+ \draw (24.98,-43.5) rectangle (26.42,-47.9);
+ \node[anchor=west] at (26.55,-45.7) {3k\(\Omega\)};
+ \draw (20.1,-47.9)--(32.85,-47.9);
+ \node[anchor=north] at (26,-51.8) {\phantom{模拟}\\[-.65mm]\phantom{公共端}};
+ \node[anchor=north] at (26,-50.52) {模拟\\[-.65mm]公共端};
+ \draw (22.15,-27.85)--(22.15,-47.9);
+ \draw (16.08,-31.55)--(19.1,-31.55)--(17.65,-34.28)--cycle (16.08,-34.28)--(19.1,-34.28);
+ \draw (20.66,-34.28)--(23.65,-34.28)--(22.15,-31.55)--cycle (20.66,-31.55)--(23.65,-31.55);
+ \foreach \y/\pin/\text in {-39.5/7/{12V/15V},-42.15/1/{5V},-45.45/15/DGND,-48.4/11/{−12V/−15V}}{
+   \draw[cc analog arrow] (102.6,\y)--(94,\y);
+   \node[anchor=west] at (103.08,\y) {\text};
+   \node[anchor=south west,inner sep=.09mm] at (97.15,\y) {\pin};
+ }
+\end{tikzpicture}

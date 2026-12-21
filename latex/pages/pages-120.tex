@@ -1,0 +1,52 @@
+\bookpage{120}
+\CCFolioPace{16.00}{3.80}
+其频率特性为
+\begin{equation}\label{eq0405}
+ H(\mathrm{j}\omega)
+ =\frac{1-\mathrm{e}^{-\mathrm{j}\omega T}}{\mathrm{j}\omega}
+ =T\,\frac{\sin\dfrac{\omega T}{2}}{\dfrac{\omega T}{2}}
+   \angle -\frac{\omega T}{2}
+\end{equation}
+\noindent 从式\bookeqref{eq0405}可以看出，零阶保持器将对控制信号产生附加相移（滞后）。对于小的采样周期 \(T\)，可把零阶保持器 \(H(s)\) 近似为
+\begin{equation}\label{eq0406}
+ \begin{aligned}[b]
+ H(s)&=\frac{1-\mathrm{e}^{-sT}}s
+ \approx\frac{1-1+sT-\dfrac{(sT)^2}{2}+\cdots}{s}\\
+ &=T\left(1-s\frac T2+\cdots\right)\approx T\mathrm{e}^{-s\frac T2}
+ \end{aligned}
+\end{equation}
+\noindent 式\bookeqref{eq0406}表明，零阶保持器 \(H(s)\) 可用半个采样周期的时间滞后环节来近似。假定相位裕量可减少 \(5^\circ\)～\(15^\circ\)，则采样周期应选为
+\begin{equation}\label{eq0407}
+ T\approx (0.15\text{～}0.5)\frac1{\omega_{\mathrm{c}}}
+\end{equation}
+\noindent 式中，\(\omega_{\mathrm{c}}\) 是连续控制系统的剪切频率。
+
+按式\bookeqref{eq0407}的经验法选择的采样周期相当短。因此，采用连续化设计方法，用数字控制器去近似连续控制器，要有相当短的采样周期。
+
+\bookmajoritem{将 \texorpdfstring{\(D(s)\)}{D(s)} 离散化为 \texorpdfstring{\(D(z)\)}{D(z)}}{itm04020103}
+将连续控制器 \(D(s)\) 离散化为数字控制器 \(D(z)\) 的方法有很多，如双线性变换法、后向差分法、前向差分法、冲击响应不变法、零极点匹配法、零阶保持法等。在这里，只介绍常用的双线性变换法、前向差分法和后向差分法。
+
+\bookparenitem{双线性变换法}{itm0402010301}
+由 \(Z\) 变换的定义可知，\(z=\mathrm{e}^{sT}\)，利用级数展开可得
+\begin{equation}\label{eq0408}
+ z=\mathrm{e}^{sT}=\frac{\mathrm{e}^{\frac{sT}2}}{\mathrm{e}^{-\frac{sT}2}}
+ =\frac{1+\dfrac{sT}{2}+\cdots}{1-\dfrac{sT}{2}+\cdots}
+ \approx\frac{1+\dfrac{sT}{2}}{1-\dfrac{sT}{2}}
+\end{equation}
+\noindent 式\bookeqref{eq0408}称为双线性变换或塔斯廷（Tustin）近似。
+
+为了由 \(D(s)\) 求解 \(D(z)\)，由式\bookeqref{eq0408}可得
+\begin{equation}\label{eq0409}
+ s=\frac2T\cdot\frac{z-1}{z+1}
+\end{equation}
+\noindent 且有
+\begin{equation}\label{eq0410}
+ D(z)=\left.D(s)\right|_{s=\frac2T\cdot\frac{z-1}{z+1}}
+\end{equation}
+\noindent 式\bookeqref{eq0410}就是利用双线性变换法由 \(D(s)\) 求取 \(D(z)\) 的计算公式。
+
+双线性变换也可从数值积分的梯形法对应得到。设积分控制规律为
+\begin{equation}\label{eq0411}
+ u(t)=\int_0^t e(t)\,\mathrm{d}t
+\end{equation}
+\noindent 两边求拉普拉斯变换后可推导得出控制器为

@@ -1,0 +1,40 @@
+\bookpage{130}
+\CCLFolio{15.45}{3.00}
+\CCLSide[.540]{%
+ \noindent 制算法称为微分先行 PID 控制算法，该算法对给定值频繁升降的系统无疑是有效的。图中，\(\gamma\) 为微分增益系数。\par
+ \bookmajoritem{时间最优 PID 控制}{itm04020403}
+ 最大值原理是庞特里亚金（Pontryagin）于 1956 年提出的一种最优控制理论，最大值原理也叫快速时间最优控制原理，它是研究满足约束条件下获得允许控制的方法。用最大值原理可以设计出控制变量只在 \(u(t)\leq 1\) 范围内取值的时间最优控制系统。\par
+}{\begin{bookfigure}{fig0411}{微分先行 PID 控制图}
+   \input{pages/figures/figure-130-0411}
+  \end{bookfigure}}
+\noindent 而在工程上，设 \(u(t)\leq 1\) 都只取 \(\pm 1\) 两个值，而且依照一定法则加以切换，使系统从一个初始状态转到另一个状态所经历的过渡时间最短，这种类型的最优切换系统称为开关控制（Bang-Bang 控制）系统。
+
+在工业控制应用中，最有发展前途的是 Bang-Bang 控制与反馈控制相结合的系统，这种控制方式在给定值升降时特别有效，具体形式为
+\[
+ \lvert e(k)\rvert=\lvert r(k)-y(k)\rvert
+ \left\{\begin{aligned}
+ &>\alpha,\ \text{Bang-Bang 控制}\\[-.15ex]
+ &\leq\alpha,\ \text{PID 控制}
+ \end{aligned}\right.
+\]
+\noindent 时间最优位置随动系统，从理论上讲应采用 Bang-Bang 控制。但 Bang-Bang 控制很难保证足够高的定位精度，因此对于高精度的快速伺服系统，宜采用 Bang-Bang 控制和线性控制相结合的方式，在定位线性控制段采用数字 PID 控制就是可选的方案之一。
+
+\bookmajoritem{带死区的 PID 控制算法}{itm04020404}
+在计算机控制系统中，某些系统为了避免控制动作过于频繁，以消除由于频繁动作所引起的振荡，有时采用所谓带有死区的 PID 控制系统，如\CCLFigRef{fig0412}所示，相应的算式为
+\[
+ P(k)=\begin{cases}
+ e(k),&\text{当 }\lvert r(k)-y(k)\rvert=\lvert e(k)\rvert>\varepsilon\\
+ 0,&\text{当 }\lvert r(k)-y(k)\rvert=\lvert e(k)\rvert\leq\varepsilon
+ \end{cases}
+\]
+在\CCLFigRef{fig0412}中，死区 \(\varepsilon\) 是一个可调参数，其具体数值可根据实际被控对象由实验确定。\(\varepsilon\) 值太小，使调节过于频繁，达不到稳定被调节对象的目的；如果 \(\varepsilon\) 取得太大，则系统将产生很大的滞后；当 \(\varepsilon=0\)，即为常规 PID 控制。
+\begin{bookfigure}{fig0412}{带死区的 PID 控制系统框图}
+ \input{pages/figures/figure-130-0412}
+\end{bookfigure}
+
+该系统实际上是一个非线性控制系统。即当偏差绝对值 \(\lvert e(k)\rvert\leq\varepsilon\) 时，\(P(k)=0\)；当 \(\lvert e(k)\rvert>\varepsilon\) 时，\(p(k)=e(k)\)，输出值 \(u(k)\) 以 PID 运算结果输出。
+
+\booksubsection{数字 PID 控制器的参数整定}{sub040205}
+\bookmajoritem{采样周期的选择}{itm04020501}
+\bookparenitem{首先要考虑的因素}{itm0402050101}
+香农采样定理给出了采样周期的上限。根据采样定理，采样周期应满足

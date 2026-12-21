@@ -1,0 +1,17 @@
+\begin{tikzpicture}[x=1mm,y=1mm,every node/.append style={font=\fontsize{8.8bp}{10.2bp}\selectfont,inner sep=.5mm}]
+\path[use as bounding box](-.4,-1)rectangle(101,51.6);
+\draw[control wire,line width=.65pt](.2,8.6)--(25.7,50.1)--(51.2,8.6)--cycle;
+\foreach \x/\y/\lab/\r in {
+ .2/8.6/过程控制/第一层：单元自动化、简单控制,
+ 4.3/15.3/过程优化/第二层：先进控制、过程优化,
+ 8.3/22.0/生产调度/第三层：生产调度、系统优化,
+ 12.4/28.68/企业管理/第四层：供销、财务、计划、管理等,
+ 16.5/35.45/经营决策/第五层：企业决策、生产规划}{
+  \draw[control wire](\x,\y)--(101,\y);
+  \node at(25.7,\y+3.1){\lab};
+  \node[right]at(51,\y+3.1){\r};
+}
+\draw[control wire,fill=white] (24.9,3.7)--(24.9,7.1)--(24,7.1)--(25.7,8.55)--(27.4,7.1)--(26.52,7.1)--
+ (26.52,3.7)--(27.4,3.7)--(25.7,2.3)--(24,3.7)--cycle;
+\node[draw=black!81,line width=.45pt,minimum width=16.5mm,minimum height=4.55mm,inner sep=.45mm]at(25.7,0) {生产过程};
+\end{tikzpicture}

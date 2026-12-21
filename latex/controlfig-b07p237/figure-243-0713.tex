@@ -1,0 +1,22 @@
+\begin{tikzpicture}[x=1mm,y=1mm,every node/.append style={font=\fontsize{8.35bp}{9.45bp}\selectfont,inner sep=.45mm},
+ box/.style={draw=black!82,line width=.43pt,minimum width=12.8mm,minimum height=14.7mm,align=center}]
+\path[use as bounding box](0,-24) rectangle(94.4,9);
+\node[box](sum)at(15.5,1){输入\\[.7mm]补偿};
+\node[box,minimum width=10.3mm,minimum height=7.3mm](mr)at(37.15,1){$MR$};
+\node[box](hold)at(56.45,-2.65){\phantom{$NH$}};
+\node[box](out)at(79.5,-2.65){\phantom{$FS$}};
+\node[box,minimum width=10.3mm,minimum height=7.6mm](ocm)at(17,-18.4){$OCM$};
+\draw[control arrow](0,5.85)--node[above,pos=.38]{$U_k$}(sum.west|-0,5.85);
+\draw[control arrow](0,-3.9)--node[above,pos=.38]{$OCV$}(sum.west|-0,-3.9);
+\draw[control arrow](17,-14.55)--(17,-6.40);
+\draw[control arrow](sum.east)--node[above]{$U_{\mathrm c}$}(mr.west);
+\draw[control arrow](mr.east)--node[above]{$U_{\mathrm R}$}(hold.west|-0,1);
+\draw[control arrow](42.75,-5.75)--node[below,pos=.37]{$U_{k-1}$}(hold.west|-0,-5.75);
+\draw[control wire](50.07,1)--(53.3,1)(50.07,-5.75)--(53.3,-5.75);
+\draw[control arrow](53.45,.3)--(57.9,-1.9)--(62.85,-1.9)--(66.4,1)--node[above,pos=.43]{$U_{\mathrm H}$}(out.west|-0,1);
+\node at(57.9,1.25){$FH$};\node at(57.9,-5.65){$NH$};
+\draw[control arrow](66.55,-5.75)--node[below,pos=.45]{$MS$}(out.west|-0,-5.75);
+\draw[control wire](73.12,1)--(77.0,1)(73.12,-5.75)--(77.0,-5.75);
+\draw[control arrow](76.7,.25)--(81.3,-1.9)--node[above,pos=.75]{$CMV$}(94.4,-1.9);
+\node at(80.6,1.25){$FS$};\node at(80.6,-5.65){$NS$};
+\end{tikzpicture}

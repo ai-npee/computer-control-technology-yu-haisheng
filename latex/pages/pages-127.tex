@@ -1,0 +1,45 @@
+\bookpage{127}
+\CCLFolio{15.35}{3.20}
+\begin{bookfigure}{fig0406}{数字 PID 控制的阶跃响应比较}
+ \begin{minipage}[t]{.365\linewidth}\centering
+ \input{pages/figures/figure-127-0406a}\par\smallskip
+ \CCLSubfig{fig0406a}{itm04020303}{理想数字 PID 控制}
+ \end{minipage}\hspace{.030\linewidth}%
+ \begin{minipage}[t]{.365\linewidth}\centering
+ \input{pages/figures/figure-127-0406b}\par\smallskip
+ \CCLSubfig{fig0406b}{itm04020303}{实际数字 PID 控制}
+ \end{minipage}
+\end{bookfigure}
+
+\begin{bookfigure}{fig0407}{数字 PID 控制比较示意图}
+ \input{pages/figures/figure-127-0407a}\par\smallskip
+ \CCLSubfig{fig0407a}{itm04020304}{数字 PID 位置型控制}\par\smallskip
+ \input{pages/figures/figure-127-0407b}\par\smallskip
+ \CCLSubfig{fig0407b}{itm04020304}{数字 PID 增量型控制}
+\end{bookfigure}
+
+增量型算法与位置型算法相比，具有以下优点：
+
+\bookstepstart
+\CCLParenSubstep{itm0402030401} 增量算法不需要做累加，控制量增量的确定仅与最近几次误差采样值有关，计算误差或计算精度问题对控制量的计算影响较小。而位置算法要用到过去的误差的累加值，容易产生大的累加误差。
+
+\CCLParenSubstep{itm0402030402} 增量型算法得出的是控制量的增量，如阀门控制中只输出阀门开度的变化部分，误动作影响小，必要时通过逻辑判断限制或禁止本次输出，不会严重影响系统的工作。而位置算法的输出是控制量的全量输出，误动作影响大。
+
+\CCLParenSubstep{itm0402030403} 采用增量算法，易于实现手动到自动的无冲击切换。
+
+\bookmajoritem{实际微分数字 PID 控制算法流程}{itm04020305}
+根据式\bookeqref{eq0444}～式\bookeqref{eq0446}，可以得到简化的实际微分数字 PID 增量型控制算法、实际微分数字 PID 位置型控制算法分别为
+\begin{equation}\label{eq0453}
+ \Delta u=q_0'e(k)+q_1'e(k-1)+q_2'e(k-2)
+   +\alpha[\,u_{\mathrm D}(k-1)-u_{\mathrm D}(k-2)\,]
+\end{equation}
+\begin{equation}\label{eq0454}
+ u(k)=u(k-1)+\Delta u(k)
+\end{equation}
+\begin{equation}\label{eq0455}
+ \left\{\begin{aligned}
+ q_0'&=K_{\mathrm P}\left(1+\frac{T}{T_{\mathrm I}}+\frac{T_{\mathrm D}}{T_\alpha}\right)\\
+ q_1'&=-K_{\mathrm P}\left(1+\frac{2T_{\mathrm D}}{T_\alpha}\right)\\
+ q_2'&=K_{\mathrm P}\frac{T_{\mathrm D}}{T_\alpha}
+ \end{aligned}\right.
+\end{equation}

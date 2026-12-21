@@ -1,0 +1,39 @@
+\begin{tikzpicture}[x=1mm,y=.945mm]
+ \node[cch box,minimum width=15.7mm,minimum height=6.8mm](ref)at(20,0){参考轨迹};
+ \CCHSum{err}{(44.1,0)}{0}
+ \node[cch box,minimum width=15.8mm,minimum height=6.8mm](algorithm)at(66.4,0){控制算法};
+ \node[cch box,minimum width=16.1mm,minimum height=6.8mm](plant)at(94.5,0){控制对象};
+ \node[cch box,minimum width=15.8mm,minimum height=6.8mm](model)at(80.9,-15.1){预测模型};
+ \CCHSum{diff}{(106.8,-15.1)}{0}
+ \CCHSum{correct}{(44.1,-15.1)}{0}
+ \draw[cch arrow](.75,0)--(ref.west);
+ \draw[cch arrow](ref.east)--(err.west);
+ \draw[cch arrow](err.east)--(algorithm.west);
+ \draw[cch arrow](algorithm.east)--(plant.west);
+ \draw[cch arrow](plant.east)--(114.3,0);
+ \draw[cch arrow](15.35,-10.7)--(15.35,-3.4);
+ \draw[cch arrow](24.15,-10.7)--(24.15,-3.4);
+ \draw[cch arrow](80.9,0)--(model.north);
+ \draw[cch arrow](106.8,0)--(diff.north);
+ \draw[cch arrow](94.55,11.2)--(plant.north);
+ \draw[cch arrow](model.east)--(diff.west);
+ \draw[cch arrow](model.west)--(correct.east);
+ \draw[cch arrow](diff.south)--(106.8,-24.5)--(44.1,-24.5)--(correct.south);
+ \draw[cch arrow](correct.north)--(err.south);
+ \node[cch label,above]at(7.1,0){\(y_{\mathrm{sp}}\)};
+ \node[cch label,above]at(34.6,0){\(y_{\mathrm r}(k+1)\)};
+ \node[cch label,above]at(52.15,0){\(e(k+1)\)};
+ \node[cch label,above]at(80.45,0){\(u(k)\)};
+ \node[cch label,above]at(107.3,0){\(y(k)\)};
+ \node[cch label,below]at(15.35,-10.7){\(\alpha\)};
+ \node[cch label,below]at(24.15,-10.7){\(y(k)\)};
+ \node[cch label,right]at(44.1,-8.8){\(y_{\mathrm p}(k+1)\)};
+ \node[cch label,left]at(94.55,9.0){干扰};
+ \node[cch label,right]at(94.55,9.0){\(v(k)\)};
+ \node[cch label]at(40.45,-1.52){\( + \)};
+ \node[cch label]at(42.4,-3.45){\( - \)};
+ \node[cch label]at(47.75,-16.6){\( + \)};
+ \node[cch label]at(42.6,-18.8){\( + \)};
+ \node[cch label]at(103.45,-13.5){\( - \)};
+ \node[cch label]at(108.35,-11.65){\( + \)};
+\end{tikzpicture}

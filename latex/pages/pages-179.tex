@@ -1,0 +1,50 @@
+% 原印179（物理186）：连续行列式与(5-64)，例5-4开题和解，真续180。
+\bookpage{179}
+\bookpace{15.60}
+\optDisplay{3.51}\optTightMath{.96}{2.3}
+\[
+\begin{aligned}
+ &=\begin{vmatrix}z\ov I-\ov F&\ov G\ov L\\-\ov K\ov C&z\ov I-\ov F+\ov G\ov L+\ov K\ov C\end{vmatrix}\\
+ &=\begin{vmatrix}
+ z\ov I-\ov F+\ov G\ov L&\ov G\ov L\\ z\ov I-\ov F+\ov G\ov L&z\ov I-\ov F+\ov G\ov L+\ov K\ov C
+ \end{vmatrix}\optSideComment{（第二列加到第一列得）}\\
+ &=\begin{vmatrix}z\ov I-\ov F+\ov G\ov L&\ov G\ov L\\
+ \ov 0&z\ov I-\ov F+\ov K\ov C\end{vmatrix}\optSideComment{（第二行减去第一行得）}\\
+ &=\bigl|z\ov I-\ov F+\ov G\ov L\bigr|\cdot\bigl|z\ov I-\ov F+\ov K\ov C\bigr|\\
+ &=\beta(z)\cdot\alpha(z)=0
+\end{aligned}
+\]
+\begin{equation}\label{eq0564}
+ \optLead{即}
+ \bookref{eq0564lead}{\ensuremath{\gamma(z)}}=\alpha(z)\cdot\beta(z)
+\end{equation}
+
+由此可见，式\optEq{63}构成的闭环系统的 \(2n\) 个极点由两部分组成：一部分是按状态反馈控制规律设计所给定的 \(n\) 个控制极点；另一部分是按状态观测器设计所给定的 \(n\) 个观测器极点，这就是“分离性原理”。根据这一原理，可分别设计系统的控制规律和观测器，从而简化了控制器的设计。
+
+\bookmajoritem{状态反馈控制器的设计步骤}{major05020303}
+综上可归纳出采用状态反馈的极点配置法设计控制器的步骤如下：
+\bookstepstart
+\bookstepitem{step0502030301}按闭环系统的性能要求给定几个控制极点。
+\bookstepitem{step0502030302}按极点配置设计状态反馈控制规律，计算 \(\ov L\)。
+\bookstepitem{step0502030303}合理地给定观测器的极点，并选择观测器的类型，计算观测器增益矩阵 \(\ov K\)。
+\bookstepitem{step0502030304}最后根据所设计的控制规律和观测器，由计算机来实现。
+
+\bookmajoritem{观测器及观测器类型选择}{major05020304}
+以上讨论了采用状态反馈控制器的设计，控制极点是按闭环系统的性能要求来设置的，因而控制极点成为整个系统的主导极点。观测器极点的设置应使状态重构具有较快的跟踪速度。如果量测输出中无大的误差或噪声，则可考虑观测器极点都设置在 \(Z\) 平面的原点。如果量测输出中含有较大的误差或噪声，则可考虑按观测器极点所对应的衰减速度比控制极点对应的衰减速度快约4或5倍的要求来设置。观测器的类型选择应考虑以下两点：
+\bookstepstart
+\bookstepitem{step0502030401}如果控制器的计算延时与采样周期处于同一数量级，则可考虑选用预报观测器，否则可用现时观测器。
+\bookstepitem{step0502030402}如果量测输出比较准确，而且它是系统的一个状态，则可考虑用降阶观测器，否则用全阶观测器。
+
+\begin{bookexample}{ex0504}
+在\optExRef{02}中，系统的离散状态方程为
+\[
+ \ov x(k+1)=\begin{pmatrix}1&0.1\\0&1\end{pmatrix}\ov x(k)
+  +\begin{pmatrix}0.005\\0.1\end{pmatrix}u(k)
+\]
+\noindent 并知系统是能控的。系统的输出方程为
+\[
+ y(k)=\begin{pmatrix}1&0\end{pmatrix}\ov x(k)
+\]
+\noindent 系统的采样周期为 \(0.1\,\mathrm{s}\)，试设计状态反馈控制器，以使控制极点配置在 \(z_1=0.6\)、\(z_2=0.8\)，使观测器（预报观测器）的极点配置在 \(0.9\pm\mathrm j0.1\) 处。
+\begin{booksolution}
+由\optExRef{02}和\optExRef{03}可知，系统是能控和能观的。根据分离性原理，系统控制器设计可按以下进行。

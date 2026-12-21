@@ -1,0 +1,36 @@
+\bookpage{162}%
+\CCFPage{16.05}{3.5}
+\CCFArt{fig0436}{figure-162-0436}{\bookref{fig0436-call}{精馏塔组分的耦合关系}}
+\noindent 而
+\begin{equation}\label{eq04160}
+ \CCFColumn{U}{s}
+ =\begin{pmatrix} D_1(s)&0\\0&D_2(s)\end{pmatrix}\CCFColumn{E}{s}
+ =\bm D(s)\CCFColumn{E}{s}
+\end{equation}
+\noindent 式中，$\bm D(s)=\begin{pmatrix}D_1(s)&0\\0&D_2(s)\end{pmatrix}$ 为控制矩阵。
+
+根据以上分析，可画出多变量控制系统框图，如\bookmarklocal{fig0437-call}\bookfigref{fig0437}所示。
+\CCFArt{fig0437}{figure-162-0437}{\bookref{fig0437-call}{多变量控制系统框图}}
+多变量控制系统的开环传递函数矩阵为
+\begin{equation}\label{eq04161}
+ \bm G_{\mathrm k}(s)=\bm G(s)\bm D(s)
+\end{equation}
+闭环传递函数矩阵为
+\begin{equation}\label{eq04162}
+ \bm\Phi(s)=(\bm I+\bm G_{\mathrm k}(s))^{-1}\bm G_{\mathrm k}(s)
+\end{equation}
+\noindent 式中，$\bm I$ 为单位矩阵。
+
+\booksubsection{解耦控制原理}{sub040701}
+解耦控制的主要目标是通过设计解耦补偿装置，使各控制器只对各自相应的被控量施加控制作用，从而消除回路间的相互影响。
+
+对于一个多变量控制系统，如果系统的闭环传递函数矩阵 $\bm\Phi(s)$ 为一个对角线矩阵，那么这个多变量控制系统各控制回路之间是相互独立的。因此，多变量控制系统解耦的条件是系统的闭环传递函数矩阵 $\bm\Phi(s)$ 为对角线矩阵，即
+\begin{equation}\label{eq04163}
+ \bm\Phi(s)=
+ \begin{pmatrix}
+ \Phi_{11}(s)&0&\cdots&0\\
+ 0&\Phi_{22}(s)&\cdots&0\\
+ \vdots&\vdots&&\vdots\\
+ 0&0&\cdots&\Phi_{nn}(s)
+ \end{pmatrix}
+\end{equation}

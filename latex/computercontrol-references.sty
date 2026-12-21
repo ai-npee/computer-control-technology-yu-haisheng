@@ -1,0 +1,45 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{computercontrol-references}[2026/12/21 original reference list, printed 323--325]
+\newcounter{bookbiblioref}
+\newlength\ccbibhang
+\newcommand\controlbrtype[1]{\nobreak\hspace{.22em}\mbox{[\,#1\,]}}
+\newcommand\controlbrline{\unskip\hfil\break\ignorespaces}
+\newcommand\controlbrhyphen{-\controlbrline}
+\newsavebox\controlbrrowbox
+\newcommand\controlbrfullrow[1]{%
+ \sbox\controlbrrowbox{#1}%
+ \ifdim\wd\controlbrrowbox>\dimexpr\linewidth-\ccbibhang-.25bp\relax
+  \resizebox{\dimexpr\linewidth-\ccbibhang-.25bp\relax}{\height}{\usebox\controlbrrowbox}%
+ \else\usebox\controlbrrowbox\fi}
+
+\newcommand\controlbrfont[1]{\fontsize{10.12bp}{#1bp}\selectfont}
+\newcommand\controlbrstart[1]{%
+ \global\cc@openingtrue
+ \par\vspace*{3.8mm}\par
+ \bookmarklocal{#1}\addcontentsline{toc}{chapter}{参考文献}%
+ \gdef\cc@oddhead{参考文献}%
+ \noindent\makebox[\linewidth][c]{\ControlStrongCJK\color{ControlRose}
+   \fontsize{12.9bp}{16bp}\selectfont 参\hspace{.36em}考\hspace{.36em}文\hspace{.36em}献}%
+ \par\nobreak\vspace{4.35mm}%
+ \setcounter{bookbiblioref}{0}}
+\newenvironment{controlbibliography}{%
+ \par\setlength\parindent{0pt}\setlength\parskip{0pt}%
+ \setlength\emergencystretch{.45em}\controlbrfont{14.52}%
+ \relax
+}{\par}
+\newenvironment{bookreference}[1]{%
+ \par\refstepcounter{bookbiblioref}\cc@mark{#1}%
+ \settowidth\ccbibhang{\mbox{[\arabic{bookbiblioref}]\hspace{1.50em}}}%
+ \hangindent=\ccbibhang\hangafter=1%
+ \noindent\makebox[\ccbibhang][l]{[\arabic{bookbiblioref}]}\ignorespaces
+}{\par}
+\newcommand\controlbrresume{%
+ \noindent\hspace*{\ccbibhang}\hangindent=\ccbibhang\hangafter=1\ignorespaces}
+\newcommand\controlbrcheck[1]{%
+ \ifnum\value{bookbiblioref}=#1\relax\else
+ \PackageError{computercontrol-references}{Printed reference #1 not reached}{Check exact original ordering; do not inject new numbers.}\fi}
+\newcommand\controlbrstate{\typeout{CC-BIB-STATE folio=\thepage;ref=\arabic{bookbiblioref};owner=\@currenvir}}
+\newcommand\controlbrcite[1]{%
+ \begingroup\edef\CCBibKey{bib\ifnum#1<100 0\fi\ifnum#1<10 0\fi#1}%
+ \bookref{\CCBibKey}{[#1]}\endgroup}
+\endinput

@@ -1,0 +1,46 @@
+\bookpage{189}%
+\CCGPage{15.65}{2.8}
+\noindent Kalman 滤波问题。
+\bookmajoritem{Kalman 滤波公式的推导}{major050302-filter-derivation}
+在方程式\bookeqref{eq05135}、式\bookeqref{eq05136}中，由于存在随机的干扰 $\CCGvd(k)$ 和随机的量测噪声 $\CCGw(k)$，因此系统的状态向量 $\CCGx(k)$ 也为随机向量，其中 $\CCGy(k)$ 是能够量测的输出量。问题是根据量测量 $\CCGy(k)$ 估计 $\CCGx(k)$，若记 $\CCGx(k)$ 的估计量为 $\CCGxh(k)$，则
+\begin{equation}\label{eq05137}
+ \CCGxt=\CCGx(k)-\CCGxh(k)
+\end{equation}
+\noindent 为状态估计误差，因而
+\begin{equation}\label{eq05138}
+ \CCGb P(k)=E\CCGxt(k)\CCGxt^{\mathrm T}(k)
+\end{equation}
+\noindent 为状态估计误差的协方差阵。显然 $\CCGb P(k)$ 为对称非负定阵。这里估计的准则为：根据量测量 $\CCGy(k)$、$\CCGy(k-1)$、$\cdots$，最优地估计出 $\CCGxh(k)$ 以使 $\CCGb P(k)$ 极小（由于 $\CCGb P(k)$ 是非负定阵，因而可以比较其大小），这样的估计称为最小方差估计。
+
+根据最优估计理论，最小方差估计为
+\begin{equation}\label{eq05139}
+ \CCGxh(k)=E[\CCGx(k)\mid\CCGy(k),\CCGy(k-1),\cdots]
+\end{equation}
+\noindent 即 $\CCGx(k)$ 的最小方差估计 $\CCGxh(k)$ 等于在给定直到 $k$ 时刻的所有量测量 $\CCGy$ 的情况下 $\CCGx(k)$ 的条件期望。为了后面推导的方便，下面引入更一般的记号
+\begin{equation}\label{eq05140}
+ \CCGxh(k)(j\mid k)=E[\CCGx(j)\mid\CCGy(k),\CCGy(k-1),\cdots]
+\end{equation}
+\noindent 若 $k>j$，表示根据直到现时刻的量测量来估计过去时刻的状态，通常称这样的情况为平滑或内插；若 $k<j$，表示根据直到现时刻的量测量来估计将来时刻的状态，通常称这样的情况为预报或外推；若 $k=j$，表示根据直到现时刻的量测量来估计现时刻的状态，通常称这样的情况为滤波。本节所讨论的状态最优估计问题即是指的滤波问题。为了便于后面的推导，根据式\bookeqref{eq05140}进一步引入如下记号：
+
+\CCGNotations{
+ $\CCGxh(k-1)\stackrel{\Delta}{=}\CCGxh(k-1\mid k-1)$ &为 $k-1$ 时刻的状态估计\\
+ $\CCGxt(k-1)=\CCGx(k-1)-\CCGxh(k-1)$ &为 $k-1$ 时刻的状态估计误差\\
+ $\CCGb P(k-1)=E\CCGxt(k-1)\CCGxt^{\mathrm T}(k-1)$ &为 $k-1$ 时刻状态估计误差协方差阵\\
+ $\CCGxh(k\mid k-1)$ &为一步预报估计\\
+ $\CCGxt(k\mid k-1)=\CCGx(k)-\CCGxh(k\mid k-1)$ &为一步预报估计误差\\
+ $\CCGb P(k\mid k-1)=E\CCGxt(k\mid k-1)\CCGxt^{\mathrm T}(k\mid k-1)$ &为一步预报估计误差协方差阵\\
+ $\CCGxh(k)\stackrel{\Delta}{=}\CCGxh(k\mid k)$ &为 $k$ 时刻的状态估计\\
+ $\CCGxt(k)=\CCGx(k)-\CCGxh(k)$ &为 $k$ 时刻的状态估计误差\\
+ $\CCGb P(k)=E\CCGxt(k)\CCGxt^{\mathrm T}(k)$ &为 $k$ 时刻状态估计误差协方差阵
+}
+先求一步预报，根据式\bookeqref{eq05140}和式\bookeqref{eq05135}可得
+\begin{equation}\label{eq05141}
+ \begin{aligned}[b]
+ \CCGxh(k\mid k-1)&=E[\CCGx(k)\mid\CCGy(k-1),\CCGy(k-2),\cdots]\\
+ &=E\{[\CCGb F\CCGx(k-1)+\CCGb G\CCGu(k-1)+\CCGvd(k-1)]
+      \mid\CCGy(k-1),\CCGy(k-2),\cdots\}\\
+ &=E[\CCGb F\CCGx(k-1)\mid\CCGy(k-1),\CCGy(k-2),\cdots]
+    +E[\CCGb G\CCGu(k-1)\mid\CCGy(k-1),\CCGy(k-2),\cdots]+\\
+ &\quad E[\CCGvd(k-1)\mid\CCGy(k-1),\CCGy(k-2),\cdots]
+ \end{aligned}
+\end{equation}

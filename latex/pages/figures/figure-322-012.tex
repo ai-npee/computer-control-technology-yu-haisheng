@@ -1,0 +1,50 @@
+\begin{tikzpicture}[x=10.45mm,y=-8.35mm,cc9continuation,cc9busnode/.style={cc9block,minimum width=10.6mm,minimum height=5.15mm,inner sep=.8pt}]
+ % LSI-11/02 components and the two shown branches from the original structure diagram.
+ \foreach \xx/\nm/\txt in {.53/disk/磁盘,1.88/term/终端,3.23/hand/手动盒,4.58/dev/附件}{
+   \node[cc9busnode] (\nm) at (\xx,0.10){\txt};
+ }
+ \node[cc9busnode,minimum width=13.7mm] (dlv) at (.68,2.40) {DLV-11J};
+ \node[cc9busnode,minimum width=13.7mm,minimum height=7.05mm] (val) at (.68,3.39) {VAL\\EPROM};
+ \node[cc9busnode,minimum width=13.7mm] (ram) at (.68,4.43) {RAM};
+ \node[cc9busnode,minimum width=13.7mm] (cpu) at (.68,5.34) {CPU};
+ \draw (disk.south)--(.53,2.105);
+ \draw (term.south)|-(.77,.82)--(.77,2.105);
+ \draw (hand.south)|-(1.03,1.12)--(1.03,2.105);
+ \draw (dev.south)|-(1.29,1.42)--(1.29,2.105);
+ \draw (2.22,1.63)--(2.03,2.16)--(2.17,2.16)--(2.17,6.80)--
+       (2.03,6.80)--(2.22,7.34)--(2.41,6.80)--(2.27,6.80)--
+       (2.27,2.16)--(2.41,2.16)--cycle;
+ \foreach \q in {dlv,val,ram,cpu}\draw (\q.east)--(2.17,0|-\q.east);
+ \node[cc9busnode,minimum width=13.7mm] (drv) at (3.19,3.97){DRV-11};
+ \node[cc9busnode,minimum width=15.1mm] (inter) at (4.91,3.97){INTERFACE};
+ \draw (2.27,3.97)--(drv.west) (drv.east)--(inter.west);
+ \node at (6.13,4.03) {\(\vdots\)};
+ \draw[cc9arr] (4.28,5.30)--(4.66,5.30)--(4.93,5.06);
+ \draw[cc9arr] (4.99,5.30)--(5.42,5.30);
+ \node at (5.14,4.88){\(T_\mathrm{s}=28\,\mathrm{ms}\)};
+ \foreach \py/\out/\sig in {1.89/1/1,6.29/1/6}{
+  \node[cc9busnode,minimum width=10.85mm] (cpuu) at (7.00,\py) {6503\,\(\mu\)p};
+  \node[cc9busnode,minimum width=5.55mm] (da) at (8.37,\py) {D-A};
+  \node[cc9busnode,minimum width=11.10mm] (amp) at (9.66,\py) {放大器};
+  \node[cc9busnode,minimum width=16.95mm] (motor) at (11.58,\py) {关节电动机\out};
+  \node[cc9busnode,minimum width=11.25mm] (enc) at (11.12,{\py+1.49}) {编码器};
+  \draw[cc9arr] (cpuu.east)--(da.west);
+  \draw[cc9arr] (da.east)--(amp.west);
+  \draw[cc9arr] (amp.east)--(motor.west);
+  \draw[cc9arr] (motor.east)--(12.64,\py)|-(enc.east);
+  \draw (enc.west)--(9.74,{\py+1.49});
+  \draw (9.27,{\py+1.49})--(9.74,{\py+1.23});
+  \draw[cc9arr] (9.27,{\py+1.49})--(7,{\py+1.49})--(cpuu.south);
+  \node at (9.38,{\py+.99}) {\(T_\mathrm{s}=0.875\,\mathrm{ms}\)};
+  \ifnum\sig=1 \draw[cc9arr] (inter.east)++(0,-.14) --(5.89,3.83)--(5.89,\py)--(cpuu.west);
+   \node[anchor=west] at (5.93,3.05){\(q_{d1}\)};
+  \else\draw[cc9arr] (inter.east)++(0,.14)--(5.89,4.11)--(5.89,\py)--(cpuu.west);
+   \node[anchor=west] at (5.93,4.97){\(q_{d6}\)};
+  \fi
+ }
+ \draw (.00,8.43)--(.00,9.01) (3.88,8.43)--(3.88,9.01) (12.68,8.43)--(12.68,9.01);
+ \draw[cc9both] (.00,8.71)--(3.88,8.71);
+ \draw[cc9both] (3.88,8.71)--(12.68,8.71);
+ \node[above] at (2.03,8.71){LSI-11/02};
+ \node[above] at (8.47,8.71){PUMA机器人手臂};
+\end{tikzpicture}

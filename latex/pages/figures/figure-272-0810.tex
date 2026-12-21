@@ -1,0 +1,53 @@
+% 图8-10：传统DCS的一对一接线，PLC和分析仪均为可编辑。
+\begin{tikzpicture}[x=1mm,y=1mm]
+ \path[use as bounding box](0,0)rectangle(112,51.3);
+ \CCFieldScreen{(13.75,43.6)}
+ \node[field label,anchor=west]at(19.1,46.2){操作站};
+ \draw[field strong](6.1,39.9)--(31.4,39.9) (6.1,39.15)--(31.4,39.15);
+ \draw[field gray](13.2,41.4)--(13.2,39.9) (14.4,41.4)--(14.4,39.9);
+ \node[field label,anchor=south]at(26.67,40.0){LAN};
+ \draw[field gray] (15.53,39.15)--(15.53,33.15)--(18.0,33.15)
+                  (16.55,39.15)--(16.55,31.97)--(18.0,31.97);
+ \draw[field strong,fill=white](18,26.8)rectangle(27.8,33.95);
+ \foreach \u in {19.05,20.25,21.45,22.65,23.7,24.85,26.1,27.0}
+  \draw[field gray](\u,26.9)--(\u,33.84);
+ \node[field label,anchor=south]at(23.0,34.1){控制站};
+ \node[field label,anchor=east]at(17.32,29.28){I/O};
+ \draw[field gray](19.1,26.8)--(19.1,25.65)--(7.2,25.65)--(7.2,7.18)--(3.57,7.18)--(3.57,4.4)
+   (20.35,26.8)--(20.35,24.7)--(8.25,24.7)--(8.25,5.2)
+   (21.55,26.8)--(21.55,23.8)--(9.25,23.8)--(9.25,7.17)--(13.92,7.17)--(13.92,3.34)
+   (22.8,26.8)--(22.8,23.05)--(10.35,23.05)--(10.35,8.45)--(21.4,8.45)--(21.4,5.15)
+   (23.95,26.8)--(23.95,22.2)--(31.85,22.2)--(31.85,3.45)
+   (25.7,26.8)--(25.7,23.18)--(40.25,23.18)--(40.25,5.15);
+ \CCFieldPump{(3.57,2.25)}
+ \CCFieldActValve{(8.25,1.1)}
+ \CCFieldMotor{(13.92,1.68)}
+ \CCFieldRegValve{(21.4,1.55)}
+ \CCFieldMotor{(31.85,1.68)}
+ \CCFieldRegValve{(40.25,1.55)}
+ \node[field label]at(19.9,15.5){\(4\)–\(20\)\,mA};
+ \draw[field gray] (24.5,29.1)--(66.1,29.1)--(66.1,3.4)
+ (25.85,30.25)--(73.7,30.25)--(73.7,5.15)
+ (26.9,31.42)--(85.45,31.42)--(85.45,5.6)
+ (27.8,32.57)--(103.15,32.57)--(103.15,22.65);
+ \node[field label]at(57.0,21.18){\(4\)–\(20\)\,mA};
+ \node[field label,anchor=south]at(94.15,33.04){用户接口};
+ \draw[field strong,fill=white](57.72,11.45)rectangle(60.41,16.25);
+ \fill[ControlGraph!70](58.25,12.15)rectangle(59.93,14.75);
+ \draw[field gray](60.41,15.25)--(66.1,15.25);
+ \node[field label]at(56.39,1.47){传统仪表};
+ \CCFieldMotor{(66.1,1.68)}
+ \CCFieldRegValve{(73.7,1.55)}
+ \node[field block,minimum width=14.4mm,minimum height=4.7mm]at(85.45,3.24){分析仪};
+ \draw[field strong,fill=white](102.16,16.18)rectangle(111.15,22.65);
+ \foreach \k in{103.1,104.15,105.2}\draw[field gray](\k,16.25)--(\k,22.6);
+ \node[field label,anchor=east]at(101.44,19.24){PLC};
+ \draw[field gray](103.1,16.18)--(103.1,8.18)--(100.92,8.18)--(100.92,4.5)
+   (104.15,16.18)--(104.15,8.18)--(106.0,8.18)--(106.0,5.1)
+   (105.2,16.18)--(105.2,9.58)--(111.1,9.58)--(111.1,5.1);
+ \CCFieldPump{(100.62,2.35)}
+ \CCFieldActValve{(106.0,1.1)}
+ \CCFieldActValve{(111.1,1.1)}
+ \draw[field strong](95.75,2.05)rectangle(96.96,2.83);
+ \draw[field strong](96.355,3.38)circle[radius=.57];
+\end{tikzpicture}

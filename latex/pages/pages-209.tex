@@ -1,0 +1,14 @@
+\bookpage{209}\CCSixPace{11.05}{16.10}{3.5}
+\begin{booktable}{tab0607}{\bookref{calltab0607}{常用的神经元变换函数}}
+ \input{pages/tables/table-209-007}
+\end{booktable}
+
+\bookcircstart
+\bookcircitem{circNeuralState}对于每个结点有一个状态变量 \(x_j\)。
+\bookcircitem{circNeuralWeight}结点 \(i\) 到结点 \(j\) 有一个连接权系数 \(w_{ji}\)。
+\bookcircitem{circNeuralThreshold}对于每一个结点有一个阈值 \(\theta_j\)。
+\bookcircitem{circNeuralTransform}对于每个结点定义一个变换函数 \(f_j[x_i,w_{ji},\theta_j(i\ne j)]\)，最常见的情形为
+\begin{equation}\label{eq0623}
+ f\left(\sum_i w_{ji}x_i-\theta_j\right)
+\end{equation}
+\CCSixFigMention{06}表示了两个典型的神经网络结构，\CCSixSubMention{06}{a}为前馈型网络，\CCSixSubMention{06}{b}为反馈型网络。

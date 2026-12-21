@@ -1,0 +1,52 @@
+
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{computercontrol-0056-0065}[2026/12/21 Control hardware profile, printed 56--65]
+
+\newcommand\CCBFirstFig[1]{\mbox{\bookmarklocal{call#1}\bookfigref{#1}}}
+\newcommand\CCBFirstTab[1]{\mbox{\bookmarklocal{call#1}\booktabref{#1}}}
+\newcommand\CCBFigureReturn[2]{\bookref{call#1}{#2}}
+
+% A non-list bullet and a three-column printed code fragment in exactly the parent typography.
+\newcommand\CCBBullet[1]{\par\noindent\hspace*{2em}\makebox[1.2em][c]{\(\bullet\)}#1\par}
+\newenvironment{ccbregistercode}{%
+ \par\noindent\hspace*{2em}\begin{tabular}{@{}p{14.8mm}@{\hspace{1.6mm}}p{24.5mm}@{\hspace{2mm}}l@{}}%
+}{\end{tabular}\par}
+\newcommand\CCBLow[1]{\ensuremath{\overline{\mathrm{#1}}}}
+
+% A consistent local hardware-diagram pen; all geometry and lettering remain editable.
+\tikzset{
+ ccb visual/.style={x=1mm,y=1mm,control wire,
+  every node/.style={align=center,inner sep=.18mm,outer sep=0pt,font=\fontsize{8.55bp}{9.5bp}\selectfont,text=ControlGraph}},
+ ccb hair/.style={control wire,line width=.39bp},
+ ccb out/.style={ccb hair,-{Stealth[length=1.75mm,width=.86mm]}},
+ ccb backforth/.style={ccb hair,{Stealth[length=1.5mm,width=.80mm]}-{Stealth[length=1.5mm,width=.80mm]}},
+ ccb rack/.style={control wire,dash pattern=on 9bp off 1.1bp on .7bp off 1.1bp}
+}
+\newcommand\CCBRect[5]{\draw (#1,#2) rectangle (#3,#4);
+ \node at ({(#1+#3)/2},{(#2+#4)/2}) {#5};}
+% Straight hollow bus arrow to the right, left, or in both directions.
+\newcommand\CCBHRight[3]{\draw[ccb hair]
+ (#1,{#2+1.05})--({#3-2.0},{#2+1.05})--({#3-2.0},{#2+2.1})--(#3,#2)
+ --({#3-2.0},{#2-2.1})--({#3-2.0},{#2-1.05})--(#1,{#2-1.05});}
+\newcommand\CCBHLeft[3]{\draw[ccb hair]
+ (#1,{#2+1.05})--({#3+2.0},{#2+1.05})--({#3+2.0},{#2+2.1})--(#3,#2)
+ --({#3+2.0},{#2-2.1})--({#3+2.0},{#2-1.05})--(#1,{#2-1.05});}
+\newcommand\CCBHBoth[3]{\draw[ccb hair]
+ (#1,#2)--({#1+2.0},{#2+2.1})--({#1+2.0},{#2+1.05})
+ --({#3-2.0},{#2+1.05})--({#3-2.0},{#2+2.1})--(#3,#2)--({#3-2.0},{#2-2.1})
+ --({#3-2.0},{#2-1.05})--({#1+2.0},{#2-1.05})--({#1+2.0},{#2-2.1})--cycle;}
+% A reusable vector icon of the original CRT computer silhouette.
+\newcommand\CCBPC[3]{\begin{scope}[shift={(#1,#2)},scale=#3]
+ \draw[ccb hair,fill=black!4] (-10.7,8.8)--(-8.7,10.4)--(8.7,10.4)--(10.7,8.8)--cycle;
+ \draw[ccb hair,fill=black!8] (-10.7,8.8) rectangle (10.7,-2.3);
+ \draw[ccb hair,fill=black!54] (-9.3,7.68) rectangle (5.2,-.96);
+ \draw[ccb hair] (-8.75,7.17) rectangle (4.64,-.43);
+ \fill[ControlGraph] (7.45,.35) circle[radius=.42]; \fill[ControlGraph] (8.8,.35) circle[radius=.42];
+ \draw[ccb hair,fill=black!7] (-10.7,-.2)--(-12.25,-.2)--(-13.7,-4.05)--(13.7,-4.05)--(12.18,-.2)--(10.7,-.2);
+ \draw[ccb hair,fill=black!4] (-13.7,-4.05) rectangle (13.7,-8.1);
+ \draw[ccb hair] (-10.4,-4.86) rectangle (-5.65,-5.50) (5.55,-4.76) rectangle (12.15,-7.15);
+ \draw[ccb hair,fill=black!11] (-12.8,-8.1)--(12.8,-8.1)--(14.45,-13.05)--(-14.45,-13.05)--cycle;
+ \draw[ccb hair,fill=white] (-10.15,-9.25)--(6.25,-9.25)--(7.02,-11.9)--(-11.05,-11.9)--cycle;
+ \draw[ccb hair,fill=black!4] (7.55,-9.24)--(11.6,-9.24)--(12.28,-11.88)--(8.1,-11.88)--cycle;
+\end{scope}}
+\endinput

@@ -1,0 +1,13 @@
+\begin{tikzpicture}[ccloop,x=1mm,y=1mm]
+ \path[use as bounding box](0,-13.5)rectangle(98,5);
+ \node[ccblock,minimum width=14mm,minimum height=8.4mm](control)at(33.5,0){理想模拟\\PID调节器};
+ \node[ccblock,minimum width=22mm,minimum height=8.4mm](plant)at(67,0){被控对象};
+ \CCSumming{sum}{(15.6,0)}
+ \draw[ccsignal] (0,0)-- node[cctext,pos=.35]{$r(t)$} (sum.west);
+ \draw[ccsignal] (sum.east)-- node[cctext]{$e(t)$} (control.west);
+ \draw[ccsignal] (control.east)-- node[cctext,pos=.27]{$u(t)$} (plant.west);
+ \draw[ccsignal] (plant.east)-- node[cctext,pos=.74]{$y(t)$} (96.6,0);
+ \draw[ccsignal] (88.0,0)|-(15.6,-12.5)--(sum.south);
+ \node[ccdiagramfont]at(12.4,2.2){\(+\)};
+ \node[ccdiagramfont]at(13.7,-3.3){\(-\)};
+\end{tikzpicture}

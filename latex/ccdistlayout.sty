@@ -1,0 +1,27 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{ccdistlayout}[2026/12/21 Chapter 8 distributed-control figure and list notation]
+\newcommand\CCDistReturnHeading[2]{\texorpdfstring{\bookref{#1}{#2}}{#2}}
+\newcommand\CCDistStep[1]{\par\stepcounter{bookstep}\bookmarklocal{#1}%
+  \leavevmode\arabic{bookstep}）\enspace\ignorespaces}
+\tikzset{cc dist picture/.style={line cap=round,line join=round,draw=ControlGraph,text=ControlInk,font=\fontsize{8.7bp}{10.6bp}\selectfont},
+ cc dist wire/.style={draw=ControlGraph,line width=.40bp},
+ cc dist fine/.style={draw=ControlGraph,line width=.32bp},
+ cc dist arrow/.style={cc dist wire,-{Stealth[length=1.40mm,width=.97mm]}},
+ cc dist box/.style={draw=ControlGraph,line width=.44bp,inner xsep=1.6mm,inner ysep=.65mm,align=center}}
+\newcommand\CCDistCube[6]{%
+ \begin{scope}[shift={(#1,#2)}]
+ \draw[cc dist wire] (0,0) rectangle (#3,#4);
+ \draw[cc dist wire] (0,0)--(#5,{-.88*#5})--({#3+#5},{-.88*#5})--(#3,0);
+ \draw[cc dist wire] ({#3+#5},{-.88*#5})--({#3+#5},{#4-.88*#5})--(#3,#4);
+ \node[inner sep=0pt,align=center] at ({#3/2},{#4/2}){#6};
+ \end{scope}}
+\newcommand\CCDistProcessLamp[2]{\begin{scope}[shift={(#1,#2)}]
+ \draw[cc dist fine] (0,-1.61)--(0,-5.65) (0,0) circle[radius=1.60mm];
+ \draw[cc dist fine] (-1.11,-1.11)--(1.11,1.11) (-1.11,1.11)--(1.11,-1.11);
+ \end{scope}}
+\newcommand\CCDistProcessValve[2]{\begin{scope}[shift={(#1,#2)}]
+ \draw[cc dist fine] (0,-3.24)--(0,-5.65);
+ \draw[cc dist fine] (-1.48,-3.24) arc[start angle=180,end angle=360,radius=1.48mm]--cycle;
+ \draw[cc dist fine] (0,-3.24)--(0,0) (-2.15,-1.35)--(2.15,1.35)--(2.15,-1.35)--(-2.15,1.35)--cycle;
+ \end{scope}}
+\endinput

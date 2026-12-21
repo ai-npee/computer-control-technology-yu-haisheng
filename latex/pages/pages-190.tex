@@ -1,0 +1,48 @@
+\bookpage{190}%
+\CCGPage{16.05}{2.8}
+\noindent 根据前面的定义，式\bookeqref{eq05141}中的第一项即为 $\CCGb F\CCGxh(k-1)$。由于 $\CCGu(k-1)$ 是输入到被控对象的确定性量，因此式\bookeqref{eq05141}中的第二项仍为 $\CCGb G\CCGu(k-1)$。第三项中由于 $\CCGy(k-1)$、$\CCGy(k-2)$、$\cdots$ 均与 $\CCGvd(k-1)$ 不相关，因此根据式\bookeqref{eq05127}知第三项应为零，从而求得一步预报方程为
+\begin{equation}\label{eq05142}
+ \CCGxh(k\mid k-1)=\CCGb F\CCGxh(k-1)+\CCGb G\CCGu(k-1)
+\end{equation}
+\noindent 根据式\bookeqref{eq05135}和式\bookeqref{eq05142}，可以求得一步预报估计误差为
+\begin{equation}\label{eq05143}
+ \begin{aligned}[b]
+ \CCGxt(k\mid k-1)&=\CCGx(k)-\CCGxh(k\mid k-1)\\
+  &=[\CCGb F\CCGx(k-1)+\CCGb G\CCGu(k-1)+\CCGvd(k-1)]
+        -\CCGb F\CCGxh(k-1)+\CCGb G\CCGu(k-1)\\
+  &=\CCGb F\CCGxt(k-1)+\CCGvd(k-1)
+ \end{aligned}
+\end{equation}
+\noindent 从而可进一步求得一步预报估计误差的协方差阵为
+\begin{align}
+ \CCGb P(k\mid k-1)
+   &=E\CCGxt(k\mid k-1)\CCGxt^{\mathrm T}(k\mid k-1)
+      =E[\CCGb F\CCGxt(k-1)+\CCGvd(k-1)][\CCGb F\CCGxt(k-1)+\CCGvd(k-1)]^{\mathrm T}\notag\\
+   &=\CCGb F[E\CCGxt(k-1)\CCGxt^{\mathrm T}(k-1)]\CCGb F^{\mathrm T}
+      +\CCGb F[E\CCGxt(k-1)\CCGvd^{\mathrm T}(k-1)]+\notag\\
+   &\qquad [E\CCGvd(k-1)\CCGxt^{\mathrm T}(k-1)]\CCGb F^{\mathrm T}
+      +E\CCGvd(k-1)\CCGvd^{\mathrm T}(k-1)\label{eq05144}
+\end{align}
+\noindent 根据前面的定义，式\bookeqref{eq05144}中第一项为 $\CCGb F\CCGb P(k-1)\CCGb F^{\mathrm T}$。根据式\bookeqref{eq05135}，$\CCGvd(k-1)$ 只影响 $\CCGx(k)$ 而与 $\CCGx(k-1)$ 不相关，因此 $\CCGvd(k-1)$ 也与 $\CCGy(k-1)=\CCGb C\CCGx(k-1)+\CCGw(k-1)$ 不相关，而 $\CCGxt(k-1)=\CCGx(k-1)-\CCGxh(k-1)$，$\CCGxh(k-1)$ 中也只包含了直到 $k-1$ 时刻的量测量 $\CCGy$ 的信息，因此 $\CCGvd(k-1)$ 与 $\CCGxh(k-1)$ 也不相关，从而式\bookeqref{eq05144}中的第二项和第三项均为零。根据式\bookeqref{eq05128}显然式\bookeqref{eq05144}中的第四项应等于 $\CCGb V$，从而上式简化为
+\begin{equation}\label{eq05145}
+ \CCGb P(k\mid k-1)=\CCGb F\CCGb P(k-1)\CCGb F^{\mathrm T}+\CCGb V
+\end{equation}
+设 $\CCGx(k)$ 的最小方差估计具有如下形式
+\begin{equation}\label{eq05146}
+ \CCGxh(k)=\CCGxh(k\mid k-1)+\CCGb K(k)[\CCGy(k)-\CCGb C\CCGxh(k\mid k-1)]
+\end{equation}
+\noindent 式中，$\CCGb K(k)$ 称为状态估计器或卡尔曼（Kalman）滤波增益矩阵。该估计器方程具有明显的物理意义，式中第一项 $\CCGxh(k\mid k-1)$ 是 $\CCGx(k)$ 的一步最优预报估计，它是根据直到 $k-1$ 时刻的所有量测量的信息而得到的关于 $\CCGx(k)$ 的最优估计，式中第二项是修正项，它根据最新的量测量信息 $\CCGy(k)$ 来对最优预报估计进行修正。在第二项中
+\begin{equation}\label{eq05147}
+ \CCGyh(k\mid k-1)=\CCGb C\CCGxh(k\mid k-1)
+\end{equation}
+\noindent 是关于量测量 $\CCGy(k)$ 的一步预报估计，而
+\begin{equation}\label{eq05148}
+ \CCGyt(k\mid k-1)=\CCGy(k)-\CCGyh(k\mid k-1)
+                  =\CCGy(k)-\CCGb C\CCGxh(k\mid k-1)
+\end{equation}
+\noindent 是关于量测量 $\CCGy(k)$ 的一步预报误差，也称新息（Innovation），即它包含了最新量测量的信息，因此式\bookeqref{eq05146}所表示的状态最优估计可以看成是一步最优预报与新息的加权平均，其中增强矩阵 $\CCGb K(k)$ 可认为是加权矩阵。从而问题变为如何合适地选择 $\CCGb K(k)$，以获得 $\CCGx(k)$ 的最小方差估计，即使得状态估计误差协方差
+\begin{equation}\label{eq05149}
+ \CCGb P(k)=E\CCGxt(k)\CCGxt^{\mathrm T}(k)
+   =E[\CCGx(k)-\CCGxh(k)][\CCGx(k)-\CCGxh(k)]^{\mathrm T}
+\end{equation}
+\noindent 为最小。由于式\bookeqref{eq05148}是关于 $\CCGy(k)$ 的线性方程，因此使式\bookeqref{eq05149}最小的估计是关于 $\CCGx(k)$ 的线性最小方差估计，由于前面假设了 $\CCGvd(k)$ 和 $\CCGw(k)$ 均为高斯白噪声序列，因此 $\CCGx(k)$ 和 $\CCGy(k)$ 也将均为正态分布的随机序列，根据估计理论可知，所得线性最小方差估计即为最小方差估计。如果只是假设 $\CCGvd(k)$ 和 $\CCGw(k)$ 是白噪声序列，那么所得状态最优估计%

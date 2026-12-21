@@ -1,0 +1,27 @@
+% 原印274（扫描物理281），保留上页历史第（4）起，随后新子节8.3.2。
+\begin{CCFieldPage}{274}{16.02}
+\bookparenitem{World FIP}{partFieldbusWorldFip}
+1993年，由Honeywell、Bailey等公司牵头，成立了World FIP，约有120多个公司加盟，以法国标准FIP为基础制定现场总线标准。
+
+\bookparenitem{HART和HCF}{partFieldbusHistoryHART}
+1986年，由Rosemount提出HART（Highway Addressable Remote Transducer）协议，即可寻址远程传感器数据通路通信协议，它是在DC \(4\sim20\,\mathrm{mA}\)模拟信号上叠加FSK数字信号，既可用作DC \(4\sim20\,\mathrm{mA}\)模拟仪表，也可用作数字通信仪表。显然，这是现场总线的过渡性协议。1993年，成立了HART通信信息基金会HCF，约有70多个公司加盟，如Siemens、Yokogawa（横河）、E+H、Fisher、Rosemount等。
+
+\bookparenitem{FF}{partFieldbusHistoryFF}
+由于各大公司或企业集团极力维护自身的利益，互不相让，致使现场总线标准化工作进展缓慢。但广大用户要求革新模拟仪表和DCS，尽快使用现场总线，而且当今的技术已经能满足现场总线的硬件环境和软件环境，各大仪表和DCS制造商又想早点有利可图，不想维持僵局。在这种情况下，1994年ISPF和World FIP握手言和，成立了现场总线基金会（Fieldbus Foundation，FF），总部设在美国德克萨斯州（Texas）的奥斯汀（Austin）。该基金会聚集了世界著名仪表、DCS和自动化设备制造商、研究机构和最终用户。
+
+现场总线基金会（FF）成立以来的工作进展比较快，推动了现场总线的研究和产品开发。FF是一个非商业的公正的国际标准化组织，其宗旨是制定统一的国际现场总线标准，为世界上任何一个制造商或用户提供现场总线标准。
+
+\booksubsection{五种典型的现场总线}{sub080302}
+\bookmajorstart
+目前，世界上出现多种现场总线的企业、集团或国家标准。这使人们十分困惑，既然现场总线有如此多的优点，为什么统一标准却十分困难？这里存在两个方面的原因：第一是技术原因，第二是商业利益。目前较流行的现场总线主要有以下五种：CAN、LONWORKS、PROFIBUS、HART、FF。
+
+\bookmajoritem{CAN（控制器局域网络）}{itemFieldbusCAN}
+控制器局域网络（Controller Area Network，CAN）是由德国Bosch公司为汽车的监测和控制而设计的，逐步发展到用于其他工业领域的控制。CAN已成为ISO 11898标准。CAN具有如下特性：
+\bookstepstart
+\CCFieldStep{stepFieldbusCAN1}CAN通信速率为\(5\,\mathrm{kbit}\cdot\mathrm{s}^{-1}/10\,\mathrm{km}\)、\(1\,\mathrm{Mbit}\cdot\mathrm{s}^{-1}/40\,\mathrm m\)，节点数110个，传输介质为双绞线或光纤等。
+\CCFieldStep{stepFieldbusCAN2}CAN采用点对点、一点对多点及全局广播几种方式发送接收数据。
+\CCFieldStep{stepFieldbusCAN3}CAN可实现全分布式多机系统且无主、从机之分，每个节点均主动发送报文，用此特点可方便地构成多机备份系统。
+\CCFieldStep{stepFieldbusCAN4}CAN采用非破坏性总线优先级仲裁技术，当两个节点同时向网络上发送信息时，优先级低的节点主动停止发送数据，而优先级高的节点可不受影响地继续发送信息；按节点类型分成不同的优先级，可以满足不同的实时要求。
+\CCFieldStep{stepFieldbusCAN5}CAN支持四类报文帧：数据帧、远程帧、出错帧、超载帧。采用短帧结构，每帧有效字节数为\(8\)个。这样传输时间短，受干扰的概率低，且具有较好的检错效果。
+\CCFieldStep{stepFieldbusCAN6}CAN采用循环冗余校验（Cyclic Redundancy Check，CRC）及其他检错措施，保证
+\end{CCFieldPage}

@@ -1,0 +1,55 @@
+% 原印235：7.3.2，下列系数忠实按原版；「或」后的式(7-9)确在236。
+\bookpage{235}
+\begingroup
+\fontsize{11.19bp}{15.10bp}\selectfont
+\CCSoftDenseDisplays
+\setlength\abovedisplayskip{3.40bp plus 1bp minus 1bp}\setlength\belowdisplayskip{3.40bp plus 1bp minus 1bp}
+\setlength\abovedisplayshortskip{2.8bp plus 1bp}\setlength\belowdisplayshortskip{2.8bp plus 1bp}
+\booksubsection{线性化处理和非线性补偿}{sub070302}
+\bookmajoritem{铂热电阻的阻值与温度的关系}{item070302Platinum}
+Pt100 铂热电阻适用于 \CCSoftTemperature{-200\sim850} 全部或部分范围内测温，其主要特性是测量精度高，稳定性好。根据 IEC 标准 751-1983 规定，Pt100 铂热电阻的阻值与温度的关系为
+
+在 \CCSoftTemperature{-200\sim0} 范围内，有
+\begin{equation}\label{eq0703}
+ R_t=R_0\bigl[1+At+Bt^2+C(t-100\,{}^\circ\mathrm C)t^3\bigr]
+\end{equation}
+在 \CCSoftTemperature{0\sim850} 范围内，有
+\begin{equation}\label{eq0704}
+ R_t=R_0\bigl(1+At+Bt^2\bigr)
+\end{equation}
+% 本行 B：扫描清楚为 -802×10^-7。未以资料中常数猜改。
+\noindent 式中，\(A=3.90802\times10^{-3}\,{}^\circ\mathrm C^{-1}\)；\(B=-802\times10^{-7}\,{}^\circ\mathrm C^{-2}\)；\(C=-4.27350\times10^{-12}\,{}^\circ\mathrm C^{-4}\)；\(R_0=100\,\Omega\)（\CCSoftTemperature{0} 时的电阻值）。
+
+若已知铂热电阻的阻值 \(R_t\)，按照式\bookeqref{eq0703}或式\bookeqref{eq0704}计算温度 \(t\)，对于工业控制机来说，占用的计算量比较大。一般地，先离线计算出温度与铂热电阻阻值的对应关系表即分度表，然后分段进行线性化，即用多段折线代替曲线。线性化过程，首先判断测量数据处于哪一折线段内，然后按相应段的线性化公式计算出线性值，也可以采用查表法求取温度值。
+
+\bookmajoritem{热电偶的热电势与温度的关系}{item070302Thermocouple}
+热电偶的热电势同所测温度之间也是非线性关系。例如，铁-康铜热电偶，在 \CCSoftTemperature{0\sim400} 范围内，当允许误差在 \CCSoftTemperature{\pm1} 以内时，按下式计算温度：
+\begin{equation}\label{eq0705}
+ T=a_4E^4+a_3E^3+a_2E^2+a_1E
+\end{equation}
+\noindent 式中，\(E\) 为热电势（mV）；\(T\) 为温度（℃）；\(a_1=1.9750953\times10\)；\(a_2=-1.8542600\times10^{-1}\)；\(a_3=8.3683958\times10^{-1}\)；\(a_4=-1.3280568\times10^{-4}\)。
+
+又例如，镍铬-镍铝热电偶，在 \CCSoftTemperature{400\sim1000} 范围内，按下式计算温度：
+\begin{equation}\label{eq0706}
+ T=b_4E^4+b_3E^3+b_2E^2+b_1E+b_0
+\end{equation}
+\noindent 式中，\(E\) 为热电势（mV）；\(T\) 为温度（℃）；\(b_0=-2.4707112\times10\)；\(b_1=-2.9465633\times10\)；\(b_2=-3.1332620\times10^{-1}\)；\(b_3=6.5075717\times10^{-3}\)；\(b_4=-3.9663834\times10^{-5}\)。
+
+已知热电偶的热电势，按照上述公式计算温度，对于小型工业控制机来说，占用的计算量比较大。为了简单起见，可分段进行线性化，即用多段折线代替曲线。线性化过程是，首先判断测量数据处于哪一折线段内，然后按相应段的线性化公式计算出线性值。折线段的分法并不是唯一的，可以视具体情况和要求来定。当然，折线段数越多，线性化精度就越高，软件开销也相应增加。
+
+\bookmajoritem{孔板差压与流量的关系}{item070302Orifice}
+用孔板测量气体或液体的流量 \(Q\)，差压变送器输出的孔板差压信号 \(\Delta p\) 同实际流量 \(Q\) 之间成二次方关系，即
+\begin{equation}\label{eq0707}
+ Q=K\sqrt{\Delta p}
+\end{equation}
+\noindent 式中，\(K\) 是流量系数。
+
+为了计算二次方根，可采用牛顿（Newton）迭代法。设
+\[
+ y=\sqrt{x}\,,\quad x>0
+\]
+\begin{equation}\label{eq0708}
+ y(n)=\frac12\left[y(n-1)+\frac{x}{y(n-1)}\right]
+\end{equation}
+\noindent 或
+\par\endgroup

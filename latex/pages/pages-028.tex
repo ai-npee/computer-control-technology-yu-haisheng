@@ -1,0 +1,27 @@
+% 原印第28页。
+\bookpage{28}
+RS-485 是 RS-422A 的变形，它与 RS-422A 都是采用平衡差分电路，区别在于按照上述的工作要求，RS-485 为半双工工作方式，因而可以采用一对平衡差分信号线来连接。采用 RS-485 进行两点之间远程通信时的连接电路如\bookmarklocal{callFig0205B}\bookfigref{fig0205b}所示。由于任何时候只能有一点处于发送状态，因此发送电路必须由使能信号加以控制。
+
+\begin{bookfigure}{fig0205}{两点传输电路}
+\input{pages/figures/figure-028-005.tex}
+\end{bookfigure}
+
+由于传统的 RS-232C 应用十分广泛，为了在实际应用中把处于远距离的两台或多台带\par
+\noindent
+\begin{minipage}[t]{.445\linewidth}
+\setlength{\parindent}{2\ccwd}
+\noindent 有 RS-232C 接口的系统连接起来，进行通信或组成分布式系统，这时不能直接应用 RS-232C 连接，但可用 RS-232C/422A 转换环节来解决。在原有的 RS-232C 接口上，附加一个转换装置，两个转换装置之间采用 RS-422A 方式连接，其结构示意如\bookmarklocal{callFig0206}\bookfigref{fig0206}所示。
+
+RS-232C/422A 转换装置的原理是
+\end{minipage}\hfill
+\begin{minipage}[t]{.541\linewidth}
+\vspace{0pt}\bookfigurestart{fig0206}\centering
+\input{pages/figures/figure-028-006.tex}
+\bookfigurecaption{\bookref{callFig0206}{RS-232C/422A 转换传输示意图}}
+\end{minipage}\par
+\noindent 通过光电隔离器件将 RS-232C 的 1489 与 RS-422A 的 75174 相连，而 RS-232C 电路中的 1488 则与 RS-422A 中的 75175 相连，从而完成电气接口标准的转换。
+
+\bookmajoritem{RS-485 多点互连}{it020202C}
+在许多工业控制及通信联络系统中，往往有多点互连而不是两点直连，而且大多数情况下，在任一时刻只有一个主控模块（点）发送数据而其他模块（点）处在接收数据的状态，于是便产生了主从结构形式的 RS-485 标准。RS-485 用于多点互连时非常方便，可以省掉许多信号线。应用 RS-485 可以连网构成分布式系统，其连接示意图如\bookmarklocal{callFig0207}\bookfigref{fig0207}所示。
+
+RS-422A 和 RS-485 的驱动/接收电路没有多大区别，在许多情况下，RS-422A 可以和 RS-485 互连。RS-485 标准允许最多并联 32 台驱动器和 32 台接收器。几种通信接口比较如\bookmarklocal{callTab0202}\booktabref{tab0202}所示。

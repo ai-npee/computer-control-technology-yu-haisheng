@@ -1,0 +1,53 @@
+\bookpage{126}
+\CCFolioPace{15.16}{2.97}
+\noindent 这里，\(K_{\mathrm c}\) 为实际比例系数，\(T_1\) 为实际积分时间常数，\(T_2\) 为实际微分时间常数，\(\gamma\) 为实际微分增益系数。
+
+于是，可得不完全微分 PID 控制器为
+\[
+ D(s)=\frac{U(s)}{E(s)}
+ =\frac{K_{\mathrm c}(T_1s+1)(T_2s+1)}{T_1s(\gamma T_2s+1)}
+ =\frac{T_2s+1}{\gamma T_2s+1}\cdot K_{\mathrm c}\!\left(1+\frac1{T_1s}\right)
+\]
+\noindent 将上式连续控制器 \(D(s)\) 离散化，可得到数字 PID 控制算式，这里不再赘述。
+
+\bookparenitem{不完全微分数字 PID 控制算式}{itm0402030202}
+\CCRightItemStart
+\CCRightItem{itm040203020201} 不完全微分数字 PID 位置型控制算法\par
+在\bookfigref{fig0405}中，因为
+\[
+ \begin{aligned}
+ u'(t)&=K_{\mathrm P}\left[e(t)+\frac1{T_{\mathrm I}}\int_0^t e(t)\,\mathrm{d}t+
+ T_{\mathrm D}\frac{\mathrm{d}e(t)}{\mathrm{d}t}\right]\\
+ T_{\mathrm f}\frac{\mathrm{d}u(t)}{\mathrm{d}t}+u(t)&=u'(t)
+ \end{aligned}
+\]
+\noindent 所以
+\[
+ T_{\mathrm f}\frac{\mathrm d u(t)}{\mathrm d t}+u(t)
+ =K_{\mathrm P}\left[e(t)+\frac1{T_{\mathrm I}}\int_0^t e(t)\,\mathrm d t+
+ T_{\mathrm D}\frac{\mathrm d e(t)}{\mathrm d t}\right]
+\]
+\noindent 对上式进行离散化，可得不完全微分数字 PID 位置型控制算式为
+\begin{align}
+ u(k)&=\sigma u(k-1)+(1-\sigma)u'(k)\label{eq0449}\\
+ u'(k)&=K_{\mathrm P}\left[e(k)+\frac T{T_{\mathrm I}}\sum_{i=0}^k e(i)+
+ T_{\mathrm D}\frac{e(k)-e(k-1)}{T}\right]\label{eq0450}
+\end{align}
+\noindent 式中，\(\displaystyle\sigma=\frac{T_{\mathrm f}}{T_{\mathrm f}+T}\)。
+
+\CCRightItem{itm040203020202} 不完全微分数字 PID 增量型控制算法\par
+同样，不完全微分数字 PID 增量型控制算式为
+\begin{align}
+ \Delta u(k)&=\sigma\Delta u(k-1)+(1-\sigma)\Delta u'(k)\label{eq0451}\\
+ \Delta u'(k)&=K_{\mathrm P}[\,e(k)-e(k-1)\,]+K_{\mathrm I}e(k)+
+ K_{\mathrm D}[\,e(k)-2e(k-1)+e(k-2)\,]\label{eq0452}
+\end{align}
+\noindent 式中，\(K_{\mathrm I}=K_{\mathrm P}T/T_{\mathrm I}\) 称为积分系数，
+ \(K_{\mathrm D}=K_{\mathrm P}T_{\mathrm D}/T\) 称为微分系数。
+
+\bookmajoritem{实际数字 PID 控制算法与理想数字 PID 控制算法的响应比较}{itm04020303}
+\CCFutureFigure{fig0406}{4-6}{a}表示理想数字 PID 位置型控制算式\bookeqref{eq0433}，在单位阶跃输入时输出的控制作用。\CCFutureFigure{fig0406}{4-6}{b}表示实际微分数字 PID 位置型控制算式\bookeqref{eq0444}或不完全微分数字 PID 位置型控制算式\bookeqref{eq0449}，在单位阶跃输入时输出的控制作用。由\CCFutureFigure{fig0406}{4-6}{a}可见，理想数字 PID 位置型控制算式中的微分作用只在第一个采样周期内起作用，而且作用很强。而实际微分数字 PID 位置型控制算式或不完全微分数字 PID 位置型控制算式的输出，在较长时间内仍有微分作用，因此可获得较好的控制效果，如\CCFutureFigure{fig0406}{4-6}{b}所示。
+
+\bookmajoritem{数字 PID 控制算法实现方式比较}{itm04020304}
+在控制系统中，如果执行机构采用调节阀，则控制量对应阀门的开度表征了执行机构的位置，此时控制器应采用数字 PID 位置型控制算法，如\CCFutureFigure{fig0407}{4-7}{a}所示。如执行机构采用步进电动机，每个采样周期控制器输出的控制量，是相对于上次控制量的增加，此时控制器应采用数字 PID 增量型控制算法，如\CCFutureFigure{fig0407}{4-7}{b}所示。
+\par\normalsize

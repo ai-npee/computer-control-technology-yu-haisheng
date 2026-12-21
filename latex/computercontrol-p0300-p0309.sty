@@ -1,0 +1,19 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{computercontrol-p0300-p0309}[2026/12/21 local layout for chapter 9 opening leaves]
+\newcommand\ccninepair[4]{%
+ \par\noindent
+ \begin{minipage}[t]{#1\linewidth}\vspace{0pt}%
+  \setlength\parindent{2\ccwd}\setlength\parskip{0pt}#3%
+ \end{minipage}\hfill
+ \begin{minipage}[t]{#2\linewidth}\vspace{0pt}#4\end{minipage}%
+ \par}
+\newcommand\ccninefigmention[1]{\bookmarklocal{#1call}\bookfigref{#1}}
+\newcommand\ccninefigure[3]{\begin{bookfigure}{#1}{\bookref{#1call}{#2}}\input{pages/figures/#3}\end{bookfigure}}
+\newcommand\ccrange[2]{#1\ensuremath{\sim}#2}
+\tikzset{
+ cc9box/.style={control block,font=\fontsize{8.35bp}{10.1bp}\selectfont,inner sep=.9mm},
+ cc9pill/.style={cc9box,rounded corners=3.75mm,minimum height=7.8mm},
+ cc9two/.style={cc9box,minimum width=25.5mm},
+ cc9one/.style={cc9box,minimum width=25.7mm}
+}
+\endinput

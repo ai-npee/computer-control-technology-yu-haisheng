@@ -1,0 +1,47 @@
+% 原印247／扫描物理254。首「波」续原印246末「滤」，非新段、无重出标题。
+\begin{CCSevenTailPage}{247}{16.10}
+\CCSevenTailDisplaySpace
+\noindent 波效果会更好。即在每个采样周期，先用中位值滤波法得到\(m\)个滤波值，再对这\(m\)个滤波值进行算术平均，得到可用的被测参数。
+
+\bookmajoritem{限幅滤波法}{major07050103}
+由于大的随机干扰或采样器的不稳定，使得采样数据偏离实际值太远，为此采用上、下限限幅，即
+
+当\(y(n)\geq y_{\mathrm H}\)时，取\(y(n)=y_{\mathrm H}\)（上限值）；
+
+当\(y(n)\leq y_{\mathrm L}\)时，取\(y(n)=y_{\mathrm L}\)（下限值）；
+
+当\(y_{\mathrm L}<y(n)<y_{\mathrm H}\)时，取\(y(n)\)。
+
+而且采用限速（亦称限制变化率），即
+
+当\(\lvert y(n)-y(n-1)\rvert\leq\Delta y_0\)时，取\(y(n)\)；
+
+当\(\lvert y(n)-y(n-1)\rvert>\Delta y_0\)时，取\(y(n)=y(n-1)\)。
+
+\noindent 式中，\(\Delta y_0\)为两次相邻采样值之差的可能最大变化量。\(\Delta y_0\)值的选取，取决于采样周期\(T\)及被测参数\(y\)应有的正常变化率。因此，一定要按照实际情况来确定\(\Delta y_0\)、\(y_{\mathrm H}\)及\(y_{\mathrm L}\)，否则，非但达不到滤波效果，反而会降低控制品质。
+
+\bookmajoritem{惯性滤波法}{major07050104}
+常用的\(RC\)滤波器的传递函数是
+\begin{equation}\label{eq0732}
+  \frac{Y(s)}{X(s)}=\frac{1}{T_fs+1}
+\end{equation}
+\noindent 式中，\(T_f=RC\)。\(RC\)滤波器的滤波效果取决于滤波时间常数\(T_f\)。因此，\(RC\)滤波器不可能对极低频率的信号进行滤波。为此，人们模仿式\bookeqref{eq0732}做成一阶惯性滤波器亦称低通滤波器，即在\(t=kT\)（\(T\)为采样周期，\(k\)为采样序列）时将式\bookeqref{eq0732}写成差分方程
+\begin{equation}\label{eq0733}
+  T_f\frac{y(k)-y(k-1)}{T}+y(k)=x(k)
+\end{equation}
+\noindent 稍加整理得
+\begin{equation}\label{eq0734}
+ y(k)=\frac{T}{T_f+T}x(k)+\frac{T_f}{T_f+T}y(k-1)
+       =(1-\alpha)x(k)+\alpha y(k-1)
+\end{equation}
+\noindent 式中，\(\alpha=\dfrac{T_f}{T_f+T}\)称为滤波系数，且\(0<\alpha<1\)；\(T\)为采样周期；\(T_f\)为滤波器时间常数。
+
+根据惯性滤波器的频率特性，若滤波系数\(\alpha\)越大，则带宽越窄，滤波频率也越低。因\linebreak 此，需要根据实际情况，适当选取\(\alpha\)值，使得被测参数既不出现明显的纹波，反应又不\linebreak 太迟缓。
+
+以上讨论了\(4\)种数字滤波方法，在实际应用中，究竟选取哪一种数字滤波方法，应视具体情况而定。平均值滤波法适用于周期性干扰，中位值滤波法和限幅滤波法适用于偶然的脉冲干扰，惯性滤波法适用于高频及低频的干扰信号，加权平均值滤波法适用于纯迟延较大的被控对象。如果同时采用几种滤波方法，一般先用中位值滤波法或限幅滤波法，然后再用平均值滤波法。如果应用不恰当，非但达不到滤波效果，反而会降低控制品质。
+
+\booksubsection{开关量的软件抗干扰技术}{sub070502}
+\bookmajorstart
+\bookmajoritem{开关量（数字量）信号输入抗干扰措施}{major07050201}
+干扰信号多呈毛刺状，作用时间短，利用这一特点，在采集某一开关量信号时，可多次
+\end{CCSevenTailPage}

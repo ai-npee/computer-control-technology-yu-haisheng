@@ -1,0 +1,18 @@
+\begin{tikzpicture}[x=4.07mm,y=3.77mm,every node/.append style={font=\fontsize{8.45bp}{9.2bp}\selectfont,inner sep=.45mm}]
+\path[use as bounding box](-6.2,-7.15) rectangle (22.8,5.6);
+\foreach \shift in {0,16.25}{%
+ \begin{scope}[xshift=\shift*4.07mm]
+ \draw[control arrow](-6,0)--(6.42,0) node[below=1.0mm] {$y(k)$};
+ \draw[control arrow](0,-6.0)--(0,5.65) node[left=1.15mm] {$y^{*}(k)$};
+ \foreach \i in {-5,-4,-3,-2,-1,1,2,3,4,5}{\draw[control wire](\i,0)--(\i,.32);\draw[control wire](0,\i)--(.32,\i);}
+ \foreach \i in {-4,-2,2,4}{\node[below=.20mm]at(\i,0){$\i q$};\ifnum\i<0 \node[left=.10mm,yshift=-1.06mm]at(0,\i){$\i q$};\else\node[left=.10mm]at(0,\i){$\i q$};\fi}
+ \node[below right] at (0,0) {$O$};
+ \end{scope}
+}
+\draw[black!90,line width=.58pt](-5.48,-4.7) --(-4.5,-4.7) --(-4.5,-3.7) --(-3.5,-3.7) --(-3.5,-2.7)--(-2.5,-2.7)--(-2.5,-1.8)--(-1.5,-1.8)--(-1.5,-.9)--(-.5,-.9)--(-.5,0)--(.55,0)--(.55,.88)--(1.55,.88)--(1.55,1.86)--(2.55,1.86)--(2.55,2.86)--(3.55,2.86)--(3.55,3.86)--(4.55,3.86)--(4.55,4.86)--(5.55,4.86);
+\begin{scope}[xshift=66.1375mm]
+\draw[black!90,line width=.58pt](-5.05,-5.72)--(-5.05,-4.8)--(-4.02,-4.8)--(-4.02,-3.83)--(-3.02,-3.83)--(-3.02,-2.87)--(-2.02,-2.87)--(-2.02,-1.95)--(-1.02,-1.95)--(-1.02,-1.03)--(0,-1.03)--(0,0)--(1.04,0)--(1.04,.9)--(2.04,.9)--(2.04,1.86)--(3.04,1.86)--(3.04,2.82)--(4.04,2.82)--(4.04,3.81)--(5.04,3.81)--(5.04,4.8)--(6.04,4.8);
+\end{scope}
+\node at (.45,-7.12) {\booksubcaption{fig0706a}\CCSevenBack{fig0706a}{四舍五入}};
+\node at (16.25,-7.12) {\booksubcaption{fig0706b}\CCSevenBack{fig0706b}{截尾}};
+\end{tikzpicture}

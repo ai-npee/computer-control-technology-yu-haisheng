@@ -1,0 +1,41 @@
+\bookpage{143}
+\CCDFolio{15.40}{2.75}
+\noindent \(v\) 个方程。
+
+根据准确性和稳定性要求，对于式\CCDEqRef{eq0497}的 \(\Phi(z)\)，有 \(q+v\) 个方程联立形成以下方程组
+\begin{equation}\label{eq04102}
+ \left\{\begin{aligned}
+ &\Phi(1)=1\\
+ &\Phi'(1)=\left.\frac{\mathrm{d}\Phi(z)}{\mathrm{d}z}\right\rvert_{z=1}=0\\
+ &\vdots\\
+ &\Phi^{(q-1)}(1)=
+ \left.\frac{\mathrm{d}^{\,q-1}\Phi(z)}{\mathrm{d}z^{\,q-1}}\right\rvert_{z=1}=0\\
+ &\Phi(a_i)=1\quad(i=1,2,\cdots,v)
+ \end{aligned}\right.
+\end{equation}
+\noindent 由以上方程组，可求解式\CCDEqRef{eq0497}中 \(\Phi(z)\) 的表达式。
+
+当 \(G(z)\) 有 \(j\) 个极点在单位圆上，即在 \(z=1\) 处，以上方程组中的第 1 个方程与后面 \(v\) 个方程在 \(z=1\) 处有 \(j\) 个重复，因此，上面的方程组少于 \(q+v\) 个方程。根据闭环控制系统快速性和最少拍控制要求，\(\Phi(z)\) 的项数应该最少，即 \(\Phi(z)\)（也就是 \(\Phi_{\mathrm e}(z)\)）应降阶处理，再结合式\CCDEqRef{eq0492}中 \(e(\infty)=0\)，于是，上述方程组中应减少的方程个数为 \(\max\{j,q\}\)。
+
+根据上述方法求得 \(\Phi(z)\) 以后，可由 \(\Phi_{\mathrm e}(z)=1-\Phi(z)\) 进一步求得 \(\Phi_{\mathrm e}(z)\)，从而求出数字控制器 \(D(z)\)。
+
+仅根据上述约束条件设计的最少拍控制系统，只保证了在最少的几个采样周期后系统的响应在采样点时是稳态误差为零，而不能保证任意两个采样点之间的稳态误差为零。这种控制系统输出信号 \(y(t)\) 有纹波存在，故称为最少拍有纹波控制系统，式\CCDEqRef{eq04101}的控制器为最少拍有纹波控制器。\(y(t)\) 的纹波在采样点上观测不到，要用修正 \(Z\) 变换才能计算得出两个采样点之间的输出值，这种纹波称为隐蔽振荡（Hidden Oscillations）。
+
+\begin{bookexample}{ex0401}
+在\bookfigref{fig0418}所示的计算机控制系统中，被控对象的传递函数和零阶保持器的传递函数分别为 \(G_{\mathrm c}(s)=\dfrac{10}{s(s+1)}\) 和 \(H(s)=\dfrac{1-\mathrm{e}^{-Ts}}s\)。采样周期 \(T=1\,\mathrm{s}\)，试针对单位速度输入函数设计最少拍有纹波系统，画出数字控制器和系统的输出波形。
+\begin{bookfigure}{fig0418}{计算机控制系统框图}
+ \input{pages/figures/figure-143-0418}
+\end{bookfigure}
+\bookmarklocal{sol0401}
+\begin{booksolution}
+首先求取广义对象的脉冲传递函数
+\[
+ \begin{aligned}
+ G(z)&=Z\left[\frac{1-\mathrm{e}^{-Ts}}s\cdot\frac{10}{s(s+1)}\right]
+      =(1-z^{-1})Z\left[\frac{10}{s^2(s+1)}\right]\\
+ &=10(1-z^{-1})Z\left[\frac1{s^2}-\frac1s+\frac1{s+1}\right]\\
+ &=10(1-z^{-1})\left[\frac{z^{-1}}{(1-z^{-1})^2}
+       -\frac1{1-z^{-1}}+\frac1{1-0.3679z^{-1}}\right]\\
+ &=\frac{3.679z^{-1}(1+0.718z^{-1})}{(1-z^{-1})(1-0.3679z^{-1})}
+ \end{aligned}
+\]

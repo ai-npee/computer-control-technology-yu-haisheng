@@ -1,0 +1,52 @@
+\bookpage{168}
+\CCFivePace{11.05}{15.78}{3.35}
+\booksubsection{连续状态方程的离散化}{sub050101}
+在 \(\CCFiveV u(t)\) 的作用下，式\CCFiveEq{01}的解为
+\begin{equation}\label{eq0503}
+ \CCFiveV x(t)=\mathrm e^{\CCFiveV A(t-t_0)}\CCFiveV x(t_0)
+  +\int_{t_0}^{t}\mathrm e^{\CCFiveV A(t-\tau)}\CCFiveV B\CCFiveV u(\tau)\,\mathrm d\tau
+\end{equation}
+\noindent 式中，\(\mathrm e^{\CCFiveV A(t-t_0)}\) 是被控对象的状态转移矩阵；\(\CCFiveV x(t_0)\) 是初始状态向量。若已知被控对象的前面有一零阶保持器，即
+\begin{equation}\label{eq0504}
+ \CCFiveV u(t)=\CCFiveV u(k),\quad kT\leq t<(k+1)T
+\end{equation}
+\noindent 式中，\(T\) 为采样周期。现在要求将连续被控对象模型连同零阶保持器一起进行离散化。
+
+在式\CCFiveEq{03}中，若令 \(t_0=kT,\ t=(k+1)T\)，同时考虑到零阶保持器的作用，则式\CCFiveEq{03}变为
+\begin{equation}\label{eq0505}
+ \CCFiveV x(k+1)=\mathrm e^{\CCFiveV A T}\CCFiveV x(k)+
+ \int_{kT}^{(k+1)T}\mathrm e^{\CCFiveV A(kT+T-\tau)}\,\mathrm d\tau\,\CCFiveV B\CCFiveV u(k)
+\end{equation}
+\noindent 若令 \(t=kT+T-\tau\)，则式\CCFiveEq{05}可进一步化为离散状态方程
+\begin{equation}\label{eq0506}
+ \CCFiveDisc
+\end{equation}
+\begin{equation}\label{eq0507}
+ \CCFiveFG
+\end{equation}
+\noindent 式\CCFiveEq{06}便是式\CCFiveEq{01}的等效离散状态方程。可见离散化的关键，是式\CCFiveEq{07}中矩阵指数及其积分的计算。
+
+\booksubsection{最少拍无纹波系统的跟踪条件}{sub050102}
+由式\CCFiveEq{01}中的系统输出方程可知，\(\CCFiveV y(t)\) 以最少的 \(N\) 拍跟踪参考输入 \(\CCFiveV r(t)\)，必须满足条件
+\begin{equation}\label{eq0508}
+ \CCFiveV y(N)=\CCFiveV C\CCFiveV x(N)=\CCFiveV r_0
+\end{equation}
+\noindent 仅按条件式\CCFiveEq{08}设计的系统将是有纹波系统，为设计无纹波系统，还必须满足条件
+\begin{equation}\label{eq0509}
+ \dot{\CCFiveV x}(N)=\CCFiveV 0
+\end{equation}
+\noindent 这是因为，在 \(NT\leq t\leq(N+1)T\) 的间隔内，控制信号 \(\CCFiveV u(t)=\CCFiveV u(N)\) 为常向量，由式\CCFiveEq{01}知，当 \(\dot{\CCFiveV x}(N)=\CCFiveV 0\) 时，则在 \(NT\leq t\leq(N+1)T\) 的间隔内 \(\CCFiveV x(t)=\CCFiveV x(N)\)，而且不改变。就是说，若使 \(t\geq NT\) 时的控制信号满足
+\begin{equation}\label{eq0510}
+ \CCFiveV u(t)=\CCFiveV u(N),\quad t\geq NT
+\end{equation}
+\noindent 此时，\(\CCFiveV x(t)=\CCFiveV x(N)\) 且不改变，则使条件式\CCFiveEq{08}对 \(t\geq NT\) 时始终满足下式
+\begin{equation}\label{eq0511}
+ \CCFiveV y(t)=\CCFiveV C\CCFiveV x(t)=\CCFiveV C\CCFiveV x(N)=\CCFiveV r_0,\quad t\geq NT
+\end{equation}
+
+下面讨论系统的输出跟踪参考输入所用最少拍数 \(N\) 的确定方法。式\CCFiveEq{08}确定的跟踪条件为 \(m\) 个，式\CCFiveEq{09}确定的附加跟踪条件为 \(n\) 个，为满足式\CCFiveEq{08}和式\CCFiveEq{09}组成的 \((m+n)\) 个跟踪条件，\((N+1)\) 个 \(r\) 维的控制向量 \(\lvert \CCFiveV u(0)\quad\CCFiveV u(1)\quad\cdots\quad\CCFiveV u(N-1)\quad\CCFiveV u(N)\rvert\) 必须至少提供 \((m+n)\) 个控制参数，亦即
+\begin{equation}\label{eq0512}
+ (N+1)r\geq(m+n)
+\end{equation}
+\noindent 最少拍数 \(N\) 应取满足式\CCFiveEq{12}的最小整数。
+\par\normalsize

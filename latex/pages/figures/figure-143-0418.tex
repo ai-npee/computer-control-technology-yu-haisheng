@@ -1,0 +1,27 @@
+\begin{tikzpicture}[x=1mm,y=1mm]
+ \node[control sum,minimum size=3.65mm,outer sep=0pt] (sum) at (15,0) {};
+ \draw[control wire] (sum.45)--(sum.225) (sum.135)--(sum.315);
+ \node[control block,minimum width=11mm,minimum height=8.3mm] (dig) at (37.0,0){\(D(z)\)};
+ \node[control block,minimum width=11mm,minimum height=8.3mm] (hold) at (64,0){\(H(s)\)};
+ \node[control block,minimum width=11mm,minimum height=8.3mm] (plant) at (82.0,0){\(G(s)\)};
+ \draw[control arrow] (0.7,0)--(sum.west);
+ \draw[control wire] (sum.east)--(21.8,0)--(25.4,3.65);
+ \draw[control wire] (21.0,4.5)..controls(23.3,4.0)and(25.8,2.8)..(26.1,.5);
+ \draw[control arrow] (25.3,0)--(dig.west);
+ \draw[control wire] (dig.east)--(50,0)--(54,3.65);
+ \draw[control wire] (48.8,4.5)..controls(51.5,4.0)and(53.5,2.25)..(54.6,.5);
+ \draw[control arrow] (54.0,0)--(hold.west);
+ \draw[control arrow] (hold.east)--(plant.west);
+ \draw[control arrow] (plant.east)--(100.5,0);
+ \draw[control arrow] (94.7,0)--(94.7,-10.6)--(15,-10.6)--(sum.south);
+ \node[ccd graphtext,above] at (4.7,0){\(r(t)\)};
+ \node[ccd graphtext,above] at (19.2,.05){\(e(t)\)};
+ \node[ccd graphtext,above] at (28.65,.79){\(e(k)\)};
+ \node[ccd graphtext,above] at (45.1,3.5){\(u(k)\)};
+ \node[ccd graphtext,above] at (72.95,0){\(u(t)\)};
+ \node[ccd graphtext,above] at (97.1,0){\(y(t)\)};
+ \node[ccd tick] at (11.55,1.12){\(+\)};
+ \node[ccd tick] at (13.46,-3.1){\(-\)};
+ \node[ccd graphtext,below] at (25.1,0){\(T\)};
+ \node[ccd graphtext,below] at (53.5,0){\(T\)};
+\end{tikzpicture}

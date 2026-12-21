@@ -1,0 +1,23 @@
+\begin{tikzpicture}[x=1mm,y=1mm]
+ \node[ccl flow,minimum width=23.7mm] (d) at (22.4,64.2) {计算 \(\Delta u_{\mathrm I}(k)\)};
+ \node[ccl branch,minimum width=31mm,minimum height=11mm] (t1) at (22.4,51.3) {\(\lvert\Delta u_{\mathrm I}(k)\rvert>\varepsilon\)？};
+ \node[ccl flow,minimum width=23.7mm] (sum) at (22.4,39.1) {计算 \(S_{\mathrm I}\)};
+ \node[ccl branch,minimum width=28mm,minimum height=10.2mm] (t2) at (22.4,26.7) {\(\lvert S_{\mathrm I}\rvert<\varepsilon\)？};
+ \node[ccl flow,minimum width=23.7mm] (zero) at (22.4,10.4) {\(\Delta u_{\mathrm I}(k)=0\)};
+ \node[ccl flow,minimum width=23.7mm] (take) at (51,20.1) {\(\Delta u_{\mathrm I}(k)=S_{\mathrm I}\)};
+ \node[ccl flow,minimum width=23.7mm] (empty) at (51,8.6) {\(S_{\mathrm I}=0\)};
+ \node[ccl flow,minimum width=25.3mm] (end) at (22.4,-5.35) {计算 \(u(k)\)};
+ \draw[control arrow] (d.south)--(t1.north);
+ \draw[control arrow] (t1.south)--(sum.north);
+ \draw[control arrow] (sum.south)--(t2.north);
+ \draw[control arrow] (t2.south)--(zero.north);
+ \draw[control arrow] (t2.east)-|(take.north);
+ \draw[control arrow] (take.south)--(empty.north);
+ \draw[control arrow] (zero.south)--(end.north);
+ \draw[control arrow] (t1.west)--(0.8,51.3)--(0.8,1.2)--(22.4,1.2);
+ \draw[control arrow] (empty.south)--(51,1.2)--(22.4,1.2);
+ \node[ccl small,right] at (22.4,44.25) {N};
+ \node[ccl small,above left] at (5.6,51.4) {Y};
+ \node[ccl small,right] at (22.4,18.8) {Y};
+ \node[ccl small,above right] at (37.1,26.7) {N};
+\end{tikzpicture}

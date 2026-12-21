@@ -1,0 +1,13 @@
+\begin{tikzpicture}[x=1mm,y=-1mm]
+\path[use as bounding box](0,0)rectangle(87.2,30.4);
+\ccClosedBlock{21.1}{1.5}{37.8}{14.3}{数字量\\输入接口}
+\ccClosedBlock{51.25}{1.5}{67.93}{14.3}{输入信号\\调理电路}
+\ccClosedBlock{12.2}{22.35}{36.45}{29.25}{地址译码器}
+\ccWideArrow{21.1}{9.1}{13.5}{180}
+\ccWideArrow{51.25}{9.1}{13.45}{180}
+\ccWideArrow{81.7}{9.1}{13.77}{180}
+\ccWideArrow{16.85}{9.70}{12.6}{-90}
+\draw[cc dir](29.18,22.35)--(29.18,14.30);
+\node[cc lab,left=.43mm]at(7.6,9.1){总线};
+\node[cc lab,align=center,right=.5mm]at(81.7,9.1){来\\自\\生\\产\\过\\程};
+\end{tikzpicture}

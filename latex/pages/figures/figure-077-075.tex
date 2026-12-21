@@ -1,0 +1,11 @@
+\begin{tikzpicture}[x=1mm,y=-.97mm]
+\path[use as bounding box](0,0)rectangle(48.3,25.5);
+\draw[cc edge](4.98,22.03)--(40.34,22.03)
+ (6.02,10.88)--(6.02,13.42)--(11.63,13.42)--(22.61,22.03)
+ (22.61,10.88)--(22.61,22.03)
+ (39.34,5.60)--(39.34,13.42)--(33.74,13.42)--(22.61,22.03);
+\foreach \x in {5.5,7.60,...,39.10}{\draw[cc edge](\x,22.03)--({\x-2.25},24.56);}
+\node[cc board lab,above=.42mm]at(6.02,10.88){噪声地线};
+\node[cc board lab,above=.42mm]at(22.61,10.88){信号地线};
+\node[cc board lab,above=.42mm]at(39.34,5.60){金属件地线};
+\end{tikzpicture}

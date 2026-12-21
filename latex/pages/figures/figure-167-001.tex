@@ -1,0 +1,31 @@
+\begin{tikzpicture}[x=10.35mm,y=9.1mm,cc5diagram]
+ \draw[cc5frame] (6.88,1.04) rectangle (12.46,4.19);
+ \node[anchor=north west] at (6.98,4.14){被控对象};
+ \node[cc5sum] (sum) at (1.63,3.13){\(\times\)};
+ \node[cc5node,minimum width=10.9mm] (d) at (3.81,3.13){\(\CCFiveV D(z)\)};
+ \node[cc5held,minimum width=12.4mm] (h) at (5.58,3.13){\(\dfrac{1-\mathrm e^{-Ts}}{s}\)};
+ \node[cc5node,minimum width=8.0mm] (b) at (7.59,3.13){\(\CCFiveV B\)};
+ \node[cc5sum] (mix) at (8.76,3.13){\(\times\)};
+ \node[cc5held,minimum width=8.6mm] (integ) at (10.01,3.13){\(\dfrac1s\)};
+ \node[cc5node,minimum width=8.0mm] (c) at (11.89,3.13){\(\CCFiveV C\)};
+ \node[cc5node,minimum width=8.6mm] (a) at (10.01,1.72){\(\CCFiveV A\)};
+ \draw[cc5tube] (.45,3.13)--(sum.west);
+ \node[above,anchor=south west] at (.41,3.24){\(\CCFiveV r(t)\)};
+ \node at (1.42,3.43){\(+\)};\node at (1.41,2.82){\(-\)};
+ \draw[double=white,double distance=.70mm] (sum.east)--(2.24,3.13)--(2.55,3.52);
+ \draw[cc5tube] (2.55,3.13)--node[above]{\(\CCFiveV e(k)\)}(d.west);
+ \node at (2.42,2.90){\(T\)};
+ \draw[double=white,double distance=.70mm] (d.east)--(4.53,3.13)--(4.88,3.52);
+ \draw[cc5tube] (4.88,3.13)--(h.west);
+ \node at (4.56,3.70){\(\CCFiveV u(k)\)};
+ \node at (4.73,2.90){\(T\)};
+ \draw[cc5tube] (h.east)--node[above,xshift=-1.52mm,yshift=.42mm]{\(\CCFiveV u(t)\)}(b.west);
+ \draw[cc5tube] (b.east)--(mix.west); \node at (8.48,3.42){\(+\)};
+ \draw[cc5tube] (mix.east)--(integ.west);
+ \draw[cc5tube] (integ.east)--node[above]{\(\CCFiveV x(t)\)}(c.west);
+ \draw[cc5tube] (c.east)--node[above]{\(\CCFiveV y(t)\)}(13.28,3.13);
+ \draw[cc5tube] (11.02,3.13)|-(a.east);
+ \draw[cc5tube] (a.west)-|(mix.south);
+ \node at (8.50,2.79){\(+\)};
+ \draw[cc5tube] (12.64,3.13)--(12.64,.47)--(1.63,.47)--(sum.south);
+\end{tikzpicture}

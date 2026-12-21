@@ -1,0 +1,58 @@
+\bookpage{320}
+式中，\(\bookref{eq0909}{\ensuremath{\ccendvec X}}=(x\quad y\quad z\quad\phi\quad\theta\quad\psi)^{\mathrm T}\)；\(\ccendvec q=(q_1\quad q_2\quad q_3\quad q_4\quad q_5\quad q_6)^{\mathrm T}\)。
+
+\bookmajoritem{机器人逆运动学}{major09040202}
+机器人工作时，总是在基础坐标系中指定机械手末端工具的位置和姿态。为了使机械手末端工具到达期望的位置和姿态，必须驱动机器人各关节由当前角位移到达与末端工具位置和姿态相应的角位移。获得各关节的期望角位置需进行机器人逆运动学求解，即
+\begin{equation}\label{eq0910}
+ \ccendvec q_d=\ccendvec X_d^{-1}(\ccendvec q)
+\end{equation}
+
+有关机器人正、逆运动学求解的知识可参阅有关文献，这里不作重点介绍。
+
+\booksubsection{机器人动力学方程}{sub090403}
+机器人动力学可通过欧拉-拉格朗日（Euler-Lagrange，EL）方程
+\begin{equation}\label{eq0911}
+ \frac{\mathrm d}{\mathrm dt}
+ \left(\frac{\partial L(\ccendvec q,\dot{\ccendvec q})}{\partial\dot{\ccendvec q}}\right)
+ -\frac{\partial L(\ccendvec q,\dot{\ccendvec q})}{\partial\ccendvec q}
+ =\ccendvec\tau
+\end{equation}
+\noindent 来描述。\(\ccendvec q\) 和 \(\dot{\ccendvec q}\) 分别为系统的6个关节的角位移和角速度向量，\(\ccendvec\tau\) 为作用于6个关节的外力矩向量。拉格朗日函数 \(L(\ccendvec q,\dot{\ccendvec q})\) 为动能 \(K(\ccendvec q,\dot{\ccendvec q})\) 和势能 \(P(\ccendvec q)\) 之差，即
+\begin{equation}\label{eq0912}
+ L(\ccendvec q,\dot{\ccendvec q})=K(\ccendvec q,\dot{\ccendvec q})-P(\ccendvec q)
+\end{equation}
+\noindent 动能可表示为
+\begin{equation}\label{eq0913}
+ K(\ccendvec q,\dot{\ccendvec q})=\frac12\dot{\ccendvec q}^{\,\mathrm T}
+ \ccendvec D(\ccendvec q)\dot{\ccendvec q}
+\end{equation}
+\noindent 式中，\(\ccendvec D(\ccendvec q)\) 为广义的惯性矩阵，且 \(\ccendvec D(\ccendvec q)=\ccendvec D^{\mathrm T}(\ccendvec q)>0\)（对称）。利用式\bookeqref{eq0913}可将式\bookeqref{eq0912}写成
+\begin{equation}\label{eq0914}
+ L(\ccendvec q,\dot{\ccendvec q})=K(\ccendvec q,\dot{\ccendvec q})-P(\ccendvec q)
+ =\frac12\sum_{i,j}d_{ij}(\ccendvec q)\dot q_i\dot q_j-P(\ccendvec q)
+\end{equation}
+\noindent \(d_{ij}(\ccendvec q)\) 为矩阵 \(\ccendvec D(\ccendvec q)\) 的第 \((i,j)\) 个元素。定义
+\begin{equation}\label{eq0915}
+ c_{ijk}(\ccendvec q)=\frac12\left(
+ \frac{\partial d_{kj}(\ccendvec q)}{\partial q_i}+
+ \frac{\partial d_{ki}(\ccendvec q)}{\partial q_j}-
+ \frac{\partial d_{ij}(\ccendvec q)}{\partial q_k}\right)
+\end{equation}
+\noindent 可将EL方程写成紧凑形式
+\begin{equation}\label{eq0916}
+ \ccendvec D(\ccendvec q)\ddot{\ccendvec q}+
+ \ccendvec C(\ccendvec q,\dot{\ccendvec q})\dot{\ccendvec q}+\ccendvec G(\ccendvec q)=\ccendvec\tau
+\end{equation}
+\noindent 式中，\(\ccendvec C(\ccendvec q,\dot{\ccendvec q})\dot{\ccendvec q}\) 定义为离心力和哥氏（Coriolis）力；\(\ccendvec G(\ccendvec q)\) 为重力。矩阵 \(\ccendvec C(\ccendvec q,\dot{\ccendvec q})\) 的第 \((k,j)\) 个元素和重力分别定义为
+\begin{equation}\label{eq0917}
+ c_{kj}(\ccendvec q)=\sum_{i=1}^{n}c_{ijk}(\ccendvec q)\dot q_i
+\end{equation}
+\begin{equation}\label{eq0918}
+ \ccendvec G(\ccendvec q)=\frac{\partial P(\ccendvec q)}{\partial\ccendvec q}
+\end{equation}
+
+\booksubsection{机器人手臂的独立关节位置伺服控制}{sub090404}
+\bookmajoritem{位置控制的基本结构}{major09040401}
+机器人的位置控制是机器人最基本的控制任务。机器人的位置控制结构主要有两种形式，即关节空间控制结构和直角坐标空间控制结构，分别如\bookmarklocal{fig0911call}\mbox{\bookfigref{fig0911a}、\bookref{fig0911b}{b}}所示。
+
+在\bookmarklocal{fig0911acall}\mbox{\bookfigref{fig0911a}}中，\(\ccendvec q_d=(q_{d1}\quad q_{d2}\quad\cdots\quad q_{dn})^{\mathrm T}\) 是期望的关节位置矢量，\(\dot{\ccendvec q}_d\) 和 \(\ddot{\ccendvec q}_d\) 是期望的关节

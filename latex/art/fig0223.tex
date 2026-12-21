@@ -1,0 +1,23 @@
+
+\begin{tikzpicture}[cc analog picture]
+ \draw (0,0)--(10.4,0) (14.8,0)--(54,0);
+ \draw (10.4,-.73) rectangle (14.8,.73);
+ \node[anchor=south] at (12.6,.87) {$R_1$};
+ \node[anchor=east] at (-.75,0) {$I$};
+ \CCAOpen{(0,0)}\CCAOpen{(54,0)}
+ \node[anchor=west] at (54.7,0) {$V$};
+ \draw (24.5,0)--(24.5,7.15)--(38.7,7.15);
+ \draw (38.7,5.88)--(38.7,8.42)--(41.55,7.15)--cycle;
+ \draw (41.55,5.88)--(41.55,8.42) (41.55,7.15)--(54,7.15);
+ \CCAOpen{(54,7.15)}\node[anchor=west] at (54.7,7.15) {5V};
+ \node[anchor=south] at (40.05,8.7) {VD};
+ \draw (24.5,0)--(24.5,-6.15) (24.5,-10.3)--(24.5,-18.25)--(43.5,-18.25)--(43.5,-20.2);
+ \draw (23.78,-6.15) rectangle (25.22,-10.3);
+ \node[anchor=east] at (23.35,-8.3) {$R_2$};
+ \draw (33.7,0)--(33.7,-7.55) (33.7,-8.55)--(33.7,-18.25);
+ \draw (31.85,-7.55)--(35.55,-7.55) (31.85,-8.55)--(35.55,-8.55);
+ \node[anchor=south west,inner sep=0pt] at (34.4,-7.4) {$+$};
+ \node[anchor=west] at (36.1,-8.05) {$C$};
+ \CCADot{(24.5,0)}
+ \CCATriangleGround{43.5}{-20.2}
+\end{tikzpicture}

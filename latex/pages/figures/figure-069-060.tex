@@ -1,0 +1,39 @@
+\begin{minipage}[b]{.400\linewidth}\centering
+\begin{tikzpicture}[x=1mm,y=-1mm]
+\path[use as bounding box](0,0)rectangle(56.5,39.7);
+\draw[cc break](38.97,6.82)rectangle(52.05,32.30);
+\draw[cc edge](6.81,15.35)--(6.81,11.27)
+ (6.81,23.85)--(6.81,38.0);
+\ccRh{6.81}{45.06}{11.27}{$Z_{\mathrm s}$}
+\ccRv{11.27}{24.46}{45.06}{}
+\draw[cc edge](45.06,24.46)--(45.06,38.0);
+\node[cc board lab,right=.80mm]at(45.06,18.11){$Z_{\mathrm c}$};
+\draw[cc hatch](6.81,34.48)--(23.37,34.48)(31.87,34.48)--(45.06,34.48);
+\ccEMVoltage{6.81}{19.6}{$U_{\mathrm s}$}
+\ccEMVoltage{27.62}{34.48}{$U_{\mathrm{cm}}$}
+\ccMass{6.81}{38.0}\ccMass{45.06}{38.0}
+\end{tikzpicture}
+\ccPartLegend{fig0260a}{\bookref{figcall0260a}{单端对地}}
+\end{minipage}\hspace{.060\linewidth}
+\begin{minipage}[b]{.401\linewidth}\centering
+\begin{tikzpicture}[x=1mm,y=-1mm]
+\path[use as bounding box](0,0)rectangle(55.9,39.7);
+\draw[cc edge](6.24,10.91)--(6.24,6.84)(6.24,19.41)--(6.24,38.01);
+\ccRh{6.24}{44.99}{6.84}{$Z_{\mathrm{s1}}$}
+\ccRh{6.24}{37.68}{20.75}{$Z_{\mathrm{s2}}$}
+\ccRv{20.06}{36.62}{44.99}{}
+\draw[cc edge](44.99,6.84)--(44.99,20.06);
+\ccRv{20.75}{36.62}{37.68}{}
+\node[cc board lab,right=.84mm]at(44.99,28.34){$Z_{\mathrm{c1}}$};
+\node[cc board lab,left=.84mm]at(37.68,28.64){$Z_{\mathrm{c2}}$};
+\draw[cc edge](37.68,36.62)--(44.99,36.62)(41.28,36.62)--(41.28,38.01);
+\ccJoint{32.83}{6.84}\ccJoint{32.83}{20.75}
+\node[cc board lab,above=.29mm]at(32.83,6.84){A};
+\node[cc board lab,above=.29mm]at(32.83,20.75){B};
+\draw[cc hatch](6.24,34.45)--(22.63,34.45)(31.13,34.45)--(41.28,34.45);
+\ccEMVoltage{6.24}{15.16}{$U_{\mathrm s}$}
+\ccEMVoltage{26.88}{34.45}{$U_{\mathrm{cm}}$}
+\ccMass{6.24}{38.01}\ccMass{41.28}{38.01}
+\end{tikzpicture}
+\ccPartLegend{fig0260b}{\bookref{figcall0260b}{双端不对地}}
+\end{minipage}

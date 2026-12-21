@@ -1,0 +1,43 @@
+% 图 3-7。民用直线插补；从原图重建的几何与分支。
+\begin{tikzpicture}[x=1mm,y=-1mm,>=latex,
+ txt/.style={font=\small,align=center},flowbox/.style={draw,txt,inner sep=1.2mm},
+ flowdecision/.style={draw,diamond,aspect=3.8,txt,inner sep=1.25mm},
+ every path/.style={line width=.445bp}]
+ \node[flowbox,minimum width=44mm,minimum height=8.45mm] (init) at (57,4.5)
+  {置 FM \(=0\)\\输入 XE, YE, XOY, NXY};
+ \node[flowdecision,minimum width=38mm,minimum height=10.7mm] (fm) at (56.3,22.0) {FM \(\geq 0\)？};
+ \node[flowdecision,minimum width=35.3mm,minimum height=8.9mm] (left) at (19.1,30.7) {XOY \(=1\) 或 \(4\)？};
+ \node[flowdecision,minimum width=36mm,minimum height=9mm] (right) at (93.2,31.0) {XOY \(=1\) 或 \(2\)？};
+ \node[flowbox,minimum width=14.7mm,minimum height=5.3mm] (z1) at (18.5,45.4) {ZF \(=1\)};
+ \node[flowbox,minimum width=14.7mm,minimum height=5.3mm] (z2) at (40.0,45.4) {ZF \(=2\)};
+ \node[flowbox,minimum width=14.7mm,minimum height=5.3mm] (z3) at (71.8,45.4) {ZF \(=3\)};
+ \node[flowbox,minimum width=14.7mm,minimum height=5.3mm] (z4) at (93.2,45.4) {ZF \(=4\)};
+ \node[flowbox,minimum width=30mm,minimum height=5.5mm] (fl) at (30,59.5) {FM \(=\) FM \(-\) YE};
+ \node[flowbox,minimum width=30mm,minimum height=5.5mm] (fr) at (84,59.5) {FM \(=\) FM \(+\) XE};
+ \node[flowbox,minimum width=33mm,minimum height=6.5mm] (call) at (55.4,75.2) {调用走步控制程序};
+ \node[flowbox,minimum width=33mm,minimum height=6.4mm] (cnt) at (55.4,84.6) {NXY \(=\) NXY \(-1\)};
+ \node[flowdecision,minimum width=26mm,minimum height=7.3mm] (ret) at (55.4,94.5) {NXY \(=0\)？};
+ \node[flowbox,rounded corners=3mm,minimum width=26.5mm,minimum height=6.2mm] (end) at (55.4,105.0) {结束};
+ \draw[->] (init.south)--(56.3,9)--(fm.north);
+ \draw[->] (fm.west) node[above left=-1pt] {Y} -| (left.north);
+ \draw[->] (fm.east) node[above right=-1pt] {N} -| (right.north);
+ \draw[->] (left.south)--(18.5,39.0) node[left,xshift=-.35mm] {Y}--(z1.north);
+ \draw[->] (left.east) node[above right=-1pt] {N} -| (z2.north);
+ \draw[->] (right.west) node[above left=-1pt] {Y} -| (z3.north);
+ \draw[->] (right.south) node[below right=-1pt] {N} -- (z4.north);
+ \draw (z1.south)|-(30,50.9)--(30,53.6);
+ \draw (z2.south)|-(30,50.9);
+ \draw[->] (30,53.6)--(fl.north);
+ \draw (z3.south)|-(84,51.5);
+ \draw (z4.south)|-(84,51.5)--(84,54.5);
+ \draw[->] (84,54.5)--(fr.north);
+ \draw (fl.south)|-(55.4,67.7);
+ \draw (fr.south)|-(55.4,67.7);
+ \draw[->] (55.4,67.7)--(call.north);
+ \draw[->] (call.south)--(cnt.north);
+ \draw[->] (cnt.south)--(ret.north);
+ \draw[->] (ret.south)--(end.north);
+ \node[anchor=west,inner sep=0pt,font=\scriptsize] at (57.5,99.7) {Y};
+ \draw[->] (ret.east) node[above right=-1pt] {N}--(117,94.5)--(117,12.2)--(56.3,12.2);
+\end{tikzpicture}
+

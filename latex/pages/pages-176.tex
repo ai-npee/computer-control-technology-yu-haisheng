@@ -1,0 +1,69 @@
+\bookpage{176}
+\CCFivePace{10.94}{15.75}{2.9}
+\begin{equation}\label{eq0541}
+ \hspace{-37mm}\bookref{eq0541lead}{\ensuremath{=}}\bigl[\CCFiveV F-\CCFiveV K\CCFiveV C\CCFiveV F\bigr]\widetilde{\CCFiveV x}(k)
+\end{equation}
+\noindent 从而求得现时观测器状态重构误差的特征方程为
+\begin{equation}\label{eq0542}
+ \lvert z\CCFiveV I-\CCFiveV F+\CCFiveV K\CCFiveV C\rvert=0
+\end{equation}
+\noindent 同样，为了获得期望的状态重构性能，可由下式确定 \(\CCFiveV K\) 的值
+\begin{equation}\label{eq0543}
+ \alpha(z)=\lvert z\CCFiveV I-\CCFiveV F+\CCFiveV K\CCFiveV C\rvert
+\end{equation}
+\noindent 和预报观测器的设计一样，系统必须完全能观时才能求得 \(\CCFiveV K\)。
+
+\bookmajoritem{降阶观测器}{major05020203}
+预报和现时观测器都是根据输出量重构全部状态，即观测器的阶数等于状态的个数，因此称为全阶观测器。实际系统中，所能量测到的 \(\CCFiveV y(k)\) 中，已直接给出了一部分状态变量，这部分状态变量不必通过估计获得。因此，只要估计其余的状态变量就可以了，这种阶数低于全阶的观测器称为降阶观测器。
+
+将原状态向量分成两部分，即
+\begin{equation}\label{eq0544}
+ \CCFiveV x(k)=\begin{pmatrix}\CCFiveV x_a(k)\\\CCFiveV x_b(k)\end{pmatrix}
+\end{equation}
+\noindent 式中，\(\CCFiveV x_a(k)\) 是能够量测到的部分状态；\(\CCFiveV x_b(k)\) 是需要重构的部分状态。据此，原被控对象的状态方程式\CCFiveEq{23}可以分块写成
+\begin{equation}\label{eq0545}
+ \begin{pmatrix}\CCFiveV x_a(k+1)\\\CCFiveV x_b(k+1)\end{pmatrix}
+ =\begin{pmatrix}\CCFiveV F_{aa}&\CCFiveV F_{ab}\\\CCFiveV F_{ba}&\CCFiveV F_{bb}\end{pmatrix}
+  \begin{pmatrix}\CCFiveV x_a(k)\\\CCFiveV x_b(k)\end{pmatrix}
+ +\begin{pmatrix}\CCFiveV G_a\\\CCFiveV G_b\end{pmatrix}\CCFiveV u(k)
+\end{equation}
+\noindent 式\CCFiveEq{45}展开并写成
+\begin{equation}\label{eq0546}
+ \begin{cases}
+ \CCFiveV x_b(k+1)=\CCFiveV F_{bb}\CCFiveV x_b(k)+
+    \bigl[\CCFiveV F_{ba}\CCFiveV x_a(k)+\CCFiveV G_b\CCFiveV u(k)\bigr]\\
+ \CCFiveV x_a(k+1)-\CCFiveV F_{aa}\CCFiveV x_a(k)-\CCFiveV G_a\CCFiveV u(k)=
+    \CCFiveV F_{ab}\CCFiveV x_b(k)
+ \end{cases}
+\end{equation}
+\noindent 将式\CCFiveEq{46}与式\CCFiveEq{23}比较后，可建立如下的对应关系
+\[
+ \begin{array}{@{}c@{\qquad\qquad\qquad}c@{}}
+ \text{\underline{式\CCFiveEq{23}}}&\text{\underline{式\CCFiveEq{46}}}\\[.2ex]
+ \CCFiveV x(k)&\CCFiveV x_b(k)\\[1ex]
+ \CCFiveV F&\CCFiveV F_{bb}\\[1ex]
+ \CCFiveV G\CCFiveV u(k)&\CCFiveV F_{ba}\CCFiveV x_a(k)+\CCFiveV G_b\CCFiveV u(k)\\[1ex]
+ \CCFiveV y(k)&\CCFiveV x_a(k+1)-\CCFiveV F_{aa}\CCFiveV x_a(k)-\CCFiveV G_a\CCFiveV u(k)\\[1ex]
+ \CCFiveV C&\CCFiveV F_{ab}
+ \end{array}
+\]
+\noindent 参考预报观测器方程式\CCFiveEq{33}，可以写出相应于式\CCFiveEq{46}的观测器方程为
+\begin{equation}\label{eq0547}
+\begin{aligned}[b]
+ \hat{\CCFiveV x}_b(k+1)&=\CCFiveV F_{bb}\hat{\CCFiveV x}_b(k)
+ +\bigl[\CCFiveV F_{ba}\CCFiveV x_a(k)+\CCFiveV G_b\CCFiveV u(k)\bigr]+{}\\
+ &\quad\CCFiveV K\bigl[\CCFiveV x_a(k+1)-\CCFiveV F_{aa}\CCFiveV x_a(k)
+      -\CCFiveV G_a\CCFiveV u(k)-\CCFiveV F_{ab}\hat{\CCFiveV x}_b(k)\bigr]
+\end{aligned}
+\end{equation}
+\noindent 式\CCFiveEq{47}便是根据已量测到的状态 \(\CCFiveV x_a(k)\)，重构其余状态 \(\hat{\CCFiveV x}_b(k)\) 的观测器方程。由于 \(\CCFiveV x_b(k)\) 的阶数低于 \(\CCFiveV x(k)\) 的阶数，所以称为降阶观测器。
+
+由式\CCFiveEq{46}和式\CCFiveEq{47}可得状态重构误差为
+\par\bookmarklocal{eq0548lead}
+\[
+ \bookref{eq0548}{\ensuremath{\widetilde{\CCFiveV x}_b(k+1)}}
+ =\CCFiveV x_b(k+1)-\hat{\CCFiveV x}_b(k+1)
+ =(\CCFiveV F_{bb}-\CCFiveV K\CCFiveV F_{ab})
+   [\CCFiveV x_b(k)-\hat{\CCFiveV x}_b(k)]
+\]
+\par\normalsize

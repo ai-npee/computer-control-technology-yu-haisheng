@@ -1,0 +1,23 @@
+% 图3-18：正负回线接不同的被积函数寄存器。
+\begin{tikzpicture}[x=.91mm,y=1mm,>=latex,
+ fblock/.style={draw,minimum width=22mm,minimum height=5.4mm,align=center},
+ every node/.style={font=\scriptsize},every path/.style={line width=.40bp}]
+ \node[fblock] (rx) at (40,0) {\(J_{\mathrm{RX}}\)累加器};
+ \node[fblock] (xx) at (40,-10) {\(J_x\)寄存器};
+ \node[fblock] (yy) at (40,-19.6) {\(J_y\)寄存器};
+ \node[fblock] (ry) at (40,-29.5) {\(J_{\mathrm{RY}}\)累加器};
+ \draw[->] (xx.north)--(rx.south);
+ \draw[->] (yy.south)--(ry.north);
+ \draw[->] (0,-14.7)
+   --(15,-14.7) node[midway,above] {\(\Delta t\)时钟} node[midway,below] {频率为 \(f_C\)};
+ \draw (15,-4.8)--(15,-24.6);
+ \draw[->] (15,-4.8)--(40,-4.8);
+ \draw[->] (15,-24.6)--(40,-24.6);
+ \draw[->] (rx.east)--(72,0) node[midway,above] {\(x\)方向溢出脉冲};
+ \draw[->] (ry.east)--(72,-29.5) node[midway,below] {\(y\)方向溢出脉冲};
+ \draw[->] (62.5,0)|-(yy.east);
+ \draw[->] (65.3,-29.5)|-(xx.east);
+ \node[draw,circle,inner sep=.9pt] at (58.25,-7.0) {\(+\)};
+ \node[draw,circle,inner sep=.9pt] at (58.25,-17.0) {\(-\)};
+\end{tikzpicture}
+

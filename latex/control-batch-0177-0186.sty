@@ -1,0 +1,44 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{control-batch-0177-0186}[2026/12/21 Printed folios 177--186]
+\RequirePackage{refcount}
+\DeclareRobustCommand\ov[1]{\boldsymbol{#1}}
+\newcommand\optDisplay[1]{%
+ \abovedisplayskip=#1bp\relax\belowdisplayskip=#1bp\relax
+ \abovedisplayshortskip=.65\abovedisplayskip\relax
+ \belowdisplayshortskip=.80\belowdisplayskip\relax}
+\newcommand\optTightMath[2]{\renewcommand\arraystretch{#1}\setlength\jot{#2bp}}
+\newcommand\optNumber[1]{%
+ \ifcsname r@#1\endcsname\getrefnumber{#1}\else\booklabelnumber{#1}\fi}
+\newcommand\optEq[1]{\bookref{eq05#1}{\hbox{（\optNumber{eq05#1}）}}}
+\newcommand\optFigRef[1]{\bookref{fig05#1}{\hbox{图\,\optNumber{fig05#1}}}}
+\newcommand\optFigMention[1]{\leavevmode\bookmarklocal{fig05#1call}\optFigRef{#1}}
+\newcommand\optExRef[1]{\bookref{ex05#1}{\hbox{例\,\optNumber{ex05#1}}}}
+% At full-width displayed equations only: pin the lead keyword to the
+% shared text-column left edge and keep the mathematical display centered.
+\newcommand\optLead[1]{\makebox[0pt][l]{\strut
+ \tikz[remember picture,overlay,baseline=0pt]{
+  \node[anchor=base west,inner sep=0pt,outer sep=0pt,xshift=10mm]
+     at (current page.west |- 0,0) {#1};}}}
+\newcommand\optSideComment[1]{\text{\rlap{\hspace{.22em}#1}}}
+\newcommand\optexpart[2]{\par\leavevmode\bookmarklocal{q-part-#1-#2}\bookref{s-part-#1-#2}{（#2）}\enspace\ignorespaces}
+\newcommand\optsolpart[2]{\par\leavevmode\bookmarklocal{s-part-#1-#2}\bookref{q-part-#1-#2}{（#2）}\enspace\ignorespaces}
+\newcommand\optCaseSign[1]{\ding{\numexpr171+#1\relax}}
+\newcommand\optCaseTag[2]{\leavevmode\bookmarklocal{#1}\optCaseSign{#2}}
+\newcommand\optCaseRef[2]{\bookref{#1}{\optCaseSign{#2}}}
+\newenvironment{optside}[2]{%
+ \par\noindent\def\optasidewidth{#2\linewidth}%
+ \begin{minipage}[t]{#1\linewidth}\vspace{0pt}\setlength\parindent{2\ccwd}%
+}{\end{minipage}\par}
+\newcommand\optaside{\end{minipage}\hfill\begin{minipage}[t]{\optasidewidth}\vspace{0pt}}
+\tikzset{%
+ opt frame/.style={control wire,dash pattern=on 24bp off 1.45bp on .54bp off 1.45bp,line width=.37bp},
+ opt block/.style={control block,minimum width=0mm,minimum height=7.8mm,inner sep=.59mm,
+                  font=\fontsize{8.45bp}{9.75bp}\selectfont},
+ opt label/.style={control graph label,inner sep=.52mm,font=\fontsize{8.20bp}{9.6bp}\selectfont}}
+\newcommand\optSum[2]{%
+ \node[control sum,minimum size=4.45mm] (#1) at #2 {};
+ \draw[control wire] (#1.45)--(#1.225) (#1.135)--(#1.315);}
+\newcommand\optPlantExpression{\ov x(k+1)\!=\!\ov F\ov x(k)+\ov G\ov u(k)+\ov v(k)}
+\newcommand\optPlantFit[1]{\resizebox{#1}{!}{\(\optPlantExpression\)}}
+
+\endinput

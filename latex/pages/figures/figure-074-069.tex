@@ -1,0 +1,31 @@
+\begin{tikzpicture}[x=1mm,y=-1mm]
+\path[use as bounding box](0,0)rectangle(81.3,52.3);
+\ccClosedBlock{8.40}{3.3}{28.64}{13.15}{7805}
+\ccClosedBlock{41.86}{15.76}{55.60}{42.82}{MAX1232}
+\draw[cc ink](66.2,15.76)rectangle(82.19,42.82);
+\node[cc lab]at(74.17,29.52){CPU};
+\node[cc board lab,right=.52mm]at(66.2,19.97){I/O};
+\node[cc board lab,right=.52mm]at(66.2,35.45){复位或中断};
+\ccTerm{2.47}{8.31}
+\node[cc board lab,above=.91mm]at(2.47,8.31){+8V};
+\draw[cc edge](2.93,8.31)--(8.40,8.31)(28.64,8.31)--(51.50,8.31)--(51.50,15.76)
+ (45.96,8.31)--(45.96,15.76)
+ (17.83,13.15)--(17.83,23.69)
+ (55.60,19.97)--(66.20,19.97)(55.60,35.45)--(66.20,35.45)
+ (45.11,42.82)--(45.11,51.25)(52.51,42.82)--(52.51,48.37)--(23.52,48.37)--(23.52,34.80)
+ (23.52,34.80)--(30.15,34.80)(35.09,34.80)--(41.86,34.80);
+\node[cc board lab,above=.41mm]at(35.09,8.31){+5V};
+\node[cc board lab,above left=.53mm and .58mm]at(45.96,15.76){\ccPV{CC}};
+\node[cc board lab,above right=.53mm and .58mm]at(51.50,15.76){TD};
+\node[cc board lab,above right=.40mm and .67mm]at(55.60,19.97){\bookCCLow{ST}};
+\node[cc board lab,above right=.40mm and .67mm]at(55.60,35.45){RST};
+\node[cc board lab,below left=.31mm and .57mm]at(45.11,42.82){GND};
+\node[cc board lab,below right=.32mm and .45mm]at(52.51,42.82){TOL};
+\ccCv{8.31}{25.22}{35.09}{}
+\node[cc board lab,left=1.73mm]at(35.09,18.69){\(0.1\,\mu\mathrm F\)};
+\ccGnd{17.83}{23.69}\ccGnd{35.09}{25.22}\ccGnd{45.11}{51.25}
+\ccJoint{45.11}{48.37}
+\draw[cc edge](30.15,34.80)--(35.3,33.42)
+ (31.76,33.45)--(31.76,32.13)--(33.83,32.13)--(33.83,33.10);
+\node[cc board lab,below=.82mm]at(35.1,34.80){\bookCCLow{PB\,RST}};
+\end{tikzpicture}

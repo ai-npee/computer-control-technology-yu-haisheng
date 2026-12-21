@@ -1,0 +1,52 @@
+\begin{tikzpicture}[x=1mm,y=.895mm]
+ \CCFSum{sa}{(9.1,0)}
+ \CCFSum{sb}{(39.4,0)}
+ \CCFSum{sc}{(48.1,0)}
+ \CCFSum{sd}{(89.9,0)}
+ \CCFSum{se}{(118.2,0)}
+ \node[ccf box,minimum width=15.6mm](gp1)at(24.8,0){\(G_{\mathrm p1}(s)\)};
+ \node[ccf box,minimum width=16.0mm](gp2)at(61.9,0){\(G_{\mathrm p2}(s)\)};
+ \node[ccf box,minimum width=9.4mm](ku)at(78.9,0){\(K_{\mathrm u}\)};
+ \node[ccf box,minimum width=16.0mm](go)at(104.0,0){\(G_{\mathrm o}(s)\)};
+ \node[ccf box,minimum width=16.0mm](gc)at(61.9,14.7){\(G_{\mathrm c}(s)\)};
+ \node[ccf box,minimum width=9.4mm](kg)at(80.4,14.7){\(K_{\mathrm g}\)};
+ \node[ccf box,minimum width=16.0mm](gg)at(117.3,14.7){\(G_{\mathrm g}(s)\)};
+ \node[ccf box,minimum width=16.0mm](gd)at(61.9,-14.5){\(G_{\mathrm d}(s)\)};
+ \node[ccf box,minimum width=9.4mm](kd)at(80.4,-14.5){\(K_{\mathrm d}\)};
+ \node[ccf box,minimum width=9.4mm](kh)at(61.9,-26.0){\(K_{\mathrm h}\)};
+ \draw[ccf arrow](1.9,0)--(sa.west);
+ \draw[ccf arrow](sa.east)--(gp1.west);
+ \draw[ccf arrow](gp1.east)--(sb.west);
+ \draw[ccf arrow](sb.east)--(sc.west);
+ \draw[ccf arrow](sc.east)--(gp2.west);
+ \draw[ccf arrow](gp2.east)--(ku.west);
+ \draw[ccf arrow](ku.east)--(sd.west);
+ \draw[ccf arrow](sd.east)--(go.west);
+ \draw[ccf arrow](go.east)--(se.west);
+ \draw[ccf arrow](se.east)--(128,0);
+ \draw[ccf arrow](117.3,24.1)--(gg.north);
+ \draw[ccf arrow](gg.west)--(kg.east);
+ \draw[ccf arrow](kg.west)--(gc.east);
+ \draw[ccf arrow](gc.west)--(39.4,14.7)--(sb.north);
+ \draw[ccf arrow](gg.south)--(117.3,3.8)--(118.2,3.8)--(se.north);
+ \draw[ccf arrow](89.9,7.15)--(sd.north);
+ \draw[ccf arrow](93.3,0)--(93.3,-14.5)--(kd.east);
+ \draw[ccf arrow](kd.west)--(gd.east);
+ \draw[ccf arrow](gd.west)--(48.1,-14.5)--(sc.south);
+ \draw[ccf arrow](124.5,0)--(124.5,-26.0)--(kh.east);
+ \draw[ccf arrow](kh.west)--(9.1,-26.0)--(sa.south);
+ \foreach \x in {9.1,39.4,48.1,89.9,118.2}{\node[ccf tiny]at({\x-3.40},-.9){\(+\)};}
+ \foreach \x in {9.1,48.1}{\node[ccf tiny]at({\x-1.65},-3.3){\(-\)};}
+ \foreach \x in {39.4,89.9,118.2}{\node[ccf tiny]at({\x-1.40},3.12){\(+\)};}
+ \node[ccf tiny,above]at(3.1,0){\(H_0\)};
+ \node[ccf tiny,above]at(35.0,.5){\(p_1\)};
+ \node[ccf tiny,above right]at(39.4,2.23){\(m\)};
+ \node[ccf tiny,below right]at(48.1,-1.92){\(n\)};
+ \node[ccf tiny,above]at(51.8,0){\(e_2\)};
+ \node[ccf tiny,above]at(72.2,0){\(p_2\)};
+ \node[ccf tiny,above]at(85.9,0){\(D\)};
+ \node[ccf tiny,above]at(93.7,0){\(D\)};
+ \node[ccf tiny,above]at(89.9,6.12){\(D_2\)};
+ \node[ccf tiny,right]at(117.3,22.3){\(G\)};
+ \node[ccf tiny,right]at(127.7,0){\(H\)};
+\end{tikzpicture}

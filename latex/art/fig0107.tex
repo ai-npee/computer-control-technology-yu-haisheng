@@ -1,0 +1,31 @@
+
+\begin{tikzpicture}[x=1mm,y=1mm,line width=.4pt,every node/.style={font=\small,inner sep=0pt,align=center},
+ ccBox/.style={draw,minimum width=10.9mm,minimum height=9.6mm},
+ ccLine/.style={line width=.38pt}]
+\node[anchor=west] at (0,-9.6) {综合管理级};
+\node[anchor=west] at (0,-28) {集中监控级};
+\node[anchor=west] at (0,-45.7) {分散控制级};
+\node[anchor=west] at (0,-61.6) {现场设备级};
+\node[ccBox] (mgmt) at (27.25,-9.9) {管理\\[-.45mm]计算机};
+\node[ccBox] (router) at (77.0,-9.9) {网间\\[-.45mm]连接器};
+\draw[-{Stealth[length=1.65mm,width=1mm]}] (router.north) |- (90.1,-.95) node[right=.45mm]{其他局域网};
+\draw[ccLine] (11.6,-18.85) -- (93.15,-18.85);
+\draw[ccLine] (mgmt.south) -- (27.25,-18.85) (router.south) -- (77,-18.85);
+\node at (50.1,-15.4) {局部网络（LAN）};
+\node[ccBox] (engineer) at (27.0,-28.15) {工程师\\[-.45mm]操作站};
+\node[ccBox] (operator) at (45.65,-28.15) {操作员\\[-.45mm]操作站};
+\node[ccBox] (mon) at (64.8,-28.15) {监控\\[-.45mm]计算机};
+\node[ccBox] (link) at (82.9,-28.15) {网间\\[-.45mm]连接器};
+\draw[ccLine] (link.north) -- (82.9,-18.85);
+\draw[ccLine] (11.6,-37.05) -- (93.15,-37.05) node[right=1.5mm] {通信网络};
+\foreach \n in {engineer,operator,mon,link}{
+   \draw[ccLine] (\n.south) -- (\n.south |- 0,-37.05);
+}
+\foreach \x/\nm [count=\i] in {23.5/{现场\\[-.45mm]控制站},40.1/PLC,
+  58.4/{智能\\[-.45mm]调节器},76.45/{其他测\\[-.45mm]控装置}}{
+   \node[ccBox] (device\i) at (\x,-45.85) {\nm};
+   \node[ccBox,minimum height=11.7mm] (field\i) at (\x,-60.9) {执行器\\[-.5mm]传感器\\[-.5mm]变送器};
+   \draw[ccLine] (device\i.north)--(\x,-37.05);
+   \draw[ccLine] (device\i.south)--(field\i.north);
+}
+\end{tikzpicture}

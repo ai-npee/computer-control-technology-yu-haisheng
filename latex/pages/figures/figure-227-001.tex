@@ -1,0 +1,16 @@
+\begin{tikzpicture}[cc soft picture,x=1mm,y=-1mm]
+\path[use as bounding box] (-.3,-.4) rectangle(28.3,74.3);
+\node[cc soft box,rounded corners=2.25mm,minimum width=13mm,minimum height=4.2mm] (start) at (13.4,3.2){开始};
+\node[cc soft box,minimum width=16.5mm,minimum height=4.65mm] (req) at (13.4,12.2){要求};
+\node[cc soft box,minimum width=16.5mm,minimum height=4.65mm] (doc) at (13.4,21.7){说明};
+\node[cc soft box,minimum width=16.5mm,minimum height=4.65mm] (design) at (13.4,31.15){设计};
+\node[cc soft box,minimum width=16.5mm,minimum height=4.65mm] (code) at (13.4,40.6){编码};
+\node[cc soft box,minimum width=16.5mm,minimum height=4.65mm] (test) at (13.4,50.0){测试及调试};
+\node[cc soft choice,minimum width=17.3mm,minimum height=8.0mm] (ok) at (13.4,61.0){通过否?};
+\node[cc soft box,rounded corners=2.25mm,minimum width=13mm,minimum height=4.2mm] (end) at (13.4,71.5){结束};
+\foreach \a/\b in {start/req,req/doc,doc/design,design/code,code/test,test/ok,ok/end}
+ \draw[cc soft arrow] (\a.south)--(\b.north);
+\draw[cc soft arrow] (ok.west)--(0,61)|-(13.4,35.0);
+\node[anchor=north west,inner sep=0pt] at (1.2,61.8){N};
+\node[anchor=west,inner sep=0pt] at (14.5,67.6){Y};
+\end{tikzpicture}

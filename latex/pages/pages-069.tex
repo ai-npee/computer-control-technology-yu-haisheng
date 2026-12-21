@@ -1,0 +1,30 @@
+% 真图2-60整图和两子图，(2-3)/(2-4)，开2)前的第1小项变压器隔离。
+\bookpage{69}
+\begin{bookfigure}{fig0260}{\bookref{figcall0260}{被测信号的输入方式}}
+\input{pages/figures/figure-069-060.tex}
+\end{bookfigure}
+
+\noindent 两个输入端之间的共模电压为
+\begin{equation}
+ U_{\mathrm{AB}}=U_{\mathrm A}-U_{\mathrm B}
+ =\left[\frac{Z_{\mathrm{c1}}}{Z_{\mathrm{s1}}+Z_{\mathrm{c1}}}
+ -\frac{Z_{\mathrm{c2}}}{Z_{\mathrm{s2}}+Z_{\mathrm{c2}}}\right]U_{\mathrm{cm}}\label{eq0203}
+\end{equation}
+
+如果此时 \(Z_{\mathrm{s1}}=Z_{\mathrm{s2}}\)，\(Z_{\mathrm{c1}}=Z_{\mathrm{c2}}\)，那么 \(U_{\mathrm{AB}}=0\)，表示不会引入共模干扰，但上述条件实际上无法满足，只能做到 \(Z_{\mathrm{s1}}\) 接近 \(Z_{\mathrm{s2}}\)，\(Z_{\mathrm{c1}}\) 接近 \(Z_{\mathrm{c2}}\)，因此有 \(U_{\mathrm{AB}}\ne0\)，也就是说实际上总存在一定的共模干扰电压。显然，当 \(Z_{\mathrm{s1}}\) 和 \(Z_{\mathrm{s2}}\) 越小，\(Z_{\mathrm{c1}}\) 和 \(Z_{\mathrm{c2}}\) 越大，并且 \(Z_{\mathrm{c1}}\) 与 \(Z_{\mathrm{c2}}\) 越接近时，共模干扰的影响就越小。一般情况下，共模干扰电压 \(U_{\mathrm{cm}}\) 总是转化成一定的串模干扰 \(U_{\mathrm n}\) 出现在两个输入端之间。
+
+为了衡量一个输入电路抑制共模干扰的能力，常用共模抑制比（Common Mode Rejection Ratio，CMRR）来表示，即
+\begin{equation}
+ \mathrm{CMRR}=20\lg\frac{U_{\mathrm{cm}}}{U_{\mathrm n}}\,(\mathrm{dB})\label{eq0204}
+\end{equation}
+\noindent 式中，\(U_{\mathrm{cm}}\) 是共模干扰电压，\(U_{\mathrm n}\) 是 \(U_{\mathrm{cm}}\) 转化成的串模干扰电压。显然，对于单端对地输入方式，由于 \(U_{\mathrm n}=U_{\mathrm{cm}}\)，所以 \(\mathrm{CMRR}=0\)，说明无共模抑制能力。对于双端不对地输入方式来说，由 \(U_{\mathrm{cm}}\) 引入的串模干扰 \(U_{\mathrm n}\) 越小，CMRR 就越大，所以抗共模干扰能力越强。
+
+\bookparenitem{共模干扰的抑制方法}{it020601BB}
+\bookstepstart
+\bookstepitem{it020601BB1} 变压器隔离\par
+利用变压器把模拟信号电路与数字信号电路隔离开来，也就是把模拟地与数字地断开，以使共模干扰电压 \(U_{\mathrm{cm}}\) 不成回路，从而抑制了共模干扰。另外，隔离前和隔离后应分别采用两组互相独立的电源，切断两部分的地线联系。
+
+在\bookmarklocal{figcall0261}\bookfigref{fig0261}中，被测信号 \(U_{\mathrm s}\) 经放大后，首先通过调制器变换成交流信号，经隔离变压器 T 传输到二次侧，然后用解调器再将它变换为直流信号 \(U_{\mathrm{s2}}\)，再对 \(U_{\mathrm{s2}}\) 进行 A-D 变换。
+\begin{bookfigure}{fig0261}{\bookref{figcall0261}{变压器隔离}}
+\input{pages/figures/figure-069-061.tex}
+\end{bookfigure}

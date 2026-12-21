@@ -1,0 +1,53 @@
+% 原印184（物理191）：续LQ释名，图5-12与5.3.1真开，式(5-87)--(5-92)。
+\bookpage{184}
+\bookpace{15.41}
+\optDisplay{2.55}\optTightMath{.87}{1.2}
+\noindent LQ）控制问题。如果在过程模型中考虑了高斯随机扰动，则称为线性二次型高斯（Linear Quadratic Gaussian，LQG）控制问题。
+
+本节首先在所有状态都可用的条件下导出了LQ问题的最优控制规律，如果全部状态是不可测的，就必须估计出它们，这可用状态观测器来完成。然后对随机扰动过程，可以求出使估计误差的方差为最小的最优估计器，它称为卡尔曼（Kalman）滤波器，这种估计器的结构与状态观测器相同，但其增益矩阵 \(\ov K\) 的确定方法是不同的，而且它一般为时变的。最后根据分离性原理来求解LQG问题的最优控制，并采用卡尔曼滤波器来估计状态。采用LQG最优控制器的调节系统 \([r(k)=0]\) 如\optFigMention{12}所示。
+
+\begin{bookfigure}{fig0512}{\bookref{fig0512call}{采用LQG最优控制器的调节系统 \([r(k)=0]\) 结构}}
+ \input{controlfig-b05p177/figure-184-0512.tex}
+\end{bookfigure}
+
+\booksubsection{LQ最优控制器设计}{sub050301}
+现在来求解完全状态信息情况下的LQ最优控制问题。其最优控制器由离散动态规划来确定。
+
+\bookmajoritem{问题的描述}{major05030101}
+首先考虑确定性的情况，即无过程干扰 \(\ov v_c(k)\) 和量测噪声 \(\ov w(k)\) 的情况。设被控对象的连续状态方程为
+\begin{equation}\label{eq0587}
+ \begin{cases}
+  \dot{\ov x}(t)=\ov A\ov x(t)+\ov B\ov u(t),\qquad\ov x(0)\text{给定}\\
+  \ov y(t)=\ov C\ov x(t)
+ \end{cases}
+\end{equation}
+\noindent 且连续的被控对象和离散控制器之间采用零阶保持器连接，即
+\begin{equation}\label{eq0588}
+ % 原印居中为大写 T，特意不改为常见写法的小写变量。
+ \ov u(t)=\ov u(k),\qquad kT\leq T\leq(k+1)T
+\end{equation}
+\noindent 式中，\(T\) 为采样周期。
+
+为了便于分析和设计，先将式\optEq{87}按 \bookref{sub050101}{5.1.1} 节的离散化算法，求得离散状态方程为
+\begin{equation}\label{eq0589}
+ \begin{cases}\ov x(k+1)=\ov F\ov x(k)+\ov G\ov u(k)\\
+ \ov y(k)=\ov C\ov x(k)\end{cases}
+\end{equation}
+\noindent 式中
+\begin{equation}\label{eq0590}
+ \begin{cases}
+  \ov F=\mathrm e^{\ov A T}\\
+  \ov G=\displaystyle\int_0^T\mathrm e^{\ov A\tau}\,\mathrm d\tau\,\ov B
+ \end{cases}
+\end{equation}
+
+系统控制的目的是按线性二次型性能指标函数
+\begin{equation}\label{eq0591}
+ J=\ov x^{\mathrm T}(NT)\ov Q_0\ov x(NT)
+  +\int_0^{NT}[\ov x^{\mathrm T}(t)\overline{\ov Q}_1\ov x(t)+\ov u^{\mathrm T}(t)\overline{\ov Q}_2\ov u(t)]\,\mathrm dt
+\end{equation}
+\noindent 为最小，来设计离散的最优控制器 \(\ov L\)，使
+\begin{equation}\label{eq0592}
+ % 原书左 k 右 t，视觉已证。
+ \ov u(k)=-\ov L\ov x(t)
+\end{equation}

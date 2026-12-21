@@ -1,0 +1,32 @@
+\begin{tikzpicture}[x=1mm,y=1mm]
+ \node[cce axis,circle,minimum size=4.65mm,inner sep=0pt,outer sep=0pt,font=\fontsize{8.1bp}{9.0bp}\selectfont](tc)at(17.0,15.1){TC};
+ \node[cce axis,circle,minimum size=4.65mm,inner sep=0pt,outer sep=0pt,font=\fontsize{8.1bp}{9.0bp}\selectfont](fc)at(35.4,15.1){FC};
+ \node[cce node,minimum width=20.5mm,minimum height=9.5mm](furnace)at(89.3,0){加热炉};
+ \CCESum{flow}{(53.1,-7.6)}
+ \CCESum{t}{(103,-18.5)}
+ \draw[control arrow] (3.5,15.1)--(tc.west);
+ \draw[control arrow] (tc.east)--(fc.west);
+ \draw[cce axis] (fc.east)--(65.0,15.1)--(65.0,7.0);
+ \draw[cce axis] (62.7,5)--(67.3,5) (62.7,5)arc[start angle=180,end angle=0,radius=2.3];
+ \draw[cce axis] (65,5)--(65,1.10) (61.4,1.65)--(68.6,-1.65)--(68.6,1.65)--(61.4,-1.65)--cycle;
+ \draw[control arrow] (40,0)--(51.2,0);
+ \draw[cce axis] (51.2,-2.0)--(51.2,2.8) (53.2,-2.0)--(53.2,2.8) (55,0)--(61.4,0);
+ \draw[control arrow] (68.6,0)--(furnace.west);
+ \draw[cce axis] (53.1,-2.0)--(flow.north);
+ \draw[control arrow] (flow.west)--(35.4,-7.6)--(fc.south);
+ \draw[control arrow] (t.west)--(17.0,-18.5)--(tc.south);
+ \draw[control arrow] (furnace.east)--(109.5,0);
+ \draw[cce axis] (101.1,-2.3)--(104.9,-2.3);
+ \draw[control arrow] (103,-2.3)--(t.north);
+ \draw[control arrow] (73.7,-11.4)--(73.7,-2.55)--(78.95,-2.55);
+ \draw[control arrow] (89.3,-11.4)--(furnace.south);
+ \node[cce label,above]at(8.4,15.1){温度设定};
+ \node[cce label,above]at(26.3,15.1){流量设定};
+ \node[cce label,above]at(43.7,0){煤气};
+ \node[cce label,below]at(65,-1.6){阀门};
+ \node[cce label,below]at(53.1,-9.75){流量检测};
+ \node[cce label,below]at(73.7,-11.4){空气};
+ \node[cce label,below]at(89.3,-11.4){进料};
+ \node[cce label,above]at(105.3,0){出料};
+ \node[cce label,below]at(103,-20.6){温度检测};
+\end{tikzpicture}

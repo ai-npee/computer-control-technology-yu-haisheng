@@ -1,0 +1,31 @@
+% MAX1232普通工业监控，图2-67/68。章内第2大项的电源监控段跨至74。
+\bookpage{73}
+\bookmajoritem{MAX1232 的结构原理}{it020602A}
+\CCEMWrap{.653}{%
+ MAX1232 微处理器监控电路给微处理器提供辅助功能以及电源供电监控功能，MAX1232 通过监控微处理器系统电源供电及监控软件的执行，来增强电路的可靠性，它提供一个反弹的（无锁的）手动复位输入。
+
+ 当电源过电压、欠电压时，MAX1232 将提供至少 250\,ms 宽度的复位脉冲，其中的容许极限能用数字式的方法来选择 5\% 或 10\% 的容限，这个复位脉冲也可以由无锁的手动复位输入；MAX1232 有一个可编程的监控定时器（Watchdog）监督软件的执行，该 Watchdog 可编程为 150\,ms、600\,ms 或 1.2\,s 的超时设置。MAX1232 的引脚如\bookmarklocal{figcall0267}\bookfigref{fig0267}所示。
+}{%
+ \bookfigurestart{fig0267}
+ \input{pages/figures/figure-073-067.tex}
+ \bookfigurecaption{\bookref{figcall0267}{MAX1232 引脚图}}
+}
+\bookmarklocal{figcall0268}\bookfigref{fig0268}给出了 MAX1232 的内部结构框图。其中：
+\begin{bookbulletlist}
+ \item \bookCCLow{PB\,RST} 为按键复位输入。反弹式低电平有效输入，忽略小于 1\,ms 宽度的脉冲，确保识别 20\,ms 或更宽的输入脉冲。
+ \item TD 为时间延迟，Watchdog 时基选择输入。TD\(=0\)\,V 时，\(t_{\mathrm{TD}}=150\)\,ms；TD 悬空时，\(t_{\mathrm{TD}}=600\)\,ms；TD\(=V_{\mathrm{CC}}\) 时，\(t_{\mathrm{TD}}=1.2\)\,s。
+ \item TOL 为容差输入。TOL 接地时选取 5\% 的容差；TOL 接 \(V_{\mathrm{CC}}\) 时选取 10\% 的容差。
+ \item GND 为地。
+ \item RST 为复位输出（高电平有效）。RST 产生的条件为：若 \(V_{\mathrm{CC}}\) 下降低于所选择的复位电压阈值，则产生 RST 输出；若 \bookCCLow{PB\,RST} 变低，则产生 RST 输出；若在最小暂停周期内 \bookCCLow{ST} 未选通，则产生 RST 输出；若在加电源期间，则产生 RST 输出。
+ \item \bookCCLow{RST} 为复位输出（低电平有效）。产生条件同 RST。
+ \item \bookCCLow{ST} 为选通输入 Watchdog 定时器输入。
+ \item \(V_{\mathrm{CC}}\) 为 \(+5\)\,V 电源。
+ \item N.C. 悬空。
+\end{bookbulletlist}
+\begin{bookfigure}{fig0268}{\bookref{figcall0268}{MAX1232 的内部结构}}
+\input{pages/figures/figure-073-068.tex}
+\end{bookfigure}
+
+\bookmajoritem{MAX1232 的主要功能}{it020602B}
+\bookparenitem{电源监控}{it020602BA}
+电压检测器监控 \(V_{\mathrm{CC}}\)，每当 \(V_{\mathrm{CC}}\) 低于所选择的容限时（5\% 容限时的电压典型时为

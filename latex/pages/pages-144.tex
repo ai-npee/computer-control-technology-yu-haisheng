@@ -1,0 +1,72 @@
+\bookpage{144}
+\CCDFolio{15.50}{3.00}
+根据式\CCDEqRef{eq0495}及式\CCDEqRef{eq0497}，可得
+\begin{gather*}
+ \Phi_{\mathrm e}(z)=
+ \left[\prod_{i=1}^{v-j}(1-a_i z^{-1})\right](1-z^{-1})^qF_1(z)
+   =(1-z^{-1})^2F_1(z)\\
+ \Phi(z)=z^{-(d+n-m)}\left[\prod_{i=1}^{u}(1-b_i z^{-1})\right]F_2(z)
+    =z^{-1}F_2(z)
+\end{gather*}
+根据式\CCDEqRef{eq0494}选择 \(k=0\)（如不满足要求，\(k\) 可不断递增直至满足要求），则
+\[
+ F_1(z)=1
+\]
+\noindent 依式\CCDEqRef{eq0498}有
+\[
+ F_2(z)=f_{20}+f_{21}z^{-1}
+\]
+\noindent 于是，有
+\begin{gather*}
+ \Phi_{\mathrm e}(z)=
+ \left[\prod_{i=1}^{v-j}(1-a_i z^{-1})\right](1-z^{-1})^qF_1(z)
+   =(1-z^{-1})^2\\
+ \Phi(z)=z^{-(d+n-m)}\left[\prod_{i=1}^{u}(1-b_i z^{-1})\right]F_2(z)
+    =z^{-1}(f_{20}+f_{21}z^{-1})
+\end{gather*}
+\noindent 因要使方程
+\[
+ \Phi_{\mathrm e}(z)=1-\Phi(z)
+\]
+\noindent 恒等成立，必须使上式两边 \(\Phi_{\mathrm e}(z)\) 和 \(1-\Phi(z)\) 关于 \(z^{-1}\) 的多项式阶次相同且方程两边对应项系数相等，即
+\[
+ (1-z^{-1})^2=1-z^{-1}(f_{20}+f_{21}z^{-1})
+\]
+\noindent 且
+\[
+ \left\{\begin{aligned}
+ f_{20}&=2\\
+ f_{21}&=-1
+ \end{aligned}\right.
+\]
+\noindent 故
+\begin{gather*}
+ \Phi(z)=2z^{-1}-z^{-2}\\
+ \Phi_{\mathrm e}(z)=1-2z^{-1}+z^{-2}
+\end{gather*}
+\[
+ \begin{aligned}
+ D(z)&=\frac1{G(z)}\frac{\Phi(z)}{1-\Phi(z)}
+  =\frac{(1-z^{-1})(1-0.3679z^{-1})(2z^{-1}-z^{-2})}
+         {3.679z^{-1}(1+0.718z^{-1})(1-z^{-1})^2}\\
+ &=\frac{0.5434(1-0.5z^{-1})(1-0.3679z^{-1})}
+         {(1-z^{-1})(1+0.718z^{-1})}
+ \end{aligned}
+\]
+进一步求得
+\[
+ E(z)=\Phi_{\mathrm e}(z)R(z)=(1-z^{-1})^2\frac{Tz^{-1}}{(1-z^{-1})^2}=z^{-1}
+\]
+\[
+ Y(z)=R(z)\Phi(z)=\frac{Tz^{-1}}{(1-z^{-1})^2}(2z^{-1}-z^{-2})
+  =2z^{-2}+3z^{-3}+4z^{-4}+\cdots
+\]
+\[
+ \begin{aligned}
+ U(z)&=E(z)D(z)
+  =z^{-1}\frac{0.5434(1-0.5z^{-1})(1-0.3679z^{-1})}
+                 {(1-z^{-1})(1+0.718z^{-1})}\\
+ &=0.54z^{-1}-0.32z^{-2}+0.40z^{-3}-0.12z^{-4}+0.25z^{-5}+\cdots
+ \end{aligned}
+\]
+\bookmarklocal{fig0419-callout}\noindent 由此，可画出数字控制器和系统的输出波形，如\CCDPartRef{fig0419}{4-19}{a} 和 \bookref{fig0419b}{b} 所示。

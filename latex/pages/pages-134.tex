@@ -1,0 +1,30 @@
+\bookpage{134}
+\CCLFolio{15.90}{3.60}
+\noindent 程与整定参数。
+
+\CCLParenSubstep{itm0402050403} 若使用比例积分调节器消除了静差，但动态过程经反复调整仍不能满意，则可加入微分环节，构成比例积分微分调节器。在整定时，可先置微分时间 \(T_{\mathrm D}\) 为零。在第二步整定的基础上，增大 \(T_{\mathrm D}\)，同时相应地改变比例系数和积分时间，逐步凑试，以获得满意的调节效果和控制参数。
+
+\bookmajoritem{PID 控制参数的自整定法}{itm04020505}
+被控对象大多用近似一阶惯性加纯滞后环节来表示，其传递函数为
+\(G(s)=\dfrac{K\mathrm{e}^{-\tau s}}{T_\tau s+1}\)，对于典型 PID 控制器
+\(D(s)=K_{\mathrm P}\left(1+\dfrac1{T_{\mathrm I}s}+T_{\mathrm D}s\right)\)，有齐格勒-尼科尔斯（Ziegler-Nichols）整定公式
+\begin{equation}\label{eq0459}
+ \left\{\begin{aligned}
+ K_{\mathrm P}&=\frac{1.2T_\tau}{K\tau}\\
+ T_{\mathrm I}&=2\tau\\
+ T_{\mathrm D}&=0.5\tau
+ \end{aligned}\right.
+\end{equation}
+
+\CCLSide[.570]{%
+ 实际应用时，通常根据如\CCLFigRef{fig0414}所示的阶跃响应曲线，人工测量出 \(K\)、\(T_\tau\)、\(\tau\) 参数，然后按式\bookeqref{eq0459}计算 \(K_{\mathrm P}\)、\(T_{\mathrm I}\)、\(T_{\mathrm D}\)。用计算机进行辅助设计时，一是可以用模式辨识的方法辨识出这些特征参数；二是可用曲线拟合的方法将阶跃响应数据拟合成近似的一阶惯性加纯滞后环节的模型。\par
+ 参数自整定就是在被控对象特性发生变化后，立即使 PID 控制参数随之作相应的调整，使得 PID 控制器具有一定的“自调整”或“自适应”能力。
+}{\begin{bookfigure}{fig0414}{阶跃响应曲线}
+   \input{pages/figures/figure-134-0414}
+  \end{bookfigure}}
+\noindent 在此引入特征参数法，来描述 PID 参数的自整定技术。
+
+所谓特征参数法就是抽取被控对象的某些特征参数，以其为依据自动整定 PID 控制参数。基于被控对象参数的 PID 控制参数自整定法的首要工作是，在线辨识被控对象某些特征参数，比如临界增益 \(K\) 和临界周期 \(T\)（频率 \(\omega=2\pi/T\)）。这种在线辨识特征参数占用计算机较少的软硬件资料，在工业中应用比较方便。典型的有上面介绍的齐格勒-尼科尔斯研究出的临界振荡法，在此基础上 K. J. Asröm 又进行了改进，采用具有滞环的继电器非线性反馈控制系统，如\CCLFigRef{fig0415}所示。其中继电器型非线性特性的幅值为 \(d\)，滞环宽度为 \(h\)，继电器输出为周期性的对称方波。
+\begin{bookfigure}{fig0415}{采用继电器反馈}
+ \input{pages/figures/figure-134-0415}
+\end{bookfigure}

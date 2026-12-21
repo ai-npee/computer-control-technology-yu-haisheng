@@ -1,0 +1,55 @@
+\begin{tikzpicture}[x=1mm,y=-.94mm]
+\path[use as bounding box](0,0)rectangle(145.0,67.0);
+\ccClosedBlock{1.2}{2.3}{8.55}{65.7}{ISA\\总\\线\\插\\槽}
+\ccClosedBlock{23.14}{2.3}{35.80}{12.30}{总线\\缓冲器}
+\ccClosedBlock{23.14}{21.10}{35.80}{36.64}{译码逻\\辑电路}
+\ccClosedBlock{23.14}{41.95}{35.80}{51.91}{总线\\收发器}
+\ccClosedBlock{23.14}{54.21}{35.80}{64.21}{中断\\逻辑}
+\ccWideArrow{8.55}{6.97}{14.59}{0}
+\node[cc board lab,above=.76mm]at(15.64,6.97){\bookCCRange{A}{9}{0}};
+\ccWideArrow{29.2}{12.30}{8.8}{-90}
+\foreach \y/\t in {23.84/{\bookCCLow{IOW}},28.04/{\bookCCLow{IOR}},32.53/{RESET}}{
+ \draw[cc dir](8.55,\y)--(23.14,\y);
+ \node[cc board small,above=.28mm]at(15.78,\y){\t};
+}
+\draw[cc dir](29.20,36.64)--(29.20,41.95);
+\ccBusBi{8.55}{46.55}{14.59}{0}
+\node[cc board lab,above=.83mm]at(15.75,46.55){\bookCCRange{D}{7}{0}};
+\draw[cc dir](23.14,58.84)--(8.55,58.84);
+\node[cc board lab,above=.36mm]at(16.12,58.84){IRQ};
+\ccClosedBlock{46.25}{41.95}{59.05}{51.91}{控制字\\寄存器}
+\ccBusBi{35.8}{46.55}{10.45}{0}
+\ccClosedBlock{67.57}{2.3}{74.71}{61.73}{驱\\动\\及\\光\\电\\耦\\合}
+\draw[cc dir](35.80,28.33)--(67.57,28.33);
+\node[cc board lab,above=.38mm]at(52.0,28.33){START RDL RDH};
+\draw[cc dir](59.05,44.68)--(67.57,44.68);
+\draw[cc dir](59.05,49.95)--(67.57,49.95);
+\node[cc board lab,above=.35mm]at(63.04,44.68){CHS};
+\node[cc board lab,above=.35mm]at(63.04,49.95){ADS};
+\draw[cc dir](63.29,49.95)--(63.29,58.82);
+\draw[cc edge](67.57,57.62)--(42.31,57.62)(67.57,59.28)--(40.77,59.28)--(40.77,49.51)
+ (42.31,57.62)--(42.31,49.51)(39.78,49.51)--(41.54,47.22)--(43.29,49.51)--(42.31,49.51)(39.78,49.51)--(40.77,49.51);
+% Analog chain and isolated control/status lines.
+\ccClosedBlock{85.85}{3.02}{98.47}{12.79}{放大器}
+\ccClosedBlock{85.85}{19.77}{98.47}{29.62}{采样\\保持器}
+\ccClosedBlock{85.85}{39.91}{98.47}{59.8}{A-D\\转换器}
+\ccClosedBlock{108.2}{2.75}{112.85}{54.53}{模\\拟\\多\\路\\开\\关}
+\ccClosedBlock{119.71}{2.75}{124.4}{54.53}{滤\\波\\电\\路}
+\ccClosedBlock{132.55}{2.75}{137.35}{54.53}{连\\接\\器}
+\draw[cc dir](92.16,12.79)--(92.16,19.77);
+\draw[cc dir](92.16,29.62)--(92.16,39.91);
+\foreach \y/\x/\t in {7.97/85.85/GC,25.07/85.85/SC,33.77/108.2/MC,41.60/85.85/ST,45.46/85.85/RL,49.23/85.85/RH}{
+ \draw[cc dir](74.71,\y)--(\x,\y);
+ \node[cc board small,above=.34mm]at(79.71,\y){\t};}
+\draw[cc dir](85.85,53.65)--(74.71,53.65);
+\node[cc board small,above=.34mm]at(79.83,53.65){EOC};
+\ccWideArrow{85.85}{57.37}{11.14}{180}
+\foreach \y/\t in {3.71/SH,7.94/SL,11.61/SG}{
+ \draw[cc dir](108.2,\y)--(98.47,\y);
+ \node[cc board small,above=.29mm]at(103.33,\y){\t};}
+\foreach \y in {6.50,11.31,49.73}{
+ \draw[cc dir](144.8,\y)--(137.35,\y);
+ \draw[cc dir](132.55,\y)--(124.40,\y);
+ \draw[cc dir](119.71,\y)--(112.85,\y);}
+\foreach \x in {116.64,128.11,141.04}{\ccVdots{\x}{26.15}}
+\end{tikzpicture}

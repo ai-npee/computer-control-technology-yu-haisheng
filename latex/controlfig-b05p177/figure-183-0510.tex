@@ -1,0 +1,31 @@
+\begin{tikzpicture}[x=.985mm,y=.89mm]
+\draw[opt frame] (5.4,0) rectangle (67.1,38.6);
+\node[opt label] at (34.1,5.3) {PI和输入顺馈控制规律};
+\optSum{err}{(12.85,21.05)}
+\node[opt block,minimum width=8.9mm] (sig) at (24.15,21.05) {\(\Sigma\)};
+\node[opt block,minimum width=8.9mm] (l1) at (37.65,21.05) {\(\ov L_1\)};
+\node[opt block,minimum width=8.9mm] (l3) at (37.65,32.55) {\(\ov L_3\)};
+\optSum{sum}{(51.75,21.05)}
+\node[opt block,minimum width=8.9mm] (l2) at (59.45,11.15) {\(\ov L_2\)};
+\node[opt block,minimum width=33.5mm] (plant) at (87.25,21.05) {\optPlantFit{31.3mm}};
+\node[opt block,minimum width=7.6mm] (c) at (113.45,21.05) {\(\ov C\)};
+\draw[control arrow] (.35,21.05)--node[opt label,above,pos=.04]{\(r(k)\)}(err.west);
+\draw[control arrow] (err.east)--node[opt label,above,yshift=.62mm,inner sep=.18mm]{\(e(k)\)}(sig.west);
+\draw[control arrow] (sig.east)--(l1.west);
+\draw[control arrow] (l1.east)--node[opt label,above,pos=.54,inner sep=.21mm]{\(u_e(k)\)}(sum.west);
+\draw[control arrow] (6.9,21.05)--(6.9,32.55)--(l3.west);
+\draw[control arrow] (l3.east)--node[opt label,above,pos=.43]{\(u_r(k)\)}(51.75,32.55)--(sum.north);
+\draw[control arrow] (sum.east)--node[opt label,above,pos=.7]{\(\ov u(k)\)}(plant.west);
+\draw[control arrow] (88.4,31.25)--(88.4,25.05);
+\node[opt label,anchor=west] at (88.85,30.7) {\(\ov v(k)\)};
+\draw[control arrow] (plant.east)--node[opt label,above,yshift=.72mm,inner sep=.20mm]{\(\ov x(k)\)}(c.west);
+\draw[control arrow] (c.east)--node[opt label,above,pos=.65]{\(\ov y(k)\)}(126.6,21.05);
+\draw[control arrow] (106.65,21.05)--(106.65,11.15)--(l2.east);
+\draw[control arrow] (l2.west)--(51.75,11.15)--(sum.south);
+\draw[control arrow] (121.3,21.05)--(121.3,2.7)--(12.85,2.7)--(err.south);
+\node[opt label] at (9.45,22.75) {\(+\)};
+\node[opt label] at (11.0,17.8) {\(-\)};
+\node[opt label] at (49.10,25.85) {\(+\)};
+\node[opt label] at (48.35,19.1) {\(+\)};
+\node[opt label] at (49.65,17.5) {\(-\)};
+\end{tikzpicture}

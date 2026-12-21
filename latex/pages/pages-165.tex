@@ -1,0 +1,78 @@
+\bookpage{165}%
+\CCFPage{15.16}{2.45}
+% The shared heading adds the printed top clearance once a non-discardable node exists.
+\vspace*{-4.5mm}
+\bookexerciseheading{exercises04}
+\begin{bookexercise}{exercise04-01}\CCFProblem{数字控制器的连续化设计步骤}
+ 数字控制器的连续化设计步骤是什么？
+\end{bookexercise}
+\begin{bookexercise}{exercise04-02}\CCFProblem{连续控制器的三种变换设计}
+ 某系统的连续控制器设计为
+ \[
+  D(s)=\frac{U(s)}{E(s)}=\frac{1+T_1s}{1+T_2s}
+ \]
+ \par\nobreak\vspace{-.85bp}\noindent 试用双线性变换法、前向差分法、后向差分法分别求取数字控制器 $D(z)$，并分别给出 3 种方法对应的递推控制算法。
+\end{bookexercise}
+\begin{bookexercise}{exercise04-03}\CCFProblem{数字 PID 的位置型和增量型}
+ 什么是数字 PID 位置型控制算法和增量型控制算法？试比较它们的优缺点。
+\end{bookexercise}
+\begin{bookexercise}{exercise04-04}\CCFProblem{模拟调节器的数字控制算式}
+ 已知模拟调节器的传递函数为
+ \[
+  D(s)=\frac{U(s)}{E(s)}=\frac{1+0.17s}{1+0.085s}
+ \]
+ \par\nobreak\vspace{-.85bp}\noindent 试写出相应数字控制器的位置型和增量型控制算式，设采样周期 $T=0.2\,\mathrm s$。
+\end{bookexercise}
+\begin{bookexercise}{exercise04-05}\CCFProblem{积分饱和}
+ 什么叫积分饱和？它是怎样引起的？如何消除？
+\end{bookexercise}
+\begin{bookexercise}{exercise04-06}\CCFProblem{采样周期}
+ 选择采样周期需要考虑哪些因素？
+\end{bookexercise}
+\begin{bookexercise}{exercise04-07}\CCFProblem{PID 参数整定}
+ 试叙述试凑法、扩充临界比例度法、扩充响应曲线法整定 PID 参数的步骤。
+\end{bookexercise}
+\begin{bookexercise}{exercise04-08}\CCFProblem{数字控制器的离散化设计}
+ 数字控制器的离散化设计步骤是什么？
+\end{bookexercise}
+\begin{bookexercise}{exercise04-09}\CCFProblem{阶跃与速度输入的最少拍系统}
+ 已知被控对象的传递函数为
+ \[
+  G_{\mathrm c}(s)=\frac{10}{s(0.1s+1)}
+ \]
+ \par\nobreak\vspace{-.85bp}\noindent 采样周期 $T=1\,\mathrm s$，采用零阶保持器。要求：
+
+ （1）针对单位阶跃输入信号设计最少拍有纹波系统的 $D(z)$，并计算输出响应 $y(k)$、控制信号 $u(k)$ 和误差 $e(k)$ 序列，画出它们对时间变化的波形。
+
+ （2）针对单位速度输入信号设计最少拍无纹波系统的 $D(z)$，并计算输出响应 $y(k)$、控制信号 $u(k)$ 和误差 $e(k)$ 序列，画出它们对时间变化的波形。
+\end{bookexercise}
+\begin{bookexercise}{exercise04-10}\CCFProblem{时滞对象的最少拍无纹波系统}
+ 已知被控对象的传递函数为
+ \[
+  G_{\mathrm c}(s)=\frac{6}{s(s+2)}\mathrm e^{-2s}
+ \]
+ \par\nobreak\vspace{-.85bp}\noindent 采样周期 $T=1\,\mathrm s$，采用零阶保持器。要求：
+
+ 针对单位速度输入信号设计最少拍无纹波系统的 $D(z)$，并计算输出响应 $y(k)$、控制信号 $u(k)$ 和误差 $e(k)$ 序列，画出它们对时间变化的波形。
+\end{bookexercise}
+\begin{bookexercise}{exercise04-11}\CCFProblem{最少拍无纹波系统与递推}
+ 被控对象的传递函数为
+ \[
+  G_{\mathrm c}(s)=\frac{1}{s^2}
+ \]
+ \par\nobreak\vspace{-.85bp}\noindent 采样周期 $T=1\,\mathrm s$，采用零阶保持器，针对单位速度输入函数，按以下要求设计：
+
+ （1）用最少拍无纹波系统的设计方法，设计 $\Phi(z)$ 和 $D(z)$；
+
+ （2）求出数字控制器输出序列 $u(k)$ 的递推形式；
+
+ （3）画出采样瞬间数字控制器的输出和系统的输出曲线。
+\end{bookexercise}
+\begin{bookexercise}{exercise04-12}\CCFProblem{时滞对象的史密斯预估与达林设计}
+ 被控对象的传递函数为
+ \[
+  G_{\mathrm c}(s)=\frac{1}{s+1}\mathrm e^{-s}
+ \]
+ \par\nobreak\vspace{-.85bp}\noindent 采样周期 $T=1\,\mathrm s$。要求：
+
+ （1）采用史密斯预估控制，并按\bookfigref{fig0423}所示的结构，求取控制器的输出 $u(k)$；

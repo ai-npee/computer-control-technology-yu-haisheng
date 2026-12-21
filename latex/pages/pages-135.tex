@@ -1,0 +1,38 @@
+\bookpage{135}
+\CCLFolio{15.90}{3.85}
+首先通过人工控制使系统进入稳定工况，然后将整定开关 S 接通 T，获得极限环，使被控量 \(y\) 出现临界等幅振荡。其振荡幅度为 \(a\)，振荡周期即为临界周期 \(T_k\)，临界增益为 \(K=4d/\pi a\)。一旦获得 \(T_k\) 和 \(\delta_k\,(\delta_k=1/K)\)，再根据\CCLTabRef{tab0401}即可求得 PID 控制器的整定参数。最后，将整定开关 S 接通 A，使 PID 控制器投入正常运行。
+
+该方法简单、概念清楚。但是，有时因噪声干扰会对被控量 \(y\) 的采样值带来误差，从而影响 \(T\) 和 \(K\) 的精度，使之因为系统干扰太大，不存在稳定的极限环。
+
+\booksection{数字控制器的离散化设计技术}{sec0403}
+数字控制器的连续化设计技术，是立足于连续控制系统控制器的设计，然后在计算机上进行数字模拟来实现的。这种方法在被控对象的特性不太清楚的情况下，人们可以充分利用技术成熟的连续化设计技术（如 PID 控制器的设计技术），并把它移植到计算机上予以实现，以达到满意的控制效果。但是连续化设计技术要求相当短的采样周期，因此只能实现较简单的控制算法。由于控制任务的需要，当所选择的采样周期比较大或对控制质量要求比较高时，必须从被控对象的特性出发，直接根据计算机控制理论（采样控制理论）来设计数字控制器，这类方法称为离散化设计方法。离散化设计技术比连续化设计技术更具有一般意义，它完全是根据采样控制系统的特点进行分析和综合，并导出相应的控制规律和算法。
+
+\booksubsection{数字控制器的离散化设计步骤}{sub040301}
+在\CCLFigRef{fig0416}所示的计算机控制系统框图中，\(G_{\mathrm c}(s)\) 是被控对象的连续传递函数，\(D(z)\) 是数字控制器的脉冲传递函数，\(H(s)\) 是零阶保持器的传递函数，\(T\) 为采样周期。
+\begin{bookfigure}{fig0416}{计算机控制系统框图}
+ \input{pages/figures/figure-135-0416}
+\end{bookfigure}
+
+在图中，定义广义被控对象的脉冲传递函数为
+\begin{equation}\label{eq0460}
+ G(z)=\frac{B(z)}{A(z)}
+ =Z[\,H(s)G_{\mathrm c}(s)\,]
+ =Z\left[\frac{1-\mathrm{e}^{-Ts}}s G_{\mathrm c}(s)\right]
+\end{equation}
+\noindent 可得\CCLFigRef{fig0416}对应的闭环脉冲传递函数为
+\begin{equation}\label{eq0461}
+ \Phi(z)=\frac{D(z)G(z)}{1+D(z)G(z)}
+\end{equation}
+\noindent 由式\bookeqref{eq0461}可求得
+\begin{equation}\label{eq0462}
+ D(z)=\frac{1}{G(z)}\frac{\Phi(z)}{1-\Phi(z)}
+\end{equation}
+
+设数字控制器 \(D(z)\) 的一般形式为
+\begin{equation}\label{eq0463}
+ D(z)=\frac{U(z)}{E(z)}
+ =\frac{b_0+b_1z^{-1}+\cdots+b_m z^{-m_{\mathrm D}}}
+       {1+a_1z^{-1}+\cdots+a_n z^{-n_{\mathrm D}}}
+ =\frac{\sum\limits_{i=0}^{m_{\mathrm D}} b_i z^{-i}}
+       {1+\sum\limits_{i=1}^{n_{\mathrm D}} a_i z^{-i}}
+\end{equation}

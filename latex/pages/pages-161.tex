@@ -1,0 +1,50 @@
+\bookpage{161}%
+\CCFPage{15.9}{3.0}
+根据差分方程式\bookeqref{eq04151}，便可编制出相应的软件，由计算机实现前馈调节器了。
+
+下面推导计算机前馈-反馈控制的算法步骤：
+\bookstepstart
+\bookstepitem{step040603-feedback-error} 计算反馈控制的偏差 $e(k)$
+\begin{equation}\label{eq04152}
+ e(k)=r(k)-y(k)
+\end{equation}
+\bookstepitem{step040603-feedback-output} 计算反馈控制器（PID）的输出 $u_1(k)$
+\begin{equation}\label{eq04153}
+ \Delta u_1(k)=K_{\mathrm P}\Delta e(k)+K_{\mathrm I}e(k)
+       +K_{\mathrm D}[\Delta e(k)-\Delta e(k-1)]
+\end{equation}
+\begin{equation}\label{eq04154}
+ u_1(k)=u_1(k-1)+\Delta u_1(k)
+\end{equation}
+\bookstepitem{step040603-feedforward-output} 计算前馈调节器 $D_n(s)$ 的输出 $u_n(k)$
+\begin{equation}\label{eq04155}
+ \Delta u_n(k)=A_1\Delta u_n(k-1)+B_m\Delta n(k-m)+B_{m+1}\Delta n(k-m+1)
+\end{equation}
+\begin{equation}\label{eq04156}
+ u_n(k)=u_n(k-1)+\Delta u_n(k)
+\end{equation}
+\bookstepitem{step040603-total-output} 计算前馈-反馈调节器的输出 $u(k)$
+\begin{equation}\label{eq04157}
+ u(k)=u_n(k)+u_1(k)
+\end{equation}
+\booksection{解耦控制技术}{sec0407}
+早期的过程系统，主要是单回路单变量的调节，随着石油、化工、冶金等生产过程对控制的要求越来越高，往往在系统中用若干个控制回路来控制多个变量。由于各控制回路之间可能存在相互关联、相互耦合，因而构成了多输入多输出的多变量控制系统。
+
+\CCFPair{.545}{.437}{%
+ 例如，化工生产中的精馏塔，其两端组分的控制采用如\bookmarklocal{fig0435-call}\bookfigref{fig0435}所示的控制方案。图中：$D_1$ 为塔顶组分控制器，它的输出 $u_1$ 用来控制调节阀 $\mathrm{RV}_1$，调节进入塔顶的回流量 $q_{\mathrm r}$，以便控制塔顶的组分 $y_1$。$D_2$ 为塔釜组分控制器，它的输出 $u_2$ 用来控制调节阀 $\mathrm{RV}_2$，调节进入再沸器的加热蒸汽量 $q_{\mathrm s}$，以便控制塔底的组分 $y_2$。显然，$u_2$ 的改变不仅影响 $y_2$，还会引起 $y_1$ 的变化；同样，$u_1$ 的改变不仅对 $y_1$ 有影响，还会引起 $y_2$ 的变化。因此，这两个控制回路之间存在着相互关联、相互耦合。
+
+ 两个控制回路之间的耦合，往往会造成两个回路久久不能平衡，以致无法正常工作，这种耦合关系如\bookmarklocal{fig0436-call}\bookfigref{fig0436}所示。
+}{%
+ \CCFArt{fig0435}{figure-161-0435}{\bookref{fig0435-call}{精馏塔组分控制示意图}}%
+}
+图中：$R_1(s)$、$R_2(s)$ 分别为两个组分系统的给定值；$Y_1(s)$、$Y_2(s)$ 分别为两个组分系统的被控量；$D_1(s)$、$D_2(s)$ 分别为两个组分调节器的传递函数。
+
+被控对象的传递函数矩阵为
+\begin{equation}\label{eq04158}
+ \bm G(s)=\begin{pmatrix}G_{11}(s)&G_{12}(s)\\G_{21}(s)&G_{22}(s)\end{pmatrix}
+\end{equation}
+则被控对象输入/输出间的传递关系为
+\begin{equation}\label{eq04159}
+ \begin{pmatrix}Y_1(s)\\Y_2(s)\end{pmatrix}
+  =\bm G(s)\begin{pmatrix}U_1(s)\\U_2(s)\end{pmatrix}
+\end{equation}

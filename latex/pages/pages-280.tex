@@ -1,0 +1,31 @@
+\bookpage{280}
+\bookpace{15.93}
+\CCEightNo{业以太网发至工业现场设备用于控制系统运行。}
+\bookmajoritem{基于 ADAM-6000 模块的工业以太网结构}{major08040201}
+ADAM-6000 系列产品是基于 Ethernet 的数据采集和控制模块，它们集数据采集和网络传输能力于一身。使用这些模块可以轻而易举地建立低成本、适应于各个行业的基于 Ethernet 的数据采集和控制系统。通过标准的以太网，ADAM-6000 模块可以实时地将来自传感器的数据发送到局域网/以太网节点上。
+\bookparenitem{ADAM-6000 模块的主要特征}{subitem0804020101}
+ADAM-6000 模块具有 10/100Mbit/s 自适应网络能力，支持工业通用的 Modbus/TCP、UDP。通过 UDP/IP，可以同时向 8 个以太网节点发送数据。研华还为 ADAM-6000 提供了 OPC 服务器，在支持 OPC 的 HMI/SCADA 软件中可以方便地使用。
+
+ADAM-6000 模块预置了智能数学函数，提升了系统的性能。其中，数字量输入模块提供了计数、总和函数；数字量输出模块提供了脉冲输出、继电器输出函数；模拟量输入模块提供了最大/最小/平均数据计算；模拟量输出模块提供了 PID 回路控制函数。
+
+ADAM-6000 模块在同一个模块上集成多种类型的数据采集 I/O。ADAM-6000 模块都提供了一个预置的 Web 页面，可以通过网络来实时显示端口数据、报警信号和模块状态，可通过网络浏览器实时监控端口数据。ADAM-6000 模块支持通用的 Modbus/TCP，可以便捷地同网络控制器或内置了 Modbus/TCP 的 HMI/SCADA 软件连接使用。研华还为 Modbus/TCP 提供了 OPC 服务器来和支持客户 OPC 的软件连接 ADAM-6000 模块实时数据，用户无须担心是否需要额外的驱动。以 Modbus/TCP 标准为基础，ADAM-6000 固件灌入了 Modbus/TCP 服务器。同时，研华还提供了 DLL 驱动程序、OPC 服务器以及 Window 配置工具。用户可以使用 Window 配置工具，通过 Modbus/TCP 驱动程序或 Modbus/TCP OPC 服务器与 HMI 软件结合，配置 DA\&C 系统，也可以使用 DLL 驱动程序或 ActiveX 控件开发应用系统。
+\bookparenitem{基于 ADAM-6000 模块的硬件架构}{subitem0804020102}
+\begin{CCEightLateSide}{.455}{.525}
+工业以太网系统由研华 ADAM-6000 系列模块组成，其结构如\CCEightFigCall{0813}所示，包括热电阻输入模块 ADAM-6015、差分模拟量输入模块 ADAM-6017、热电偶输入模块 ADAM-6018、具有以太网 10/100Base-T 接口的数字量输入/输出模块 ADAM-6050、ADAM-6051，以及具有以
+\CCEightAside
+\begin{bookfigure}{fig0813}{\CCEightFigBack{0813}{基于工业以太网的测控系统结构}}
+\input{controlfig-b08p280/figure-280-0813.tex}
+\end{bookfigure}
+\end{CCEightLateSide}
+\CCEightNo{太网 10/100Base-T 接口的继电器输出模块 ADAM-6060、32 位计数器模块 ADAM-6051、模拟量输出模块 ADAM-6024。TL-WA200 和 EDS-16 通过 RJ45 接头进行连接。}
+\bookparenitem{常用的 ADAM-6000 系列远程 I/O 模块}{subitem0804020103}
+\bookstepstart
+\bookstepitem{step080402010301}模拟量输入/输出模块。模拟量输入模块通过为 A-D 提供的光电隔离和 3000V 变压器隔离防止对地环路/浪涌电压对设备造成损坏。
+
+ADAM-6015 是 16 位 6 通道热电阻输入模块，各通道输入范围可调。可以连接 Pt100、Pt1000、Balco 500 或者 Ni50、Ni508 热电阻。以工程单位形式向主机发送数据。
+
+ADAM-6017 是 16 位 8 通道差分模拟量输入模块，通道输入范围均可程控。
+
+ADAM-6018 是 16 位 8 通道热电偶输入模块，所有通道的输入范围均可程控。
+
+ADAM-6024 是 3 个模拟量输入/1 个模拟量输出。

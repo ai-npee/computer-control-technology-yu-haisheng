@@ -1,0 +1,16 @@
+\begin{tikzpicture}[x=10.5mm,y=8.2mm,cc5diagram]
+ \node[cc5node,minimum width=18.7mm] (c) at (2.1,2.03){控制器};
+ \node[cc5held] (hold) at (4.55,2.03){零阶\\保持器};
+ \node[cc5node,minimum width=18.7mm] (sys) at (7.02,2.03){被控对象};
+ \draw[cc5drawarrow] (.42,2.03)--(c.west);
+ \node[above] at (.68,2.03){\(\CCFiveV r(k)\)};
+ \draw[cc5drawarrow] (c.east)--node[above]{\(\CCFiveV u(k)\)}(hold.west);
+ \draw[cc5drawarrow] (hold.east)--node[above]{\(\CCFiveV u(t)\)}(sys.west);
+ \draw[cc5drawarrow] (sys.east)--(8.94,2.03);
+ \node[anchor=west] at (8.96,2.06){\(\CCFiveV y(t)\)};
+ \draw (8.41,2.03)--(8.41,.74)--(5.87,.74);
+ \draw (6.04,1.03)--(5.34,.74);
+ \draw[cc5drawarrow] (5.34,.74)--(2.13,.74)--(c.south);
+ \node[anchor=west] at (2.17,1.23){\(\CCFiveV y(k)\)};
+ \node[below] at (5.67,.75){\(T\)};
+\end{tikzpicture}

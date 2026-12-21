@@ -1,0 +1,27 @@
+\begin{tikzpicture}[x=1mm,y=1mm]
+ \CCESum{s1}{(9.3,0)}
+ \CCESum{s2}{(43.3,0)}
+ \node[cce node,minimum width=14.3mm](d1)at(24.0,0){\(D_1(s)\)};
+ \node[cce node,minimum width=15.4mm](d2)at(57.7,0){\(D_2(s)\)};
+ \node[cce node,minimum width=18.6mm](inner)at(83.6,0){副对象};
+ \node[cce node,minimum width=18.9mm](outer)at(107.4,0){主对象};
+ \draw[control arrow] (1.15,0)--(s1.west);
+ \draw[control arrow] (s1.east)--(d1.west);
+ \draw[control arrow] (d1.east)--(s2.west);
+ \draw[control arrow] (s2.east)--(d2.west);
+ \draw[control arrow] (d2.east)--(inner.west);
+ \draw[control arrow] (inner.east)--(outer.west);
+ \draw[control arrow] (outer.east)--(126.5,0);
+ \draw[control arrow] (94.5,0)--(94.5,-8.8)--(43.3,-8.8)--(s2.south);
+ \draw[control arrow] (120.1,0)--(120.1,-18.4)--(9.3,-18.4)--(s1.south);
+ \foreach \x in {9.3,43.3}{
+  \node[cce tick]at({\x-3.4},1.25){\(+\)};
+  \node[cce tick]at({\x-1.5},-3.15){\(-\)};}
+ \node[cce label,above]at(3,0){\(r_1\)};
+ \node[cce tick,above]at(13.0,0){\(e_1\)};
+ \node[cce label,above]at(35.0,0){\(u_1\)};
+ \node[cce tick,above]at(47.6,0){\(e_2\)};
+ \node[cce label,above]at(70.1,0){\(u_2\)};
+ \node[cce tick,above]at(95.4,0){\(y_2\)};
+ \node[cce label,above]at(123.8,0){\(y_1\)};
+\end{tikzpicture}

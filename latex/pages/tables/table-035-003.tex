@@ -1,0 +1,18 @@
+{\setlength{\tabcolsep}{.94mm}
+ \renewcommand{\arraystretch}{1.45}
+ \fontsize{8.85bp}{12.0bp}\selectfont
+ \begin{tabularx}{\linewidth}{@{}*{4}{Z|}>{\centering\arraybackslash}p{12.3mm}|Z|Z||*{4}{Z|}>{\centering\arraybackslash}p{12.3mm}|Z|Z@{}}
+ \noalign{\hrule height .71bp}
+ \multicolumn{4}{@{}c|}{增益码}&控制&\multicolumn{2}{c||}{状态}&
+ \multicolumn{4}{c|}{增益码}&控制&\multicolumn{2}{c@{}}{状态}\\ \hline
+ \bookCCPin{A}{2}&\bookCCPin{A}{1}&\bookCCPin{A}{0}&B&\vphantom{\raisebox{-4.25bp}{\shortstack[c]{\bookCCLow{CLK}\\[1.9bp](\bookCCLow{CS}=0)}}}\raisebox{-2.90bp}{\shortstack[c]{\bookCCLow{CLK}\\[-.8bp](\bookCCLow{CS}=0)}}&增益&模式&
+ \bookCCPin{A}{2}&\bookCCPin{A}{1}&\bookCCPin{A}{0}&B&\vphantom{\raisebox{-4.25bp}{\shortstack[c]{\bookCCLow{CLK}\\[1.9bp](\bookCCLow{CS}=0)}}}\raisebox{-2.90bp}{\shortstack[c]{\bookCCLow{CLK}\\[-.8bp](\bookCCLow{CS}=0)}}&增益&模式\\ \hline
+ x&x&x&x&1&前状态&锁存&x&x&x&0&0&1&透明\\ \hline
+ 0&0&0&1&0&1&透明&x&x&x&0&1&1&锁存\\ \hline
+ 0&0&1&1&0&2&透明&0&0&0&1&1&1&锁存\\ \hline
+ 0&1&0&1&0&4&透明&0&0&1&1&1&2&锁存\\ \hline
+ 0&1&1&1&0&8&透明&0&1&0&1&1&4&锁存\\ \hline
+ 1&x&x&1&0&16&透明&0&1&1&1&1&8&锁存\\ \hline
+ &&&&&&&1&x&x&1&1&16&锁存\\
+ \noalign{\hrule height .71bp}
+ \end{tabularx}}

@@ -1,0 +1,16 @@
+\begin{tikzpicture}[x=1mm,y=-.94mm]
+\path[use as bounding box](0,0)rectangle(53.0,46.9);
+\draw[cc ink](16.83,1.7)rectangle(37.85,45.62);
+\node[cc lab]at(27.36,24.12){MAX1232};
+\foreach \y/\p/\q/\l/\rr in {7.80/1/8/{\bookCCLow{PB\,RST}}/{\ccPV{CC}},
+ 18.8/2/7/{TD}/{\bookCCLow{ST}},
+ 29.74/3/6/{TOL}/{\bookCCLow{RST}},
+ 40.64/4/5/{GND}/{RST}}{
+ \draw[cc edge](11.61,{\y-1.56})rectangle(16.83,{\y+1.56})
+ (37.85,{\y-1.56})rectangle(43.03,{\y+1.56});
+ \node[cc board small]at(14.22,\y){\p};
+ \node[cc board small]at(40.44,\y){\q};
+ \node[cc board lab,left=.47mm]at(11.61,\y){\l};
+ \node[cc board lab,right=.47mm]at(43.03,\y){\rr};
+}
+\end{tikzpicture}

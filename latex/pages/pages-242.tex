@@ -1,0 +1,48 @@
+\bookpage{242}
+\bookpace{15.3}\CCSevenDisplays{3.2}
+\bookstepitem{step070401010202}串级控制
+
+当软开关 $CAS/SCC$ 切向 $CAS$ 位置时，给定值 $SVC$ 来自主调节模块，实现串级控制。
+\bookparenitem{给定值变化率限制}{subitem0704010103}
+为了减少给定值突变对控制系统的扰动，防止比例、微分饱和，以实现平稳控制，需要对给定值的变化率 $SR$ 加以限制。变化率的选取要适中，过小会使响应变慢，过大则达不到限制的目的。
+
+综上所述，在给定值处理中，共有 $3$ 个输入量（$SVL$，$SVC$，$SVS$），两个输出量（$SV$，$CSV$），两个开关量（$CL/CR$，$CAS/SCC$），一个变化率（$SR$）。为了便于 PID 控制程序调用这些量，需要给每个 PID 控制模块提供一段内存数据区来存储以上变量。
+\bookmajoritem{被控量处理}{major07040102}
+为了安全运行，需要对被控量 $PV$ 进行上下限报警处理，其原理如\CCSevenCall{fig0709}所示。
+\CCSevenGap{-5.2bp}\begin{CCSevenSide}{.425}{.565}
+当 $PV>PH$（上限值）时，则上限报警状态（$PHA$）为“1”；
+
+当 $PV<PL$（下限值）时，则下限报警状态（$PLA$）为“1”。
+
+{\rightskip=0pt plus .75em 当出现上、下限报警状态（$PHA$，$PLA$）时，它们通过驱动电路发出声或光，以便提醒操作员注意。为了不使 $PHA/PLA$ 的状态频繁改变，可以设\par}
+\CCSevenAside
+\begin{bookfigure}{fig0709}{\CCSevenBack{fig0709}{被控量处理}}
+\input{controlfig-b07p237/figure-242-0709.tex}
+\end{bookfigure}
+\end{CCSevenSide}
+\CCSevenNo{置一定的报警死区（$HY$）。为了实现平稳控制，需要对参与控制的被控量变化率 $PR$ 加以限制。变化率的选取要适中，过小会使响应变慢，过大则达不到限制的目的。}
+
+被控量处理数据区存放 $1$ 个输入量 $PV$，$3$ 个输出量 $PHA$、$PLA$ 和 $CPV$，$4$ 个参数 $PH$、$PL$、$HY$ 和 $PR$。
+
+\booksubsection{偏差处理}{sub070402}
+偏差处理分为计算偏差、偏差报警、非线性特性和输入补偿 $4$ 部分，如\CCSevenCall{fig0710}所示。
+\CCSevenGap{-5.2bp}\begin{CCSevenSide}{.45}{.54}
+\bookmajoritem{计算偏差}{major07040201}
+根据正/反作用方式（$D/R$）计算偏差 $DV$，即
+
+当 $D/R=0$，代表正作用，此时偏差 $DV_{+}=CPV-CSV$；
+
+当 $D/R=1$，代表反作用，此时偏差 $DV_{-}=CSV-CPV$。
+\CCSevenAside
+\begin{bookfigure}{fig0710}{\CCSevenBack{fig0710}{偏差处理}}
+\input{controlfig-b07p237/figure-242-0710.tex}
+\end{bookfigure}
+\end{CCSevenSide}
+\bookmajoritem{偏差报警}{major07040202}
+对于控制要求较高的对象，不仅要设置被控量 $PV$ 的上、下限报警，而且要设置偏差报警。当偏差绝对值 $\lvert DV\rvert>DL$ 时，则偏差报警状态 $DLA$ 为“1”。
+\bookmajoritem{输入补偿}{major07040203}
+根据输入补偿方式 $ICM$ 状态，决定偏差 $DVC$ 与输入补偿量 $ICV$ 之间的关系，即
+
+当 $ICM=0$，代表无补偿，此时 $CDV=DVC$；
+
+当 $ICM=1$，代表加补偿，此时 $CDV=DVC+ICV$；

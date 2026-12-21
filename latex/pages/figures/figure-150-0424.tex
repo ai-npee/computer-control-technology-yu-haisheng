@@ -1,0 +1,17 @@
+\begin{tikzpicture}[x=1mm,y=1mm]
+ \node[cce node,minimum width=24.8mm,minimum height=10.4mm](gp)at(26.5,0){\(G_{\mathrm P}(s)\)};
+ \node[cce node,minimum width=18.0mm,minimum height=9.3mm](delay)at(66.25,-8.9){\(\mathrm{e}^{-\tau s}\)};
+ \CCESum{sum}{(86.4,-1.25)}
+ \draw[control arrow] (.8,0)--(gp.west);
+ \draw[control arrow] (gp.east)--(50.2,0);
+ \draw[control arrow] (50.2,0)--(50.2,6.15)--(86.4,6.15)--(sum.north);
+ \draw[control arrow] (50.2,0)--(50.2,-8.9)--(delay.west);
+ \draw[control arrow] (delay.east)--(86.4,-8.9)--(sum.south);
+ \draw[control arrow] (sum.east)--(98.5,-1.25);
+ \node[cce label,above]at(5.3,0){\(u(k)\)};
+ \node[cce label,below]at(44.25,0){\(m(k)\)};
+ \node[cce label,below]at(83.4,-8.9){\(m(k-N)\)};
+ \node[cce label,above]at(94.1,-1.25){\(y_\tau(k)\)};
+ \node[cce tick]at(84.8,2.0){\(+\)};
+ \node[cce tick]at(84.8,-4.25){\(-\)};
+\end{tikzpicture}

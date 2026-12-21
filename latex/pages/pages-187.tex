@@ -1,0 +1,80 @@
+\bookpage{187}%
+\CCGPage{14.7}{1.8}\CCGCompactDisplay
+\begin{equation}\label{eq05116}
+ \CCGb{L}(N-1)=[\CCGb Q_2+\CCGb G^{\mathrm T}\CCGb S(N)\CCGb G]^{-1}
+       [\CCGb Q_{12}^{\mathrm T}+\CCGb G^{\mathrm T}\CCGb S(N)\CCGb F]
+\end{equation}
+\noindent 将式\bookeqref{eq05115}和式\bookeqref{eq05116}代入式\bookeqref{eq05113}得
+\begin{equation}\label{eq05117}
+ [J(N-1)]_{\min}=\CCGx^{\mathrm T}(N-1)\CCGb S(N-1)\CCGx(N-1)
+\end{equation}
+\noindent 且
+\[
+ \begin{aligned}
+ \CCGb S(N-1)
+ &= [\CCGb F-\CCGb G\CCGb L(N-1)]^{\mathrm T}
+      \CCGb S(N)[\CCGb F-\CCGb G\CCGb L(N-1)]
+      +\CCGb L^{\mathrm T}(N-1)\CCGb Q_2\CCGb L(N-1)+\\
+ &\qquad\CCGb Q_1-\CCGb L^{\mathrm T}(N-1)\CCGb Q_{12}^{\mathrm T}
+      -\CCGb Q_{12}\CCGb L(N-1)
+ \end{aligned}
+\]
+\noindent 仿照以上类似的方法和步骤可求得 $\CCGu(N-2)$、$\CCGu(N-3)$、$\cdots$、$\CCGu(k)$，最后将以上计算 $\CCGu(k)$ 的公式归纳为式\bookeqref{eq05101}～式\bookeqref{eq05105}，即证得结论。
+
+当终端时刻（$NT$）为有限时，利用递推公式\bookeqref{eq05102}～式\bookeqref{eq05104}可求得 $\CCGb L(k)$ 的时变解。实际应用最多的是要求（$NT$）$\to\infty$ 的情况，因而需要计算 $\CCGb L(k)$ 的定常解，这时可利用该递推公式进行计算，直到 $\CCGb S(k)$ 和 $\CCGb L(k)$ 收敛到稳态值为止。
+
+\begingroup
+\CCGExamplePace
+\begin{bookexample}{ex0505}
+ 设被控对象的连续状态方程为
+ \[
+  \dot{\CCGx}(t)=\CCGb A\CCGx(t)+\CCGb B\CCGu(t)
+ \]
+ \noindent 其中，$\CCGb A=\begin{CCGMatrix}0&1\\0&-1\end{CCGMatrix}$，
+ $\CCGb B=\begin{CCGMatrix}0\\1\end{CCGMatrix}$，连续二次型性能指标函数中的加权矩阵为
+ \[
+  \CCGb Q_0=\begin{CCGMatrix}1&0\\0&0\end{CCGMatrix},\quad
+  \overline{\CCGb Q}_1=\begin{CCGMatrix}1&0\\0&0\end{CCGMatrix},\quad
+  \overline{\CCGb Q}_2=0.01
+ \]
+ 采样周期 $T=0.5\,\mathrm s$。求解 LQ 最优控制器 $\CCGb L$。
+ \begin{booksolution}
+ 利用式\bookeqref{eq0590}求得
+ \[
+  \CCGb F=\begin{CCGMatrix}1&0.39347\\0&0.60653\end{CCGMatrix},\quad
+  \CCGb G=\begin{CCGMatrix}0.10653\\0.39347\end{CCGMatrix}
+ \]
+ \noindent 利用式\bookeqref{eq0597}～式\bookeqref{eq0599}求得
+ \[
+  \CCGb Q_1=\begin{CCGMatrix}0.5&0.10653\\0.10653&0.02912\end{CCGMatrix},\quad
+  \CCGb Q_{12}=\begin{CCGMatrix}0.018469\\0.005674\end{CCGMatrix},\quad
+  \CCGb Q_2=0.0061963
+ \]
+ \noindent 由式\bookeqref{eq05102}～式\bookeqref{eq05104}求得
+ \[
+  \left\{\begin{aligned}
+   \CCGb L&=\begin{CCGMatrix}4.2379&2.2216\end{CCGMatrix}\\
+   \CCGb S&=\begin{CCGMatrix}0.51032&0.11479\\0.11479&0.040289\end{CCGMatrix}
+  \end{aligned}\right.
+ \]
+ \end{booksolution}
+\end{bookexample}
+\endgroup
+\booksubsection{状态最优估计器设计}{sub050302}
+所有状态全用于反馈，这在实际上是难于做到的，因为有些状态无法量测，即使量测到的信号中还可能含有量测噪声，下面讨论状态最优估计。
+
+设连续被控对象的状态方程（见\bookfigref{fig0512}）为
+\begin{equation}\label{eq05118}
+ \left\{\begin{aligned}
+  \dot{\CCGx}&=\CCGb A\CCGx+\CCGb B\CCGu+\CCGvc\\
+  \CCGy&=\CCGb C\CCGx+\CCGw
+ \end{aligned}\right.
+\end{equation}
+\noindent 式中，$\CCGvc$ 为过程干扰；$\CCGw$ 为量测噪声。设 $\CCGvc$ 和 $\CCGw$ 为高斯白噪声，即
+\begin{gather}\label{eq05119}
+ E\CCGvc(t)=0,\quad E\CCGvc(t)\CCGvc^{\mathrm T}(\tau)=\CCGb V_{\mathrm c}\delta(t-\tau)
+\\\label{eq05120}
+ E\CCGw(t)=0,\quad E\CCGw(t)\CCGw^{\mathrm T}(\tau)=\CCGb W\delta(t-\tau)
+\end{gather}
+\noindent 式中，$\CCGb V_{\mathrm c}$ 是非负定对称阵；$\CCGb W$ 是正定对称阵，并假设 $\CCGvc(t)$ 和 $\CCGw(t)$ 互不相关。
+\CCGRestoreCompact

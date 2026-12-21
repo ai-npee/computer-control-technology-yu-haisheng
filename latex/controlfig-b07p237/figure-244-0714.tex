@@ -1,0 +1,24 @@
+\begin{tikzpicture}[x=1mm,y=1mm,every node/.append style={font=\fontsize{8.45bp}{9.65bp}\selectfont,inner sep=.6mm},
+ box/.style={draw=black!82,line width=.44pt,align=center,minimum width=8mm,minimum height=5.8mm}]
+\path[use as bounding box](0,-20) rectangle(94,12);
+\node[box,minimum width=13mm,minimum height=14mm](soft)at(13.7,3.5){\phantom{$SM$}};
+\node[box,minimum height=15.2mm](lim)at(31.3,3.5){$MH$\\[1.1mm]$ML$};
+\node[box](da)at(45.65,4.65){D-A};
+\node[box,minimum width=13.2mm,minimum height=14mm](hard)at(63.9,.95){\phantom{$HM$}};
+\node[box,minimum width=10mm,minimum height=14mm](plant)at(82.5,.95){执行\\[.8mm]机构};
+\node[box,minimum width=22mm,minimum height=6.8mm](manual)at(82.1,-16.3){手动操作器};
+\node[box](ad)at(46.5,-16.3){A-D};
+\draw[control arrow](0,7.3)--(soft.west|-0,7.3);
+\draw[control arrow](0,.75)--(soft.west|-0,.75);
+\draw[control wire](7.20,7.3)--(10.75,7.3)(7.2,.75)--(10.75,.75);
+\draw[control arrow](10.0,6.65)--(15.13,4.65)--(lim.west|-0,4.65);
+\node at(15,7.53){$SA$};\node at(15,.75){$SM$};
+\draw[control arrow](lim.east|-0,4.65)--(da.west);
+\draw[control arrow](da.east)--(hard.west|-0,4.65);
+\draw[control wire](57.3,4.65)--(60.95,4.65) (57.3,-1.85)--(60.95,-1.85);
+\draw[control arrow](60.75,3.98)--(66.0,1.7)--(plant.west|-0,1.7);
+\node at(64.6,4.7){$HA$};\node at(64.6,-1.85){$HM$};
+\draw[control wire](manual.west)--(ad.east);
+\draw[control arrow](ad.west)--(35.65,-16.3);
+\draw[control arrow](52.9,-16.3)|-(hard.west|-0,-1.85);
+\end{tikzpicture}

@@ -1,0 +1,34 @@
+% 原印第24页。右绕图是在本原印页内的版式，不重复语义编号。
+\bookpage{24}
+\bookparenitem{I/O 端口地址译码电路信号}{it020201CB}
+在译码过程中，译码电路不仅与地址信号有关，而且与控制信号有关。它把地址和控制信号进行组合，产生对芯片或端口的选择信号。以 ISA 总线为例，I/O 译码电路除了受 \bookCCRange{A}{0}{9} 这 10 根地址线所确定的地址范围的限制之外，还要用到其他一些控制信号。如：利用 \bookCCLow{IOR} 或 \bookCCLow{IOW} 信号控制对端口的读/写，利用 AEN 信号控制非 DMA 传送，利用 \bookCCLow{IO16} 信号控制对 8 位还是 16 位端口操作，利用 \bookCCLow{SBHE} 信号控制端口的奇偶地址。
+
+可见，在设计地址译码电路时，不仅要选择地址范围，还要根据 CPU 与 I/O 端口交换数据时的流向（读/写）、数据宽度（8 位/16 位），以及是否采用奇偶地址等要求来引入相应的控制信号，从而形成端口地址译码电路。
+
+\bookparenitem{I/O 端口地址译码方法及电路形式}{it020201CC}
+基于 ISA 总线的工控机系统由主板和系列工业过程通道板卡组成。ISA 总线底板的每个插槽的总线信号是互连互通的，可以将多块过程通道板卡插在机箱内的总线底板的各个插槽。为避免多块板卡出现总线争用情况，必须为每块过程通道板卡和外设接口板卡设置不同的 I/O 地址空间。在设计通道板卡时，一般使用地址空间 I/O 端口的译码电路实现这一要求。
+
+I/O 端口地址译码的方法灵活多样，通常可由地址信号和控制信号的不同组合来选择端口地址。与存储器的地址单元类似，一般是把地址信号分为两部分：一部分是高位地址线与\par
+\noindent
+\begin{minipage}[t]{.394\linewidth}
+\setlength{\parindent}{2\ccwd}
+\noindent CPU 或总线的控制信号组合，经过译码电路产生一个片选信号去选择某个 I/O 接口芯片，从而实现接口芯片的片间选择；另一部分是低位地址线直接连到 I/O 接口芯片，经过接口芯片内部的地址译码电路选择该接口电路的某个寄存器端口，实现接口芯片的片内寻址。
+
+I/O 端口的译码一般有两种，即固定地址译码和开关选择译码。
+
+\bookcircstart
+\bookcircitem{it020201CCa} 固定地址译码：固定地址译码是 PC 系统板卡译码常用的方法，它是根据确定的地址字段来设计译码电路，\bookmarklocal{callFig0201}\bookfigref{fig0201}给出了一个典型的固定地址 I/O 端口译码电路，该电路译码出 8 个端口地址。
+\end{minipage}\hfill
+\begin{minipage}[t]{.586\linewidth}
+\vspace{0pt}\bookfigurestart{fig0201}\centering
+\input{pages/figures/figure-024-001.tex}
+\bookfigurecaption{\bookref{callFig0201}{固定地址译码电路}}
+\end{minipage}\par
+
+\begin{bookbulletlist}
+\item 根据要求选择译码器：3A0H～3A7H 共 8 个，故采用 3-8 译码器；
+\item 根据地址限定确定逻辑电路与译码器接法；
+\item 3A0H～3A7H 中仅 \bookCCRange{A}{2}{0} 变化（连接译码器 3 个输入端）；
+\item 不变的 \(\mathrm{A}_9\mathord{\sim}\mathrm{A}_3=1110100\mathrm{B}\)，这是确定高地址与译码器控制端连接的关键。
+\end{bookbulletlist}
+\indent AEN 是 ISA 总线上的 DMA 周期的地址使能信号。CPU 控制总线时，AEN 输出逻辑 0；DMA 控制总线时，AEN 输出逻辑 1。把 AEN 连接在译码器的低电平使能低端上，就保证了

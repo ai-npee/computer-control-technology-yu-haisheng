@@ -1,0 +1,35 @@
+% 原印264，续263构成的4)–5)，再自然进功能和工作方式。
+\bookpage{264}
+\fontsize{11.25bp}{16.33bp}\selectfont
+\CCDistStep{stepDCSCommUnit}通信控制单元。通信控制单元实现分散过程控制级与集中操作监控级的数据通信。
+\CCDistStep{stepDCSManualUnit}手动/自动显示操作单元。其作为后备安全措施，可以显示测量值 PV、给定值 SP、自动阀位输出值、手动阀位输出值，并具有硬手动操作功能，可直接调整输出阀位值。
+
+\bookparenitem{现场控制站的功能}{partDCSStationFunctions}
+现场控制站的功能主要有六种，即数据采集功能、DDC 控制功能、顺序控制功能、信号报警功能、打印报表功能、数据通信功能。
+\bookstepstart
+\CCDistStep{stepDCSDataCollection}数据采集功能。对过程参数，包括各类热电偶信号、热电阻信号、压力、液位、流量等信号进行数据采集、变换、处理、显示、存储、趋势曲线显示、事故报警等。
+\CCDistStep{stepDCSDDC}DDC 控制功能。DDC 控制包括接收现场的测量信号，进而求出设定值与测量值的偏差，并对偏差进行 PID 控制运算，最后求出新的控制量，并将此控制量转换成相应的电流送至执行机构。
+\CCDistStep{stepDCSSequential}顺序控制功能。它通过来自过程状态输入/输出信号和反馈控制功能等状态信号，按预先设定的顺序和条件，对控制的各阶段进行逐次控制。
+\CCDistStep{stepDCSAlarm}信号报警功能。对过程参量设置上限值和下限值，若超过上限和下限分别进行上限和下限报警；对非法的开关量状态进行报警；对出现的事故进行报警。信号报警是以声音、光或 CRT 屏幕显示颜色变化表示。
+\CCDistStep{stepDCSPrintReport}打印报表功能。定时打印报表；随机打印过程参数；事故报表自动记录打印。
+\CCDistStep{stepDCSDataComm}数据通信功能。完成分散过程控制级与集中操作监控级之间的信息交换。
+
+\bookparenitem{现场控制站的工作方式}{partDCSStationModes}
+\bookstepstart
+\CCDistStep{stepDCSModeSelect}控制模式。
+\bookcircstart
+\bookcircitem{circDCSModeAutomatic}自动：是指处于自动工作状态，给定值由本地给定，由给定值减去测量值作为偏差，由控制算法运算后输出控制量。
+\bookcircitem{circDCSModeSoftManual}软手动：用软件实现手动操作，利用键盘进行输出值的增加或减少操作去直接控制阀位值，在 CRT 上可显示出输出阀位值。
+\bookcircitem{circDCSModeCascade}串级：主回路的输出值，送到副回路作为它的给定值。
+\bookcircitem{circDCSModeHardware}硬手动：将现场控制站切换到模拟显示操作单元，由操作者操作该单元直接控制输出阀位值。
+\bookcircitem{circDCSModeHost}上位机：由上位机设定给定值，然后传送给现场控制站；上位机也可以由高级控制算法的运算结果自动修改给定值，再传送给现场控制站，从而完成优化控制。
+
+控制模式的优先级是：硬手动\(>\)软手动\(>\)自动\(>\)串级\(>\)上位机。
+
+\CCDistStep{stepDCSBumpless}无扰动切换操作。在控制系统中，由于工作模式的切换，可能会引起输出阀位值的突然变化，产生扰动，因此需采取以下措施实现无扰切换。
+\bookcircstart
+\bookcircitem{circDCSPVTracking}PV 跟踪（PV 是测量值）：在各种手动模式下，把 PV 送给给定值，即使 \(\mathrm{PV}=\mathrm{SP}\)，从而保证了偏差为零，输出值则不受影响。
+\bookcircitem{circDCSValveTracking}阀位值跟踪：采用阀位值反馈的办法，将手动输出阀值自动反馈输入到现场控制站的输入通道，作为一个检测点信号输入，经过转换及变换后送到模拟量输出通道，此时输出的值正好跟踪手动输出的阀位值。
+\bookcircitem{circDCSModeJudge}工作模式判定：自动、手动、串级、上位机等工作模式均有相应的标志状态，以供判断。
+
+有了以上三种措施就可完成手动/自动方式的无扰切换。

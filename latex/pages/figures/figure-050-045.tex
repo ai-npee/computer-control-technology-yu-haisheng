@@ -1,0 +1,46 @@
+\begin{tikzpicture}[x=1mm,y=-.94mm]
+\path[use as bounding box](0,0)rectangle(130.2,107.55);
+\foreach \y in {7.25,29.70,51.80}{\ccClosedBlock{50.12}{\y}{71.73}{\y+10.93}{8254}}
+\foreach \y/\gap in {18.18/10.83,40.63/10.50,62.73/10.81}{\ccBusBi{60.73}{\y}{\gap}{-90}}
+\ccClosedBlock{50.12}{74.23}{71.73}{85.08}{数据缓冲器}
+\ccClosedBlock{5.20}{78.90}{29.30}{84.51}{地址译码电路}
+\foreach \y/\t in {2.60/{输入信号调理电路},12.70/{输入信号调理电路},23.31/{输出信号驱动电路},
+ 54.02/{输入信号调理电路},64.91/{输入信号调理电路},74.11/{输出信号驱动电路}}{
+ \ccClosedBlock{87.3}{\y}{120.9}{\y+5.55}{\t}
+}
+\draw[cc edge](7.26,104.13)--(127.70,104.13)(7.26,107.33)--(127.70,107.33);
+\node[cc board lab,align=center,left=.79mm]at(7.26,105.45){PC\\总线};
+\ccWideArrow{14.96}{103.95}{19.44}{90}
+\node[cc board lab,right=.70mm]at(15.19,100.52){\bookCCRange{A}{10}{0}};
+\ccWideArrow{59.72}{104.12}{17.90}{90}
+\draw[cc edge](35.98,104.13)--(35.98,11.17)(38.99,104.13)--(38.99,14.67);
+\foreach \y in {11.17,33.58,55.78}{\draw[cc dir](35.98,\y)--(50.12,\y);}
+\foreach \y in {14.67,37.08,59.28}{\draw[cc dir](38.99,\y)--(50.12,\y);}
+\node[cc board lab,left=.80mm]at(35.98,92.62){\bookCCLow{IOR}};
+\node[cc board lab,right=.66mm]at(38.99,92.62){\bookCCLow{IOW}};
+% Address selection lines into each of the three devices.
+\draw[cc dir](11.15,78.90)--(11.15,25.65)--(54.72,25.65)--(54.72,18.18);
+\draw[cc dir](17.05,78.90)--(17.05,48.34)--(54.72,48.34)--(54.72,40.63);
+\draw[cc dir](23.65,78.90)--(23.65,70.72)--(54.72,70.72)--(54.72,62.73);
+\draw[cc dir](87.30,5.38)--(83.8,5.38)--(83.8,11.19)--(71.73,11.19);
+\draw[cc dir](87.30,15.48)--(71.73,15.48);
+\draw[cc dir](68.05,18.18)--(68.05,26.09)--(87.30,26.09);
+\draw[cc dir](87.30,56.79)--(71.73,56.79);
+\draw[cc dir](87.30,67.68)--(83.80,67.68)--(83.80,59.85)--(71.73,59.85);
+\draw[cc dir](68.05,62.73)--(68.05,70.75)--(76.2,70.75)--(76.2,76.89)--(87.3,76.89);
+\draw[cc dir](87.30,33.16)--(71.73,33.16);
+\draw[cc dir](87.30,40.53)--(83.8,40.53)--(83.8,37.03)--(71.73,37.03);
+\draw[cc dir](68.05,40.63)--(68.05,48.34)--(83.8,48.34)--(83.8,44.43)--(87.30,44.43);
+% Clock labels sit above the wires; GATE/OUT stay in the open channel below.
+\foreach \y in {11.19,33.16,56.79}{
+ \node[cc board lab,above right=.34mm and .77mm]at(71.73,\y){CLK};}
+\foreach \y/\t in {18.12/GATE,22.49/OUT,40.48/GATE,44.37/OUT,62.69/GATE,67.68/OUT}{
+ \node[cc board lab,right=.80mm]at(71.73,\y){\t};}
+\foreach \y in {5.38,15.48,56.79,67.68}{\draw[cc dir](128.92,\y)--(120.90,\y);}
+\foreach \y in {26.09,76.89}{\draw[cc dir](120.90,\y)--(128.92,\y);}
+\ccVdots{104.46}{34.12}
+\draw[cc dir](80.98,26.09)--(80.98,103.93);
+\draw[cc dir](80.98,93.1)--(101.01,93.10)--(101.01,103.93);
+\node[cc board lab,above=.88mm]at(91.2,103.93){\bookCCRange{IRQ}{2}{7}};
+\node[cc board lab]at(88.2,97.07){\(\cdots\)};
+\end{tikzpicture}

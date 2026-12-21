@@ -1,0 +1,18 @@
+\begin{tikzpicture}[x=1mm,y=1mm]
+ \draw[control arrow] (0,0)--(58.3,0) node[ccl lab,below] {$t$};
+ \draw[control arrow] (0,0)--(0,36.8) node[ccl lab,left] {$y$};
+ \node[ccl lab,below left] at (0,0) {$O$};
+ \node[ccl lab,left] at (0,26.4) {$y_{\mathrm m}$};
+ \draw[ccl dash] (0,26.4)--(52.9,26.4) (32.6,0)--(32.6,26.4) (13.0,0)--(32.6,26.4);
+ \draw[control plot curve] (4.8,0)
+  ..controls(9,0.1)and(13.1,2.2)..(17.5,6.5)
+  ..controls(23.4,12.1)and(26.2,18.1)..(32.6,22.2)
+  ..controls(39.3,26.4)and(48.4,26.4)..(52.9,26.4);
+ \node[control dot,minimum size=.66mm] at (22.8,12.3) {};
+ \node[ccl small,above left] at (20.4,12.8) {拐点};
+ \draw[control wire] (0,0)--(0,-5.5) (13,0)--(13,-5.5) (32.6,0)--(32.6,-5.5);
+ \draw[ccl dim] (0,-4.1)--(13,-4.1) node[ccl small,midway,above] {$\tau$};
+ \draw[ccl dim] (13,-4.1)--(32.6,-4.1) node[ccl small,midway,above] {$T_{\tau}$};
+ \draw[ccl dim] (49.2,0)--(49.2,26.4);
+ \node[ccl small,rotate=90] at (47.0,13.2) {$K$};
+\end{tikzpicture}

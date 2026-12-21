@@ -1,0 +1,11 @@
+\begin{tikzpicture}[x=6.0mm,y=16.4mm]
+ \draw[ccd axis] (0,0) rectangle (6,2);
+ \foreach \x in {0,1,2,3,4,5,6}{
+   \draw[ccd axis] (\x,0)--(\x,.072);
+   \node[ccd tick,below] at (\x,0) {\(\x\)};}
+ \foreach \y/\lab in {.5/0.5,1/1,1.5/1.5,2/2}{
+   \draw[ccd axis] (0,\y)--(.24,\y);
+   \node[ccd tick,left] at (0,\y) {\(\lab\)};}
+ \draw[ccd plotted] (0,1)--(6,1);
+ \draw[ccd compare] (0,0)--(1,2)--(2,1);
+\end{tikzpicture}

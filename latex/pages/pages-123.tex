@@ -1,0 +1,41 @@
+\bookpage{123}
+\CCFolioPace{16.10}{4.05}
+\begin{bookfigure}{fig0404}{理想模拟 PID 控制系统}
+\input{pages/figures/figure-123-0404}
+\end{bookfigure}
+\noindent 理想模拟 PID 调节器的传递函数为
+\begin{equation}\label{eq0430}
+ D(s)=\frac{U(s)}{E(s)}=K_{\mathrm{P}}\left(1+\frac1{T_{\mathrm{I}}s}+T_{\mathrm{D}}s\right)
+\end{equation}
+\noindent 式中，\(K_{\mathrm{P}}\) 为比例增益，\(K_{\mathrm{P}}\) 与比例度 \(\delta\) 成倒数关系（\(K_{\mathrm{P}}=1/\delta\)）；\(T_{\mathrm{I}}\) 为积分时间常数；\(T_{\mathrm{D}}\) 为微分时间常数；\(u(t)\) 为控制量；\(e(t)\) 为偏差。
+
+比例控制能迅速反应误差，从而减小误差，但比例控制不能消除稳态误差，比例增益加大，会引起系统的不稳定；积分控制的作用是只要系统存在误差，积分控制作用就不断地积累，输出控制量以消除误差，因而，只要有足够的时间，积分控制将能完全消除误差，积分作用太强会使系统超调加大，甚至使系统出现振荡；微分控制可以减小超调量，克服振荡，使系统的稳定性提高，同时加快系统的动态响应速度，减少调整时间，从而改善系统的动态性能。
+
+\bookmajoritem{理想数字 PID 控制器算式}{itm04020202}
+在计算机控制系统中，PID 控制规律的实现必须用数值逼近的方法。当采样周期相当短时，用求和代替积分、用后向差分代替微分，使模拟 PID 离散化变为差分方程。
+
+\bookparenitem{理想数字 PID 位置型控制算法}{itm0402020201}
+为了便于计算机实现，必须把式\bookeqref{eq0429}变换成差分方程，为此，当 \(t=kT\) 时，可作如下近似
+% 原（4-31）只印下标 i，不替作者补 i=0。
+\begin{align}
+ \int_0^t e(t)\,\mathrm{d}t&\approx\sum_i^k Te(i)\label{eq0431}\\
+ \frac{\mathrm{d}e(t)}{\mathrm{d}t}&\approx\frac{e(k)-e(k-1)}{T}\label{eq0432}
+\end{align}
+\noindent 式中，\(T\) 为采样周期，\(k\) 为采样序号。
+
+由式\bookeqref{eq0429}、式\bookeqref{eq0431}、式\bookeqref{eq0432}可得理想数字 PID 位置型控制算式为
+\begin{equation}\label{eq0433}
+ u(k)=K_{\mathrm{P}}\left[e(k)+\frac{T}{T_{\mathrm{I}}}\sum_{i=0}^k e(i)
+ +T_{\mathrm{D}}\frac{e(k)-e(k-1)}{T}\right]
+\end{equation}
+\noindent 式\bookeqref{eq0433}表示的控制算法提供了执行机构的位置 \(u(k)\)，如阀门的开度，所以被称为理想数字 PID 位置型控制算式。
+
+\bookparenitem{理想数字 PID 增量型控制算法}{itm0402020202}
+由式\bookeqref{eq0433}可以看出，位置型控制算式不够方便，这是因为要累加偏差 \(e(i)\)，不仅要占用较多的存储单元，而且不便于编写程序，为此可对式\bookeqref{eq0433}进行改进。
+
+根据式\bookeqref{eq0433}不难写出 \(u(k-1)\) 的表达式，即
+\begin{equation}\label{eq0434}
+ u(k-1)=K_{\mathrm{P}}\left[e(k-1)+\frac{T}{T_{\mathrm{I}}}\sum_{i=0}^{k-1}e(i)
+ +T_{\mathrm{D}}\frac{e(k-1)-e(k-2)}{T}\right]
+\end{equation}
+\noindent 将式\bookeqref{eq0433}和式\bookeqref{eq0434}相减，即得理想数字 PID 增量型控制算式为

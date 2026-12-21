@@ -1,0 +1,27 @@
+% 原印49真起2.3.4，末②接50图2-44及GATE段。
+\bookpage{49}
+\begingroup\bookpace{17.05}
+\booksubsection{脉冲量输入/输出接口与过程通道}{sub020304}
+\bookmajoritem{脉冲量输入接口与过程通道}{it020304A}
+工业现场有许多光电磁等传感器，如脉冲编码器、旋转变压器、感应同步器、光栅、磁栅等。这些传感器产生的脉冲信号都需要脉冲量输入板卡或模块进行测量。脉冲量测量可以实现脉冲信号的输入和采集，并通过计数实现测频、测周期等功能。考虑到工业现场电磁干扰，常采用光电隔离技术，提高系统的抗干扰能力。
+
+\bookparenitem{脉冲量输入接口与过程通道的结构}{it020304AA}
+计算机控制系统中，生产线产品的计数、直线运动的位移、旋转运动的角度，这些信号的测量都需要传感器，而这些传感器的输出多为脉冲信号。脉冲量输入接口与过程通道主要由脉冲量输入信号调理电路、计数器/定时器与输入接口、地址译码器与接口控制逻辑等组成，如\bookmarklocal{figcall0242}\bookfigref{fig0242}所示。
+\begin{bookfigure}{fig0242}{\bookref{figcall0242}{脉冲量输入接口与过程通道结构}}
+\input{pages/figures/figure-049-042.tex}
+\end{bookfigure}
+
+\bookparenitem{输入信号调理电路}{it020304AB}
+光电磁等传感器的输出是微弱电压脉冲信号，一般需经过放大、比较、隔离、整形等环节进行输入脉冲信号调理，变换成计数器能够接收的信号。脉冲量输入信号调理电路的组成如\bookmarklocal{figcall0243}\bookfigref{fig0243}所示。
+\begin{bookfigure}{fig0243}{\bookref{figcall0243}{脉冲量输入信号调理电路的组成}}
+\input{pages/figures/figure-049-043.tex}
+\end{bookfigure}
+
+这里，可采用 LM324 放大器对输入脉冲信号进行放大，采用 LM311 电压比较器把固定电压作为电平比较，采用 6N137 高速光耦合器进行光电隔离，采用 74LS14 施密特触发器进行整形。脉冲量输入信号调理电路设计可见参考文献［22］和［55］。
+
+\bookparenitem{计数器/定时器与输入接口}{it020304AC}
+\bookcircstart
+\bookcircitem{it020304ACa} 计数器/定时器工作原理。Intel 8254（8253 的改进型）是一个 24 引脚的可编程计数器/定时器通用芯片，其内部结构如\bookmarklocal{figcall0244}\bookfigref{fig0244}所示。芯片内有 3 个相互独立的 16 位定时器/计数器（T/C），每个 T/C 可按二进制或十进制计数，有 6 种工作方式，可作为外部事件计数器、频率发生器、实时时钟等，8254 有读回状态功能（8253 没有），最高工作频率可达到 10\,MHz（8253 为 2\,MHz）。
+
+\bookcircitem{it020304ACb} 计数器/定时器与 PC 总线接口。8254 与 PC 总线接口原理如\bookmarklocal{figcall0245}\bookfigref{fig0245}所示。这里，
+\par\endgroup

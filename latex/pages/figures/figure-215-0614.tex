@@ -1,0 +1,16 @@
+\begin{tikzpicture}[x=1mm,y=.97mm]
+ \node[cch box,minimum width=17.7mm,minimum height=7.7mm](controller)at(10,0){控制器};
+ \node[cch box,minimum width=21.0mm,minimum height=7.7mm](law)at(41.0,0){控制算法};
+ \node[cch box,minimum width=27.0mm,minimum height=7.7mm](rule)at(40.8,20.1){参数整定规则};
+ \node[cch box,minimum width=20.8mm,minimum height=7.7mm](classify)at(79.0,20.1){模式分类};
+ \node[cch box,minimum width=20.8mm,minimum height=7.7mm](plant)at(79.0,1.3){对象/过程};
+ \draw[cch arrow](controller.east)--(law.west);
+ \draw[cch arrow](law.east)--(54.0,0)--(54.0,1.3)--(plant.west);
+ \draw[cch arrow](plant.east)--(105.5,1.3);
+ \draw[cch arrow](classify.west)--(rule.east);
+ \draw[cch arrow](40.8,16.25)--(40.8,3.85);
+ \draw[cch arrow](62.9,1.3)--(62.9,18.65)--(68.6,18.65);
+ \draw[cch arrow](98.3,1.3)--(98.3,18.65)--(89.4,18.65);
+ \draw[cch arrow](98.3,1.3)--(98.3,-11.8)--(25.2,-11.8)--(25.2,-1.55)--(30.5,-1.55);
+ \fill[ControlInk](98.3,1.3)circle[radius=.36mm];
+\end{tikzpicture}

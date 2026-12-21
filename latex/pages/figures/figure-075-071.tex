@@ -1,0 +1,25 @@
+\begin{tikzpicture}[x=1mm,y=-.94mm]
+\path[use as bounding box](0,0)rectangle(115.0,39.1);
+\ccClosedBlock{17.00}{1.5}{34.02}{14.27}{电\enspace 池\\充电器}
+\ccClosedBlock{42.10}{3.25}{58.78}{10.59}{电池组}
+\ccClosedBlock{64.47}{3.25}{80.81}{10.59}{逆变器}
+\ccClosedBlock{96.14}{2.70}{112.58}{9.96}{计算机}
+\ccClosedBlock{17.00}{20.03}{34.02}{32.88}{交\enspace 流\\稳压器}
+\ccClosedBlock{51.08}{23.79}{67.43}{31.25}{控制器}
+\ccClosedBlock{96.57}{20.45}{113.22}{33.13}{直\enspace 流\\稳压器}
+\foreach \y in {4.62,10.69}{\ccTerm{7.17}{\y}\draw[cc edge](7.63,\y)--(17.00,\y);}
+\node[cc board lab,left=.42mm]at(13.60,7.80){AC 220V};
+\draw[cc edge](14.76,4.62)--(14.76,23.21)--(17.00,23.21)
+ (10.82,10.69)--(10.82,29.44)--(17.00,29.44);
+\draw[cc dir](34.02,7.11)--(42.10,7.11);
+\draw[cc dir](58.78,7.11)--(64.47,7.11);
+\draw[cc dir](80.81,7.11)--(83.97,7.11)--(83.97,23.48);
+\draw[cc dir](34.02,27.53)--(51.08,27.53);
+\draw[cc dir](67.43,27.53)--(79.70,27.53);
+\draw[cc dir](88.13,27.53)--(96.57,27.53);
+\draw[cc dir](104.64,20.45)--(104.64,9.96);
+\draw[cc dir](41.74,27.53)--(41.74,37.94)--(83.97,37.94)--(83.97,31.56);
+\draw[cc edge](83.97,27.53)circle[radius=4.03mm];
+\draw[cc edge](82.20,27.53)--(85.85,27.53);
+\draw[cc edge,fill=white](86.01,27.53)circle[radius=.55mm];
+\end{tikzpicture}

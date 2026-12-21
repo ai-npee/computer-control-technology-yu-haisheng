@@ -1,0 +1,23 @@
+% 原印50：继续49的②和8254说明。图2-44在右，图2-45在下。
+\bookpage{50}
+\noindent
+\begin{minipage}[t]{.465\linewidth}\setlength{\parindent}{2\ccwd}\setlength{\rightskip}{0bp plus 7.5bp}
+\vspace{0pt}\noindent GATE 为控制计数器启动或中止的门控端，CLK 是计数器的脉冲输入端，OUT 为 CLK 的分频输出端（可接输出信号驱动电路）。计数器的计数结果可由数据总线 \bookCCRange{D}{0}{7} 输入计算机中。当 CLK 与外部脉冲量输入信号调理电路连接时，8254 可对外部传感器的脉冲信号进行计数；当 CLK 与 PC 总线的 CLK 连接时，8254 可通过 OUT 向外部输出脉冲信号。电路的主要技术参数如下：
+
+输入通道数：9 路（采用 3 片 8254）。\par
+工作模式：脉冲测量、事件计数、定时控制、频率输出。\par
+计数器字长：16 位。\par
+计数范围：\(0\mathord{\sim}65535\)（任一通道）。\par
+隔离方式：光电隔离。
+\end{minipage}\hfill
+\begin{minipage}[t]{.524\linewidth}
+  \vspace{0pt}\centering
+  \bookfigurestart{fig0244}
+  \input{pages/figures/figure-050-044.tex}
+  \bookfigurecaption{\bookref{figcall0244}{Intel 8254 内部结构原理图}}
+\end{minipage}\par
+本电路采用 3 片 8254。8254 可用程序设置成多种工作方式，按二进制或十进制计数。本电路通过不同的连接方式，可使 8254 的时钟输入端 CLK 通过光电耦合器与被测现场信号相连，或与电路中的基准时钟相连。本电路也可将 \(2\mathord{\sim}3\) 个计数器串联使用。对于 8254 的启停控制端 GATE，同样可以通过不同的连接方式选择，使其受外部信号的控制或设置为常允许。
+
+\begin{bookfigure}{fig0245}{\bookref{figcall0245}{计数器/定时器与 PC 总线接口}}
+\input{pages/figures/figure-050-045.tex}
+\end{bookfigure}

@@ -1,0 +1,26 @@
+\begin{tikzpicture}[x=.98mm,y=.924mm]
+\draw[opt frame] (0,0) rectangle (54,36.5);
+\node[opt label] at (27,2.0) {LQG最优控制器};
+\node[opt block,minimum width=16.6mm,minimum height=15.8mm] (obs) at (18.0,24.85) {状态最优\\估计器};
+\node[opt block,minimum width=16.6mm,minimum height=15.8mm] (lq) at (41.25,24.85) {LQ最优\\控制规律};
+\node[opt block,minimum width=14.4mm,minimum height=15.8mm] (zoh) at (68.9,24.85) {零阶\\保持器};
+\node[opt block,minimum width=18mm,minimum height=8.9mm] (plant) at (89.6,24.85) {被控对象};
+\node[opt block,minimum width=18mm,minimum height=8.9mm] (measure) at (112.2,24.85) {最优装置};
+\draw[control arrow] (obs.east)--node[opt label,above,yshift=.71mm,inner sep=.21mm]{\(\hat{\ov x}(k)\)}(lq.west);
+\draw[control wire] (lq.east)--(54.45,24.85)--(56.95,27.75);
+\draw[control arrow] (56.3,24.85)--(zoh.west);
+\node[opt label,anchor=south] at (58.6,28.13) {\(\ov u(k)\)};
+\node[opt label,anchor=north] at (56.0,24.25) {\(T\)};
+\draw[control arrow] (zoh.east)--(plant.west);
+\draw[control arrow] (plant.east)--(measure.west);
+\draw[control arrow] (89.8,36.1)--(89.8,29.3);
+\draw[control arrow] (112.4,36.1)--(112.4,29.3);
+\node[opt label,anchor=west] at (90.1,34.45) {\(\ov v_c(k)\)};
+\node[opt label,anchor=west] at (112.7,34.45) {\(\ov w(k)\)};
+\draw[control arrow] (measure.east)--node[opt label,above,pos=.64]{\(\ov y(k)\)}(128.55,24.85);
+\draw[control wire] (124.4,24.85)--(124.4,6.2)--(64.1,6.2)--(61.7,9.1);
+\draw[control arrow] (62.4,6.2)--(2.85,6.2)--(2.85,28.0)--(9.7,28.0);
+\draw[control arrow] (52.25,24.85)--(52.25,11.4)--(5.35,11.4)--(5.35,22.6)--(9.7,22.6);
+\node[opt label,anchor=south] at (58.0,8.6) {\(\ov y(k)\)};
+\node[opt label,anchor=north] at (62.35,5.8) {\(T\)};
+\end{tikzpicture}

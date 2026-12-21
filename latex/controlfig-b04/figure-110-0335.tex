@@ -1,0 +1,32 @@
+\begin{tikzpicture}[x=1mm,y=1mm,
+ b/.style={control block,minimum width=0mm,minimum height=4.75mm,inner sep=.67mm}]
+\node[control sum,minimum size=6.15mm] (compare) at (21.6,21) {};
+\draw[control wire] (19.43,23.17)--(23.77,18.83) (19.43,18.83)--(23.77,23.17);
+\node[control graph label] at (21.6,26.22) {比较环节};
+\node[b,minimum width=8.8mm] (da) at (34.9,21) {D-A};
+\node[b,minimum width=16.4mm] (amp) at (51.15,21) {功率放大器};
+\node[control wire,circle,minimum size=9.2mm,inner sep=0,control graph label] (motor) at (68.3,21) {M};
+\node[control graph label] at (68.3,27.34) {伺服电动机};
+\node[b,minimum width=14.25mm] (table) at (90.6,26.85) {工作机械};
+\draw[control wire] (89.55,24.47) rectangle (91.65,15.65);
+\draw[control wire] (89.55,20.35)--(91.65,20.35) (89.55,21.7)--(91.65,21.7);
+\node[control graph label] at (82.8,39.8) {感应同步器};
+\draw[control wire] (80.8,31.5) rectangle (103.25,37.2);
+\node[control graph label] at (84.6,34.3) {定尺};
+\node[control block,fill=white,minimum width=6.3mm,minimum height=7.3mm,inner sep=.15mm] (ruler) at (93.35,34.3) {滑\\尺};
+\node[b,minimum width=14.05mm] (det) at (64.35,8.85) {鉴幅器};
+\node[b,minimum width=8.8mm] (conv) at (43.6,8.85) {\(U/f\)};
+\node[b,minimum width=11.4mm,minimum height=9.0mm] (sine) at (90.85,3.1) {正余弦\\发生器};
+\draw[control arrow] (0,21)--node[control graph label,above,pos=.40,inner ysep=.68mm]{指令脉冲\(F\)}(compare.west);
+\node[control graph label,anchor=north,inner sep=.35mm] at (17.18,20.7) {\(+\)};
+\node[control graph label,anchor=east,inner sep=.32mm] at (21.12,17.05) {\(-\)};
+\draw[control arrow] (compare.east)--node[control graph label,above,inner sep=.48mm]{\(e\)}(da.west);
+\draw[control arrow] (da.east)--(amp.west);
+\draw[control arrow] (amp.east)--(motor.west);
+\draw[control wire] (motor.east)--(97.05,21);
+\draw[control arrow] (103.25,34.3)--(106.6,34.3)--(106.6,8.85)--node[control graph label,above,pos=.72,inner ysep=.53mm]{位置信息}(det.east);
+\draw[control arrow] (det.west)--(conv.east);
+\draw[control arrow] (conv.west)--node[control graph label,above,pos=.51,inner ysep=.51mm]{\(P_f\) 反馈脉冲}(21.6,8.85)--(compare.south);
+\draw[control arrow] (35.4,8.85)--(35.4,3.1)--(sine.west);
+\draw[control arrow] (sine.east)--(109.1,3.1)--(109.1,41.15)--(93.35,41.15)--(ruler.north);
+\end{tikzpicture}

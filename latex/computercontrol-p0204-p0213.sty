@@ -1,0 +1,95 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{computercontrol-p0204-p0213}[2026/12/21 local source and vector layouts for the advanced control chapter]
+\newcommand\CCSixPace[3]{\fontsize{#1bp}{#2bp}\selectfont\abovedisplayskip=#3bp\relax\belowdisplayskip=#3bp\relax
+ \abovedisplayshortskip=.60\abovedisplayskip\relax\belowdisplayshortskip=.83\belowdisplayskip\relax}
+\newcommand\CCSixEq[1]{\mbox{\bookeqref{eq06#1}}}
+\newcommand\CCSixFigRef[1]{\mbox{\bookfigref{fig06#1}}}
+\newcommand\CCSixFigMention[1]{\bookmarklocal{callfig06#1}\CCSixFigRef{#1}}
+\newcommand\CCSixTabMention[1]{\bookmarklocal{calltab06#1}\mbox{\booktabref{tab06#1}}}
+\newcommand\CCSixSubMention[2]{\bookmarklocal{callfig06#1#2}\mbox{\bookfigref{fig06#1#2}}}
+\newcommand\CCSixFig[3]{\begin{bookfigure}{fig06#1}{\bookref{callfig06#1}{#2}}\input{pages/figures/#3}\end{bookfigure}}
+\newcommand\CCChSixDiagramPanel[2]{%
+ \refstepcounter{bookfigpart}\label{fig06#1#2}%
+ \bookref{callfig06#1#2}{{\fontsize{8.85bp}{10.2bp}\selectfont\alph{bookfigpart})}}}
+\newcommand\CCSixSide[4]{%
+ \par\noindent\begin{minipage}[t]{#1\linewidth}\vspace{0pt}\setlength\parindent{2\ccwd}\setlength\parskip{0pt}#3\end{minipage}\hfill
+ \begin{minipage}[t]{#2\linewidth}\vspace{0pt}#4\end{minipage}\par}
+\newcounter{ccsixprogram}
+\newcommand\CCSixStepStart{\setcounter{ccsixprogram}{0}}
+\newcommand\CCSixStep[1]{\par\stepcounter{ccsixprogram}\bookmarklocal{#1}\leavevmode 第\chinese{ccsixprogram}步：\ignorespaces}
+\newcommand\CCSixRule[1]{\par\noindent\hspace*{4em}\(#1\)\par}
+\tikzset{
+ cc6diagram/.style={draw=ControlInk,text=ControlInk,align=center,line width=.41bp,inner sep=1.5pt,outer sep=0pt,
+  font=\fontsize{8.4bp}{9.8bp}\selectfont},
+ cc6small/.style={font=\fontsize{7.5bp}{8.8bp}\selectfont,inner sep=.7pt},
+ cc6arr/.style={-{Stealth[length=1.45mm,width=1.0mm]}},
+ cc6both/.style={{Stealth[length=1.45mm,width=1.0mm]}-{Stealth[length=1.45mm,width=1.0mm]}},
+ cc6box/.style={draw,minimum width=11.5mm,minimum height=6.5mm,align=center},
+ cc6sum/.style={draw,circle,minimum size=4.9mm,inner sep=.2pt},
+ cc6unit/.style={draw,circle,fill=white,minimum size=4.4mm,inner sep=.1pt},
+ cc6dash/.style={dash pattern=on 18pt off 1.25pt on .4pt off 1.25pt},
+ cc6grid/.style={x=1mm,y=-1mm,line width=.30bp,draw=ControlInk!82,text=ControlInk,
+  font=\fontsize{8.15bp}{9.8bp}\selectfont,inner sep=.15pt,outer sep=0pt,align=center}
+}
+\newcommand\CCSixDataTable[9]{%
+ \begin{tikzpicture}[cc6grid]
+ \pgfmathsetmacro{\ccsixW}{(\the\linewidth)/(1mm)-.28}
+ \pgfmathsetmacro{\ccsixDX}{(\ccsixW-#1)/#2}
+ \pgfmathsetmacro{\ccsixBottom}{#4+#3*#5}
+ \draw[line width=.70bp] (0,0)--(\ccsixW,0);
+ \draw (0,#4)--(\ccsixW,#4);
+ \draw[line width=.68bp] (0,\ccsixBottom)--(\ccsixW,\ccsixBottom);
+ \pgfmathtruncatemacro{\ccsixLastCol}{#2-1}%
+ \foreach \j in {0,...,\ccsixLastCol}{\draw ({#1+\j*\ccsixDX},0)--({#1+\j*\ccsixDX},\ccsixBottom);}
+ \draw (0,0)--(#1,#4) ({.59*#1},0)--(#1,#4);
+ \node[font=\fontsize{8.0bp}{9.7bp}\selectfont] at ({.83*#1},{.21*#4}) {\(#6\)};
+ \ifstrequal{#7}{m}{%
+  \node[rotate=-17,font=\fontsize{7.7bp}{9.2bp}\selectfont] at ({.53*#1},{.235*#4}) {隶\quad 属\quad 度};
+  \node[rotate=-17,font=\fontsize{7.7bp}{9.2bp}\selectfont] at ({.31*#1},{.69*#4}) {模\quad 糊\quad 变\quad 量};
+ }{\ifstrequal{#7}{r}{%
+  \node[rotate=-16,font=\fontsize{7.75bp}{9.3bp}\selectfont] at ({.66*#1},{.43*#4}) {输\quad 出 \(U\)};
+  \node at ({.22*#1},{.78*#4}) {\(EC\)};
+ }{%
+  \node at ({.76*#1},{.64*#4}) {\(u\)};
+  \node at ({.25*#1},{.82*#4}) {\(ec\)};
+ }}
+ \foreach \c [count=\j from 0] in {#8}{
+  \node at ({#1+(\j+.5)*\ccsixDX},{.52*#4}) {\(\mathrm{\c}\)};
+ }
+ \foreach \rl/\cellitems [count=\i from 0] in {#9}{%
+  \pgfmathsetmacro{\ccsixY}{#4+(\i+.5)*#5}%
+  \node at ({.50*#1},\ccsixY) {\(\mathrm{\rl}\)};
+  \foreach \val [count=\j from 0] in \cellitems {
+   \node at ({#1+(\j+.5)*\ccsixDX},\ccsixY) {\(\mathrm{\val}\)};
+  }
+  \pgfmathtruncatemacro{\ccsixNext}{\i+1}%
+  \ifnum\ccsixNext<#3\relax\draw (0,{#4+\ccsixNext*#5})--(\ccsixW,{#4+\ccsixNext*#5});\fi
+ }
+ \end{tikzpicture}
+}
+\newcommand\CCSixPlotsmall[1]{%
+ \begin{tikzpicture}[x=6.1mm,y=6.25mm,cc6diagram]
+ \path[use as bounding box] (-2.5,-1.86) rectangle (2.62,1.86);
+ \draw[cc6arr,line width=.3bp] (-2.28,0)--(2.32,0);
+ \node[anchor=north east,inner sep=.36pt] at (2.30,-.15){\(s\)};
+ \draw[cc6arr,line width=.3bp] (0,-1.7)--(0,1.72);
+ \node[anchor=east,inner sep=.50pt] at (-.08,1.67){\(y\)};
+ \node[below right,inner sep=.5pt] at (0,0){\(0\)};
+ \ifcase#1\relax
+ \or\draw[line width=.56bp] (-1.65,-1.49)--(1.65,1.49);
+ \or\draw[line width=.56bp] (-2.17,-1.16)--(0,-1.16) (0,1.16)--(2.17,1.16);
+  \node[left]at(0,1.16){\(1\)};\node[right]at(0,-1.16){\(-1\)};
+ \or\draw[line width=.56bp] (-2.17,0)--(0,0) (0,1.16)--(2.17,1.16);
+  \node[left]at(0,1.16){\(1\)};
+ \or\draw[line width=.56bp] (-2.17,-1.16)--(-.71,-1.16)--(.71,1.16)--(2.17,1.16);
+  \draw[dashed,line width=.28bp] (0,1.16)--(.71,1.16) (-.71,-1.16)--(0,-1.16);
+  \node[left]at(0,1.16){\(1\)};\node[right]at(0,-1.16){\(-1\)};
+ \or\draw[line width=.56bp,smooth,samples=50,domain=-2.15:2.15,variable=\q] plot({\q},{1.16*(1-exp(-1.45*\q))/(1+exp(-1.45*\q))});
+  \draw[line width=.28bp] (0,1.16)--(2.15,1.16) (-2.15,-1.16)--(0,-1.16);
+  \node[left]at(0,1.16){\(1\)};\node[right]at(0,-1.16){\(-1\)};
+ \or\draw[line width=.56bp,smooth,samples=50,domain=-2.15:2.15,variable=\q] plot({\q},{1.16/(1+exp(-1.3*\q))});
+  \draw[line width=.28bp] (0,1.16)--(2.15,1.16);
+  \node[left]at(0,1.16){\(1\)};\node[left,inner sep=.40pt]at(-.10,.64){\(0.5\)};
+ \fi\end{tikzpicture}
+}
+\endinput

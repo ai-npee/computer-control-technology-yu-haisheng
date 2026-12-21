@@ -1,0 +1,19 @@
+\bookpage{321}
+\noindent 速度矢量和加速度矢量，\(\ccendvec q\) 和 \(\dot{\ccendvec q}\) 是实际的关节位置矢量和速度矢量，\(\ccendvec\tau=(\tau_1\quad\tau_2\quad\cdots\quad\tau_n)^{\mathrm T}\) 是关节驱动力矩矢量，\(\ccendvec U_1\) 和 \(\ccendvec U_2\) 是相应的控制矢量。
+
+\ccninefigure{fig0911}{机器人位置控制基本结构}{figure-321-011}
+
+在\bookmarklocal{fig0911bcall}\mbox{\bookfigref{fig0911b}}中，\(\ccendvec X_d=(\ccendvec p_d^{\mathrm T}\quad\ccendvec\psi_d^{\mathrm T})^{\mathrm T}\) 是期望的工具位姿，其中 \(\ccendvec p_d=(x_d\quad y_d\quad z_d)\) 表示期望的工具位置，\(\ccendvec\psi_d\) 表示期望的工具姿态。\(\dot{\ccendvec X}_d=(\ccendvec v_d^{\mathrm T}\quad\ccendvec w_d^{\mathrm T})^{\mathrm T}\)，其中 \(\ccendvec v_d=(v_{d_x}\quad v_{d_y}\quad v_{d_z})^{\mathrm T}\) 是期望的工具线速度，\(\ccendvec w_d=(w_{d_x},\,w_{d_y},\,w_{d_z})^{\mathrm T}\) 是期望的工具角速度，\(\dot{\ccendvec w}_d\) 是期望的工具角加速度，\(\ccendvec X\) 和 \(\dot{\ccendvec X}\) 表示实际的工具位姿和工具速度。运行中的工业机器人一般采用\mbox{\bookfigref{fig0911a}}所示控制结构。该控制结构的期望轨迹是关节的角位置、角速度和角加速度，因而易于实现关节的位置伺服控制。这种控制结构的主要问题是：由于往往要求的是在直角坐标空间的机械手末端运动轨迹，因而为了实现轨迹跟踪，需将机械手末端的期望轨迹 \(\ccendvec X_d\) 经逆运动学计算变换为在关节空间表示的期望轨迹 \(\ccendvec q_d\)。
+
+\bookmajoritem{PUMA560机器人的关节位置伺服控制}{major09040402}
+若定义关节角位置误差为 \(\widetilde{\ccendvec q}=\ccendvec q-\ccendvec q_d\)，并采用PD反馈控制，则关节驱动力矩为
+\begin{equation}\label{eq0919}
+ \ccendvec\tau=-\ccendvec K_{\mathrm P}\widetilde{\ccendvec q}
+             -\ccendvec K_{\mathrm D}\dot{\widetilde{\ccendvec q}}
+\end{equation}
+
+PUMA560机器人关节位置伺服控制系统结构如\ccninefigmention{fig0912}所示，其控制器由1个DEC LSI-11/02计算机和6个Rockwell 6503微处理器组成，每个微处理器都配有关节编码器、DAC和电流放大器。这种控制结构是分级安排的，其上层是LSI-11/02微型计算机，它的作用相当于一个监控计算机。低层是6个6503微处理器，每个关节各有一个。
+
+处于系统上层的LSI-11/02计算机主要有两个作用：首先，系统与用户的在线交互作用和机器人操作的任务协调；其次，与6503微处理器进行子任务协调。而处于系统低层的是关节控制器，每个关节有一个控制器，由数字伺服板、模拟伺服板和功率放大器组成。6503微处理器是机器人关节运动控制的核心，其伺服控制算法都在6503微处理器中执行。每一个6503微处理器与其EPROM和DAC位于数字伺服板上，它与LSI-11/02计算机间的通信是通过一个接口板进行的。接口板再和一个16位的并行接口板（DRV-11）相连，后者向（或从）LSI-11/02的总线发送（或接收）数据。
+
+6503微处理器计算出关节误差信号，并把它传送给模拟伺服板。模拟伺服板上有为每个关节电动机设计的电流反馈。每个关节的运动控制都有两个伺服环，内环由模拟器件和补偿器组成，外环提供位置误差信息，并由6503微处理器每0.875\,ms更新一次。

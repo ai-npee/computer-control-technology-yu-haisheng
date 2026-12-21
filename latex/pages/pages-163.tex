@@ -1,0 +1,23 @@
+\bookpage{163}%
+\CCFPage{16.1}{3.4}
+为了达到解耦的目的，必须在多变量控制系统中引入解耦补偿装置 $\bm F(s)$，如\bookmarklocal{fig0438-call}\bookfigref{fig0438}所示。
+\CCFArt{fig0438}{figure-163-0438}{\bookref{fig0438-call}{多变量解耦控制系统框图}}
+由式\bookeqref{eq04162}可知，为了使系统的闭环传递函数矩阵 $\bm\Phi(s)$ 为对角线矩阵，必须使系统的开环传递函数矩阵 $\bm G_{\mathrm k}(s)$ 为对角线矩阵。因为 $\bm G_{\mathrm k}(s)$ 为对角线矩阵时，$(\bm I+\bm G_{\mathrm k}(s))^{-1}$ 也必为对角线矩阵，那么 $\bm\Phi(s)$ 必为对角线矩阵。
+
+\noindent 引入解耦补偿装置后，系统的开环传递函数矩阵变为
+\begin{equation}\label{eq04164}
+ \bm G_{\mathrm{kf}}(s)=\bm G(s)\bm F(s)\bm D(s)
+\end{equation}
+\noindent 式中，$\bm F(s)=\CCFMat{F}{s}$ 为解耦补偿矩阵。
+
+由于各控制回路的控制器一般是相互独立的，控制矩阵 $\bm D(s)$ 本身已为对角线矩阵，因此，在设计时，只要使 $\bm G(s)$ 与 $\bm F(s)$ 的乘积为对角线矩阵，就可使 $\bm G_{\mathrm{kf}}(s)$ 为对角线矩阵，即
+\[
+ \CCFMat{G}{s}\CCFMat{F}{s}
+ =\CCFDiag{G}{s}
+\]
+\noindent 因而，解耦补偿矩阵 $\bm F(s)$ 为
+\begin{equation}\label{eq04165}
+ \CCFMat{F}{s}=\CCFMat{G}{s}^{-1}\CCFDiag{G}{s}
+\end{equation}
+根据上述分析，采用对角线矩阵综合方法，解耦之后的两个控制回路相互独立，如\bookmarklocal{fig0439-call}\bookfigref{fig0439}所示。
+\CCFArt{fig0439}{figure-163-0439}{\bookref{fig0439-call}{多变量解耦后的等效框图}}

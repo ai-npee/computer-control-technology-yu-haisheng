@@ -1,0 +1,25 @@
+\begin{tikzpicture}[x=1mm,y=1.10mm,control graph label/.append style={inner sep=.28mm},
+ every node/.append style={font=\fontsize{8.45bp}{9.5bp}\selectfont},
+ panel/.style={draw=black!81,line width=.45pt,minimum width=11mm,minimum height=12mm,align=center,inner sep=.6mm},
+ conv/.style={panel,minimum width=8.0mm,minimum height=6.4mm}]
+\path[use as bounding box](-4,-14) rectangle (105,9);
+\node[conv] (adc) at (14,2){A-D};
+\node[panel] (ctrl) at (32,2){控制\\规律\\计算};
+\node[conv] (dac) at (50,2){D-A};
+\node[panel] (hold) at (69,2){零阶\\保持器};
+\node[panel] (sys) at (89,2){控制\\对象};
+\node[conv] (ret) at (50,-10){A-D};
+\draw[control wire] (-1,2)--(2.5,2)--(5.4,4.0);
+\draw[control arrow] (5.4,2)--node[above,inner sep=.25mm,yshift=1.43mm,font=\fontsize{6.65bp}{8bp}\selectfont]{\scalebox{.80}[1]{$r(k)$}}(adc.west);
+\node[above,inner sep=.35mm] at (-.1,2.1) {$r(t)$};
+\node[below,inner sep=.45mm] at (3.7,2) {$T$};
+\draw[control arrow] (adc.east)--node[above,inner sep=.35mm] {$r^{*}(k)$}(ctrl.west);
+\draw[control arrow] (ctrl.east)--node[above,inner sep=.35mm] {$u^{*}(k)$}(dac.west);
+\draw[control arrow] (dac.east)--node[above,inner sep=.35mm] {$u(k)$}(hold.west);
+\draw[control arrow] (hold.east)--node[above,inner sep=.35mm] {$u(t)$}(sys.west);
+\draw[control arrow] (sys.east)--node[above,inner sep=.35mm] {$y(t)$}(104,2);
+\draw[control wire] (100,2)|-(76,-10);
+\draw[control arrow] (75,-8)--(72.6,-10)--node[above,pos=.6,inner sep=.35mm] {$y(k)$}(ret.east);
+\node[below,inner sep=.4mm] at (74,-10) {$T$};
+\draw[control arrow] (ret.west)--node[above,inner sep=.35mm] {$y^{*}(k)$}(32,-10)--(ctrl.south);
+\end{tikzpicture}

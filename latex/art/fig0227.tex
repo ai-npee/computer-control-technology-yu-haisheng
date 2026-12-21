@@ -1,0 +1,19 @@
+
+\begin{tikzpicture}[cc analog picture]
+ \draw[cc analog arrow] (0,0)--(55,0) node[right] {$t$};
+ \draw[cc analog arrow] (6.3,-16.3)--(6.3,23) node[above left,inner sep=.04mm] {$u$};
+ \node[below left] at (6.3,0) {$O$};
+ \draw[line width=.57pt] (10.75,-6.4) to[out=75,in=234] (18.7,15.85)
+  to[out=39,in=154] (24.1,15.1) to[out=-31,in=110] (29.2,4.1)
+  to[out=-66,in=120] (35.42,-12.38) to[out=-56,in=159] (39.55,-15.82)
+  to[out=-18,in=240] (44.65,-11.0) to[out=65,in=251] (48.6,.68)
+  to[out=68,in=252] (50.8,7.35);
+ \draw[dashed] (6.3,9.9)--(15.66,9.9) (12.57,9.9)--(12.57,-10.7) (15.66,9.9)--(15.66,-10.7);
+ \node[anchor=east] at (5.55,10.78) {可能误差};
+ \node[anchor=east] at (2.15,8.2) {$\Delta u$};
+ \node[anchor=north east] at (11.54,-.2) {$t_0$};
+ \node[anchor=north west] at (15.7,-.2) {$t_1$};
+ \draw[cc analog arrow] (8,-9.75)--(12.57,-9.75);
+ \draw[cc analog arrow] (21.05,-9.75)--(15.68,-9.75);
+ \node[anchor=south west] at (16.25,-9.13) {$t_{\mathrm{A-D}}$};
+\end{tikzpicture}

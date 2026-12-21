@@ -1,0 +1,31 @@
+% 原印183（物理190）：图5-10、5-11及5.3真开；末Linear Quadratic续184。
+\bookpage{183}
+\bookpace{17.02}
+\optDisplay{4.69}\optTightMath{.96}{2.3}
+\begin{bookfigure}{fig0510}{\bookref{fig0510call}{带PI控制和输入顺馈的跟踪系统}}
+ \input{controlfig-b05p177/figure-183-0510.tex}
+\end{bookfigure}
+
+\optFigRef{10}比\optFigRef{09}多了一个输入顺馈通道，控制规律中的其他参数 \(\ov L_1\) 和 \(\ov L_2\) 仍用和以前一样的方法进行设计。剩下的问题是如何确定顺馈增益系数 \(\ov L_3\)。仿照和前面式\optEq{83}的推导不难求得当 \(r(k)=\text{常数}\) 时
+\begin{equation}\label{eq0584}
+ \ov y(\infty)=\ov C(\ov I-\ov F+\ov G\ov L_2)^{-1}\ov G[u_r(\infty)+u_e(\infty)]
+\end{equation}
+\noindent 稳态时有 \(\ov y(\infty)=r(\infty)\)，同时希望在式\optEq{84}中 \(u_e(\infty)=0\) 以提高系统的无静差度，因此得到
+\begin{equation}\label{eq0585}
+ u_r(\infty)=\frac{1}{\ov C(\ov I-\ov F+\ov G\ov L_2)^{-1}\ov G}r(\infty)=\ov L_3r(\infty)
+\end{equation}
+\noindent 从而得
+\begin{equation}\label{eq0586}
+ \ov L_3=\frac{1}{\ov C(\ov I-\ov F+\ov G\ov L_2)^{-1}\ov G}
+\end{equation}
+
+在\optFigRef{10}中，仍然要求全部状态直接反馈，这在实际上常常也是不现实的。因此可仿照与前面类似的方法，通过构造观测器来获得状态重构 \(\hat{\ov x}(k)\)，然后再反馈 \(\hat{\ov x}(k)\)。最后画出包含观测器及积分的控制器如\optFigMention{11}所示。在\optFigRef{11}中，可根据需要选用前面讨论过的任何一种形式的观测器。
+
+\vspace{1.6mm}
+\begin{bookfigure}{fig0511}{\bookref{fig0511call}{带观测器及PI和顺馈控制的跟踪系统}}
+ \input{controlfig-b05p177/figure-183-0511.tex}
+\end{bookfigure}
+
+\vspace{4.9mm}
+\booksection{采用状态空间的最优化设计法}{sec0503}
+前面用极点配置法解决了系统的综合问题，其主要设计参数是闭环极点的位置，而且仅限于说明单输入单输出系统。本节将讨论更一般的控制问题。假设过程对象是线性的，且可以是时变的并有多个输入和多个输出，另外在模型中还加入了过程噪声和量测噪声。若性能指标是状态和控制信号的二次型函数，则综合的问题被形式化为使此性能指标为最小的问题，由此可得到的最优控制器是线性的，这样的问题称为线性二次型（Linear Quadratic，

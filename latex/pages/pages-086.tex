@@ -1,0 +1,67 @@
+% 原印 86。由上页续第一步，第二步继续同一组枚举。
+\bookpage{86}
+\bookpace{15.10}
+\noindent 给一步至 \((m+1)\) 点，该点的坐标值为
+\[
+ \begin{gathered}
+ x_{m+1}=x_m+1\\
+ y_{m+1}=y_m
+ \end{gathered}
+\]
+\noindent 该点的偏差为
+\begin{equation}
+ F_{m+1}=y_{m+1}x_e-x_{m+1}y_e
+ =y_mx_e-(x_m+1)y_e=F_m-y_e
+ \label{eq0302}
+\end{equation}
+
+\bookstepitem{step03020102}设加工点正处于 \(m\) 点，当 \(F_m<0\) 时，表明 \(m\) 点在 \(OA\) 下方，应向 \(+y\) 方向进给一步至 \((m+1)\) 点，该点的坐标值为
+\[
+ \begin{gathered}
+ x_{m+1}=x_m\\
+ y_{m+1}=y_m+1
+ \end{gathered}
+\]
+\noindent 该点的偏差为
+\begin{equation}
+ F_{m+1}=y_{m+1}x_e-x_{m+1}y_e
+ =(y_m+1)x_e-x_my_e=F_m+x_e
+ \label{eq0303}
+\end{equation}
+
+\noindent 式\bookeqref{eq0302}和式\bookeqref{eq0303}是简化后偏差计算公式，在公式中只有一次加法或减法运算，新的加工点的偏差 \(F_{m+1}\) 都可以由前一点偏差 \(F_m\) 和终点坐标相加或相减得到。特别要注意，加工的起点是坐标原点，起点的偏差是已知的，即 \(F_0=0\)。
+
+\bookparenitem{终点判断方法}{par0302010102}
+逐点比较法的终点判断有多种方法，下面介绍两种方法：
+
+\bookcircstart
+\bookcircitem{cir030201010201}设置 \(N_x\) 和 \(N_y\) 两个减法计数器，在加工开始前，在 \(N_x\) 和 \(N_y\) 计数器中分别存入终点坐标值 \(x_e\) 和 \(y_e\)，当向 \(x\) 坐标（或 \(y\) 坐标）进给一步时，就在 \(N_x\) 计数器（或 \(N_y\) 计数器）中减去1，直到这两个计数器中的数都减到零时，到达终点。
+
+\bookcircitem{cir030201010202}用一个终点计数器，寄存 \(x\) 和 \(y\) 两个坐标进给方向的总步数 \(N_{xy}\)。当向 \(x\) 或 \(y\) 坐标进给一步，\(N_{xy}\) 就减1；若 \(N_{xy}=0\)，则达到终点。
+
+\begin{controlside}{.555}{.415}
+\bookparenitem{插补计算过程}{par0302010103}
+插补计算时，每走一步，都要进行以下4个步骤的插补计算过程，即偏差判别、坐标进给、偏差计算、终点判断。
+
+\bookmajoritem{4个象限的直线插补}{major03020102}
+不同象限直线插补的偏差符号与坐标进给方向如\controlcall{callfig0306}{\bookfigref{fig0306}}所示。
+
+由\bookfigref{fig0306}可以推导得出，4个象限直线插补的坐标进给方向和偏差计算公式，详见\controlcall{calltab0302}{\booktabref{tab0302}}。表中4个象限的终点坐标值取绝对值后，再代入偏差计算公式中。
+\controlaside
+\begin{bookfigure}{fig0306}{\bookref{callfig0306}{偏差符号与坐标进给方向的关系}}
+\input{controlfig/figure-086-0306.tex}
+\end{bookfigure}
+\end{controlside}
+
+\begin{booktable}{tab0302}{\bookref{calltab0302}{直线插补的坐标进给方向和偏差计算公式}}
+\setlength{\tabcolsep}{3.0pt}\renewcommand{\arraystretch}{1.30}
+\begin{tabular}{@{}>{\centering\arraybackslash}p{.143\linewidth}|>{\centering\arraybackslash}p{.144\linewidth}|>{\centering\arraybackslash}p{.166\linewidth}|>{\centering\arraybackslash}p{.143\linewidth}|>{\centering\arraybackslash}p{.144\linewidth}|>{\centering\arraybackslash}p{.166\linewidth}@{}}
+\hline
+\multicolumn{3}{c|}{\(F_m\geq 0\)} & \multicolumn{3}{c}{\(F_m<0\)}\\ \hline
+所在象限 & 进给方向 & 偏差计算 & 所在象限 & 进给方向 & 偏差计算\\ \hline
+一、四 & \(+x\) & \multirow{2}{*}{\(F_{m+1}=F_m-y_e\)} &
+一、二 & \(+y\) & \multirow{2}{*}{\(F_{m+1}=F_m+x_e\)}\\ \cline{1-2}\cline{4-5}
+二、三 & \(-x\) & & 三、四 & \(-y\) &\\ \hline
+\end{tabular}
+\end{booktable}
+

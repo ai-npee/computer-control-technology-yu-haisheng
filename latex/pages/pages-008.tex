@@ -1,0 +1,25 @@
+
+% 原印 8；开 DCS、FCS，DCS 图在下一原印页，FCS 句尾也随页续。
+\bookpage{8}
+由于 DDC 系统中的计算机直接承担控制任务，所以其优点是闭环结构，有负反馈，要求实时性好、可靠性高和适应性强。缺点是回路越多，硬件软件越复杂。为了充分发挥计算机的利用率，一台计算机通常要控制几个或几十个回路，那就要合理地设计应用软件，使之不失时机地完成所有功能。
+
+\booksubsection{监督计算机控制系统}{subSupervisoryControl}
+\BookTenShape{1}{10}{93mm}\BookTenSideFigure{89mm}{4.0mm}{fig0106}{\bookref{figcall0106}{监督计算机控制系统}}{art/fig0106.tex}%
+监督计算机控制（Supervisory Computer Control，SCC）系统中，计算机根据原始工艺信息和其他参数，按照描述生产过程的数学模型或其他方法，自动地改变模拟调节器或以直接数字控制方式工作的微型机中的给定值，从而使生产过程始终处于最优工况（如保持高质量、高效率、低消耗、低成本等）。从这个角度上说，它的作用是改变给定值，所以又称设定值控制（Set Point Control，SPC）。监督计算机控制系统有两种不同的结构形式，如\bookmarklocal{figcall0106}\bookfigref{fig0106}所示。
+
+\bookmajoritem{SCC+模拟调节器的控制系统}{itemSCCAnalog}
+\BookTenShape{0}{3}{93mm}%
+该系统是由微型机系统对各物理量进行巡回检测，并按一定的数学模型对生产工况进行分析、计算后得出控制对象各参数最优给定值送给调节器，使工况保持在最优状态。当 SCC 微型机出现故障时，可由模拟调节器独立完成操作。
+
+\bookmajoritem{SCC+DDC 的分级控制系统}{itemSCCDDC}
+这实际上是一个二级控制系统，SCC 可采用高档微型机，它与 DDC 之间通过接口进行信息联系。SCC 微型机可完成工段、车间高一级的最优化分析和计算，并给出最优给定值，送给 DDC 级执行过程控制。当 DDC 级微型机出现故障时，可由 SCC 微型机完成 DDC 的控制功能，这种系统提高了可靠性。
+
+优点是 SCC 系统可靠性高，生产过程始终处于最优工况。SCC 能进行较为复杂的控制，并能完成某些管理工作，上一级出现故障时，下一级仍可继续执行控制任务。缺点是系统硬件软件更加复杂。
+
+\booksubsection{集散控制系统}{subDistributed}
+集散控制系统（Distributed Control System，DCS），也叫分布式控制系统，采用分散控制、集中操作、分级管理、分而自治和综合协调的方法，把系统从上到下分为现场设备级、分散控制级、集中监控级、综合管理级，形成分级分布式控制，其结构如\bookmarklocal{figcall0107}\bookfigref{fig0107}所示。
+
+DCS 的优点是分散控制、集中操作、分级管理、分而自治和综合协调。缺点是系统规模庞大且硬件软件复杂。
+
+\booksubsection{现场总线控制系统}{subFieldbus}
+现场总线控制系统（Fieldbus Control System，FCS）是新一代分布式控制系统，如\bookmarklocal{figcall0108}\bookfigref{fig0108}

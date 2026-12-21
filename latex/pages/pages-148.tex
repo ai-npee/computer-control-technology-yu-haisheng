@@ -1,0 +1,39 @@
+\bookpage{148}
+\CCEPage{15.60}{3.20}
+\[
+ \begin{aligned}
+ &=\frac{Tz^{-1}}{(1-z^{-1})^2}(1+0.718z^{-1})(1.408z^{-1}-0.825z^{-2})
+     \frac{(1-z^{-1})(1-0.3679z^{-1})}{3.679z^{-1}(1+0.718z^{-1})}\\
+ &=0.38z^{-1}+0.02z^{-2}+0.09z^{-3}+0.09z^{-4}+\cdots
+ \end{aligned}
+\]
+\bookmarklocal{fig0420-callout}数字控制器和系统的输出波形如\bookfigref{fig0420}所示。
+\begin{bookfigure}{fig0420}{输出序列波形图}
+ \begin{minipage}[t]{.380\linewidth}\centering
+  \input{pages/figures/figure-148-0420a}\par\smallskip
+  \CCETracePart{fig0420a}{fig0420-callout}{数字控制器输出}
+ \end{minipage}\hspace{.030\linewidth}%
+ \begin{minipage}[t]{.380\linewidth}\centering
+  \input{pages/figures/figure-148-0420b}\par\smallskip
+  \CCETracePart{fig0420b}{fig0420-callout}{系统输出}
+ \end{minipage}
+\end{bookfigure}
+
+比较\CCEEx{ex0401}{4-1}和\CCEEx{ex0402}{4-2}的输出序列波形图可以看出，有纹波系统的调整时间为 2 个采样周期，无纹波系统的调整时间为 3 个采样周期，比有纹波系统调整时间增加 1 拍，因为 \(G(z)\) 在单位圆内有 1 个零点。
+\end{booksolution}
+\end{bookexample}
+\CCEPage{15.60}{3.20}
+
+\booksection{纯滞后系统控制技术}{sec0404}
+在工业过程（如热工、化工）控制中，由于物料、能量或信号的传输延迟，许多被控对象具有纯滞后性质。被控对象的这种纯滞后性质与惯性不同，常引起系统产生超调或者振荡。早在 20 世纪 50 年代，国外就对工业生产过程中纯滞后对象进行了深入的研究。
+
+\booksubsection{史密斯预估控制——连续化设计技术}{sub040401}
+史密斯（Smith）提出了一种纯滞后补偿模型，但由于模拟仪表不能实现这种补偿，致使这种方法在工程中无法实现。现在人们利用计算机可以方便地实现纯滞后补偿。
+
+\bookmajoritem{史密斯预估控制原理}{itm04040101}
+在\bookfigref{fig0421}所示的带纯滞后环节的控制系统中，\(D(s)\) 表示调节器的传递函数，用于校正 \(G_{\mathrm P}(s)\) 部分；\(G_{\mathrm P}(s)\mathrm{e}^{-\tau s}\) 表示被控对象的传递函数，\(G_{\mathrm P}(s)\) 为被控对象中不包含纯滞后部分的传递函数，\(\mathrm{e}^{-\tau s}\) 为被控对象纯滞后部分的传递函数。
+\begin{bookfigure}{fig0421}{带纯滞后环节的控制系统}
+ \input{pages/figures/figure-148-0421}
+\end{bookfigure}
+
+史密斯预估控制原理是：与 \(D(s)\) 并接一补偿环节，用来补偿被控对象中的纯滞后部分。这个补偿环节称为预估器，其传递函数为 \(G_{\mathrm P}(s)(1-\mathrm{e}^{-\tau s})\)，\(\tau\) 为纯滞后时间，补偿后的系统框图如\bookfigref{fig0422}所示。

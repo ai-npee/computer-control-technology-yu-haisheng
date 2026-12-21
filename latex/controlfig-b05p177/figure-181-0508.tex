@@ -1,0 +1,24 @@
+\begin{tikzpicture}[x=.901mm,y=.851mm]
+\draw[opt frame] (0,0) rectangle (57,34);
+\node[opt label] at (28,2.35) {PI控制器};
+\node[opt block,minimum width=10mm] (sig) at (15.8,28) {\(\Sigma\)};
+\node[opt block,minimum width=10.5mm] (l1) at (32.5,28) {\(-\ov L_1\)};
+\optSum{sum}{(50.8,28)}
+\node[opt block,minimum width=16mm] (obs) at (18.3,14.4) {观测器};
+\node[opt block,minimum width=11mm,xshift=.72mm] (l2) at (39,14.4) {\(-\ov L_2\)};
+\node[opt block,minimum width=18mm] (plant) at (74.5,28) {被控对象};
+\draw[control arrow] (3.3,28)--(sig.west);
+\draw[control arrow] (sig.east)--(l1.west);
+\draw[control arrow] (l1.east)--(sum.west);
+\node[opt label] at (47,30.05) {\(+\)};
+\node[opt label] at (48.8,25.0) {\(+\)};
+\draw[control arrow] (sum.east)--node[opt label,above,pos=.70]{\(\ov u(k)\)}(plant.west);
+\draw[control arrow] (74.3,37)--(74.3,32);
+\node[opt label,anchor=west] at (74.8,36.3) {\(\ov v(k)\)};
+\draw[control arrow] (plant.east)--node[opt label,above,pos=.65]{\(\ov y(k)\)}(93.7,28);
+\draw[control wire] (88.15,28)--(88.15,6.3)--(3.3,6.3)--(3.3,28);
+\draw[control arrow] (3.3,16.25)--(10.3,16.25);
+\draw[control arrow] (54.2,28)--(54.2,8.65)--(7.65,8.65)--(7.65,12.9)--(10.3,12.9);
+\draw[control arrow] (obs.east)--node[opt label,above,yshift=.68mm,inner sep=.21mm,font=\fontsize{7.0bp}{8.5bp}\selectfont]{\(\hat{\ov x}(k)\)}(l2.west);
+\draw[control arrow] (l2.east)--(50.8,14.4)--(sum.south);
+\end{tikzpicture}

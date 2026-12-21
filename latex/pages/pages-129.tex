@@ -1,0 +1,44 @@
+\bookpage{129}
+\CCLFolio{15.50}{3.25}
+\noindent 如果执行机构已到极限位置，仍然不能消除偏差时，由于积分作用，尽管计算 PID 差分方程式所得的运算结果继续增大或减小，但执行机构已无相应的动作，这就称为积分饱和。当出现积分饱和时，势必使超调量增加，控制品质变坏。作为防止积分饱和的办法之一，可对计算出的控制量 \(u(k)\) 限幅，同时，把积分作用切除掉。若以 8 位 D-A 为例，则有
+
+当 \(u(k)<\mathrm{00H}\)，取 \(u(k)=0\)；当 \(u(k)>\mathrm{FFH}\)，取 \(u(k)=\mathrm{0FFH}\)。
+
+\bookparenitem{梯形积分}{itm0402040103}
+在 PID 控制器中，积分项的作用是消除稳态误差。为了保证积分作用，应提高积分项的运算精度。为此，可将矩形积分改为梯形积分，其计算公式为
+\begin{equation}\label{eq0456}
+ \int_0^t e\,\mathrm{d}t\approx
+ \sum_{i=0}^k\frac{e(i)+e(i-1)}2 T
+\end{equation}
+
+\bookparenitem{消除积分不灵敏区}{itm0402040104}
+由式\bookeqref{eq0435}知，数字 PID 增量型控制算式中的积分项输出为
+\begin{equation}\label{eq0457}
+ \Delta u_{\mathrm I}(k)=K_{\mathrm I}e(k)
+   =K_{\mathrm P}\frac T{T_{\mathrm I}} e(k)
+\end{equation}
+\noindent 由于计算机字长的限制，当运算结果小于字长所能表示的数的精度，计算机就作为“零”将此数丢掉。从式\bookeqref{eq0457}可知，当计算机的运行字长较短、采样周期 \(T\) 也短，而积分时间 \(T_{\mathrm I}\) 又较长时，\(\Delta u_{\mathrm I}(k)\) 容易出现小于字长的精度而丢数，此积分作用消失，这就称为积分不灵敏区。
+
+例如，某温度控制系统，温度量程为 \(0\)～\(1275\,^\circ\mathrm C\)，D-A 转换为 8 位，并采用 8 位字长定点运算。设 \(K_{\mathrm P}=1\)，\(T=1\,\mathrm s\)，\(T_{\mathrm I}=10\,\mathrm s\)，\(e(k)=50\,^\circ\mathrm C\)，根据式\bookeqref{eq0457}得
+\[
+ \Delta u_{\mathrm I}(k)=K_{\mathrm P}\frac T{T_{\mathrm I}}e(k)
+   =\frac1{10}\times\left(\frac{255}{1275}\times 50\right)=1
+\]
+
+\CCLSide[.566]{%
+ 这就说明，如果偏差 \(e(k)<50\,^\circ\mathrm C\)，则 \(\Delta u_{\mathrm I}(k)<1\)，计算机就作为“零”将此数丢掉，控制器就没有积分作用。只有当偏差达到 \(50\,^\circ\mathrm C\) 时，才会有积分作用。这样，势必造成控制系统的残差。\par
+ 为了消除积分不灵敏区，通常采用以下措施：\par
+ \bookcircstart
+ \bookcircitem{itm040204010401} 增加 D-A 和 A-D 转换位数，加长运算字长，这样可以提高运算精度。\par
+ \bookcircitem{itm040204010402} 当积分项 \(\Delta u_{\mathrm I}(k)\) 连续 \(n\) 次出现小于输出精度 \(\varepsilon\) 的情况时，不要把它们作为“零”舍掉，而是把它们一次次累加起来，即
+ \begin{equation}\label{eq0458}
+ S_{\mathrm I}=\sum_{i=1}^n\Delta u_{\mathrm I}(i)
+ \end{equation}
+ \noindent 直到累加值 \(S_{\mathrm I}\) 大于 \(\varepsilon\) 时，才输出 \(S_{\mathrm I}\)，同时把累加单元清零，其程序流程如\CCLFigRef{fig0410}所示。
+}{\begin{bookfigure}{fig0410}{消除积分不灵敏区程序流程图}
+   \input{pages/figures/figure-129-0410}
+  \end{bookfigure}}
+
+\bookmajoritem{微分项的改进}{itm04020402}
+为了避免给定值的升降给控制系统带来冲击，如超调量过大、调节阀动作剧烈。可采用\hfill\break
+如\CCLFigRef{fig0411}所示的微分先行 PID 控制方案。它和理想 PID 控制的不同之处在于，只对被控量 \(y(t)\) 微分，不对偏差 \(e(t)\) 微分，也就是说对给定值 \(r(t)\) 无微分作用。被控量微分 PID 控%

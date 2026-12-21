@@ -1,0 +1,40 @@
+\bookpage{225}%
+\CCHPage{15.59}{2.75}
+对于更一般情况下的 MAC 控制律推导如下：
+
+已知对象预测模型和闭环校正预测模型分别为
+\[
+ \begin{gathered}
+ \CCHb y_{\mathrm m}(k+1)=\hat a_{\mathrm s}\CCHb u(k)+\CCHb A_1\Delta\CCHb u_1(k)+\CCHb A_2\Delta\CCHb u_2(k+1)\\
+ \CCHb y_{\mathrm p}(k+1)=\CCHb y_{\mathrm m}(k+1)+\CCHb h_0[y(k)-y_{\mathrm m}(k)]
+ \end{gathered}
+\]
+\noindent 输出参考轨迹为 $\CCHb y_{\mathrm r}(k+1)$，设系统误差方程为
+\begin{equation}\label{eq0649}
+ \CCHb e(k+1)=\CCHb y_{\mathrm r}(k+1)-\CCHb y_{\mathrm p}(k+1)
+\end{equation}
+如果选取目标函数
+\begin{equation}\label{eq0650}
+ J=\CCHb e^{\mathrm T}\CCHb Q\CCHb e+\Delta\CCHb u_2^{\mathrm T}\CCHb R\Delta\CCHb u_2
+\end{equation}
+\noindent 式中，$\CCHb Q$ 为非负定加权对称矩阵，$\CCHb R$ 为正定加权对称矩阵。
+
+使上述目标函数最小，可求得最优控制量 $\Delta\CCHb u_2$ 为
+\begin{equation}\label{eq0651}
+ \Delta\CCHb u_2=(\CCHb A_2^{\mathrm T}\CCHb Q\CCHb A_2+\CCHb R)^{-1}\CCHb A_2^{\mathrm T}\CCHb Q\CCHb e'
+\end{equation}
+\noindent 式中，$\CCHb e'$ 是指参考轨迹与在零输入响应下闭环预测输出之差
+\begin{equation}\label{eq0652}
+ \CCHb e'(k+1)=\CCHb y_{\mathrm r}(k+1)-
+ \{\hat a_{\mathrm s}\CCHb u(k)+\CCHb A_1\Delta\CCHb u_1(k)+\CCHb h_0[y(k)-y_{\mathrm m}(k)]\}
+\end{equation}
+\booksection{其他先进控制技术}{sec0605}
+本节简要介绍分级自适应控制、自抗扰控制、非线性控制、分层递阶智能控制、学习控制和鲁棒控制等技术。这些控制技术相互交融、相互促进，用于常规及复杂控制技术难以解决的控制问题，代表着控制技术的新兴发展方向。根据需要，这些控制算法的详细内容读者可查阅有关文献。
+\bookmajoritem{自适应控制}{item060500-adaptive}
+自适应控制可以看作一个能根据环境变化智能调节自身特性的反馈控制系统，以使系统能按照一些设定的标准工作在最优状态。目前所研究的自适应控制系统主要有两大类，即模型参考自适应控制系统和自校正控制系统。
+
+\bookmajoritem{自抗扰控制}{item060500-disturbance-rejection}
+自抗扰控制（Active Disturbance Rejection Control，ADRC）是由韩京清先生于 1998 年正式提出的，其独特之处在于它把作用于被控对象的所有不确定因素归结为“未知扰动”，而用对象的输入/输出数据对它进行估计并补偿。自抗扰控制最大的优点就是不要求被控对象有精确的数学模型。自抗扰控制器主要由三部分组成：跟踪微分器（Tracking Differentiator）、扩展状态观测器（Extended State Observer）和非线性状态误差反馈控制律（Nonlinear State Error Feedback Law）。跟踪微分器的作用是安排过渡过程，给出合理的控制信号，解决了响应速度与超调性之间的矛盾。扩展状态观测器用来解决模型未知部分和外部未知扰动综合对控制对象的影响。非线性状态误差反馈控制律给出被控对象的控制策略。
+
+\bookmajoritem{非线性控制}{item060500-nonlinear}
+近年来，非线性控制系统理论与应用研究取得了许多可喜的进展，尤其是非线性系统控制设计和机器人控制设计领域。所谓非线性系统，指的是系统的状态与输出变量在外部条件的影响下，不能用线性关系来描述的系统。系统受到的这种影响是相对于系统输入的运动特性来说的。由于组成系统的各部件在不同程度上存在非线性的性质，因此在实际生活中，绝对线性的系统是不存在的。为了改善系统的非线性特性，需要设计控制器来获得系统的优越性能，由此产生了相平面分析、描述函数分析、反馈线性化、滑模控制、无源性控制、反步%

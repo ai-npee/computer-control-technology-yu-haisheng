@@ -1,0 +1,31 @@
+% 原印260（物理267）。承259主1 DCS的体系结构，四级真实项落点。
+\bookpage{260}
+\fontsize{11.23bp}{16.35bp}\selectfont
+\bookparenitem{\CCDistReturnHeading{callDCSDevice}{现场设备级}}{partDCSDevice}
+现场设备级，主要包括现场仪表（传感器、变送器）和执行器，主要工作是把现场的各种物理信号（如温度、压力、流量、位移等）转变成电信号或数字信号，并进行一些必要的处理（滤波、简单诊断等），或者把各种控制输出信号转变成物理变量（如阀位、位移等）。到目前为止，该层的主要功能没有根本的变化。该层与分散控制级的主要接口仍然是 \(4\sim20\,\mathrm{mA}\) 模拟量或电平信号（开关量）。不过，随着现场总线技术的普及和现场总线智能仪器仪表的成熟和成本的大幅度降低，将来应用现场总线通信的各种智能仪表和执行机构会越来越流行。随着全厂综合自动化的发展，各种控制电机特别是集成控制和驱动于一体的电机设备也归为这一类。
+
+\bookparenitem{\CCDistReturnHeading{callDCSControl}{分散控制级}}{partDCSControl}
+分散控制级是直接面向生产过程的，是 DCS 的控制基础，它直接完成数据采集、调节控制、顺序控制等控制功能，其输入是现场仪表（传感器、变送器）和电气开关的测量信号，其输出是用来驱动执行机构。构成这一级的主要装置有：
+\bookstepstart
+\CCDistStep{stepDCSControlLocal}现场控制站（工业控制机）。
+\CCDistStep{stepDCSControlPLC}可编程序控制器（PLC）。
+\CCDistStep{stepDCSControlRegulator}智能调节器。
+\CCDistStep{stepDCSControlOther}其他测控装置。
+
+\bookparenitem{\CCDistReturnHeading{callDCSMonitoring}{集中监控级}}{partDCSMonitoring}
+这一级以操作监视为主要任务，兼有部分管理功能。这一级是面向操作员和控制系统工程师的，因而这一级配备有技术手段齐备、功能强的计算机系统及各类外部装置，特别是 CRT 显示器和键盘，以及需要较大存储容量的硬盘或软盘支持，另外还需要功能强的软件支持，确保工程师和操作员对系统进行组态、监视和操作，对生产过程实行高级控制策略、调度优化、故障诊断、质量评估。其具体组成包括：
+\bookstepstart
+\CCDistStep{stepDCSMonitorComputer}监控计算机。
+\CCDistStep{stepDCSMonitorEngineer}工程师显示操作站。
+\CCDistStep{stepDCSMonitorOperator}操作员显示操作站。
+
+\bookparenitem{\CCDistReturnHeading{callDCSManagement}{综合管理级}}{partDCSManagement}
+这一级由管理计算机、办公自动化系统、工厂自动化服务系统构成，从而实现整个企业的综合信息管理。综合管理主要包括生产管理和经营管理，主要有企业资源计划（ERP）、供应链管理（SCM）、客户关系管理（CRM）和产品周期管理（PLM）。
+
+另外，DCS 各级之间的信息传输主要依靠通信网络系统来支持。根据各级的不同要求，通信网也分成低速、中速、高速通信网络。低速网络面向分散过程控制级；中速网络面向集中操作监控级；高速网络面向管理级。
+
+\bookmajoritem{DCS 的特点}{itemDCSCharacteristics}
+对一个规模庞大、结构复杂、功能全面的现代化生产过程控制系统，首先按系统结构进行垂直方向分解成现场设备级、分散控制级、集中监控级、综合管理级，各级相互独立又相互联系；然后对每一级按功能进行水平方向分成若干个子块。与一般的计算机控制系统相比，DCS 具有以下几个特点。
+
+\bookparenitem{硬件积木化}{partDCSModularHardware}
+DCS 采用积木化硬件组装式结构。由于硬件采用这种积木化组装结构，使得系统配置灵

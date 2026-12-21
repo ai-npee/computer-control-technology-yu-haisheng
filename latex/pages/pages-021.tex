@@ -1,0 +1,30 @@
+% 原印第21页，完结STD总线，后有本章第一张表。
+\bookpage{21}
+\noindent A-D 模块、D-A 模块、开关量 I/O 模块等）都按标准的插件尺寸制造。各功能模块可插入任意插座，只要模块的信号、引脚都符合 STD 规范，就可以在 STD 总线上运行。因此可以根据需要组成不同规模的微机系统。
+
+\booksubsection{外部总线简介}{sub020103}
+\bookmajoritem{RS-232C 总线}{it020103A}
+RS-232C 是一种串行外部总线，是由美国电子工业协会（EIA）制定的一种串行接口标准。RS 为“推荐标准”的缩写，232 为标识号，C 表示修改次数。RS-232C 的机械特性要求，使用 25 芯标准连接插头或 9 芯标准连接插头，每个引脚有固定的定义。
+
+\begingroup\spaceskip=.365em plus .19em minus .05em\relax
+RS-232C 的电气特性要求总线信号采用负逻辑，如\bookmarklocal{callTab0201}\booktabref{tab0201}所示。逻辑“1”状态电平为 \allowbreak\mbox{$-15\mathord{\sim}-5$\,V}，逻辑“0”状态电平为 \allowbreak\mbox{$5\mathord{\sim}15$\,V}，其中 \allowbreak\mbox{$-5\mathord{\sim}5$\,V} 用作信号状态的变迁区。在串行通信中还把逻辑“1”称为传号（MARK）或 OFF 状态，把逻辑“0”称为空号（SPACE）或 ON 状态。\par\endgroup
+
+\begin{booktable}{tab0201}{\bookref{callTab0201}{RS-232C 信号状态}}
+\input{pages/tables/table-021-001.tex}
+\end{booktable}
+
+RS-232C 采用集成电路 MC1488 发送器和 MC1489 接收器，进行 TTL 电平与 RS-232C 电平的相互转换及接口。RS-232C 总线规定了其通信距离不大于 15\,m，传送信号的速率不大于 20\,kbit/s，每个信号使用一根导线，并共用一根信号地线。由于采用单端输入和公共信号地线，所以容易引进干扰。
+
+\bookmajoritem{USB 总线}{it020103B}
+USB（Universal Serial Bus）称为通用串行总线，是由 Compaq、DEC、IBM、Intel、Microsoft、NEC 和 NT（北方电讯）七大公司共同推出的新一代接口标准。它是一种连接外围设备的机外总线。USB 的主要性能特点：
+
+\bookparenitem{具有热插拔功能}{it020103BA}
+USB 提供机箱外的热插拔连接，连接外设不必再打开机箱，也不必关闭主机电源。这个特点为用户提供了很大的方便。
+
+\bookparenitem{USB 采用“级联”方式连接各个外部设备}{it020103BB}
+每个 USB 设备用一个 USB 插头连接到前一个外设的 USB 插座上，而其本身又提供一个 USB 插座供下一个 USB 外设连接用。通过这种类似菊花链式的连接，一个 USB 控制器可以连接多达 127 个外设，而两个外设间的距离（线缆长度）可达 5\,m。
+
+USB 统一的 4 针圆形插头将取代机箱后部众多的串/并口（鼠标、Modem）、键盘等插头。USB 能智能识别 USB 链上外围设备的插入或拆卸，扩充卡、DIP 开关、跳线、IRQ、DMA 通道、I/O 地址都将成为过去。
+
+\bookparenitem{适用于外设连接}{it020103BC}
+根据 USB 规范，现已发展到 USB 4.0 版本。USB 1.0 的传输速度最大为 1.5\,Mbit/s、USB 1.1 的传输速率达到了 12\,Mbit/s，USB 2.0 的传输速率达到了 480\,Mbit/s，USB 3.0 的传输速率

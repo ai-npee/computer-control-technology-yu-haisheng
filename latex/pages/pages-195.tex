@@ -1,0 +1,60 @@
+
+\bookpage{195}
+\noindent 论域 \(U\) 上的模糊集合 \(A\)，由隶属函数 \(\mu_A(x)\) 来表征，\(\mu_A(x)\) 在 \([0,\,1]\) 区间内连续取值。\(\mu_A(x)\) 的大小反映了元素 \(x\) 对于模糊集合 \(A\) 的隶属程度。
+
+例如，研究人这个论域的集合，某人是否属于老年人集合的隶属函数，可用下式进行计算：
+\[
+ \mu_{\text{老年人}}(x)=\frac{1}{1+\left(\dfrac{5}{x-50}\right)^2}
+\]
+\noindent 式中，\(x\) 表示 50 岁以上的年龄（即 \(x>50\)），由计算可得
+\[
+ \begin{aligned}
+  \mu_{\text{老年人}}(55)&=0.5\\
+  \mu_{\text{老年人}}(60)&=0.8\\
+  \mu_{\text{老年人}}(70)&=0.94
+ \end{aligned}
+\]
+这表明 55 岁的只能是“半老”，而 70 岁的人属于“老年人”集合的隶属程度为 0.94。
+
+\bookmajoritem{模糊集合的运算}{itemFuzzySetOperations}
+对于给定论域 \(U\) 上的模糊集合 \(A\)、\(B\)、\(C\)，借助于隶属函数定义它们之间的运算如下。
+
+\bookstepstart
+\bookstepitem{stepFuzzyEquality}相等：\(\forall x\in U\)，都有 \(\mu_A(x)=\mu_B(x)\)，则称 \(A\) 与 \(B\) 相等，记作 \(A=B\)。
+
+\bookstepitem{stepFuzzyComplement}补集：\(\forall x\in U\)，都有 \(\mu_B(x)=1-\mu_A(x)\)，则称 \(B\) 是 \(A\) 的补集，记作 \(B=\overline{A}\)。
+
+\bookstepitem{stepFuzzyContainment}包含：\(\forall x\in U\)，都有 \(\mu_A(x)\geqslant\mu_B(x)\)，则称 \(A\) 包含 \(B\)，记作 \(A\supseteq B\)。
+
+\bookstepitem{stepFuzzyUnion}并集：\(\forall x\in U\)，都有 \(\mu_C(x)=\max\{\mu_A(x),\mu_B(x)\}=\mu_A(x)\vee\mu_B(x)\)，则称 \(C\) 是 \(A\) 与 \(B\) 的并集，记作 \(C=A\cup B\)。
+
+\bookstepitem{stepFuzzyIntersection}交集：\(\forall x\in U\)，都有 \(\mu_C(x)=\min\{\mu_A(x),\mu_B(x)\}=\mu_A(x)\wedge\mu_B(x)\)，则称 \(C\) 是 \(A\) 与 \(B\) 的交集，记作 \(C=A\cap B\)。
+
+另外，普通集合中交换律、幂等律、结合律、分配律、吸收律、摩根定律也同样适用于模糊集合的运算。
+
+\bookmajoritem{模糊关系}{itemFuzzyRelations}
+\bookparenitem{关系}{itemClassicRelations}
+客观世界的各事物之间普遍存在着联系，描写事物之间联系的数学模型之一就是关系。关系常用符号 \(R\) 表示。
+
+\bookcircstart
+\bookcircitem{circRelationConcept}关系的概念：若 \(R\) 为由集合 \(X\) 到集合 \(Y\) 的普通关系，则对任意 \(x\in X,\ y\in Y\) 都只能有以下两种情况：
+
+\(x\) 与 \(y\) 有某种关系，即 \(xRy\)；
+
+或 \(x\) 与 \(y\) 无某种关系，即 \(x\overline R y\)。
+
+\bookcircitem{circCartesianProduct}直积集：由 \(X\) 到 \(Y\) 的关系 \(R\)，也可用序对 \((x,\,y)\) 来表示，其中 \(x\in X,\ y\in Y\)。所有有关系 \(R\) 的序对可以构成一个 \(R\) 集。
+
+在集合 \(X\) 与集合 \(Y\) 中各取出一元素排成序对，所有这样序对的集合叫作 \(X\) 和 \(Y\) 的直积集（也称笛卡儿乘积集），记为
+\[
+ X\times Y=[\,(x,y)\mid x\in X,y\in Y\,]
+\]
+\noindent 显然，\(R\) 集是 \(X\) 和 \(Y\) 的直积集的一个子集，即
+\[
+ R\subset X\times Y
+\]
+例如，有两个集合甲和乙，其中
+\[
+ \text{甲}=\{x\mid x\text{ 为甲班乒乓球队员}\},\
+ \text{乙}=\{y\mid y\text{ 为乙班乒乓球队员}\}
+\]

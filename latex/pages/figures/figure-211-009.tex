@@ -1,0 +1,19 @@
+\begin{tikzpicture}[x=6.90mm,y=6.25mm,cc6diagram]
+ \node[cc6sum] (S) at (1.76,0){};
+ \node[cc6box,minimum height=9.7mm] (C) at (4.02,0){常规\\控制器};
+ \node[cc6box,minimum width=13mm] (P) at (7.99,0){对象};
+ \node[cc6box,minimum width=13.6mm,minimum height=9.0mm] (N) at (5.99,2.01){神经网络\\估计器};
+ \draw[cc6arr] (-.05,0)--node[pos=.43,above,draw=none]{\(r(t)\)}
+  node[pos=.87,above,draw=none,inner sep=.30pt]{\(+\)}(S.west);
+ \draw[cc6arr] (S.east)--node[above,draw=none]{\(e(t)\)}(C.west);
+ \draw[cc6arr] (C.east)--node[pos=.48,below,draw=none]{\(u(t)\)}(P.west);
+ \draw[cc6arr] (P.east)--(10.62,0) node[pos=.73,above,draw=none,inner sep=.45pt]{\(y(t)\)};
+ \draw[cc6arr] (5.99,0)--(N.south);
+ \draw[cc6arr] (7.99,1.60)--(P.north)node[pos=.18,right,draw=none,inner sep=.6pt]{\(d'\)};
+ \fill (9.65,0) circle (.62bp);
+ \draw[cc6arr] (9.65,0)|-(N.east);
+ \draw[cc6arr] (9.65,0)--(9.65,-1.61)--(1.76,-1.61)--node[pos=.72,left,draw=none,inner sep=.40pt]{\(-\)}(S.south);
+ \draw (N.west)--(4.43,2.01)--(3.89,.79)
+   node[pos=.37,left,draw=none,inner sep=.36pt]{\(\hat f,\hat g\)};
+ \draw[cc6arr] (3.67,-.79)--(3.18,-1.43);
+\end{tikzpicture}

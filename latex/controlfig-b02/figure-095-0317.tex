@@ -1,0 +1,26 @@
+% 图3-17；圆弧真正以 O' 为圆心，速度的两投影与长度标记可编辑。
+\begin{tikzpicture}[x=9.1mm,y=8.1mm,>=latex,font=\scriptsize]
+ \draw[->] (0,0)--(5.65,0) node[below left] {$x$};
+ \draw[->] (0,0)--(0,5.20) node[left] {$y$};
+ \node[below left] at (0,0) {$O$};
+ \coordinate (Pzero) at (1.22,1.13);
+ \foreach \angle/\pt in {22/A,40/P,66/B}{
+  \coordinate (\pt) at ($(Pzero)+(\angle:3.28)$);}
+ \node[above left,xshift=4.6mm,yshift=2.1mm] at (Pzero) {$O'(x_0,y_0)$};
+ \draw[semithick] (A) arc[start angle=22,end angle=66,radius=3.28];
+ \draw[semithick] (A) node[below right] {$A(x_A,y_A)$} -- (Pzero) -- (P)
+    node[below right,xshift=2.45mm,yshift=1.25mm] {$P_i(x_i,y_i)$};
+ \node[above left,inner sep=.8pt] at (B) {$B(x_B,y_B)$};
+ \draw[->] (P)--++(-.53,.76);
+ \draw[->] (P)--++(-.80,0) node[left] {$v_x$};
+ \draw[->] (P)--++(0,.80) node[right] {$v_y$};
+ \draw[dashed] (P)--(P |- Pzero) --(Pzero) -- (A |- Pzero);
+ \draw[thin] (Pzero)--++(0,-.75);
+ \draw[thin] (A)--(A |- Pzero) --++(0,-.75);
+ \draw[<->] ($(Pzero)+(0,-.46)$)--($(A |- Pzero)+(0,-.46)$) node[midway,above] {$I_A$};
+ \draw[->] (Pzero)--(P |- Pzero) node[pos=.69,above] {$I_i$};
+ \draw[->] (P |- Pzero)--(P) node[pos=.62,left] {$J_i$};
+ \draw[<->] (A |- Pzero)--(A);
+ \node[rotate=90] at ($(A)!.50!(A |- Pzero)+(-.29,0)$) {$J_A$};
+\end{tikzpicture}
+

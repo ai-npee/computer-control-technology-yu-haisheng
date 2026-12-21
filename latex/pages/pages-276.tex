@@ -1,0 +1,26 @@
+% 原印276（扫描物理283），首是HART开段续句；FF物理层4）跨页但无环境开口。
+\begin{CCFieldPage}{276}{16.72}
+\noindent Rosemount研制，HART协议参照ISO/OSI模型的第\(1\)、\(2\)、\(7\)层，即物理层、数据链路层和应用层，主要有如下特性：
+\bookstepstart
+\CCFieldStep{stepFieldbusHART1}物理层：采用基于Bell 202通信标准的FSK技术，即在DC \(4\sim20\,\mathrm{mA}\)模拟信号上叠\linebreak 加FSK数字信号，逻辑\(1\)为\(1200\,\mathrm{Hz}\)，逻辑\(0\)为\(2200\,\mathrm{Hz}\)，波特率为\(1200\,\mathrm{bit/s}\)，调制信号为\linebreak \(\pm0.5\,\mathrm{mA}\)或\(0.25\,\mathrm V_{\text{P-P}}\)（\(250\,\Omega\)负载）。用屏蔽双绞线单台设备距离\(3000\,\mathrm m\)，而多台设备互连距\linebreak 离\(1500\,\mathrm m\)。
+\CCFieldStep{stepFieldbusHART2}数据链路层：数据帧长度不固定，最长25B。可寻地址为\(0\sim15\)，当地址为\(0\)时，处于DC \(4\sim20\,\mathrm{mA}\)与数字通信兼容状态；当地址为\(1\sim15\)时，则处于全数字通信状态。通信模式为“问答式”或“广播式”。
+\CCFieldStep{stepFieldbusHART3}应用层：规定了三类命令，第一类是通用命令，适用于遵守HART协议的所有产\linebreak 品；第二类是普通命令，适用于遵守HART协议的大部分产品；第三类是特殊命令，适用于\linebreak 遵守HART协议的特殊产品。另外，为用户提供了设备描述语言（Device Description Lan\-guage，DDL）。
+
+\bookmajoritem{FF（现场总线基金会）现场总线}{itemFieldbusFF}
+\bookparenstart
+现场总线基金会（Fieldbus Foundation，FF）推行的现场总线标准以IEC/ISA SP-50标准为蓝本，无专利许可要求，可供任何人使用。FF现场总线标准共有\(4\)层协议，即物理层、数据链路层、应用层和用户层。下面简单介绍该标准各层协议的主要技术内容。对用户而言，物理层和用户层比较重要，因为前者有关于系统安装的若干规定，后者有关于组态的内容。
+
+\bookparenitem{物理层（Physical Layer）}{partFieldbusPhysical}
+物理层标准号是IEC1158-2。已有多家公司生产出低速总线\CCFieldH{1}标准的专用芯片（ASIC），并可出售，它们是Smar、YOKOGAWA、Shipstar、Borst、Automation、Fuji、VSLI。物理层的任务是接收来自数据链路层数据经再加工变为电信号进行传输，或接收到信号后进行相反的处理并将数据送交数据链路层。
+
+物理层定义了传送数据帧的结构，信号波形的幅度限制，以及传输介质、波特率、功耗和网拓扑结构。
+\bookstepstart
+\CCFieldStep{stepFieldbusPhysical1}传输介质可以采用有线电缆、光纤和无线通信。目前采用有线电缆作为传输介质，已给出标准见ISA-SP50.02 Port2。例如，使用屏蔽双绞线：\CCFieldH{1}标准（\(31.25\,\mathrm{kbit/s}\)）为\#18AWG；\CCFieldH{2}标准（\(1\,\mathrm{Mbit/s}\)）为\#22AWG；\CCFieldH{2}标准（\(2.5\,\mathrm{Mbit/s}\)）为\#22AWG。
+\CCFieldStep{stepFieldbusPhysical2}通过有线电缆传送信号的波特率定义了两种速率标准。
+
+\CCFieldH{1}：\(31.25\,\mathrm{kbit/s}\)低速率网络。采用\CCFieldH{1}标准，可以利用现有的有线电缆，能满足本质安全要求和利用同一电缆向现场装置供电。采用\CCFieldH{1}标准在同一电缆线上连接\(2\sim6\)台现场装置，可以满足本质安全要求。采用\CCFieldH{1}标准在同一电缆线上连接\(2\sim12\)台现场装置，但不满足本质安全要求。如果单独用电缆线供电，那么，在同一传输信号的电缆线上，可以连接\(2\sim32\)台的现场装置，但不满足本质安全要求。
+
+\CCFieldH{2}：\(1\,\mathrm{Mbit/s}/2.5\,\mathrm{Mbit/s}\)高速网络。\CCFieldH{2}标准大大提高了传输波特率，但不能用信号线供电。
+\CCFieldStep{stepFieldbusPhysical3}\CCFieldH{1}标准最大传输距离为\(1900\,\mathrm m\)（无须中继器），最多串接\(4\)台中继器。\CCFieldH{2}标准在\(1\,\mathrm{Mbit/s}\)波特率下，最大传送距离\(750\,\mathrm m\)；在\(2.5\,\mathrm{Mbit/s}\)波特率下，最大传送距离\(500\,\mathrm m\)。
+\CCFieldStep{stepFieldbusPhysical4}现场总线协议支持总线型、树形和点对点形三种拓扑结构。其中，树形结构仅支持
+\end{CCFieldPage}

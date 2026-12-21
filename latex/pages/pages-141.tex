@@ -1,0 +1,51 @@
+\bookpage{141}
+\CCDFolio{15.50}{3.0}
+设 \(A(z)\) 的阶次为 \(n\)，\(B(z)\) 的阶次为 \(m\)，\(n\geq m\)，于是，式\CCDEqRef{eq0488}可改写为
+\begin{equation}\label{eq0489}
+ G(z)=z^{-d}\frac{B(z)}{A(z)}
+   =z^{-d}\frac{z^{-(n-m)}(c_0+c_1z^{-1}+\cdots+c_mz^{-m})}
+                  {d_0+d_1z^{-1}+\cdots+d_nz^{-n}}
+\end{equation}
+\noindent 设 \(G(z)\) 有 \(u\) 个零点 \(b_1\)，\(b_2\)，\(\cdots\)，\(b_u\) 和 \(v\) 个极点 \(a_1\)，\(a_2\)，\(\cdots\)，\(a_v\) 在 \(z\) 平面的单位圆外和圆上，\(G'(z)\) 是 \(G(z)\) 中不含单位圆外和圆上的零极点部分，则广义对象的传递函数可表示为
+\begin{equation}\label{eq0490}
+ G(z)=\frac{z^{-(d+n-m)}\prod\limits_{i=1}^{u}(1-b_i z^{-1})}
+             {\prod\limits_{i=1}^{v}(1-a_i z^{-1})}G'(z)
+\end{equation}
+\noindent 于是，有
+\begin{equation}\label{eq0491}
+ D(z)=\frac{1}{G(z)}\frac{\Phi(z)}{1-\Phi(z)}
+ =\frac{\prod\limits_{i=1}^{v}(1-a_i z^{-1})}
+        {z^{-(d+n-m)}G'(z)\prod\limits_{i=1}^{u}(1-b_i z^{-1})}
+   \frac{\Phi(z)}{\Phi_{\mathrm e}(z)}
+\end{equation}
+\begin{equation}\label{eq0492}
+ e(\infty)=\lim_{z\to1}\big[(1-z^{-1})R(z)\Phi_{\mathrm e}(z)\big]
+ =\lim_{z\to1}\left[(1-z^{-1})\frac{B_r(z)}{(1-z^{-1})^q}\Phi_{\mathrm e}(z)\right]
+\end{equation}
+\noindent 由式\CCDEqRef{eq0491}和式\CCDEqRef{eq0492}可以看出，为了避免使 \(G(z)\) 在单位圆外和圆上的零点、极点与 \(D(z)\) 的极点、零点对消，同时又能实现对系统的补偿，且 \(e(\infty)=0\)，则由稳定性、快速性和准确性要求选择最少拍控制系统的闭环脉冲传递函数时必须满足下面的约束条件。
+
+\bookmajoritem{\texorpdfstring{\(\Phi_{\mathrm e}(z)\)}{Φe(z)} 零点的选择}{itm04030301}
+根据式\CCDEqRef{eq0491}、式\CCDEqRef{eq0492}，\(\Phi_{\mathrm e}(z)\) 的零点中必须包含 \(G(z)\) 在 \(z\) 平面单位圆外和圆上的所有极点和 \((1-z^{-1})^q\)，即
+\begin{equation}\label{eq0493}
+ \Phi_{\mathrm e}(z)=\left[\prod_{i=1}^{v}(1-a_i z^{-1})\right](1-z^{-1})^qF_1(z)
+\end{equation}
+\noindent 式中，\(F_1(z)\) 是关于 \(z^{-1}\) 的待定多项式，且不含 \(G(z)\) 中的不稳定极点 \(a_i\)。为了使 \(\Phi_{\mathrm e}(z)\) 能够实现，\(F_1(z)\) 应具有以下形式
+\begin{equation}\label{eq0494}
+ F_1(z)=1+f_{11}z^{-1}+f_{12}z^{-2}+\cdots+f_{1k}z^{-k}
+\end{equation}
+\noindent 式中，\(f_{11}\)，\(f_{12}\)，\(\cdots\)，\(f_{1k}\) 为待定系数。当 \(k=0\) 时，\(F_1(z)=1\)。
+
+实际上，若 \(G(z)\) 有 \(j\) 个极点在单位圆上，即在 \(z=1\) 处，则由式\CCDEqRef{eq0471}和式\CCDEqRef{eq0472}可知，\(\Phi_{\mathrm e}(z)\) 的选择方法应对式\CCDEqRef{eq0493}进行修改，可按以下方法确定 \(\Phi_{\mathrm e}(z)\)：
+
+\bookstepstart
+\bookstepitem{itm0403030101} 若 \(j\leq q\)，则
+\begin{equation}\label{eq0495}
+ \Phi_{\mathrm e}(z)=\left[\prod_{i=1}^{v-j}(1-a_i z^{-1})\right](1-z^{-1})^qF_1(z)
+\end{equation}
+\bookstepitem{itm0403030102} 若 \(j>q\)，则
+\begin{equation}\label{eq0496}
+ \Phi_{\mathrm e}(z)=\left[\prod_{i=1}^{v-j}(1-a_i z^{-1})\right](1-z^{-1})^jF_1(z)
+\end{equation}
+
+\bookmajoritem{\texorpdfstring{\(\Phi(z)\)}{Φ(z)} 零点的选择}{itm04030302}
+根据式\CCDEqRef{eq0491}、式\CCDEqRef{eq0492}，\(\Phi(z)\) 的零点中必须包含 \(G(z)\) 在 \(z\) 平面单位圆外和圆上的所有零点和 \(z^{-(d+n-m)}\)，即确定 \(\Phi(z)\) 时必须满足的约束条件为

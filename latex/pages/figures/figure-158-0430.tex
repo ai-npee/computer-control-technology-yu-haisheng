@@ -1,0 +1,34 @@
+\begin{tikzpicture}[x=1mm,y=1mm]
+ \CCFSum{err}{(7.2,0)}
+ \CCFSum{inputsum}{(37.0,0)}
+ \CCFSum{outputsum}{(83.5,0)}
+ \node[ccf box,minimum width=17.4mm,minimum height=8.5mm](d)at(22.6,0){\(D(s)\)};
+ \node[ccf box,minimum width=17.7mm,minimum height=8.5mm](g)at(53.5,0){\(G(s)\)};
+ \node[ccf box,minimum width=17.8mm,minimum height=8.5mm](dn)at(53.5,23.5){\(D_n(s)\)};
+ \node[ccf box,minimum width=17.6mm,minimum height=8.5mm](gn)at(83.5,12.1){\(G_n(s)\)};
+ \draw[ccf arrow] (0.7,0)--(err.west);
+ \draw[ccf arrow] (err.east)--(d.west);
+ \draw[ccf arrow] (d.east)--(inputsum.west);
+ \draw[ccf arrow] (inputsum.east)--(g.west);
+ \draw[ccf arrow] (g.east)--(outputsum.west);
+ \draw[ccf arrow] (outputsum.east)--(94,0);
+ \draw[ccf arrow] (83.5,30.9)--(gn.north);
+ \draw[ccf arrow] (83.5,23.5)--(dn.east);
+ \draw[ccf arrow] (gn.south)--(outputsum.north);
+ \draw[ccf arrow] (dn.west)--(37,23.5)--(inputsum.north);
+ \draw[ccf arrow] (89.8,0)--(89.8,-12.6)--(7.2,-12.6)--(err.south);
+ \node[ccf tiny,above]at(1.9,0){\(r\)};
+ \node[ccf tiny,above]at(11.5,0){\(e\)};
+ \node[ccf tiny,above]at(33.7,3.85){\(u_1\)};
+ \node[ccf tiny,above]at(41.7,0){\(u\)};
+ \node[ccf tiny,above]at(67.0,0){\(y_1\)};
+ \node[ccf tiny,right]at(83.5,4.8){\(y_2\)};
+ \node[ccf tiny,right]at(83.5,28.1){\(n\)};
+ \node[ccf tiny,right]at(37,10.0){\(u_n\)};
+ \node[ccf tiny,below]at(93.3,0){\(y\)};
+ \node[ccf tiny]at(5.6,-3.10){\(-\)};
+ \node[ccf tiny]at(4.15,1.25){\(+\)};
+ \foreach \x in {37,83.5}{
+   \node[ccf tiny]at({\x-3.45},.88){\(+\)};
+   \node[ccf tiny]at({\x-1.65},3.05){\(+\)};}
+\end{tikzpicture}

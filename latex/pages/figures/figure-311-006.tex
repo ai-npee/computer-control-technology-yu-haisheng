@@ -1,0 +1,30 @@
+\begin{tikzpicture}[x=10.6mm,y=8.9mm,cc9continuation]
+ \draw[cc9dash] (0,0) rectangle (6,3.8);
+ \node[cc9sum] (a) at (1.17,2.66) {\(\Sigma\)};
+ \node[cc9sum] (b) at (6.88,2.66) {\(\Sigma\)};
+ \node[cc9block,minimum width=11.7mm] (pid) at (2.69,2.66) {PID};
+ \node[cc9block,minimum width=11.7mm] (da) at (4.7,2.66) {D-A};
+ \node[cc9block,minimum width=11.7mm] (ad) at (3.55,1.2) {A-D};
+ \node[cc9block,minimum width=18.4mm] (obj) at (8.59,2.66) {被控对象};
+ \node[cc9block,minimum width=15.1mm] (rec) at (10.75,2.66) {记录仪};
+ \draw[cc9arr] (.26,2.66)--(a.west);
+ \node at (.51,2.84) {\(r\)}; \node at (.78,2.84) {\(+\)};
+ \draw (.15,2.03)--(.47,2.03)--(.47,2.34)--(.85,2.34);
+ \node at (.99,2.24) {\(-\)};
+ \draw[cc9arr] (a)--node[above]{\(e\)}(pid);
+ \draw[cc9arr] (pid)--node[above]{\(u\)}(da);
+ \draw[cc9arr] (da)-- (b);
+ \node at (6.46,2.85) {\(+\)};
+ \draw[cc9arr] (6.88,3.82)--(b.north);
+ \node at (7.13,3.12) {\(+\)};
+ \draw (6.97,3.52)--(7.32,3.52)--(7.32,3.83)--(7.63,3.83);
+ \node[anchor=west] at (7.66,3.56) {扰动};
+ \draw[cc9arr] (b)--(obj);
+ \draw[cc9arr] (obj)--(rec);
+ \node[anchor=south] at (9.75,2.97) {\(0\sim5\,\mathrm V\)};
+ \draw[cc9arr] (9.72,2.66)|-(ad.east);
+ \node[anchor=west] at (9.77,1.53) {\(y\)};
+ \draw[cc9arr] (ad.west)-|(a.south);
+ \node[anchor=west] at (1.20,1.75) {\(y\)};
+ \node[anchor=west] at (.46,.50) {计算机};
+\end{tikzpicture}

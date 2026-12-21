@@ -1,0 +1,19 @@
+
+% 原印 37；第一行接「A、B、C 三个」。
+\bookpage{37}
+\noindent 二进制信号在 8 个通道中选择一个，使输入和输出接通。而当 INH 为高电平时，不论 A、B、C 为何值，8 个通道均不通。
+
+CD4051 通道选择如\CCAFirstTab{tab0204}{tabcall0204}所示。CD4051 有较宽的数字和模拟信号电平，数字信号为 3～15V，模拟信号峰-峰值为 \(15\mathrm{V}_{\mathrm{PP}}\)；当 \(V_{\mathrm{DD}}-V_{\mathrm{EE}}=15\mathrm V\)，输入幅值为 \(15\mathrm V_{\mathrm{PP}}\) 时，其导通电阻为 \(80\Omega\)；当 \(V_{\mathrm{DD}}-V_{\mathrm{EE}}=10\mathrm V\) 时，其断开时的漏电流为 \(\pm10\mathrm{pA}\)；静态功耗为 \(1\mu\mathrm W\)。
+\begin{booktable}{tab0204}{\bookref{tabcall0204}{CD4051 通道选择表}}
+\renewcommand{\arraystretch}{1.21}
+\input{art/tab0204.tex}
+\end{booktable}
+
+\bookmajoritem{采样、量化及采样/保持器}{itemAnalogSampling}
+\bookparenitem{信号的采样}{itemAnalogSamplingSignal}
+采样过程如\CCAFirstFig{fig0226}{figcall0226}所示。按一定的时间间隔 \(T\)，把时间上连续和幅值上也连续的模拟信号，转变成在时刻 \(0,\ T,\ 2T,\ \ldots,\ kT\) 的一连串脉冲输出信号的过程称为采样过程。执行采样动作的开关 S 称为采样开关或采样器。\(\tau\) 称为采样宽度，代表采样开关闭合的时间。采样后的脉冲序列 \(y^{*}(t)\) 称为采样信号，采样器的输入信号 \(y(t)\) 称为原信号，采样开关每次通断的时间间隔 \(T\) 称为采样周期。采样信号 \(y(t)\) 在时间上是离散的，但在幅值上仍是连续的，所以采样信号是一个离散的模拟信号。
+\begin{bookfigure}{fig0226}{\bookref{figcall0226}{信号的采样过程}}
+  \input{art/fig0226.tex}
+\end{bookfigure}
+
+从信号的采样过程可知，经过采样，不是取全部时间上的信号值，而是取某些时间上的值。这样处理后会不会造成信号的丢失呢？香农（Shannon）采样定理指出：如果模拟信号（包括噪声干扰在内）频谱的最高频率为 \(f_{\max}\)，只要按照采样频率 \(f\geqslant2f_{\max}\) 进行采样，那么采样信号 \(y^{*}(t)\) 就能唯一地复观 \(y(t)\)。采样定理给出了 \(y^{*}(t)\) 唯一地复观 \(y(t)\) 所必需的最低采样频率。实际应用中，常取 \(f\geqslant(5\mathord{\sim}10)f_{\max}\)，甚至更高。

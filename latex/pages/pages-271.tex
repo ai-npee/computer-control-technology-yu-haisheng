@@ -1,0 +1,26 @@
+% 原印271（扫描物理278），首承现场总线设备互操作性，末下级列举1）。
+\begin{CCFieldPage}{271}{16.56}
+\noindent 而在硬件或软件上花很大力气，而希望选用各厂商性能价格比最优的产品集成在一起，实现\linebreak “即插即用”，用户希望对不同品牌的现场设备统一组态，构成其所需要的控制回路，这就\linebreak 是现场总线设备互操作性的含义。现场设备互连是基本要求，只有实现互操作性，用户才能\linebreak 自由地集成FCS。
+
+\bookparenitem{分散功能块}{partFieldbusDecentralizedBlocks}
+FCS废弃了DCS的输入/输出单元和控制站，把DCS控制站的功能块分散地分配给现场仪表，从而构成虚拟控制站。由于功能分散在多台现场仪表中，并可统一组态，供用户灵活选用各种功能块，构成所需控制系统实现彻底的分散控制，如\CCFieldCall{0809}所示。其中差压变送器含有模拟量输入功能块（AI110），调节阀含有PID控制功能块（PID110）及模拟量输出功能块（AO110），这\(3\)个功能块构成流量控制回路。
+
+\begin{CCFieldFigure}{0809}{FCS中的分散功能块}
+ \input{pages/figures/figure-271-0809.tex}
+\end{CCFieldFigure}
+
+\bookparenitem{通信线供电}{partFieldbusPower}
+通信线供电方式允许现场仪表直接从通信线上摄取能量，这种方式提供用于本质安全环境的低功耗现场仪表，与其配套的还有安全栅。众所周知，许多生产现场有可燃性物质，所有现场设备必须严格遵守安全防爆标准，现场总线设备也不例外。
+
+\bookparenitem{开放式互连网络}{partFieldbusOpenNetwork}
+现场总线为开放式互连网络，既可与同层网络互连，也可与不同层网络互连。开放式互连网络还体现在网络数据库共享，通过网络对现场设备和功能块统一组态，使不同厂商的网络及设备融为一体，构成统一的FCS，如\bookfigref{fig0808}所示。
+
+\bookmajoritem{现场总线控制系统的变革}{itemFieldbusTransformation}
+\bookparenstart
+\bookparenitem{现场总线对自动化领域的变革}{partFieldbusChangeAutomation}
+现场总线对当今的自动化领域带来以下\(7\)个方面的变革：用一对通信线连接多台数字仪表代替一对信号线只能连接一台仪表；用多变量、双向、数字通信方式代替单变量、单向、模拟传输方式；用多功能的现场数字仪表代替单功能的现场模拟仪表；用分散式的虚拟控制站代替集中式的控制站；用现场总线控制系统（FCS）代替传统的分散控制系统（DCS）；变革传统的信号标准、通信标准和系统标准；变革传统的自动化系统体系结构、设计方法和安装调试方法。自动化领域这场变革的深度和广度都将超过历史上任何一次，必将开创自动化控制的新纪元。
+
+\bookparenitem{FCS对DCS的变革}{partFieldbusChangeDCS}
+\bookstepstart
+\CCFieldStep{stepFieldbusChangeDCS1}FCS的信号传输实现了全数字化，最底层的传感器和执行器就采用现场总线网络，从最底层开始逐层向上直至最高层均为通信网络互连。
+\end{CCFieldPage}

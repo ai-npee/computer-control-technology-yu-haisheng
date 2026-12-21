@@ -1,0 +1,54 @@
+\bookpage{146}
+\CCDFolio{15.85}{3.60}
+\noindent 而
+\[
+ U(z)=\frac{Y(z)}{G(z)}=\frac{\Phi(z)}{G(z)}R(z)
+\]
+\noindent 将式\CCDEqRef{eq04104}代入上式，得
+\begin{equation}\label{eq04105}
+ U(z)=\frac{\Phi(z)}{z^{-d}B(z)} A(z)R(z)=\Phi_u(z)R(z)
+\end{equation}
+\noindent 其中
+\begin{equation}\label{eq04106}
+ \Phi_u(z)=\frac{\Phi(z)}{z^{-d}B(z)}A(z)
+\end{equation}
+
+要使控制信号 \(u(k)\) 在稳态过程中为常数或零，那么 \(\Phi_u(z)\) 只能是关于 \(z^{-1}\) 的有限多项式。因此式\CCDEqRef{eq04106}中的 \(\Phi(z)\) 必须包含 \(G(z)\) 的分子多项式 \(B(z)\)，即 \(\Phi(z)\) 必须包含 \(G(z)\) 的所有零点。这样，原来最少拍有纹波系统设计时确定 \(\Phi(z)\) 的式\CCDEqRef{eq0497}应修改。于是，最少拍无纹波系统确定 \(\Phi(z)\) 的约束条件为
+\begin{equation}\label{eq04107}
+ \Phi(z)=z^{-(d+n-m)}\left[\prod_{i=1}^{\omega}(1-b_i z^{-1})\right]F_2(z)
+\end{equation}
+\noindent 式中，\(\omega\) 为 \(G(z)\) 的所有零点数；\(b_1\)，\(b_2\)，\(\cdots\)，\(b_\omega\) 为 \(G(z)\) 的所有零点；\(F_2(z)\) 是关于 \(z^{-1}\) 的多项式，且不含 \(G(z)\) 中的不稳定零点 \(b_i\)。
+
+\(F_2(z)\) 具有以下形式
+\begin{equation}\label{eq04108}
+ F_2(z)=f_{20}+f_{21}z^{-1}+f_{22}z^{-2}+\cdots+f_{2p}z^{-p}
+\end{equation}
+\noindent 式中，\(f_{20}\)，\(f_{21}\)，\(\cdots\)，\(f_{2p}\) 为待定系数。
+
+\bookmajoritem{多项式 \texorpdfstring{\(F_1(z)\)}{F1(z)} 和 \texorpdfstring{\(F_2(z)\)}{F2(z)} 中阶次的确定}{itm04030403}
+\bookparenitem{\texorpdfstring{\(k\)}{k} 值的求取}{itm0403040301}
+\bookstepstart
+\bookstepitem{itm040304030101} 因 \(\Phi_{\mathrm e}(z)=1-\Phi(z)\) 恒等成立，故 \(\Phi_{\mathrm e}(z)\) 和 \(\Phi(z)\) 关于 \(z^{-1}\) 的多项式阶次相同且方程两边对应项系数相等。
+
+\bookstepitem{itm040304030102} 对于最少拍控制，式\CCDEqRef{eq0494}中的 \(k\) 是使 \(\Phi_{\mathrm e}(z)\) 与 \(1-\Phi(z)\) 阶次相同且对应项系数相等时的最小值，以此求取 \(k\) 值。可以先选 \(k=0\)（如不满足要求，可再选 \(k=1\)，\(k\) 不断递增，直至满足要求）。
+
+\bookparenitem{\texorpdfstring{\(p\)}{p} 值的求取}{itm0403040302}
+因式\CCDEqRef{eq04107}与\CCDEqRef{eq0495}或与式\CCDEqRef{eq0496}关于 \(z^{-1}\) 的阶次相同，故有
+
+\bookstepstart
+\bookstepitem{itm040304030201} 若 \(G(z)\) 中有 \(j\) 个极点在单位圆上，当 \(j\leq q\) 时，有
+\begin{equation}\label{eq04109}
+ p=q+v-j-\omega-d-n+m+k
+\end{equation}
+\bookstepitem{itm040304030202} 若 \(G(z)\) 中有 \(j\) 个极点在单位圆上，当 \(j>q\) 时，有
+\begin{equation}\label{eq04110}
+ p=v-\omega-d-n+m+k
+\end{equation}
+
+\bookmajoritem{\texorpdfstring{\(F_1(z)\)}{F1(z)} 和 \texorpdfstring{\(F_2(z)\)}{F2(z)} 中待定系数的确定}{itm04030404}
+\bookparenitem{方法一}{itm0403040401}
+\(F_1(z)\) 和 \(F_2(z)\) 的阶次确定以后，利用恒等式 \(\Phi_{\mathrm e}(z)=1-\Phi(z)\) 两边对应的关于 \(z^{-1}\) 指数项系数相等的方法求取 \(F_1(z)\) 和 \(F_2(z)\) 中的待定系数。
+
+\bookparenitem{方法二}{itm0403040402}
+当然，最少拍无纹波系统的 \(\Phi_{\mathrm e}(z)\) 和 \(\Phi(z)\) 也可同样像最少拍有纹波系统设计一样，采用式\CCDEqRef{eq04102}求导的方法求解，这里不再赘述。
+\normalsize

@@ -1,0 +1,67 @@
+% 原印93，首式(3-19)承92末「得」。
+\bookpage{93}
+\bookpace{15.20}
+\begin{equation}
+ \left\{\begin{aligned}
+  x(t)&=\int_{t_0}^{t}K(x_e-x_0)\,\mathrm{d}t+x_0\\
+  y(t)&=\int_{t_0}^{t}K(y_e-y_0)\,\mathrm{d}t+y_0
+ \end{aligned}\right.
+ \label{eq0319}
+\end{equation}
+\noindent 式中，\(t_0\) 为直线起点 \(A\) 的时间，\(t_n\) 为直线终点 \(B\) 的时间，\(t_0\leq t\leq t_n\)。于是，有
+\begin{equation}
+ \begin{cases}
+ x(t_0)=x_0\\
+ y(t_0)=y_0
+ \end{cases}
+ ,\quad
+ \begin{cases}
+ x(t_n)=x_e\\
+ y(t_n)=y_e
+ \end{cases}
+ \label{eq0320}
+\end{equation}
+\noindent 因积分是从直线起点 \(A\) 开始的，故此坐标增量就是直线终点坐标 \(B\)，即
+\begin{equation}
+ \left\{\begin{aligned}
+  \int_{t_0}^{t_n}K(x_e-x_0)\,\mathrm{d}t&=x_e-x_0\\
+  \int_{t_0}^{t_n}K(y_e-y_0)\,\mathrm{d}t&=y_e-y_0
+ \end{aligned}\right.
+ \label{eq0321}
+\end{equation}
+\noindent 若将 \(t_0\sim t_n\) 平均分成 \(n\) 份（\(i=1,2,\ldots,k,\ldots,n\)），相邻两份之间的时间间隔为插补周期 \(\Delta t\)，则当足够小的 \(\mathrm{d}t\approx\Delta t\) 时，且在 \(t=t_k=k\cdot\Delta t\) 时，式\bookeqref{eq0319}的积分可用累加来代替，即
+\begin{equation}
+ \left\{\begin{aligned}
+ x(t_k)&=\sum_{i=1}^{k} K(x_e-x_0)\cdot\Delta t+x_0\\
+ y(t_k)&=\sum_{i=1}^{k} K(y_e-y_0)\cdot\Delta t+y_0
+ \end{aligned}\right.
+ \label{eq0322}
+\end{equation}
+\noindent 式\bookeqref{eq0322}表明，若数字积分用一累加器来进行，且累加器的溢出脉冲由计数器计数，则积分完成后计数器中所存的数就是坐标 \((x_e-x_0)\) 和 \((y_e-y_0)\)。
+
+从式\bookeqref{eq0322}可以看出，可用两个累加器来完成直线的插补计算，它们分别对 \((x_e-x_0)\) 或 \((y_e-y_0)\) 进行累加，累加器每溢出一个脉冲，就表明相应的坐标值变化了一个脉冲当量，即 \(\Delta t=1\)。若将累加器的溢出脉冲送到数控系统进给部分的执行机构，每当累加器溢出一个脉冲就在相应的坐标进给一步，数控系统进给运动的轨迹就是接近于 \(AB\) 的一条直线。当积分到终点 \(B\) 时，\(x\) 轴和 \(y\) 轴所走的总步数就恰好等于各轴的坐标 \((x_e-x_0)\) 和 \((y_e-y_0)\)。
+
+当累加 \(n\) 次后，加工动点就到达了终点，插补结束，此时
+\begin{equation}
+ \left\{\begin{aligned}
+ x(t_n)&=\sum_{i=1}^{n}K(x_e-x_0)\cdot\Delta t+x_0=nK(x_e-x_0)+x_0=x_e\\
+ y(t_n)&=\sum_{i=1}^{n}K(y_e-y_0)\cdot\Delta t+y_0=nK(y_e-y_0)+y_0=y_e
+ \end{aligned}\right.
+ \label{eq0323}
+\end{equation}
+\noindent 使式\bookeqref{eq0323}成立的条件为
+\begin{equation}
+ n=\frac{1}{K}
+ \label{eq0324}
+\end{equation}
+\noindent \(K\) 的数值与累加器的容量有关，应为
+\begin{equation}
+ K=\frac{1}{2^N}
+ \label{eq0325}
+\end{equation}
+\noindent 式中，\(N\) 为累加器的位数。于是，累加次数为
+\begin{equation}
+ n=2^N
+ \label{eq0326}
+\end{equation}
+

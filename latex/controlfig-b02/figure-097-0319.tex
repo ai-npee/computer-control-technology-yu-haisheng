@@ -1,0 +1,25 @@
+% 图3-19；局部 I、J 坐标、四个等绝对坐标点和真实逆圆弧。
+\begin{tikzpicture}[x=8.45mm,y=8.45mm,>=latex,font=\scriptsize]
+ \draw[->] (0,0)--(5.44,0) node[below left] {$x$};
+ \draw[->] (0,0)--(0,4.93) node[left] {$y$};
+ \node[below left] at (0,0) {$O$};
+ \coordinate (Cc) at (2.37,1.96);
+ \draw[->] (.15,1.96)--(5.20,1.96) node[below left] {$I$};
+ \draw[->] (2.37,.10)--(2.37,4.58) node[above left] {$J$};
+ \node[below left] at (Cc) {$O'$};
+ \foreach \angle/\pt in {24/A,46/C,134/D,226/E,314/B}{
+  \coordinate (\pt) at ($(Cc)+(\angle:1.79)$);}
+ \draw[semithick] (A) arc[start angle=24,end angle=314,radius=1.79];
+ \draw[dashed] (C)--(D)--(E)--(B)--(C);
+ \draw[->] (Cc)--($(Cc)+(154:1.79)$) node[pos=.53,above] {$R$};
+ \node[above right] at (A) {$A$};
+ \node[right] at (B) {$B$};
+ \node[above right] at (C) {$C$};
+ \node[above left] at (D) {$D$};
+ \node[below left] at (E) {$E$};
+ \draw ($(A)+(0,-.28)$)--($(A)+(0,.12)$);
+ \draw ($(A)+(0,.02)$)--($(A)+(.44,.02)$);
+ \draw[<->] ($(Cc)+(0,.29)$)--($(A |- Cc)+(0,.29)$) node[midway,above] {$I_A$};
+ \draw[<->] ($(A |- Cc)+(.38,0)$)--($(A)+(.38,0)$) node[midway,right,xshift=.30mm,inner sep=.55pt] {$J_A$};
+\end{tikzpicture}
+

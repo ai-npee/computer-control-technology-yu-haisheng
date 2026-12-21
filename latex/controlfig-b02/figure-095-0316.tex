@@ -1,0 +1,16 @@
+% 图3-16(a,b)。两组8位寄存器中的0/1都是原图数据。
+\newcommand\cncbitpairs[2]{%
+ \begin{tikzpicture}[x=5.2mm,y=4.3mm,font=\small]
+   \foreach \r/\reg/\bits in {0/x/{#1},9.7/y/{#2}}{
+    \draw (\r,0) rectangle++(8,1);
+    \node[above] at ({\r+4},1) {$J_{\reg}$};
+    \foreach \bit [count=\i from 0] in \bits{
+      \ifnum\i>0\draw ({\r+\i},0)--({\r+\i},1);\fi
+      \node at ({\r+\i+.5},.5) {\bit};}
+   }
+ \end{tikzpicture}}
+\par\noindent\cncbitpairs{0,0,0,0,0,1,0,1}{0,0,0,0,0,0,1,0}\par\nopagebreak
+\smallskip\noindent\bookref{callfig0316a}{\booksubcaption{fig0316a}}\par\smallskip
+\noindent\cncbitpairs{1,0,1,0,0,0,0,0}{0,1,0,0,0,0,0,0}\par\nopagebreak
+\smallskip\noindent\bookref{callfig0316b}{\booksubcaption{fig0316b}}\par
+

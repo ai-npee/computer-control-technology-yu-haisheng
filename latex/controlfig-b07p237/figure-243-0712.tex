@@ -1,0 +1,20 @@
+\begin{tikzpicture}[x=.94mm,y=.94mm,every node/.append style={font=\fontsize{8.30bp}{9.35bp}\selectfont,inner sep=.40mm},
+ box/.style={draw=black!81,line width=.43pt,minimum width=6.4mm,minimum height=4.3mm,align=center}]
+\path[use as bounding box](0,-1) rectangle(57.5,31);
+\node[box](p)at(27.8,28.25){P};
+\node[box](i)at(27.8,19.8){I};
+\node[box](d)at(27.8,8.6){D};
+\node[box,minimum height=13.1mm](sat)at(48,19.8){$MH$\\[.85mm]$ML$};
+\draw[control arrow](.6,19.8)--node[above=.28mm,pos=.34]{$CDV$}(8.2,19.8);
+\draw[control arrow](8.2,19.8)--(i.west);
+\draw[control arrow](8.2,19.8)|-(p.west);
+\draw[control arrow](8.2,19.8)|-(13.3,12.2);
+\draw[control arrow](.6,3.3)--node[above,pos=.25]{$CPV$}(13.3,3.3);
+\draw[control wire,dash pattern=on 7pt off 1.5pt on .45pt off 1.5pt](12.65,1.9)rectangle(20.9,15.35);
+\draw[control wire](13.3,12.2)--(14.6,12.2)(13.3,3.3)--(14.6,3.3);
+\draw[control arrow](14.45,13.0)--(17.05,8.6)--(d.west);
+\node at(17.4,12.99){$DV$};\node at(17.25,3.59){$PV$};
+\draw[control wire](p.east)--(37.9,28.25)--(37.9,8.6)--(d.east);
+\draw[control arrow](i.east)--node[above,pos=.74]{$U$}(sat.west);
+\draw[control arrow](sat.east)--node[above]{$U_k$}(57.5,19.8);
+\end{tikzpicture}

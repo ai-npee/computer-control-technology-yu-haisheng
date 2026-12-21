@@ -1,0 +1,8 @@
+\begin{tikzpicture}[cc8graph,x=1mm,y=-1mm]
+ \draw (0,0) rectangle (27.45,45.5);
+ \foreach \i in {1,...,6}{\draw (0,{6.5*\i})--(27.45,{6.5*\i});}
+ \foreach \n/\slug/\txt in {0/Application/应用层,1/Presentation/表示层,2/Session/会话层,3/Transport/传输层,
+      4/Network/网络层,5/DataLink/数据链路层,6/Physical/物理层}{
+  \node at (13.725,{6.50*(\n+.5)}){\CCEightOSIFigureLayer{\slug}{\txt}};
+ }
+\end{tikzpicture}

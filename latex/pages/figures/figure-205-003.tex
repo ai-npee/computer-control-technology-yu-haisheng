@@ -1,0 +1,36 @@
+\begin{tikzpicture}[x=10.25mm,y=8.7mm,cc6diagram]
+ \draw[cc6dash] (4.92,.91) rectangle (9.20,4.56);
+ \node[cc6sum] (sum) at (1.14,2.58){\(\times\)};
+ \node[cc6box,minimum width=6.8mm,minimum height=9.7mm] (ad) at (2.28,2.58){A-D};
+ \node[cc6box,minimum width=5.3mm,minimum height=9.6mm] (ae) at (4.22,3.32){\(\alpha_e\)};
+ \node[cc6box,minimum width=5.5mm,minimum height=9.7mm] (diff) at (3.66,2.07){\(\mathrm d/\mathrm dt\)};
+ \node[cc6box,minimum width=4.8mm,minimum height=9.7mm] (ac) at (4.58,2.07){\(\alpha_c\)};
+ \node[cc6box,minimum width=5.2mm,minimum height=17.7mm] (fuzz) at (5.43,2.65){模\\糊\\化\\接\\口};
+ \node[cc6box,minimum width=13.2mm,minimum height=7.25mm] (kn) at (6.85,3.98){知识库};
+ \node[cc6box,minimum width=11.8mm,minimum height=9.3mm] (inf) at (6.85,2.56){推理机};
+ \node[cc6box,minimum width=9.6mm,minimum height=15.3mm] (unf) at (8.54,2.58){清\\晰\\化\\接\\口};
+ \node[cc6box,minimum width=5.2mm,minimum height=9.4mm] (au) at (9.92,2.58){\(\alpha_u\)};
+ \node[cc6box,minimum width=6.3mm,minimum height=9.4mm] (da) at (10.94,2.58){D-A};
+ \node[cc6box,minimum width=7.3mm,minimum height=14.8mm] (plant) at (12.01,2.58){生\\产\\过\\程};
+ \node[cc6box,minimum width=12.8mm] (tran) at (7.34,.23){变送器};
+ \draw[cc6arr] (-.34,2.58)--(sum.west); \node[above,anchor=south west]at(-.39,2.67){给定值};
+ \node at (.82,2.77){\(+\)};\node at (.83,2.32){\(r\)};\node at (1.29,2.22){\(-\)};
+ \draw[cc6arr] (sum.east)--node[above]{\(e\)}(ad.west);
+ \draw[cc6arr] (ad.east)--(3.02,2.58)|-(ae.west);
+ \draw[cc6arr] (3.02,2.58)|-(diff.west);
+ \draw[cc6arr] (diff.east)--node[cc6small,above,yshift=1.15mm]{\(ec\)}(ac.west);
+ \draw[cc6arr] (ac.east)--([yshift=-5.0mm]fuzz.west);
+ \draw[cc6arr] (ae.east)--([yshift=5.9mm]fuzz.west);
+ \draw[cc6arr] ([yshift=2.5mm]fuzz.east)--node[above]{\(E\)}([yshift=2.5mm]inf.west);
+ \draw[cc6arr] ([yshift=-2.5mm]fuzz.east)--node[below]{\(EC\)}([yshift=-2.5mm]inf.west);
+ \draw[cc6arr] (kn.south)--(inf.north);
+ \draw[cc6arr] (inf.east)--node[above]{\(U\)}(unf.west);
+ \draw[cc6arr] (unf.east)--node[above]{\(u\)}(au.west);
+ \draw[cc6arr] (au.east)--(da.west);
+ \draw[cc6arr] (da.east)--(plant.west);
+ \draw[cc6arr] (plant.east)--(13.06,2.58); \node[below] at (12.99,2.51){\(y\)};
+ \node[anchor=west,cc6small] at (12.46,3.14){被\\控\\量};
+ \draw[cc6arr] (12.66,2.58)--(12.66,.23)--(tran.east);
+ \draw[cc6arr] (tran.west)--(1.14,.23)--(sum.south);
+ \node at (7.0,1.21){模糊控制器};
+\end{tikzpicture}

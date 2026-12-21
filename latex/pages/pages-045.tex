@@ -1,0 +1,22 @@
+
+% 原印 45；图 2-36 回前叶图号；例外：末「总线上的」在46接续。
+\bookpage{45}
+\noindent 过多路模拟开关传送给输出采样保持器。这种结构型式的优点是节省了 D-A 转换器。但因为分时工作，这种结构只适用于通道数量多且速度要求不高的场合，另外，它还要用多路开关，且要求输出采样保持器的保持时间与采样时间之比较大，所以这种方案的可靠性较差。
+\begin{bookfigure}{fig0236}{\bookref{figcall0236}{多个通道共用一个 D-A 转换器的结构型式}}
+  \input{art/fig0236.tex}
+\end{bookfigure}
+
+\bookmajoritem{D-A 转换器及其接口技术}{itemDAConverter}
+\bookparenitem{8 位 D-A 转换器及其接口}{itemDAC8}
+DAC0832 主要由 8 位输入寄存器、8 位 DAC 寄存器、采用 R-2R 电阻网络的 8 位 D-A 转换器、相应的选通控制逻辑四部分组成，采用 20 引脚双立直插式封装。在集成电路 DAC0832 的内部，\(I_{\mathrm{OUT1}}\) 和 \(R_{\mathrm{FB}}\) 之间连接了一个反馈电阻 \(R_{\mathrm{FB}}=15\mathrm{k}\Omega\)。\(V_{\mathrm{REF}}\) 为基准电压。
+
+\(\mathrm{DI}_7\mathord{\sim}\mathrm{DI}_0\) 是 DAC0832 的 8 位数字信号 \(D\) 输入端，\(I_{\mathrm{OUT1}}\) 和 \(I_{\mathrm{OUT2}}\) 是它的模拟电流输出端，\(I_{\mathrm{OUT1}}+I_{\mathrm{OUT2}}=C\)（常数）。\(I_{\mathrm{OUT1}}\) 和 \(I_{\mathrm{OUT2}}\) 与 8 位输入数字量 \(D\) 之间的关系为：当 \(D=\mathrm{00H}\) 时，\(I_{\mathrm{OUT1}}=0\)，\(I_{\mathrm{OUT2}}=C\)；当 \(D=\mathrm{80H}\) 时，\(I_{\mathrm{OUT1}}=0.5C\)，\(I_{\mathrm{OUT2}}=0.5C\)；当 \(D=\mathrm{FFH}\) 时，\(I_{\mathrm{OUT1}}=C\)，\(I_{\mathrm{OUT2}}=0\)。
+
+D-A 转换器与工控机接口由 8 位 D-A 转换芯片 DAC0832、运算放大器和总线接口逻辑组成，如\CCAFirstFig{fig0237}{figcall0237}所示。
+\begin{bookfigure}{fig0237}{\bookref{figcall0237}{8 位 D-A 转换器与工控机接口原理图}}
+  \input{art/fig0237.tex}
+\end{bookfigure}
+
+在输入锁存允许 ILE、片选 \CCABar{CS} 有效时，写选通信号 \(\overline{\mathrm{WR}}_1\)（负脉冲）能将输入数字 \(D\) 锁入 8 位输入寄存器。在传送控制 \CCABar{XFER} 有效条件下，\(\overline{\mathrm{WR}}_2\)（负脉冲）能将输入寄存器中的数据传送到 DAC 寄存器。数据送入 DAC 寄存器后 \(1\mu\mathrm s\)（建立时间），\(I_{\mathrm{OUT1}}\) 和 \(I_{\mathrm{OUT2}}\) 稳定。
+
+一般情况下，把 \CCABar{XFER} 和 \(\overline{\mathrm{WR}}_2\) 接地（此时 DAC 寄存器直通），ILE 接 +5V，总线上的

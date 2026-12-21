@@ -1,0 +1,26 @@
+
+% 原印 40；先续下降率，再进大项5；第②圆码在本页末续41。
+\bookpage{40}
+\begingroup\bookpace{15.53}
+\noindent 3mV/s。若 A-D 转换器的转换时间为 \(100\mu\mathrm s\)，转换期间，保持器输出电压下降约 \(300\mu\mathrm V\)。当被测信号变化缓慢时，若 A-D 转换器转换时间足够短，可以不加采样保持器。
+
+\bookmajoritem{A-D 转换器及其接口技术}{itemADConverter}
+\bookparenitem{8 位 A-D 转换器及其接口技术}{itemAD8}
+\bookstepstart
+\bookstepitem{stepAD0809}8 位 A-D 转换器 ADC0809
+
+ADC0809 是一种带有 8 通道模拟开关的 8 位逐次逼近式 A-D 转换器，转换时间为 \(100\mu\mathrm s\) 左右，线性误差为（\(\pm1/2\)）LSB，采用 28 引脚双立直插式封装，其逻辑结构如\CCAFirstFig{fig0230}{figcall0230}所示。ADC0809 由 8 通道模拟开关、通道选择逻辑（地址锁存与译码）、8 位 A-D 转换器及三态输出锁存缓冲器组成。
+\begin{bookfigure}{fig0230}{\bookref{figcall0230}{ADC0809 逻辑结构}}
+  \input{art/fig0230.tex}
+\end{bookfigure}
+
+\bookcircstart
+\bookcircitem{circADChannel}8 通道模拟开关及通道选择逻辑。该部分的功能是实现 8 选 1 操作，通道选择信号 C、B、A 与所选通道之间的关系如\CCAFirstTab{tab0205}{tabcall0205}所示。
+\begin{booktable}{tab0205}{\bookref{tabcall0205}{通道选择逻辑}}
+  \input{art/tab0205.tex}
+\end{booktable}
+
+地址锁存允许信号（ALE、正脉冲）用于通道选择信号 C、B、A 的锁存。加至 C、B、A 上的通道选择信号在 ALE 的作用下送入通道选择逻辑后，通道 \(i\)（\(V_{\mathrm{IN}i},\ i=0,\ 1,\ \ldots,\ 7\)）上的模拟输入被送至 A-D 转换器转换。
+
+\bookcircitem{circAD8Conversion}8 位 A-D 转换器。8 位 A-D 转换器对选送至输入端的信号 \(V_{\mathrm I}\) 进行转换，转换结果 \(D\)［\(D=0\mathord{\sim}(2^8-1)\)］存入三态输出锁存缓冲器。它在 START 上收到一个启动转换命令（正脉冲）后开始转换，\(100\mu\mathrm s\) 左右（64 个时钟周期）转换结束（相应的时钟频率为 640kHz）。转换结束时，EOC 信号由低电平变为高电平，通知 CPU 读结果。启动后，CPU 可用查询方式（将转换结束信号接至一条 I/O 线上）或中断方式（EOC 作为中断请求信号引入中断逻
+\par\endgroup

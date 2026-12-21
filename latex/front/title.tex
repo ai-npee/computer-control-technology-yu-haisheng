@@ -1,0 +1,25 @@
+\bookfrontcanvas{扉页}{ccTitle}{%
+ \fill[white](0,0)rectangle(184,260);
+ \shade[top color=ControlFaint!99,bottom color=white] (0,0)rectangle(184,69);
+ \bookring{95.9}{140.3}{78.7}{ControlFaint!73}{2.5}
+ \foreach \y/\t in {
+   29.4/{普通高等教育“十一五”国家级规划教材},
+   36.9/{国家级一流本科课程教材},
+   44.4/{国家级精品资源共享课程教材},
+   51.9/{国家级精品课程教材},
+   59.4/{山东省高等学校优秀教材一等奖}}{
+  \node[anchor=base,inner sep=0pt,text=ControlCoverInk,font=\ControlHeadingCJK\fontsize{15.15bp}{17bp}\selectfont]
+    at(95.8,\y){\t};}
+ \node[anchor=base,inner sep=0pt,text=ControlRose,font=\ControlHeadingCJK\fontsize{49.25bp}{52bp}\selectfont]
+   at(95.8,116.0){计算机控制技术};
+ \node[anchor=base,inner sep=0pt,text=ControlCoverInk,font=\ControlHeadingCJK\sffamily\fontsize{29.7bp}{32bp}\selectfont]
+   at(95.8,131.2){第\,3\,版};
+ \foreach \x/\u/\v in {
+  44.5/于海生/于金鹏,66.3/丁军航/{王\enspace 娜},88.1/潘松峰/毛雪伟,
+  109.9/吴贺荣/王树波,131.7/高军伟/刘华波}{%
+  \node[anchor=base,inner sep=0pt,text=ControlInk,font=\fontsize{13.7bp}{15bp}\selectfont]at(\x,151.5){\u};
+  \node[anchor=base,inner sep=0pt,text=ControlInk,font=\fontsize{13.7bp}{15bp}\selectfont]at(\x,158.1){\v};}
+ \node[anchor=base,inner sep=0pt,text=ControlInk,font=\fontsize{13.7bp}{15bp}\selectfont]at(151.2,154.6){编著};
+ \node[anchor=base,inner sep=0pt,text=ControlInk,font=\fontsize{13.2bp}{15bp}\selectfont]
+   at(95.8,248.2){机\enspace 械\enspace 工\enspace 业\enspace 出\enspace 版\enspace 社};
+}

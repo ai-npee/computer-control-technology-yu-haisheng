@@ -1,0 +1,29 @@
+% 原印第18页，ISA信号列表续，不重复2.1.2标题。
+\bookpage{18}
+\bookpace{16.12}
+\item \bookCCLow{SMEMR}、\bookCCLow{SMEMW}、\bookCCLow{IOR}、\bookCCLow{IOW}、\bookCCLow{MEMR}、\bookCCLow{MEMW}：输出，存储器读写和 I/O 读写信号。其中，\bookCCLow{SMEMR}、\bookCCLow{SMEMW} 为访问 1\,MB 以上存储空间的读写信号。\bookCCLow{MEMR}、\bookCCLow{MEMW} 有效时，\bookCCLow{SMEMR}、\bookCCLow{SMEMW} 信号无效。
+\item IOCHRDY 输入，高电平有效，输入为高电平表示 I/O 通道准备好。
+\item \bookCCLow{NOWS} 输入，零等待信号，输入，低电平有效。此信号有效时，不再插入等待时钟。
+\item \bookCCLow{IOCHCHK}输入，I/O 通道校验错信号。\bookCCLow{IOCHCHK} 用于 I/O 通道设备的逻辑校验。注意，该信号在 PC 内部连接了非屏蔽中断，使用时要谨慎。
+\item CLK 输出，系统时钟信号。早期的 ISA 总线为了保持与 CPU 同步，其时钟频率通常在 $4.77\mathord{\sim}8.33$\,MHz 之间变化。但目前 ISA 通常作为系统低速的扩充总线，没必要保持与 CPU 一致的时钟频率，因而大多是固定的频率，即 8\,MHz。
+\item \bookCCPin{DRQ}{0\mathord{\sim}3}、\bookCCPin{DRQ}{5\mathord{\sim}7}输入，DMA 应答信号。
+\item TC 输出，所有 DMA 通道的计数结束信号。
+\item \bookCCPin{IRQ}{3\mathord{\sim}7}、\bookCCPin{IRQ}{9}、\bookCCPin{IRQ}{10\mathord{\sim}15}输入，中断请求信号。直接由 2 片 8259 引出，总线上的外部设备利用这些信号向 CPU 提出中断请求。信号的上升沿有效，并要求其保持高电平一直到 CPU 响应为止。其余的 \bookCCPin{IRQ}{0\mathord{\sim}2}、\bookCCPin{IRQ}{8} 和 \bookCCPin{IRQ}{13} 由 PC 主板所占用。
+\item \bookCCLow{M16}、\bookCCLow{IO16} 输入，16 位存储器传送请求、16 位 I/O 传送请求。ISA 可以进行 8 位数据传送，也可以进行 16 位数据传送。当 ISA 扩展设备希望进行 16 位数据传送时，可以令 \bookCCLow{M16} 或 \bookCCLow{IO16} 为有效的低电平，向总线控制器发出 16 位数据传送请求。否则，ISA 以 8 位形式进行传送。
+\item \bookCCLow{MASTER} 输入，总线主设备确认。ISA 设备一般工作在从模块方式，接受 CPU 访问。即使 DMA 取得了总线控制权，ISA 扩展卡仍以从模块方式响应。只有在 \bookCCLow{MASTER} 信号与 DMA 控制器配合使用时，ISA 设备才真正体现主模块功能。
+\end{bookbulletlist}
+\bookpace{16.12}
+
+\bookmajoritem{PCI/Compact PCI 总线简介}{it020102C}
+PCI（Peripheral Component Interconnect）是美国 SIG（Special Interest Group of Association for Computer Machinery）集团推出的 64 位总线。1991 年，Intel 公司首先提出了 PCI 的概念。PCI 总线也支持总线主控技术，允许智能设备在需要时取得总线控制权，以加速数据传送。
+
+\bookparenitem{PCI/Compact PCI 总线信号定义}{it020102CA}
+PCI 总线引脚：总引脚数为 120 条，其中，主控设备 49 条，目标设备 47 条。可选引脚 51 条，主要用于 64 位扩展、中断请求、高速缓存支持等。
+
+PCI 总线结构连接方式：CPU 总线和 PCI 总线由桥接电路（习惯上称为北桥芯片）相连。芯片中除了含有桥接电路外，还有 Cache 控制器和 DRAM 控制器等其他控制电路。
+
+PCI 总线和 ISA/EISA 总线之间也通过桥接电路（习惯上称为南桥芯片）相连，ISA/EISA 上挂接传统的慢速设备，继承原有的资源。
+
+此外，PCI 总线还有其他一些连接方式，如双 PCI 总线方式、PCI to PCI 方式、多处理器服务器方式等。鉴于篇幅关系不再详细介绍。
+
+Compact PCI 是一种基于标准 PCI 总线的小巧而坚固的高性能总线技术。1994 年 PCI 工业计算机制造商联盟（PCI Industrial Computer Manufacturers Group，PICMG）提出了 Compact PCI 技术，它定义了更加坚固耐用的 PCI 版本。在电气、逻辑和软件方面，它与 PCI 标准完

@@ -1,0 +1,20 @@
+
+\begin{tikzpicture}[x=1mm,y=1mm,line width=.38pt, every node/.style={font=\small,inner sep=0pt}, 
+  ccBlock/.style={draw,minimum width=20mm,minimum height=8.7mm},
+  ccFlow/.style={-{Stealth[length=1.75mm,width=1.10mm]}}]
+\node[circle,draw,minimum size=4.4mm] (sum) at (16,0) {};
+\draw (sum.north east) -- (sum.south west) (sum.north west) -- (sum.south east);
+\node[font=\scriptsize] at (12.5,1.7) {$+$};
+\node[font=\scriptsize] at (13.5,-3.1) {$-$};
+\node[ccBlock,minimum width=16.2mm] (control) at (34.1,0) {控制器};
+\node[ccBlock] (act) at (59.4,0) {执行机构};
+\node[ccBlock] (object) at (87.4,0) {被控对象};
+\node[ccBlock] (sensor) at (59.4,-11.55) {传感变送};
+\draw[ccFlow] (0,0) -- (sum.west) node[pos=.36,above=1mm] {输入量};
+\draw[ccFlow] (sum.east) -- (control.west);
+\draw[ccFlow] (control.east) -- (act.west);
+\draw[ccFlow] (act.east) -- (object.west);
+\draw[ccFlow] (object.east) -- (111.3,0) node[pos=.73,above=1mm] {输出量};
+\draw[ccFlow] (104,0) |- (sensor.east);
+\draw[ccFlow] (sensor.west) -| (sum.south);
+\end{tikzpicture}

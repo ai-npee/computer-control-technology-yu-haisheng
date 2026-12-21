@@ -1,0 +1,24 @@
+% 原印第35页。末I/V段续原印36；原书此处只提及未来图2-22和2-23。
+\bookpage{35}
+\begingroup\fontsize{11.48bp}{16.00bp}\selectfont
+\bookcircitem{it020302BABb} AD526 可编程增益仪用放大器。AD526 是可通过软件对增益进行编程的单端输入的仪用放大器，器件本身所提供的增益是 x1、x2、x4、x8、x16 五挡。它是一个完整的包括放大器、电阻网络和 TTL 数字逻辑电路的器件，使用时不需外加任何元件就可工作。器件经激光修正后的电路，具有很低的增益误差和很低的非线性。在增益 \(A_{\mathrm u}=16\) 时，小信号带宽为 35\,kHz，输入偏置电流小于 50\,pA，输入失调电压低于 0.5\,mV。在增益 \(A_{\mathrm u}\) 为 1、2、4 时，增益误差仅为 0.01\%。这些性能使得 AD526 可广泛应用于需要软件编程的任何放大电路中。
+
+AD526 可以在透明与锁存两种模式下工作。透明模式是 13 引脚 \bookCCLow{CLK} 端接地。锁存模式是 \bookCCLow{CLK} 由逻辑信号提供。在透明模式下，如果 B 为高电平，\bookCCLow{CS} 或 \bookCCLow{CLK} 为逻辑“0”时，输入模拟信号在 \bookCCPin{A}{2}、\bookCCPin{A}{1}、\bookCCPin{A}{0} 逻辑电平到来时增益立即响应。在锁存模式下，当 \bookCCLow{CS} 或 \bookCCLow{CLK} 变为逻辑“1”时，增益码 \bookCCPin{A}{2}、\bookCCPin{A}{1}、\bookCCPin{A}{0}、B 被锁存到内部寄存器中。直到 \bookCCLow{CS} 或 \bookCCLow{CLK}“1”电平回到“0”时才消除。通常，\bookCCPin{A}{0}、\bookCCPin{A}{1}、\bookCCPin{A}{2}、\bookCCLow{CLK}、\bookCCLow{CS} 和 B 由 CPU 提供。\bookmarklocal{callTab0203}\booktabref{tab0203}列出了透明、锁存与增益的关系。
+
+\begin{booktable}{tab0203}{\bookref{callTab0203}{增益控制状态表}}
+\input{pages/tables/table-035-003.tex}
+{\raggedright\booktablenote{x 表示为任意状态}}
+\end{booktable}
+
+利用 AD526 进行放大器的设计既可采用透明模式，也可以采用锁存模式。若采用透明模式，用户必须另行解决 \bookCCPin{A}{2}、\bookCCPin{A}{1}、\bookCCPin{A}{0} 的锁存问题，如利用 I/O 口中的锁存器 74LS174、74LS74 等，否则增益的大小将会随 \bookCCPin{A}{2}、\bookCCPin{A}{1}、\bookCCPin{A}{0} 的变化而变化。\bookmarklocal{figcall0222a}\bookfigref{fig0222a}是内部结构图，\bookmarklocal{figcall0222b}\bookfigref{fig0222b}是其基本接法。
+
+\bookparenitem{I/V 变换}{it020302BB}
+变送器输出的信号为 \(0\mathord{\sim}10\)\,mA 或 \(4\mathord{\sim}20\)\,mA 的统一信号，需要经过 I/V 变换电路变成电压信号后才能处理。对于电动单元组合仪表，DDZ-II 型的输出信号标准为 \(0\mathord{\sim}10\)\,mA，而 DDZ-III 型和 DDZ-S 系列的输出信号标准为 \(4\mathord{\sim}20\)\,mA，因此，针对以上情况来讨论 I/V 变换的实现方法。
+
+\bookstepstart
+\bookstepitem{it020302BBA} 无源 I/V 变换
+
+无源 I/V 变换主要是利用无源器件电阻来实现，并加滤波和输出限幅等保护措施，如\newline\bookmarklocal{figcall0223}\bookfigref{fig0223}所示。
+
+对于 \(0\mathord{\sim}10\)\,mA 输入信号，可取 \(R_1=100\,\Omega\)，\(R_2=500\,\Omega\)，且 \(R_2\) 为精密电阻，这样当输入的电流为 \(0\mathord{\sim}10\)\,mA 电流时，输出的电压为 \(0\mathord{\sim}5\)\,V。对于 \(4\mathord{\sim}20\)\,mA 输入信号，可取 \(R_1=100\,\Omega\)，
+\par\endgroup

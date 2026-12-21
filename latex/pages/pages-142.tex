@@ -1,0 +1,48 @@
+\bookpage{142}
+\CCDFolio{15.65}{3.20}
+\begin{equation}\label{eq0497}
+ \Phi(z)=z^{-(d+n-m)}\left[\prod_{i=1}^{u}(1-b_i z^{-1})\right]F_2(z)
+\end{equation}
+\noindent 式中，\(F_2(z)\) 是关于 \(z^{-1}\) 的待定多项式，且不含 \(G(z)\) 中的不稳定零点 \(b_i\)。\(F_2(z)\) 具有以下形式
+\begin{equation}\label{eq0498}
+ F_2(z)=f_{20}+f_{21}z^{-1}+f_{22}z^{-2}+\cdots+f_{2p}z^{-p}
+\end{equation}
+\noindent 式中，\(f_{20}\)，\(f_{21}\)，\(\cdots\)，\(f_{2p}\) 为待定系数。
+
+\bookmajoritem{待定多项式 \texorpdfstring{\(F_1(z)\)}{F1(z)} 和 \texorpdfstring{\(F_2(z)\)}{F2(z)} 阶次的确定}{itm04030303}
+\bookparenitem{\texorpdfstring{\(k\)}{k} 值的求取}{itm0403030301}
+\bookstepstart
+\bookstepitem{itm040303030101} 因 \(\Phi_{\mathrm e}(z)=1-\Phi(z)\) 恒等成立，故 \(\Phi_{\mathrm e}(z)\) 和 \(\Phi(z)\) 关于 \(z^{-1}\) 的多项式阶次相同且方程两边对应项系数相等。
+
+\bookstepitem{itm040303030102} 对于最少拍控制，式\CCDEqRef{eq0494}中的 \(k\) 是使 \(\Phi_{\mathrm e}(z)\) 与 \(1-\Phi(z)\) 阶次相同且对应项系数相等时的最小值，以此求取 \(k\) 值。可以先选 \(k=0\)（如不满足要求，可再选 \(k=1\)，\(k\) 不断递增，直至满足要求）。
+
+\bookparenitem{\texorpdfstring{\(p\)}{p} 值的求取}{itm0403030302}
+因式\CCDEqRef{eq0497}与式\CCDEqRef{eq0495}或与式\CCDEqRef{eq0496}关于 \(z^{-1}\) 的阶次相同，故有
+
+\bookstepstart
+\bookstepitem{itm040303030201} 若 \(G(z)\) 中有 \(j\) 个极点在单位圆上，当 \(j\leq q\) 时，式\CCDEqRef{eq0498}的 \(p\) 值为
+\begin{equation}\label{eq0499}
+ p=q+v-j-u-d-n+m+k
+\end{equation}
+\bookstepitem{itm040303030202} 若 \(G(z)\) 中有 \(j\) 个极点在单位圆上，当 \(j>q\) 时，式\CCDEqRef{eq0498}的 \(p\) 值为
+\begin{equation}\label{eq04100}
+ p=v-u-d-n+m+k
+\end{equation}
+
+\bookmajoritem{\texorpdfstring{\(F_1(z)\)}{F1(z)} 和 \texorpdfstring{\(F_2(z)\)}{F2(z)} 中待定系数的确定}{itm04030304}
+\bookparenitem{方法一}{itm0403030401}
+\(F_1(z)\) 和 \(F_2(z)\) 的阶次确定以后，先根据式\CCDEqRef{eq0493}写出 \(\Phi_{\mathrm e}(z)\) 的表达式，再根据式\CCDEqRef{eq0497}写出 \(\Phi(z)\) 的表达式，然后，利用恒等式 \(\Phi_{\mathrm e}(z)=1-\Phi(z)\) 两边对应 \(z^{-1}\) 指数项系数相等的方法求取 \(F_1(z)\) 和 \(F_2(z)\) 中的待定系数。
+
+以上给出了确定 \(\Phi(z)\) 时必须满足的约束条件。根据此约束条件，可求得最少拍控制器为
+\begin{equation}\label{eq04101}
+ D(z)=\frac1{G(z)}\frac{\Phi(z)}{1-\Phi(z)}
+ =\begin{cases}
+ \dfrac{F_2(z)}{G'(z)(1-z^{-1})^{q-j}F_1(z)},&j\leq q\\[1.50ex]
+ \dfrac{F_2(z)}{G'(z)F_1(z)},&j>q
+ \end{cases}
+\end{equation}
+
+\bookparenitem{方法二}{itm0403030402}
+当然，根据式\CCDEqRef{eq0493}、式\CCDEqRef{eq0497}，\(\Phi_{\mathrm e}(z)\) 和 \(\Phi(z)\) 也可以采用以下方法求解，也就是求取 \(F_1(z)\) 和 \(F_2(z)\) 的另一种方法。
+
+对于单位负反馈控制系统，\(\Phi(z)=1-\Phi_{\mathrm e}(z)\)。由准确性要求 \(e(\infty)=0\) 可知，式\CCDEqRef{eq0493}中的 \(\Phi_{\mathrm e}(z)\) 含有 \((1-z^{-1})^q\)，从而使 \(\Phi_{\mathrm e}(1)=\Phi'_{\mathrm e}(1)=\Phi''_{\mathrm e}(1)=\cdots=\Phi_{\mathrm e}^{q-1}(1)=0\)，也就是 \(\Phi(1)=1\)，\(\Phi'(1)=\Phi''(1)=\cdots=\Phi^{q-1}(1)=0\)，这可以得到 \(q\) 个方程。由稳定性要求可知，式\CCDEqRef{eq0493}中 \(\Phi_{\mathrm e}(z)\) 含有 \(\displaystyle\prod_{i=1}^{v}(1-a_i z^{-1})\)，故 \(\Phi_{\mathrm e}(a_i)=0\)，因此，\(\Phi(a_i)=1\)，又可以得到%

@@ -1,0 +1,41 @@
+% 原印182（物理189）：首续图5-8的真实指向，5.2.4，例未重开。
+\bookpage{182}
+\bookpace{15.95}
+\optDisplay{4.12}\optTightMath{.96}{2.2}
+\noindent 过构造观测器来获得状态重构 \(\hat{\ov x}(k)\)，然后再线性反馈 \(\hat{\ov x}(k)\)。\optFigMention{08}给出了含有观测器的PI控制器的系统结构图。
+
+\booksubsection{跟踪系统设计}{sub050204}
+为了消除常值干扰所产生的稳态误差，前文讨论了调节系统 \([r(k)=0]\) 的PI控制规律设计（见\optFigRef{07}，这里暂不考虑观测器）。在\optFigRef{07}的基础上，可以很容易地画出引入参考输入时相应的跟踪系统的结构如\optFigMention{09}所示。
+
+\begin{bookfigure}{fig0509}{\bookref{fig0509call}{带PI控制规律的跟踪系统}}
+ \input{controlfig-b05p177/figure-182-0509.tex}
+\end{bookfigure}
+
+根据\optFigRef{09}可得控制规律为
+\begin{equation}\label{eq0576}
+ \ov u(k)=\ov L_1\sum_{i=1}^k e(i)-\ov L_2\ov x(k)
+\end{equation}
+\noindent 其中 \(\ov L_1\) 和 \(\ov L_2\) 仍按极点配置方法进行设计，见式\optEq{70}。对于这样的控制规律，在常值参考输入以及在常值干扰作用下均不存在稳态误差，下面来说明这一点。
+
+根据迭加原理，可分别考虑以下两种情况：\optCaseTag{trackcase051}{1}\(r(k)=0\)，\(\ov v(k)=\text{常数}\)；
+\optCaseTag{trackcase052}{2}\(r(k)=\text{常数}\)，\(\ov v(k)=0\)。
+
+对于情况\optCaseRef{trackcase051}{1}，\optFigRef{09}即化简为\optFigRef{07}，前面已经说明\optFigRef{07}的控制规律对常值干扰不存在稳态误差。对于情况\optCaseRef{trackcase052}{2}，即只考虑常值参数输入的情况，系统可描述为
+\begin{gather}
+ \ov x(k+1)=\ov F\ov x(k)+\ov G\ov u(k)\label{eq0577}\\
+ \ov y(k)=\ov C\ov x(k)\label{eq0578}\\
+ \ov u(k)=u_e(k)-\ov L_2\ov x(k)\label{eq0579}\\
+ u_e(k)=\ov L_1\sum_{i=0}^k e(i)\label{eq0580}
+\end{gather}
+\noindent 将式\optEq{79}代入式\optEq{77}可得
+\begin{gather}
+ \ov x(k+1)=(\ov F-\ov G\ov L_2)\ov x(k)+\ov G u_e(k)\label{eq0581}\\
+ \ov x(\infty)=(\ov I-\ov F+\ov G\ov L_2)^{-1}\ov G u_e(\infty)\label{eq0582}
+\end{gather}
+\noindent 由式\optEq{78}得
+\begin{equation}\label{eq0583}
+ \ov y(\infty)=\ov C\ov x(\infty)=\ov C(\ov I-\ov F+\ov G\ov L_2)^{-1}\ov G u_e(\infty)
+\end{equation}
+由于按极点配置法设计的闭环系统是渐近稳定的，所以当 \(r(k)=\text{常数}\) 时一定有 \(\ov y(\infty)=\text{常数}\)，从而根据式\optEq{83}也一定有 \(u_e(\infty)=\text{常数}\)。根据式\optEq{80}，\(u_e(\infty)\) 是误差 \(e(k)=r(k)-\ov y(k)\) 的积分，所以一定有 \(e(\infty)=0\)，即 \(\ov y(\infty)=r(\infty)\)，也就是说，对于常值参考输入，系统的稳态误差等于零。事实上，由\optFigRef{09}可知，因在系统的开环回路中有一个积分环节，故上面的结论是很明显的。
+
+为了进一步提高系统的无静差度，还可引入参考输入 \(r(k)\) 的顺馈控制，如\optFigMention{10}所示。

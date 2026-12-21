@@ -1,0 +1,54 @@
+
+\bookpage{197}
+其中 \(0\leqslant a_{ij}\leqslant1,\ 1\leqslant i\leqslant m,\ 1\leqslant j\leqslant n\)，矩阵 \(\mathbf A\) 可记为 \(\mathbf A=(a_{ij})\)。
+
+\bookcircstart
+\bookcircitem{circFuzzyMatrixUnion}对于 \(\mathbf A=(a_{ij})\) 和 \(\mathbf B=(b_{ij})\)，若有 \(c_{ij}=\max(a_{ij},b_{ij})=a_{ij}\vee b_{ij}\)，则称 \(\mathbf C=(c_{ij})\) 为 \(\mathbf A\) 和 \(\mathbf B\) 的并，记为 \(\mathbf C=\mathbf A\cup\mathbf B\)。
+
+\bookcircitem{circFuzzyMatrixIntersection}对于 \(\mathbf A=(a_{ij})\) 和 \(\mathbf B=(b_{ij})\)，若有 \(c_{ij}=\min(a_{ij},b_{ij})=a_{ij}\wedge b_{ij}\)，则称 \(\mathbf C=(c_{ij})\) 为 \(\mathbf A\) 和 \(\mathbf B\) 的交，记为 \(\mathbf C=\mathbf A\cap\mathbf B\)。
+
+\bookcircitem{circFuzzyMatrixComplement}对于 \(\mathbf A=(a_{ij})\)，则 \((1-a_{ij})\) 为 \(\mathbf A\) 的补矩阵，记为 \(\overline{\mathbf A}\)。
+
+\bookcircitem{circFuzzyMatrixProduct}模糊矩阵的乘法运算与普通矩阵乘法类似，所不同的是并非两项相乘后再相加，而是先取小后取大。若 \(\mathbf C=\mathbf A\circ\mathbf B\)（符号“\(\circ\)”表示矩阵乘法），则 \(\mathbf C\) 中的元素 \(c_{ij}=\max\{\min(a_{ik},b_{kj})\}=\bigvee(a_{ik}\wedge b_{kj})\)。
+
+若有
+\begin{equation}\label{eq0602}
+ \mathbf A=\begin{pmatrix}a_{11}&a_{12}\\a_{21}&a_{22}\end{pmatrix}
+ \qquad
+ \mathbf B=\begin{pmatrix}b_{11}&b_{12}\\b_{21}&b_{22}\end{pmatrix}
+\end{equation}
+\noindent 则
+\begin{equation}\label{eq0603}
+ \mathbf A\circ\mathbf B=
+ \begin{pmatrix}
+ (a_{11}\wedge b_{11})\vee(a_{12}\wedge b_{21})&
+ (a_{11}\wedge b_{12})\vee(a_{12}\wedge b_{22})\\
+ (a_{21}\wedge b_{11})\vee(a_{22}\wedge b_{21})&
+ (a_{21}\wedge b_{12})\vee(a_{22}\wedge b_{22})
+ \end{pmatrix}
+\end{equation}
+
+\bookmajoritem{模糊逻辑}{itemFuzzyLogic}
+建立在取真“1”和取假“0”二值基础上的数理逻辑，已成为计算机科学的基础理论。然而，在研究复杂的系统时，二值逻辑就显得无能为力了。因为复杂系统不仅结构和功能复杂，涉及大量的参数和变量，而且具有模糊的特点。
+
+模糊逻辑的真值 \(x\) 在区间 \([0,\,1]\) 中连续取值，\(x\) 越接近 1，说明真的程度越大。模糊逻辑是二值逻辑的直接推广，因此，模糊逻辑是无限多值逻辑，也就是连续值逻辑。模糊逻辑仍有二值逻辑的逻辑并（析取）、逻辑交（合取）、逻辑补（否定）的运算。
+
+\bookmajoritem{模糊推理}{itemFuzzyInference}
+应用模糊理论，可以对模糊命题进行模糊的演绎推理和归纳推理。这里主要讨论假言推理和条件语句。
+
+\bookparenitem{假言推理}{itemFuzzyHypothetical}
+设 \(a\)、\(b\) 分别被描述为 \(X\) 与 \(Y\) 中的模糊子集 \(A\) 与 \(B\) 中的元素，\((a)\to(b)\) 表示从 \(A\) 到 \(B\) 的一个模糊关系，它是 \(X\times Y\) 的一个模糊子集，记作 \(A\to B\)（如 \(A\) 则 \(B\)），它的隶属函数为
+\begin{equation}\label{eq0604}
+ \mu_{A\to B}(x,y)=[\mu_A(x)\wedge\mu_B(y)]\vee[1-\mu_A(x)]
+\end{equation}
+例如，若 \(x\) 小则 \(y\) 大，已给 \(x\) 较小，试问 \(y\) 如何？
+
+设论域
+\begin{CCFIndentedMath}
+ X=\{1,2,3,4,5\}=Y\\[1.17mm]
+ [\text{小}]=\dfrac11+\dfrac{0.5}{2}+\dfrac03+\dfrac04+\dfrac05\\[2.18mm]
+ [\text{较小}]=\dfrac11+\dfrac{0.4}{2}+\dfrac{0.2}{3}+\dfrac04+\dfrac05\\[2.18mm]
+ [\text{大}]=\dfrac01+\dfrac02+\dfrac03+\dfrac{0.5}{4}+\dfrac15
+\end{CCFIndentedMath}
+\par\vspace{1.05mm}
+则 \(A\to B=[\text{若 }x\text{ 小则 }y\text{ 大}](x,y)=[[\text{小}](x)\wedge[\text{大}](y)]\vee[1-[\text{小}](x)]\)

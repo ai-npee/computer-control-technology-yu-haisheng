@@ -1,0 +1,33 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{control-batch-0237-0246}[2026/12/21 Control chapter seven mid]
+\RequirePackage{refcount,accsupp}
+\newcommand\CCSevenNo[1]{\par\noindent#1\par}
+\newcommand\CCSevenNum[1]{\ifcsname r@#1\endcsname\getrefnumber{#1}\else\booklabelnumber{#1}\fi}
+\newcommand\CCSevenEq[1]{\bookref{eq07#1}{\hbox{（\CCSevenNum{eq07#1}）}}}
+\newcommand\CCSevenFig[1]{\bookref{fig070#1}{\hbox{图\,\CCSevenNum{fig070#1}}}}
+\newcommand\CCSevenFigKey[1]{\bookref{#1}{\hbox{图\,\CCSevenNum{#1}}}}
+\newcommand\CCSevenGap[1]{\par\vskip#1\relax}
+\newcommand\CCSevenCall[1]{\leavevmode\bookmarklocal{#1call}\CCSevenFigKey{#1}}
+\newcommand\CCSevenBack[2]{\bookref{#1call}{#2}}
+\newcommand\CCSevenBullet[1]{\par\leavevmode\textbullet\enspace #1\par}
+\newenvironment{CCSevenSide}[2]{%
+ \par\noindent\def\CCSevenAsideWidth{#2\linewidth}%
+ \begin{minipage}[t]{#1\linewidth}\vspace{0pt}\setlength\parindent{2\ccwd}%
+}{\end{minipage}\par}
+\newcommand\CCSevenAside{\end{minipage}\hfill\begin{minipage}[t]{\CCSevenAsideWidth}\vspace{0pt}}
+\newcommand\CCSevenDisplays[1]{%
+ \abovedisplayskip=#1bp\relax\belowdisplayskip=#1bp\relax
+ \abovedisplayshortskip=.7\abovedisplayskip\relax
+ \belowdisplayshortskip=.9\belowdisplayskip\relax}
+% The legacy vertical-font glyph codes for large round brackets are nonprinting
+% in copied text. Scale genuine normal CM parentheses about the math axis so both
+% the original proportions and a literal, searchable "(" and ")" are preserved.
+\newcommand\CCSevenScaleParen[2]{%
+ \mathopen{\vcenter{\hbox{\scalebox{1.47}[#1]{$\m@th($}}}}#2%
+ \mathclose{\vcenter{\hbox{\scalebox{1.47}[#1]{$\m@th)$}}}}}
+\newcommand\CCSevenMedParen[1]{\CCSevenScaleParen{1.73}{#1}}
+\newcommand\CCSevenTallParen[1]{\CCSevenScaleParen{2.05}{#1}}
+% Attach Unicode to the displayed CM glyph/path, without hidden text or raster.
+\newcommand\CCSevenActualMath[2]{\BeginAccSupp{method=hex,unicode,ActualText=#1}#2\EndAccSupp{}}
+\newcommand\CCSevenSum{\mathop{\CCSevenActualMath{2211}{\displaystyle\sum}}\displaylimits}
+\endinput

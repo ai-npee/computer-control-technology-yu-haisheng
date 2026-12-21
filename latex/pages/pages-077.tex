@@ -1,0 +1,31 @@
+% 续76末「串联一」； 四真图2-73至2-76，尾「相」接印78。
+\bookpage{77}
+\noindent 点接地方式时还应注意把低电平的电路放在距接地点最近的地方，即\bookfigref{fig0273}最接近于地电位的 A 点上。
+\begin{bookfigure}{fig0273}{\bookref{figcall0273}{串联一点接地}}
+\input{pages/figures/figure-077-073.tex}
+\end{bookfigure}
+
+\CCEMWrap{.492}{%
+ 如\bookmarklocal{figcall0274}\bookfigref{fig0274}所示的并联接地方式在低频时是最适用的，因为各电路的地电位只与本电路的地电流和地线阻抗有关，不会因地电流而引起各电路间的耦合。这种方式的缺点是需要连很多根地线，用起来比较麻烦。
+
+ \bookstepitem{it020603BB2} 实用的低频接地\par
+ 一般在低频时用串联一点接地的综合接法，即在符合噪声标准和简单易行的条件下
+}{%
+ \bookfigurestart{fig0274}
+ \input{pages/figures/figure-077-074.tex}
+ \bookfigurecaption{\bookref{figcall0274}{并联一点接地}}
+}
+\noindent 统筹兼顾。也就是说可用分组接法，即低电平电路经一组共同地线接地，高电平电路经另一组共同地线接地。注意，不要把功率相差很多、噪声电平相差很大的电路接入同一组地线接地。
+
+在一般的系统中至少要有 3 条分开的地线（为避免噪声耦合，3 种地线应分开），如\bookmarklocal{figcall0275}\bookfigref{fig0275}所示。一条是低电平电路地线；一条是继电器、电动机等的地线（称为“噪声”地线）；一条是设备机壳地线（称为“金属件”地线）。若设备使用交流电源，则电源地线应和金属件地线相连。这 3 条地线应在一点连接接地。使用这种方法接地时，可解决计算机控制系统的大部分接地问题。
+
+\bookparenitem{通道馈线的接地技术}{it020603BC}
+在“导线”的屏蔽中针对电场耦合和磁场耦合干扰，讨论了屏蔽和抑制这种干扰的措施。其中也涉及了接地问题，但只讨论了该怎样接地，并没有说明应该在何处接地。这里则从如何克服地环流影响的角度来分析和解决应在哪里接地的问题。
+
+\bookstepstart
+\bookstepitem{it020603BC1} 电路一点地基准\par
+一个实际的模拟量输入通道，总可以简化成由信号源、输入馈线和输入放大器三部分组成。如\bookmarklocal{figcall0276}\bookfigref{fig0276}所示的将信号源与输入放大器分别接地的方式是不正确的。这种接地方式之所以错误，是因为它不仅会受到磁场耦合的影响，而且还会因 A 和 B 两点地电位不等而引起环流噪声干扰。忽略导线电阻，误认为 A 和 B 两点都是地球地电位应该相等，是造成这种接地错误的根本原因。实际上，由于各处接地体几何形状、材质、埋地深度不可能完全相
+
+\CCEMPair
+ {\bookfigurestart{fig0275}\input{pages/figures/figure-077-075.tex}}{\bookref{figcall0275}{实用低频接地}}
+ {\bookfigurestart{fig0276}\input{pages/figures/figure-077-076.tex}}{\bookref{figcall0276}{错误的接地方式}}

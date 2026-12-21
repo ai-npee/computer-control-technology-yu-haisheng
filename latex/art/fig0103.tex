@@ -1,0 +1,44 @@
+
+\begin{tikzpicture}[x=1mm,y=1mm,line width=.38pt,
+ every node/.style={font=\fontsize{8.2bp}{9.45bp}\selectfont,align=center,inner sep=.6mm},
+ ccFlow/.style={-{Stealth[length=1.7mm,width=1.05mm]}},
+ ccBoth/.style={{Stealth[length=1.7mm,width=1.05mm]}-{Stealth[length=1.7mm,width=1.05mm]}},
+ ccDash/.style={dash pattern=on 13mm off .7mm on .6mm off .7mm}]
+\draw[ccDash] (0,3.5) rectangle (130.4,-75) (83.95,3.5) -- (83.95,-75);
+\draw (33.4,1) rectangle (42.3,-66.8);
+\draw (118.1,1) rectangle (126.9,-65.7);
+\node at (37.85,-32.5) {系\\[.7mm]统\\[.7mm]总\\[.7mm]线};
+\node at (122.5,-32.5) {被\\[.7mm]控\\[.7mm]对\\[.7mm]象};
+\foreach \y/\ccTxt in {0/人机接口,-10.6/主机,-21.2/系统支持,-32/磁盘系统,-42.8/通信接口,-58.95/外部总线}{
+  \draw (2,\y-7.5) rectangle (22,\y+1);
+  \node at (12,\y-3.25) {\ccTxt};
+}
+\foreach \y in {-2.8,-13.1,-24.1,-34.8,-45.9}{
+  \draw[ccBoth] (22,\y) -- (33.4,\y);
+}
+\draw[{Triangle[open,length=1.75mm,width=2.1mm]}-{Triangle[open,length=1.75mm,width=2.1mm]},line width=.48pt] (9.4,-50.4) -- (9.4,-58.25);
+\foreach \y/\sig/\device/\isInput in {
+  0/模拟量输入(AI)/传感变送/1,
+  -11.4/模拟量输出(AO)/执行机构/0,
+  -22.65/数字量输入(DI)/开关装置/1,
+  -34.05/数字量输出(DO)/开关装置/0,
+  -46.1/脉冲量输入(PI)/脉冲装置/1,
+  -59.1/脉冲量输出(PO)/脉冲装置/0}{
+  \draw (50.45,\y-7.5) rectangle (72.95,\y+1);
+  \node[font=\fontsize{8.2bp}{9.45bp}\selectfont] at (61.7,\y-3.25) {\sig\\[-.15mm]接口与过程通道};
+  \draw (87.55,\y-7.5) rectangle (107.55,\y+1);
+  \node at (97.55,\y-3.25) {\device};
+  \pgfmathsetmacro\h{\y-3.25}
+  \ifnum\isInput=1
+    \draw[ccFlow] (118.1,\h) -- (107.55,\h);
+    \draw[ccFlow] (87.55,\h) -- (72.95,\h);
+    \draw[ccFlow] (50.45,\h) -- (42.3,\h);
+  \else
+    \draw[ccFlow] (42.3,\h) -- (50.45,\h);
+    \draw[ccFlow] (72.95,\h) -- (87.55,\h);
+    \draw[ccFlow] (107.55,\h) -- (118.1,\h);
+  \fi
+}
+\node at (41.5,-71.85) {工业控制机};
+\node at (108,-71.85) {生产过程};
+\end{tikzpicture}

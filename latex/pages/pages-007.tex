@@ -1,0 +1,23 @@
+
+% 原印 7；主机列表末项，继开第二节。图 1-4 按实页放在段内右侧。
+\bookpage{7}
+\bookmajoritem{其他智能测控装置}{itemOtherSensors}
+自动化生产线、智能工程机械、智能印刷机械、自动化纺织机械、环保机械、煤炭机械、冶金机械、高效农业机械等各类专用装备，也可能使用智能测控装置。凡是具有智能、感知、分析、推理、决策、控制、网络和通信功能的远程智能测控模块、运动控制器、变频器、智能视频监控等智能测控装置，都可作为计算机控制系统的主机。
+
+\booksection{计算机控制系统的典型型式}{secTypicalTypes}
+计算机控制系统所采用的型式与生产过程的复杂程度密切相关，不同的被控对象和不同的要求应有不同的控制方案。计算机控制系统大致可分为以下几种典型的型式。
+
+\booksubsection{操作指导控制系统}{subOperatorGuide}
+\BookTenShape{1}{4}{94mm}\BookTenSideFigure{90mm}{4.5mm}{fig0104}{\bookref{figcall0104}{操作指导控制系统}}{art/fig0104.tex}%
+操作指导控制（Operator Guide Control，OGC）系统如\bookmarklocal{figcall0104}\bookfigref{fig0104}所示。该系统不仅具有数据采集和处理的功能，而且能够为操作人员提供反映生产过程工况的各种数据，并相应地给出操作指导信息，供操作人员参考。
+
+\BookTenShape{0}{6}{94mm}%
+操作指导控制系统属于开环控制结构。计算机根据一定的控制算法（数学模型），依赖测量元件测得的信号数据，计算出供操作人员选择的最优操作条件及操作方案。操作人员根据计算机的输出信息，如 CRT 显示图形或数据、打印机输出等去改变调节器的给定值或直接操作执行机构。
+
+操作指导控制系统的优点是结构简单，控制灵活和安全。缺点是开环结构，无负反馈，需要由人工操作，速度受到限制，不能控制多个对象。
+
+\booksubsection{直接数字控制系统}{subDirectDigital}
+直接数字控制（Direct Digital Control，DDC）系统如\bookmarklocal{figcall0105}\bookfigref{fig0105}所示。计算机首先通过模拟量输入通道（AI）和开关量输入通道（DI）实时采集数据，然后按照一定的控制规律进行计算，最后发出控制信息，并通过模拟量输出通道（AO）和开关量输出通道（DO）直接控制生产过程。DDC 系统属于计算机闭环控制系统，是计算机在工业生产过程中最普遍的一种应用方式。
+\begin{bookfigure}{fig0105}{\bookref{figcall0105}{直接数字控制系统}}
+  \input{art/fig0105.tex}
+\end{bookfigure}

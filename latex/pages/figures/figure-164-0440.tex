@@ -1,0 +1,62 @@
+\begin{tikzpicture}[x=1mm,y=1mm]
+ \CCFSum{e1}{(11.2,0)}
+ \CCFSum{e2}{(10.1,-44.7)}
+ \CCFSum{p1}{(66.3,0)}
+ \CCFSum{p2}{(64.4,-44.7)}
+ \CCFSum{y1}{(122.3,0)}
+ \CCFSum{y2}{(119.5,-44.7)}
+ \node[ccf box,minimum width=13.4mm](d1)at(30.7,0){\(D_1(z)\)};
+ \node[ccf box,minimum width=13.4mm](d2)at(30.7,-44.7){\(D_2(z)\)};
+ \node[ccf box,minimum width=13.4mm](h1)at(84.5,0){\(H(s)\)};
+ \node[ccf box,minimum width=13.4mm](h2)at(84.8,-44.7){\(H(s)\)};
+ \foreach \a/\pos in {11/0,21/-13.1,12/-30.3,22/-44.7}{
+  \node[ccf box,minimum width=14.2mm](f\a)at(49.2,\pos){\(F_{\a}(z)\)};
+  \node[ccf box,minimum width=17.2mm](g\a)at(102.8,\pos){\(G_{\a}(s)\)};}
+ \draw[ccf arrow](3.0,0)--(e1.west);
+ \draw[ccf arrow](.9,-44.7)--(e2.west);
+ \draw[ccf wire](e1.east)--(15.9,0);\CCFSwitch{15.9}{19.4}{0}
+ \draw[ccf wire](e2.east)--(15.9,-44.7);\CCFSwitch{15.9}{19.4}{-44.7}
+ \draw[ccf arrow](19.7,0)--(d1.west);
+ \draw[ccf arrow](19.7,-44.7)--(d2.west);
+ \draw[ccf arrow](d1.east)--(f11.west);
+ \draw[ccf arrow](d2.east)--(f22.west);
+ \draw[ccf arrow](40.2,0)--(40.2,-13.1)--(f21.west);
+ \draw[ccf arrow](40.2,-44.7)--(40.2,-30.3)--(f12.west);
+ \draw[ccf arrow](f11.east)--(p1.west);
+ \draw[ccf arrow](f22.east)--(p2.west);
+ \draw[ccf arrow](f21.east)--(64.4,-13.1)--(p2.north);
+ \draw[ccf arrow](f12.east)--(66.3,-30.3)--(p1.south);
+ \draw[ccf wire](p1.east)--(71.7,0);\CCFSwitch{71.7}{75.3}{0}
+ \draw[ccf wire](p2.east)--(71.7,-44.7);\CCFSwitch{71.7}{75.3}{-44.7}
+ \draw[ccf arrow](75.6,0)--(h1.west);
+ \draw[ccf arrow](75.6,-44.7)--(h2.west);
+ \draw[ccf arrow](h1.east)--(g11.west);
+ \draw[ccf arrow](h2.east)--(g22.west);
+ \draw[ccf arrow](92.6,0)--(92.6,-13.1)--(g21.west);
+ \draw[ccf arrow](92.6,-44.7)--(92.6,-30.3)--(g12.west);
+ \draw[ccf arrow](g11.east)--(y1.west);
+ \draw[ccf arrow](g22.east)--(y2.west);
+ \draw[ccf arrow](g21.east)--(119.5,-13.1)--(y2.north);
+ \draw[ccf arrow](g12.east)--(122.3,-30.3)--(y1.south);
+ \draw[ccf arrow](y1.east)--(130.7,0);
+ \draw[ccf arrow](y2.east)--(130.1,-44.7);
+ \draw[ccf arrow](126.0,0)--(126.0,9.32)--(11.2,9.32)--(e1.north);
+ \draw[ccf arrow](124.0,-44.7)--(124.0,-53.0)--(10.1,-53.0)--(e2.south);
+ \foreach \x/\y in {11.2/0,10.1/-44.7,66.3/0,64.4/-44.7,122.3/0,119.5/-44.7}{\node[ccf tiny]at({\x-3.21},{\y-1.28}){\(+\)};}
+ \foreach \x in {66.3,122.3}{\node[ccf tiny]at({\x+1.55},-3.15){\(+\)};}
+ \foreach \x in {64.4,119.5}{\node[ccf tiny]at({\x+1.55},-41.5){\(+\)};}
+ \node[ccf tiny]at(12.75,3.16){\(-\)};
+ \node[ccf tiny]at(11.65,-47.9){\(-\)};
+ \node[ccf tiny,above]at(5.1,0){\(r_1(t)\)};
+ \node[ccf tiny,above]at(2.6,-44.7){\(r_2(t)\)};
+ \node[ccf tiny,above]at(39.45,0){\(u_1\)};
+ \node[ccf tiny,below]at(39.45,-44.7){\(u_2\)};
+ \node[ccf tiny,above]at(60.2,0){\(p_{11}\)};
+ \node[ccf tiny,above]at(59.6,-13.1){\(p_{21}\)};
+ \node[ccf tiny,above]at(59.6,-30.3){\(p_{12}\)};
+ \node[ccf tiny,above]at(60.0,-44.7){\(p_{22}\)};
+ \node[ccf tiny,above]at(70.15,0){\(p_1\)};
+ \node[ccf tiny,above]at(69.3,-44.7){\(p_2\)};
+ \node[ccf tiny,below]at(129.10,0){\(y_1(t)\)};
+ \node[ccf tiny,above]at(128.0,-44.7){\(y_2(t)\)};
+\end{tikzpicture}

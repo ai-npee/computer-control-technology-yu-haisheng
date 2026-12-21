@@ -1,0 +1,31 @@
+\bookpage{208}\CCSixPace{11.05}{16.10}{3.5}
+\booksection{神经网络控制技术}{sec0602}
+神经网络控制（Neural Networks Control，NNC）是一种基本上不依赖于精确数学模型的先进控制方法，比较适用于那些具有不确定性或高度非线性的控制对象，并具有较强的适应和学习功能。
+
+\booksubsection{神经网络基础}{sub060201}
+\bookmajoritem{生物神经元模型}{itemBioNeuron}
+人脑是由大量的神经细胞组合而成的，它们之间相互连接。每个神经细胞（也称为神经元）结构如\CCSixFigMention{04}所示。
+
+由图可以看出，脑神经元由细胞体、树突和轴突等构成。细胞体是神经元的中心，它一般又由细胞核、细胞膜等组成。树突是神经元的主要接收器，它主要用来接收信息。轴突的作用主要是传导信息，它将信息从轴突起点传到轴突末梢，轴突末梢与另一个神经元的树突或细胞体构成一种突触的机构，通过突触实现神经元之间的信息传递。
+
+\bookmajoritem{人工神经元模型}{itemArtificialNeuron}
+人工神经网络是利用物理器件或仿真程序来模拟生物神经网络的某些结构和功能。\CCSixFigMention{05}是最典型的人工神经元模型。
+
+\CCSixSide{.48}{.46}{%
+  \CCSixFig{04}{神经细胞结构}{figure-208-004}
+  \begin{center}\fontsize{8.85bp}{12.45bp}\selectfont
+  1—细胞核\quad2—细胞体\quad3—树突\\
+  4—轴突\quad5—髓鞘\quad6—轴突末梢
+  \end{center}
+}{\CCSixFig{05}{人工神经元模型}{figure-208-005}}
+
+\vspace{1.2mm}
+人工神经元模型的输入/输出关系为
+\begin{equation}\label{eq0622}
+ s_j=\sum_{i=1}^{n}w_{ji}x_i-\theta_j=\sum_{i=0}^{n}w_{ji}x_i
+ \quad(x_0=\theta_j,\ w_{j0}=-1),\quad y_j=f(s_j)
+\end{equation}
+\noindent 式中，\(\theta_j\) 为阈值；\(w_{ji}\) 为连接权系数；\(f(\,\cdot\,)\) 为输出变换函数。\CCSixTabMention{07}为几种常用的神经元变换函数。
+
+\bookmajoritem{人工神经网络}{itemNeuralNetwork}
+人工神经网络是一个并行和分布式的信息处理网络结构，该网络结构一般由许多个神经元组成，每个神经元有一个单一的输出，它可以连接到很多其他的神经元，其输入有多个连接通路，每个连接通路对应一个连接权系数。神经网络是一个具有如下性质的有向图：

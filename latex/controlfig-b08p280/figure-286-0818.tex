@@ -1,0 +1,35 @@
+\begin{tikzpicture}[x=1mm,y=.916mm,every node/.append style={font=\fontsize{8.50bp}{9.6bp}\selectfont,inner sep=.50mm},
+ frame/.style={draw=black!81,line width=.49pt,align=center,minimum height=5mm},
+ db/.style={frame,minimum width=6.65mm,inner sep=.5mm}]
+\path[use as bounding box](-10,-2)rectangle(124,86.5);
+\foreach \i/\y/\layer/\inf/\ctr/\obj/\cmd in {
+ 1/79/决策层/决策信息/经营决策系统/投入产出模型/产品策略,
+ 2/64.0/管理层/管理信息/生产管理系统/资金流模型/生产计划,
+ 3/49/调度层/调度信息/生产调度优化/物料与能量平衡/调度指令,
+ 4/34/优化层/{工况与\\核算信息}/过程优化与监控/静态数学模型/优化设定,
+ 5/19/控制层/测量信息/{DCS/控制算法}/动态特性/控制信息}{
+  \node[frame,minimum width=19.7mm] (info\i) at(12.85,\y){\inf};
+  \node[frame,minimum width=29mm] (ctrl\i) at(46.4,\y){\ctr};
+  \node[frame,minimum width=29.25mm] (obj\i) at(89.4,\y){\obj};
+  \node[left] at(-.63,\y){\layer};
+  \draw[control arrow](info\i.east)--(ctrl\i.west);
+  \draw[control arrow](obj\i.west)--node[above,pos=.48]{\cmd}(ctrl\i.east);
+  \ifnum\i<4 \draw[control wire](obj\i.east)--(113.85,\y);\else
+     \draw[control wire](obj\i.east)--(113.85,\y);\fi
+}
+\node[above]at(12.85,82.0){信息};
+\node[above]at(46.4,82.0){控制};
+\node[above]at(89.4,82.0){对象};
+\node[db,minimum height=35.0mm]at(117.2,64.0){关\\系\\数\\据\\库};
+\node[db,minimum height=24.5mm]at(117.2,26.5){实\\时\\数\\据\\库};
+\foreach \a/\b in {5/4,4/3,3/2,2/1}{
+ \draw[control arrow](info\a.north)--(info\b.south);
+ \draw[control arrow](obj\a.north)--(obj\b.south);
+}
+\node[frame,minimum width=81.7mm](bottom)at(50.65,4.1){生产与经营过程};
+\draw[control arrow](bottom.north-|info5.south)--(info5.south);
+\draw[control arrow](bottom.north-|obj5.south)--(obj5.south);
+\foreach \y/\yy in {76.4/66.67,61.5/51.58,46.5/36.54,31.55/21.58,16.48/6.64}{
+ \draw[control wire,fill=white](45.4,\y)--(45.4,\yy+2.15)--(44.55,\yy+2.15)--(46.4,\yy)--(48.25,\yy+2.15)--(47.4,\yy+2.15)--(47.4,\y);
+}
+\end{tikzpicture}

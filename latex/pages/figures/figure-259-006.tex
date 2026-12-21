@@ -1,0 +1,28 @@
+\begin{tikzpicture}[cc8graph,x=1mm,y=-1mm,
+ cc8smallbox/.style={draw,align=center,minimum width=10.3mm,minimum height=8.8mm,inner sep=.35mm,
+  font=\fontsize{8.0bp}{9.0bp}\selectfont}]
+ \node[anchor=east] at (0,9.00){\bookref{partDCSManagement}{综合管理级}};
+ \node[anchor=east] at (0,25.60){\bookref{partDCSMonitoring}{集中监控级}};
+ \node[anchor=east] at (0,42.80){\bookref{partDCSControl}{分散控制级}};
+ \node[anchor=east] at (0,57.60){\bookref{partDCSDevice}{现场设备级}};
+ \node[cc8smallbox] (manager) at (12.8,8.6){管理\\计算机};
+ \node[cc8smallbox] (gateA) at (65.5,8.6){网间\\连接器};
+ \draw[cc8arr] (gateA.north)--(65.5,.51)--(78.3,.51) node[right,inner sep=.3mm]{其他局域网};
+ \draw (-1.9,16.70)--(81.6,16.70);
+ \draw (manager.south)--(12.8,16.70) (gateA.south)--(65.5,16.70);
+ \node[anchor=south] at (38.4,15.56){局部网络（LAN）};
+ \node[cc8smallbox] (engineer) at (12.5,26.00){工程师\\操作站};
+ \node[cc8smallbox] (operator) at (31.7,26.00){操作员\\操作站};
+ \node[cc8smallbox] (monitor) at (51.2,26.00){监控\\计算机};
+ \node[cc8smallbox] (gateB) at (70.4,26.00){网间\\连接器};
+ \draw (70.4,16.70)--(gateB.north);
+ \draw (-1.9,35.05)--(81.6,35.05)node[right,inner sep=.45mm]{通信网络};
+ \foreach \x/\name in {12.5/engineer,31.7/operator,51.2/monitor,70.4/gateB}{\draw (\name.south)--(\x,35.05);}
+ \node[cc8smallbox] (onsite) at (8.60,43.2){现场\\控制站};
+ \node[cc8smallbox] (plc) at (26.50,43.2){PLC};
+ \node[cc8smallbox] (regulator) at (44.70,43.2){智能\\调节器};
+ \node[cc8smallbox] (other) at (63.20,43.2){其他测\\控装置};
+ \foreach \x/\name in {8.60/onsite,26.50/plc,44.70/regulator,63.20/other}{
+   \node[cc8smallbox,minimum height=12.40mm] (device) at (\x,57.6){执行器\\传感器\\变送器};
+   \draw (\x,35.05)--(\name.north) (\name.south)--(device.north);}
+\end{tikzpicture}

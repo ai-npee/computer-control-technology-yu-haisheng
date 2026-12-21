@@ -1,0 +1,33 @@
+
+\begin{tikzpicture}[x=1mm,y=1mm,line width=.38pt,
+ every node/.style={font=\small,inner sep=0pt,align=center},
+ ccDash/.style={dash pattern=on 7mm off .55mm on 1mm off .55mm}]
+\node[draw,minimum width=20.6mm,minimum height=8.3mm] (station) at (52.35,0) {操作站};
+\draw (0,-9.35)--(117.95,-9.35) node[pos=.66,above=.65mm] {现场总线};
+\draw (51.2,-4.15)--(51.2,-9.35);
+\draw (45.05,-9.35)|-(0,-14.77) node[pos=.83,above=.6mm] {现场总线};
+\draw (51.7,-9.35)|-(3.05,-30.78) node[pos=.84,above=.6mm] {现场总线};
+\draw (57.55,-9.35)|-(111.8,-25.78) node[pos=.72,above=.7mm] {现场总线};
+\foreach \x in {12.75,15.85,35.4,38.6}{\draw (\x,-14.77)--++(0,-5.3);}
+\foreach \x in {16.0,19.15,38.58,41.75}{\draw (\x,-30.78)--++(0,-5.3);}
+\node at (32.8,-17.2) {\(\cdots\)};
+\node at (32.8,-21.25) {现场设备};
+\node at (29.6,-33.4) {\(\cdots\)};
+\node at (28.6,-36.7) {现场设备};
+\draw[ccDash] (63.85,-20.1) rectangle (118.3,-42.4);
+\foreach \x in {74.3,102.55}{
+  \draw (\x,-25.78)--++(0,-5.15);
+  \draw (\x,-32.9) circle[radius=2mm];
+  \draw (\x-1.36,-31.54)--++(2.72,-2.72) (\x-1.36,-34.26)--++(2.72,2.72);
+}
+\foreach \x in {80.55,108.8}{
+  \draw (\x,-25.78)--++(0,-5.05);
+  \draw (\x-1.83,-32.55) arc[start angle=180,end angle=0,x radius=1.83mm,y radius=1.95mm] --cycle;
+  \draw (\x,-32.55)--(\x,-35.2);
+  \draw (\x,-35.2)--(\x-3.3,-33.85)--(\x-3.3,-36.6)--cycle
+        (\x,-35.2)--(\x+3.3,-33.85)--(\x+3.3,-36.6)--cycle;
+}
+\node at (91.15,-32.35) {\(\cdots\)};
+\node at (78.6,-38.8) {现场设备};
+\node at (92.2,-40.6) {工业过程};
+\end{tikzpicture}

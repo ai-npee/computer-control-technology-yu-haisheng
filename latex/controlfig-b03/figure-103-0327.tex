@@ -1,0 +1,24 @@
+\begin{tikzpicture}[x=.90mm,y=.92mm]
+\draw[control wire] (0,0) rectangle (11,33);
+\node[control graph label,align=center,inner sep=0] at (5.5,16.7) {微\\型\\计\\算\\机};
+\draw[control wire] (28.5,-3) rectangle (42,35);
+\draw[control wire] (11,18.25)--(14.8,20.45)--(14.8,19.2)--(24.8,19.2)--(24.8,20.45)--(28.5,18.25)--(24.8,16.05)--(24.8,17.3)--(14.8,17.3)--(14.8,16.05)--cycle;
+\node[control graph label] at (19.75,22.5) {ISA总线};
+\node[control graph label] at (35.25,16.1) {PCL-730};
+\draw[control wire] (58,17.7) rectangle (70,31.5);
+\draw[control wire] (58,-2.4) rectangle (70,11.2);
+\node[control graph label,align=center] at (64,24.6) {驱动\\电路};
+\node[control graph label,align=center] at (64,4.4) {驱动\\电路};
+\foreach \yy/\i in {27.9/0,24.6/1,21.3/2,7.7/8,4.4/9,1.1/10}{
+ \draw[control arrow] (42,\yy)--(58,\yy);
+ \node[control graph label,anchor=east,inner xsep=.55mm] at (42,\yy) {\(\mathrm{DO}_{\i}\)};
+}
+\foreach \yy in {24.6,4.4}{
+ \draw[control wire] (91.5,\yy) circle[radius=6.1];
+ \draw[control wire] (70,\yy)--(85.4,\yy);
+ \draw[control wire] (70,\yy+3.3)--(86.36,\yy+3.3);
+ \draw[control wire] (70,\yy-3.3)--(86.36,\yy-3.3);
+}
+\node[control graph label] at (91.5,33.05) {\(x\)轴步进电动机};
+\node[control graph label] at (91.5,12.8) {\(y\)轴步进电动机};
+\end{tikzpicture}

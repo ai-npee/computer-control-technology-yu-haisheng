@@ -1,0 +1,18 @@
+% 图3-13；图上8步由实际轨迹顺序自动编号。
+\begin{tikzpicture}[x=8.2mm,y=7.05mm,>=latex,font=\scriptsize]
+ \draw[->] (0,0)--(5.03,0) node[below left] {$x$};
+ \draw[->] (0,0)--(0,4.98) node[left] {$y$};
+ \node[below left,inner sep=.8pt] at (0,0) {0};
+ \foreach \n in {1,...,4} {
+   \node[below,inner sep=1.1pt] at (\n,0){\n};
+   \node[left,inner sep=1.1pt] at (0,\n){\n};}
+ \draw[semithick] (4,0) arc[start angle=0,end angle=90,radius=4];
+ \draw[gray] (1,0)--(1,4) (2,0)--(2,4);
+ \foreach \j in {1,2,3}{\draw[gray] (0,\j)--(3,\j);}
+ \foreach \xa/\ya/\xb/\yb/\where [count=\step] in {
+ 4/0/3/0/above,3/0/3/1/right,3/1/3/2/right,3/2/3/3/right,
+ 3/3/2/3/below,2/3/2/4/right,2/4/1/4/above,1/4/0/4/above}{
+  \def\stepPos{.40}\ifnum\step=4\relax\def\stepPos{.23}\fi\ifnum\step=6\relax\def\stepPos{.73}\fi
+  \draw[->] (\xa,\ya)--(\xb,\yb) node[pos=\stepPos,\where,inner sep=.6pt]{\step};}
+\end{tikzpicture}
+

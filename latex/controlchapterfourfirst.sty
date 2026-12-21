@@ -1,0 +1,35 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{controlchapterfourfirst}[2026/12/21 Local Chapter 4 native vector helpers]
+\newcommand\CCRightItemStart{\bookstepstart}
+\newcommand\CCRightItem[1]{\bookstepitem{#1}}
+\makeatletter
+% A printed reference keeps its observed text when the next batch is not loaded.
+% Only a real subfigure label can activate a subfigure link.
+\newcommand\CCFutureFigure[3]{%
+ \ifcsname r@#1#3\endcsname
+   \bookref{#1#3}{\mbox{图\,#2#3}}%
+ \else\ifcsname r@#1\endcsname \bookref{#1}{\mbox{图\,\ref*{#1}#3}}%
+ \else \mbox{图\,#2#3}\fi\fi}
+\makeatother
+\tikzset{
+ ccloop/.style={draw=ControlGraph,text=ControlInk,line width=.42bp,line cap=round,line join=round},
+ ccdiagramfont/.style={font=\fontsize{8.5bp}{9.3bp}\selectfont},
+ cctext/.style={ccdiagramfont,above,inner sep=.35mm,outer sep=0pt},
+ ccblock/.style={ccdiagramfont,rectangle,draw=ControlGraph,line width=.44bp,inner sep=1.0mm,align=center},
+ ccsignal/.style={-{Stealth[length=1.63mm,width=.86mm]},line width=.42bp}}
+\newcommand\CCSumming[2]{%
+ \node[circle,draw=ControlGraph,inner sep=0pt,minimum size=3.6mm,outer sep=0pt](#1)at#2{};
+ \draw (#1.45)--(#1.225) (#1.135)--(#1.315);}
+\newcommand\CCSwitch[3]{%
+ \draw (#1,#3)--(#2,{#3+2.10});
+ \node[ccdiagramfont,inner sep=.55mm,anchor=north]at({(#1+#2)/2},#3){\(T\)};}
+
+% Measured folio pacing; same font and graphic counter as the book.
+\newcommand\CCFolioPace[2]{%
+ \normalsize\bookpace{#1}%
+ \abovedisplayskip=#2bp plus 1.1bp minus .8bp\relax
+ \belowdisplayskip=#2bp plus 1.1bp minus .8bp\relax
+ \abovedisplayshortskip=2.2bp plus .9bp\relax
+ \belowdisplayshortskip=2.2bp plus .9bp\relax}
+\endinput
+

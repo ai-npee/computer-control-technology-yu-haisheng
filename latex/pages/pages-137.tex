@@ -1,0 +1,64 @@
+\bookpage{137}
+\CCDFolio{15.65}{3.25}
+\noindent 对于典型输入函数
+\begin{equation}\label{eq0469}
+ r(t)=\frac{1}{(q-1)!}\,t^{q-1}
+\end{equation}
+\noindent 对应的 \(Z\) 变换为
+\begin{equation}\label{eq0470}
+ R(z)=\frac{B_r(z)}{(1-z^{-1})^q}
+\end{equation}
+\noindent 式中，\(B_r(z)\) 是不包含 \((1-z^{-1})\) 因子的关于 \(z^{-1}\) 的多项式，当 \(q\) 分别等于 1、2、3 时，对应的典型输入为单位阶跃、单位速度、单位加速度输入函数。
+
+为了满足闭环控制系统准确性的要求，根据 \(Z\) 变换的终值定理，系统的稳态误差为
+\begin{equation}\label{eq0471}
+ \begin{aligned}[b]
+ e(\infty)
+ &=\lim_{z\to1}\big[(1-z^{-1})E(z)\big]
+  =\lim_{z\to1}\big[(1-z^{-1})R(z)\Phi_{\mathrm e}(z)\big]\\
+ &=\lim_{z\to1}\left[(1-z^{-1})\frac{B_r(z)}{(1-z^{-1})^q}\Phi_{\mathrm e}(z)\right]
+ \end{aligned}
+\end{equation}
+\noindent 由于 \(B_r(z)\) 没有 \((1-z^{-1})\) 因子，因此要使稳态误差 \(e(\infty)\) 为零，必须有
+\begin{equation}\label{eq0472}
+ \Phi_{\mathrm e}(z)=1-\Phi(z)=(1-z^{-1})^q F(z)
+\end{equation}
+\noindent 即有
+\begin{equation}\label{eq0473}
+ \Phi(z)=1-\Phi_{\mathrm e}(z)=1-(1-z^{-1})^q F(z)
+\end{equation}
+\noindent 这里 \(F(z)\) 是关于 \(z^{-1}\) 的待定系数多项式。显然，为了使 \(\Phi(z)\) 能够实现，\(F(z)\) 中的首项应取为 1，即
+\begin{equation}\label{eq0474}
+ F(z)=1+f_1z^{-1}+f_2z^{-2}+\cdots+f_pz^{-p}
+\end{equation}
+\noindent 可以看出，\(\Phi(z)\) 具有 \(z^{-1}\) 的最高幂次为 \(N=p+q\)，这表明系统闭环输出响应在采样点的值经 \(N\) 拍可达到稳态。
+
+为了满足闭环控制系统快速性的要求，特别当 \(p=0\) 时，即 \(F(z)=1\) 时，系统在采样点的输出可在最少拍 \(N_{\min}=q\) 内达到稳态，即为最少拍控制。因此最少拍控制器设计时选择 \(\Phi(z)\) 为
+\begin{equation}\label{eq0475}
+ \Phi(z)=1-\Phi_{\mathrm e}(z)=1-(1-z^{-1})^q
+\end{equation}
+\noindent 即
+\[
+ \Phi_{\mathrm e}(z)=(1-z^{-1})^q
+\]
+\noindent 由式\CCDEqRef{eq0462}可知，最少拍控制器 \(D(z)\) 为
+\begin{equation}\label{eq0476}
+ D(z)=\frac1{G(z)}\cdot\frac{\Phi(z)}{1-\Phi(z)}
+   =\frac{1-(1-z^{-1})^q}{G(z)(1-z^{-1})^q}
+\end{equation}
+
+\bookmajoritem{典型输入下的最少拍控制系统分析}{itm04030202}
+\bookparenitem{单位阶跃输入 \texorpdfstring{\((q=1)\)}{（q=1）}}{itm0403020201}
+输入函数 \(r(t)=1(t)\)，其 \(Z\) 变换和拉普拉斯变换分别为
+\[
+ R(z)=\frac{1}{1-z^{-1}},\qquad R(s)=\frac1s
+\]
+\noindent 由式\CCDEqRef{eq0475}可知
+\[
+ \Phi(z)=1-(1-z^{-1})^q=z^{-1}
+\]
+\noindent 因而有
+\[
+ E(z)=R(z)\Phi_{\mathrm e}(z)=R(z)[1-\Phi(z)]
+ =\frac1{1-z^{-1}}(1-z^{-1})=1
+\]

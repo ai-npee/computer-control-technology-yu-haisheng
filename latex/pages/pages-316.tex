@@ -1,0 +1,41 @@
+\bookpage{316}
+\noindent \(+50\)\,℃变换成DC \ccrange{4}{20}\,mA信号，送至32路I/V变换板CMB5419-1B，把DC \ccrange{4}{20}\,mA信号变换成DC \ccrange{1}{5}\,V信号，最后把DC \ccrange{1}{5}\,V信号送至32路12位光电隔离A-D板IPC5488，从而实现温度的数据采集。选用10台电容式压力变送器CECY-150G，进行压力测量变送，即将\ccrange{0}{0.25}\,MPa压力变换成DC \ccrange{4}{20}\,mA信号，同样经过I/V板送至A-D板。选用10台电容式液位变送器CECY-341G（实际上是单法兰差压变送器），进行液位测量和变送，即将\ccrange{0}{0.2}\,MPa的差压转换成DC \ccrange{4}{20}\,mA信号，同样经I/V变换送至A-D板。
+
+\bookparenitem{模拟量输出通道设计}{paren0903030102}
+本系统自动控制30个温度，即使用30个电动调节阀ZDLP-6B，通过调节阀自动调节阀门开度，从而调节冷却液（淡酒精）流量，达到控制发酵温度的目的。
+
+在模拟输出通道中，采用8路12位光电隔离D-A转换板IPC5486，将计算机输出的控制量转换成DC \ccrange{4}{20}\,mA信号，该信号送至操作器DFQ-2100，DFQ-2100具有自动和手动切换功能，DFQ-2100输出DC \ccrange{4}{20}\,mA信号送至电动调节阀，从而实现控制30个调节阀，达到控制温度的目的。
+
+另外，系统还配有DC \(+24\)\,V电源给变送器、操作器供电。因采用光电隔离技术，故A-D板和D-A板都采用了DC/DC电源变换模块，提供光电隔离所需的工作电源。
+
+\bookmajoritem{系统软件的设计}{major09030302}
+\bookparenitem{数据采集程序}{paren0903030201}
+首先按顺序采集30个温度信号，然后再采集10个压力信号，最后采集10个液位信号，这些信号共采集5遍并存储起来，采样周期 \(T=2\,\mathrm{s}\)。变送器输出的DC \ccrange{4}{20}\,mA信号，经I/V变换后产生DC \ccrange{1}{5}\,V信号，送至IPC5488板卡进行12位A-D转换。
+
+\bookparenitem{数字滤波程序}{paren0903030202}
+将每个信号的5次测量值排序，去掉一个最大值和一个最小值，剩余3个求平均值即为该信号的测量结果，即采用中位值滤波法与平均值滤波法相结合来实现数字滤波。
+
+\bookparenitem{标度变换程序}{paren0903030203}
+对于12位A-D转换IPC5488板卡，因DC \ccrange{0}{5}\,V时输出为\ccrange{000}{FFFH}，则DC \ccrange{1}{5}\,V时输出为\ccrange{333H}{FFFH}，即十进制\ccrange{819}{4095}。对于12位A-D转换后的二进制数 \(x\)，对应的实际物理量需按下面方法求得。
+\bookstepstart
+\bookstepitem{step090303020301}温度的标度变换。温度的量程范围为\ccrange{-20}{+50}\,℃，其标度变换计算公式为
+\begin{equation}\label{eq0901}
+ y=\left[\frac{50-(-20)}{4095-819}(x-819)+(-20)\right]\unitdegree=(0.021368x-37.5)\unitdegree
+\end{equation}
+\bookstepitem{step090303020302}压力的标度变换。压力的量程范围为\ccrange{0}{0.25}\,MPa，其标度变换计算公式为
+% The supplied scan clearly reads 10^{5} on the MPa line, not 10^{-5}.
+% Keep the visible source; the adjacent kPa line and preceding expression identify a likely print error.
+\begin{equation}\label{eq0902}
+\begin{aligned}[b]
+ P&=\left[\frac{0.25-0}{4095-819}(x-819)+0\right]\,\mathrm{MPa}=(7.63126\times10^{5}x-0.0625)\,\mathrm{MPa}\\
+  &=(7.63126\times10^{-2}x-62.5)\,\mathrm{kPa}
+\end{aligned}
+\end{equation}
+\bookstepitem{step090303020303}液位的标度变换。液位的量程范围（差压）为\ccrange{0}{0.2}\,MPa，其标度变换公式为
+\begin{equation}\label{eq0903}
+ H=\left[\frac{0.2\times10^{6}-0}{Dg(4095-819)}(x-819)+0\right]\,\mathrm{m}=\frac{61.05x-50000}{Dg}\,\mathrm{m}
+\end{equation}
+\noindent 式中，\(D\) 为啤酒（麦汁）的密度，单位为 \(\mathrm{kg/m^3}\)；\(g\) 为重力加速度，单位为 \(\mathrm{m/s^2}\)；\(H\) 的单位为 \(\mathrm m\)。
+
+\bookparenitem{给定工艺曲线的实时插补计算}{paren0903030204}
+给定工艺曲线由多段折线组成，每一段都是直线（见\bookfigref{fig0907}），故采用直线插补算法来

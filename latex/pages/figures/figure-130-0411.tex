@@ -1,0 +1,18 @@
+\begin{tikzpicture}[x=1mm,y=1mm]
+ \CCLSum{sum}{(17.3,0)}
+ \node[ccl process,minimum width=16.1mm,minimum height=12.8mm] (r) at (40.5,0)
+  {\(K_{\mathrm P}\!\left(1+\frac{1}{T_{\mathrm I}s}\right)\)};
+ \node[ccl process,minimum width=15.5mm,minimum height=9.4mm] (different) at (17.3,-15.9)
+  {\(\displaystyle\frac{1+T_{\mathrm D}s}{1+\gamma T_{\mathrm D}s}\)};
+ \draw[control arrow] (1.5,0)--(sum.west);
+ \draw[control arrow] (sum.east)--(r.west);
+ \draw[control arrow] (r.east)--(65.1,0);
+ \draw[control arrow] (65.1,-29.4)--(17.3,-29.4)--(different.south);
+ \draw[control arrow] (different.north)--(sum.south);
+ \node[ccl lab,above] at (5.2,0) {$r(t)$};
+ \node[ccl small] at (13.9,1.6) {$+$};
+ \node[ccl small] at (15.9,-3.2) {$-$};
+ \node[ccl lab,above] at (25.1,0) {$e(t)$};
+ \node[ccl lab,above] at (61.5,0) {$u(t)$};
+ \node[ccl lab,above] at (43.6,-29.4) {$y(t)$};
+\end{tikzpicture}

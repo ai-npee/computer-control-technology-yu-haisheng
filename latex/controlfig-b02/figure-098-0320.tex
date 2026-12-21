@@ -1,0 +1,27 @@
+% 图3-20，前加减速与两坐标轴后加减速的原示意。
+\begin{tikzpicture}[x=1mm,y=1mm,>=latex,
+ fblock/.style={draw,minimum width=16.3mm,minimum height=5.1mm,align=center,inner sep=1pt},
+ every node/.style={font=\scriptsize},every path/.style={line width=.43bp}]
+ \node[fblock] (pre) at (26.5,4.6) {前加减速};
+ \node[fblock,minimum width=4.7mm,minimum height=17.1mm] (interp) at (45.1,0)
+    {插\\补\\器};
+ \node[fblock] (postx) at (64.3,4.6) {后加减速};
+ \node[fblock] (posty) at (64.3,-4.7) {后加减速};
+ \node[fblock,minimum width=4.7mm,minimum height=17.1mm] (fine) at (83.7,0)
+    {精\\插\\补};
+ \draw[->] (0,4.6)--(pre.west) node[pos=.52,above] {指令速度 \(v\)};
+ \draw[->] (pre.east)--(42.7,4.6) node[pos=.42,above] {$v_s'$};
+ \draw[->] (0,-4.7)--(42.7,-4.7) node[pos=.34,above] {坐标位置 \(X,Y\)};
+ \draw[->] (47.5,4.6)--(postx.west) node[midway,above] {$\Delta X$};
+ \draw[->] (47.5,-4.7)--(posty.west) node[midway,above] {$\Delta Y$};
+ \draw[->] (postx.east)--(81.4,4.6) node[midway,above] {$\Delta X'$};
+ \draw[->] (posty.east)--(81.4,-4.7) node[midway,above] {$\Delta Y'$};
+ \draw[->] (86.10,4.6)--(102.6,4.6);
+ \draw[->] (86.10,-4.7)--(102.6,-4.7);
+ \foreach \h in {5.30,-4.0}{
+  \draw (89.0,\h)--++(1.5,0)--++(0,2.95)--++(1.35,0)--++(0,-2.95)
+   --++(1.55,0)--++(0,2.95)--++(1.35,0)--++(0,-2.95)
+   --++(1.55,0)--++(0,2.95)--++(1.35,0)--++(0,-2.95)--++(1.55,0);
+ }
+\end{tikzpicture}
+

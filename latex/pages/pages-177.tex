@@ -1,0 +1,82 @@
+% 原印177（物理184）：只在(5-48)续式处设编号；例5-3的解续178。
+\bookpage{177}
+\bookpace{15.32}
+\optDisplay{2.47}\optTightMath{.87}{1.3}
+\begin{equation}\label{eq0548}
+ \bookref{eq0548lead}{\ensuremath{=(\ov F_{bb}-\ov K\ov F_{ab})\widetilde{\ov x}_b(k)}}
+\end{equation}
+\noindent 从而求得降阶观测器状态重构误差的特征方程为
+\begin{equation}\label{eq0549}
+ \bigl|z\ov I-\ov F_{bb}+\ov K\ov F_{ab}\bigr|=0
+\end{equation}
+\noindent 同理，为了获得期望的状态重构性能，由式\optEq{36}和式\optEq{49}可得
+\begin{equation}\label{eq0550}
+ \alpha(z)=\bigl|z\ov I-\ov F_{bb}+\ov K\ov F_{ab}\bigr|
+\end{equation}
+\noindent 观测器的增益矩阵 \(\ov K\) 可由式\optEq{50}求得。若给定降阶观测器的极点，也即 \(\alpha(z)\) 为已知，如果仍只考虑单输出（即 \(\ov x_a(k)\) 的维数为1）的情况，根据式\optEq{50}即可解得增益矩阵 \(\ov K\)。这里，对于任意给定的极点，\(\ov K\) 具有唯一解的充分必要条件也是系统完全能观，即式\optEq{39}成立。
+
+\begin{bookexample}{ex0503}
+设被控对象的连续状态方程为
+\begin{equation}\label{eq0551}
+ \begin{cases}
+  \dot{\ov x}(t)=\ov A\ov x(t)+\ov B\ov u(t)\\
+  \ov y(t)=\ov C\ov x(t)
+ \end{cases}
+\end{equation}
+\noindent 式中，\(\ov A=\begin{pmatrix}0&1\\0&0\end{pmatrix}\)；
+ \(\ov B=\begin{pmatrix}0\\1\end{pmatrix}\)；
+ \(\ov C=\begin{pmatrix}1&0\end{pmatrix}\)。
+
+\noindent 采样周期为 \(T=0.1\,\mathrm{s}\)，要求确定 \(\ov K\)。
+\optexpart{0503}{1}
+设计预报观测器，并将观测器特征方程的两个极点配置在 \(z_{1,2}=0.2\) 处。
+\optexpart{0503}{2}
+设计现时预测器，并将观测器特征方程的两个极点配置在 \(z_{1,2}=0.2\) 处。
+\optexpart{0503}{3}
+假定 \(x_1\) 是能够量测的状态，\(x_2\) 是需要估计的状态，设计降阶观测器，并将观测器特征方程的极点配置在 \(z=0.2\) 处。
+
+\begin{booksolution}
+将式\optEq{51}离散化，得离散状态方程为
+\begin{equation}\label{eq0552}
+ \begin{cases}
+  \ov x(k+1)=\ov F\ov x(k)+\ov G\ov u(k)\\
+  \ov y(k)=\ov C\ov x(k)
+ \end{cases}
+\end{equation}
+\begin{equation}\label{eq0553}
+ \optLead{其中}
+ \ov F=\mathrm e^{\ov A T}=\begin{pmatrix}1&T\\0&1\end{pmatrix},
+ \quad
+ \ov G=\int_0^T\mathrm e^{\ov A\tau}\,\mathrm d\tau\,\ov B
+   =\begin{pmatrix}\tfrac{T^2}{2}\\T\end{pmatrix}
+\end{equation}
+\noindent 将 \(T=0.1\,\mathrm{s}\) 代入式\optEq{53}得
+\[
+ \ov F=\begin{pmatrix}1&0.1\\0&1\end{pmatrix},
+ \quad
+ \ov G=\begin{pmatrix}0.005\\0.1\end{pmatrix}
+\]
+\optsolpart{0503}{1}
+由已知条件知
+\begin{equation}\label{eq0554}
+ \alpha(z)=(z-z_1)(z-z_2)=(z-0.2)^2=z^2-0.4z+0.04=0
+\end{equation}
+\begin{equation}\label{eq0555}
+ \begin{aligned}[b]
+ \bigl|z\ov I-\ov F+\ov K\ov C\bigr|
+ &=\left|\begin{pmatrix}z&0\\0&z\end{pmatrix}-\begin{pmatrix}1&0.1\\0&1\end{pmatrix}
+  +\begin{pmatrix}k_1\\k_2\end{pmatrix}\begin{pmatrix}1&0\end{pmatrix}\right|\\
+ % 原印(5-55)此行的括号后未印 z；保留纸面，疑漏字只列校勘。
+ &=z^2-(2-k_1)+1-k_1+0.1k_2=0
+ \end{aligned}
+\end{equation}
+\noindent 比较式\optEq{54}和式\optEq{55}，得
+\[
+ \begin{cases}2-k_1=0.4\\1-k_1+0.1k_2=0.04\end{cases}
+\]
+\[
+ \optLead{解得}
+ \begin{cases}k_1=1.6\\k_2=6.4\end{cases}
+ \qquad\text{即}\qquad
+ \ov K=\begin{pmatrix}1.6\\6.4\end{pmatrix}
+\]

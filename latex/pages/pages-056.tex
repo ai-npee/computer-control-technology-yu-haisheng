@@ -1,0 +1,27 @@
+
+% 原印56（扫描物理63）。原印55的PCL-813B例已经完整收完，新小节。
+\bookpage{56}
+\booksubsection{模拟量输出接口与过程通道模板设计}{sub020403}
+PCL-726 是研华公司推出的 D-A 板卡，分辨率为 12 位；线性度为 \(\pm1/2\) 位，提供 6 通道模拟量输出，每个通道可以设置成 0～5V、0～10V、\(\pm5\)V、\(\pm10\)V 和 4～20mA 输出。另外，PCL-726 还提供与 TTL 兼容的 16 通道数字量输出和 16 通道数字量输入。板卡组成框图如\CCBFirstFig{fig0249}所示。
+\par\vspace{2.0mm}
+\begin{bookfigure}{fig0249}{\CCBFigureReturn{fig0249}{PCL-726 板卡组成框图}}
+  \input{art/fig0249.tex}
+\end{bookfigure}
+
+\bookparenitem{寄存器格式}{itemPCL726Registers}
+寄存器的地址分配如\CCBFirstTab{tab0211}所示。
+\begin{booktable}{tab0211}{\CCBFigureReturn{tab0211}{PCL-726 寄存器地址分配}}
+  \setlength{\tabcolsep}{1mm}\renewcommand{\arraystretch}{1.23}
+  \input{art/tab0211.tex}
+\end{booktable}
+
+\bookparenitem{D-A 转换程序流程}{itemPCL726Flow}
+D-A 转换程序流程如下（以通道 1 为例）：
+\CCBBullet{选择通道地址 \(n=1\)（\(n=1\sim6\)）。}
+\CCBBullet{确定 D-A 高 4 位数据地址（基地址+00）。}
+\CCBBullet{置 D-A 高 4 位数据（\(\mathrm D_3\sim\mathrm D_0\) 有效）。}
+\CCBBullet{确定 D-A 低 8 位数据地址（基地址+01）。}
+\CCBBullet{置 D-A 低 8 位数据并启动转换。}
+
+\bookparenitem{程序设计举例}{itemPCL726Program}
+PCL-726 的 D-A 输出、数字量输入等操作均不需要状态查询，分辨率为 12 位，000H～0FFFH 分别对应输出 0\%～100\%，若输出 50\%，则对应的输出数字量为 7FFH，设基地址为

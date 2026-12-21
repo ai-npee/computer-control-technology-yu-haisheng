@@ -1,0 +1,67 @@
+% 原印185（物理192）：图5-13、(5-93)--(5-102)，下叶继续同一最优控制计算。
+\bookpage{185}
+\bookpace{15.61}
+\optDisplay{2.10}\optTightMath{.88}{1.25}
+\noindent 其中，加权矩阵 \(\ov Q_0\) 和 \(\overline{\ov Q}_1\) 为非负定对称阵，\(\overline{\ov Q}_2\) 为正定对称阵，\(N\) 为正整数。
+
+式\optEq{91}即为LQ最优控制器。带LQ最优控制器调节系统 \([r(k)=0]\) 结构如\optFigMention{13}所示。
+
+\begin{bookfigure}{fig0513}{\bookref{fig0513call}{带LQ最优控制器的调节系统 \([r(k)=0]\) 结构}}
+ \input{controlfig-b05p177/figure-185-0513.tex}
+\end{bookfigure}
+
+当 \(N\) 为有限时，称为有限时间最优调节器问题。实际上应用最多的是要求 \(N=\infty\)，设计无限时间最优调节器，计算 \(\ov L(k)\) 的稳态解。
+
+\bookmajoritem{二次型性能指标函数的离散化}{major05030102}
+二次型性能指标函数式\optEq{91}是以连续时间形式表示的，并可进一步表示为
+\begin{equation}\label{eq0593}
+ J=\ov x^{\mathrm T}(N)\ov Q_0\ov x(N)+\sum_{k=0}^{N-1}J(k)
+\end{equation}
+\begin{equation}\label{eq0594}
+ \optLead{且}J(k)=\int_{kT}^{(k+1)T}
+  [\ov x^{\mathrm T}(t)\overline{\ov Q}_1\ov x(t)+\ov u^{\mathrm T}(t)\overline{\ov Q}_2\ov u(t)]\,\mathrm dt
+\end{equation}
+\noindent 根据式\optEq{87}和式\optEq{88}，当 \(kT\leq t\leq(k+1)T\) 时可以解得
+\begin{equation}\label{eq0595}
+ \begin{aligned}[b]
+ \ov x(t)&=\mathrm e^{\ov A(t-kT)}\ov x(k)+\int_{kT}^t\mathrm e^{\ov A(t-\tau)}
+        \ov B\ov u(\tau)\,\mathrm d\tau\\
+ &=\mathrm e^{\ov A(t-kT)}\ov x(k)+\int_{kT}^t\mathrm e^{\ov A(t-\tau)}\,\mathrm d\tau\,\ov B\ov u(k)
+ \end{aligned}
+\end{equation}
+\noindent 将式\optEq{95}和式\optEq{88}代入式\optEq{94}，并整理得
+\begin{equation}\label{eq0596}
+ J(k)=\ov x^{\mathrm T}(k)\ov Q_1\ov x(k)+2\ov x^{\mathrm T}(k)\ov Q_{12}\ov u(k)
+      +\ov u^{\mathrm T}(k)\ov Q_2\ov u(k)
+\end{equation}
+\noindent 式中
+\begin{equation}\label{eq0597}
+ \ov Q_1=\int_0^T\mathrm e^{\ov A^{\mathrm T}t}\overline{\ov Q}_1\mathrm e^{\ov A t}\,\mathrm dt
+\end{equation}
+\begin{equation}\label{eq0598}
+ \ov Q_{12}=\left[\int_0^T\mathrm e^{\ov A^{\mathrm T}t}\overline{\ov Q}_1
+ \left(\int_0^t\mathrm e^{\ov A\tau}\,\mathrm d\tau\right)\mathrm dt\right]\ov B
+\end{equation}
+\begin{equation}\label{eq0599}
+ \ov Q_2=\ov B^{\mathrm T}\left[\int_0^T
+ \left(\int_0^t\mathrm e^{\ov A^{\mathrm T}\tau}\,\mathrm d\tau\right)
+ \overline{\ov Q}_1\left(\int_0^t\mathrm e^{\ov A\tau}\,\mathrm d\tau\right)
+ \mathrm dt\right]\ov B+\overline{\ov Q}_2T
+\end{equation}
+\noindent 将式\optEq{96}代入式\optEq{93}得到等效的离散二次型性能指标函数为
+\begin{equation}\label{eq05100}
+ \begin{aligned}[b]
+ &J=\ov x^{\mathrm T}(N)\ov Q_0\ov x(N)+
+   \sum_{k=0}^{N-1}\bigl[\ov x^{\mathrm T}(k)\ov Q_1\ov x(k)+2\ov x^{\mathrm T}(k)\ov Q_{12}\ov u(k)
+   +\ov u^{\mathrm T}(k)\ov Q_2\ov u(k)\bigr]\\[-.08em]
+ &\phantom{J}
+ \end{aligned}
+\end{equation}
+
+\bookmajoritem{最优控制规律计算}{major05030103}
+对式\optEq{89}所示的离散被控对象，若使式\optEq{100}所示的离散二次型性能指标函数为最小，则式\optEq{92}所示的离散控制规律 \(\ov L\) 的递推公式为
+\begin{gather}
+ \ov u(k)=-\ov L(k)\ov x(k)\label{eq05101}\\
+ \ov L(k)=[\ov Q_2+\ov G^{\mathrm T}\ov S(k+1)\ov G]^{-1}
+       [\ov G^{\mathrm T}\ov S(k+1)\ov F+\ov Q_{12}^{\mathrm T}]\label{eq05102}
+\end{gather}

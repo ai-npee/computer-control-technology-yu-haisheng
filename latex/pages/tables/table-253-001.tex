@@ -1,0 +1,17 @@
+\begin{tikzpicture}[x=1mm,y=-1mm,cc8graph,font=\fontsize{9bp}{10.8bp}\selectfont]
+ \pgfmathsetmacro{\cceightW}{(\the\linewidth)/(1mm)-.26}
+ \draw[line width=.67bp] (0,0)--(\cceightW,0) (0,36.9)--(\cceightW,36.9);
+ \foreach \n in {0,...,3}{\draw (0,{11.3+6.40*\n})--(\cceightW,{11.3+6.40*\n});}
+ \foreach \x in {40.5,81.0,122.8}{\draw (\x,0)--(\x,36.9);}
+ \draw (0,0)--(40.5,11.3);
+ \node[anchor=east] at (38.8,3.16){控制方式};
+ \node[anchor=west] at (1.9,9.12){性能比较};
+ \node at (60.75,5.80){CSMA/CD};
+ \node at (101.90,5.80){Token Ring};
+ \node at (143.95,5.80){Token Bus};
+ \foreach \num/\labeltext/\A/\B/\C in {1/低负载/好/中/差,2/高负载/差/好/好,3/短\quad 包/差/中/中,4/长\quad 包/中/好/差}{
+  \pgfmathsetmacro{\y}{11.3+(\num-.5)*6.40}
+  \node at (20.25,\y){\labeltext};
+  \node at (60.75,\y){\A}; \node at (101.90,\y){\B}; \node at (143.95,\y){\C};
+ }
+\end{tikzpicture}

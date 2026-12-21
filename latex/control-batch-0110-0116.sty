@@ -1,0 +1,43 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{control-batch-0110-0116}[2026/12/21 Printed folios 110--116]
+\RequirePackage{refcount}
+\newcommand\axiscall[2]{\leavevmode\bookmarklocal{#1}#2}
+\newcommand\axisnumber[1]{%
+ \ifcsname r@#1\endcsname\getrefnumber{#1}\else\booklabelnumber{#1}\fi}
+\newcommand\axisfigref[1]{\bookref{#1}{\hbox{图\,\axisnumber{#1}}}}
+\newenvironment{axisside}[2]{%
+ \par\noindent\def\axisasidewidth{#2\linewidth}%
+ \begin{minipage}[t]{#1\linewidth}\vspace{0pt}\setlength\parindent{2\ccwd}%
+}{\end{minipage}\par}
+\newcommand\axisaside{\end{minipage}\hfill\begin{minipage}[t]{\axisasidewidth}\vspace{0pt}}
+\newcommand\axisexpart[2]{\par\noindent
+ \hangindent=\dimexpr 2\ccwd+2.1em\relax\hangafter=1
+ \hspace*{2\ccwd}\bookmarklocal{#1}（#2）\,\ignorespaces}
+\tikzset{%
+ control bidir/.style={control wire,{Stealth[length=1.35mm,width=.88mm]}-{Stealth[length=1.35mm,width=.88mm]}},
+ control box dash/.style={control wire,dash pattern=on 7.1bp off 1.9bp on .6bp off 1.9bp,line width=.36bp}}
+\newcommand\axisbusH[6]{%
+ \draw[control wire,line width=.40bp] (#1,#3)--({#1+#6},{#3+#5})
+ --({#1+#6},{#3+#4})--({#2-#6},{#3+#4})--({#2-#6},{#3+#5})--(#2,#3)
+ --({#2-#6},{#3-#5})--({#2-#6},{#3-#4})--({#1+#6},{#3-#4})
+ --({#1+#6},{#3-#5})--cycle;}
+\newcommand\axisbusV[6]{%
+ \draw[control wire,line width=.40bp] (#1,#2)--({#1+#5},{#2+#6})
+ --({#1+#4},{#2+#6})--({#1+#4},{#3-#6})--({#1+#5},{#3-#6})--(#1,#3)
+ --({#1-#5},{#3-#6})--({#1-#4},{#3-#6})--({#1-#4},{#2+#6})
+ --({#1-#5},{#2+#6})--cycle;}
+\newcommand\axisbusDown[6]{%
+ \draw[control wire,line width=.40bp] ({#1-#4},#2)--({#1+#4},#2)
+ --({#1+#4},{#3+#6})--({#1+#5},{#3+#6})--({#1},#3)--({#1-#5},{#3+#6})
+ --({#1-#4},{#3+#6})--cycle;}
+% A physical first line in the printed exercise: shrink only horizontally
+% if warranted by the local measured width; keep the text and height selectable.
+\newsavebox\axisexlinebox
+\newcommand\axisfitex[1]{%
+ \sbox\axisexlinebox{#1}%
+ \begingroup\edef\axisexwidth{\the\dimexpr\linewidth-2\ccwd-1.30em\relax}%
+ \ifdim\wd\axisexlinebox>\axisexwidth
+  \resizebox{\axisexwidth}{\height}{\usebox\axisexlinebox}%
+ \else\usebox\axisexlinebox\fi
+ \endgroup}
+\endinput

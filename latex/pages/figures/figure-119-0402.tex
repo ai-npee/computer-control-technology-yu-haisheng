@@ -1,0 +1,19 @@
+\begin{tikzpicture}[ccloop,x=1mm,y=1mm]
+ \path[use as bounding box](-.3,-14.5) rectangle (119,6);
+ \node[ccblock,minimum width=12.0mm,minimum height=10.1mm](control)at(40.2,0){\(D(z)\)};
+ \node[ccblock,minimum width=12.0mm,minimum height=10.1mm](hold)at(73.6,0){\(H(s)\)};
+ \node[ccblock,minimum width=12.0mm,minimum height=10.1mm](plant)at(97,0){\(G(s)\)};
+ \CCSumming{sum}{(11.2,0)}
+ \draw[ccsignal] (1,0) -- node[cctext,pos=.24]{$r(t)$} (sum.west);
+ \draw (sum.east) -- node[cctext]{$e(t)$} (22.8,0);
+ \CCSwitch{22.8}{27}{0}
+ \draw[ccsignal] (28.2,0) -- node[cctext]{$e(k)$} (control.west);
+ \draw (control.east) -- node[cctext]{$u(k)$} (54.4,0);
+ \CCSwitch{54.4}{58.9}{0}
+ \draw[ccsignal] (60,0) -- (hold.west);
+ \draw[ccsignal] (hold.east) -- node[cctext]{$u(t)$} (plant.west);
+ \draw[ccsignal] (plant.east) -- node[cctext]{$y(t)$} (114,0);
+ \draw[ccsignal] (108.8,0) |- (11.2,-13.8) -- (sum.south);
+ \node[ccdiagramfont]at(8.0,2.1){\(+\)};
+ \node[ccdiagramfont]at(9.1,-3.1){\(-\)};
+\end{tikzpicture}

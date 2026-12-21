@@ -1,0 +1,34 @@
+
+\begin{tikzpicture}[x=1mm,y=1mm,yscale=.945,line width=.38pt,
+ every node/.style={font=\small,inner sep=.25mm,align=center},
+ ccFlow/.style={-{Stealth[length=1.52mm,width=.98mm]}}]
+\newcommand\CCSixPanel[4]{%
+  \begin{scope}[shift={(0,#1)}]
+  \draw (0,0) rectangle (12.8,-6.1);
+  \node at (6.4,-3.05) {工艺数据};
+  \draw (3.4,-7.2) rectangle (12.8,-22);
+  \node at (8.1,-14.6) {记录\\[-.45mm]显示\\[-.45mm]打印};
+  \draw (21.55,0) rectangle (30.4,-22.05);
+  \node at (25.97,-12.0) {SCC\\[-.45mm]计\\[-.45mm]算\\[-.45mm]机};
+  \draw (45.05,0) rectangle (63.3,-10.35);
+  \node at (54.17,-5.17) {#2\\[-.35mm]调节器};
+  \draw (77.3,.9) rectangle (83.55,-20.75);
+  \node at (80.4,-10.05) {生\\[-.6mm]产\\[-.6mm]过\\[-.6mm]程};
+  \draw[ccFlow] (12.8,-3.55)--(21.55,-3.55);
+  \draw[ccFlow] (30.4,-6)--node[pos=.50,above=1mm] {设定值}(45.05,-6);
+  \draw[ccFlow] (63.3,-1.95)--node[midway,above=1mm] {调节}(77.3,-1.95);
+  \draw[ccFlow] (77.3,-8.7)--node[midway,above=.8mm] {测量}(63.3,-8.7);
+  \draw[ccFlow] (77.3,-14)--(30.4,-14);
+  \ifnum#3=1
+     \draw[-{Triangle[open,length=2.0mm,width=2.3mm]},line width=.60pt]
+        (21.55,-14.4)--(12.8,-14.4);
+  \else
+     \draw[-{Triangle[open,length=2.0mm,width=2.3mm]},line width=.60pt]
+        (12.8,-14.4)--(21.55,-14.4);
+  \fi
+  \node at (48.5,-24.35) {#4};
+  \end{scope}%
+}
+\CCSixPanel{0}{模拟}{1}{a) SCC+模拟调节器系统}
+\CCSixPanel{-32.5}{DDC}{0}{b) SCC+DDC的分级控制系统}
+\end{tikzpicture}

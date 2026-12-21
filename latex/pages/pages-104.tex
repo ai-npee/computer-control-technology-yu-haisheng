@@ -1,0 +1,30 @@
+% 原印104：表3-6续，三相控制程序图3-28，左/右进纸均不重设编号。
+\bookpage{104}
+\bookpace{16.30}
+\drivetabcontinued{tab0306}{%
+ \begin{driveocttable}
+ \multicolumn{2}{c|}{\(x\)轴步进电动机输出字表}&\multicolumn{2}{c}{\(y\)轴步进电动机输出字表}\\\hline
+ 存储地址标号&低8位输出字&存储地址标号&高8位输出字\\\hline
+ \driveoutputrow{4}{00000110}{06}
+ \driveoutputrow{5}{00000100}{04}
+ \driveoutputrow{6}{00000101}{05}
+ \end{driveocttable}%
+}
+
+\vspace{2mm}
+\bookparenitem{步进电动机正转与反转控制}{par0304010403}
+显然，若要控制步进电动机正转，则分别按 \(\mathrm{ADX}_1\to\mathrm{ADX}_2\to\cdots\to\mathrm{ADX}_6\) 和 \(\mathrm{ADY}_1\to\) \(\mathrm{ADY}_2\to\cdots\to\mathrm{ADY}_6\) 顺序，向\bookfigref{fig0327}中的PCL-730板卡低位口和高位口送输出字即可；若要控制步进电动机反转，则按相反的顺序送输出字。
+
+\bookmajoritem{步进电动机走步控制程序}{major03040105}
+若用ADX和ADY分别表示 \(x\) 轴和 \(y\) 轴步进电动机输出字表的取数地址指针，且仍用ZF\(=1\)、2、3、4分别表示 \(+x\)、\(-x\)、\(+y\)、\(-y\) 走步方向，则可用\drivecall{callfig0328}{\bookfigref{fig0328}}表示步进电动机走步控制程\linebreak 序流程。
+
+\vspace{2.2mm}
+\begin{bookfigure}{fig0328}{\bookref{callfig0328}{步进电动机走步控制程序流程}}
+ \input{controlfig-b03/figure-104-0328.tex}
+\end{bookfigure}\smallskip
+
+若将走步控制程序和插补计算程序结合起来，并修改程序的初始化和循环控制判断等内容，便可很好地实现 \(xOy\) 坐标平面的数字程序控制，为机床的自动控制提供了有力的手段。
+
+\bookmajoritem{步进电动机的功率驱动}{major03040106}
+\bookparenitem{单电压功率放大电路}{par0304010601}
+\drivecall{callfig0329}{\bookfigref{fig0329}}所示为一种典型的单电源功率放大电路，步进电动机的每一相绕组都有一套这样的电路。图中 \(L\) 为电动机励磁绕组的电感，\(R_a\) 为绕组的电阻，\(R_C\) 是限流电阻。为了减小回路的时间常数 \(L/(R_a+R_C)\)，将电阻 \(R_C\) 并联一电容 \(C\)，使回路电流上升沿变陡，提高了步

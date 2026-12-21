@@ -1,0 +1,29 @@
+\begin{tikzpicture}[x=1mm,y=1mm]
+ \CCLSum{sum}{(14.3,0)}
+ \node[ccl process,minimum width=12.2mm,minimum height=8.1mm](pid) at (56.7,0){PID};
+ \node[ccl process,minimum width=16.4mm,minimum height=8.1mm](act)at(78.4,0){执行机构};
+ \node[ccl process,minimum width=12.0mm,minimum height=8.1mm](plant)at(101.5,0){对象};
+ \draw[control wire] (24.4,-5.7) rectangle(42.5,5.7);
+ \draw[control arrow] (26.0,0)--(41.9,0);
+ \draw[control arrow] (33.4,-5.3)--(33.4,5.1);
+ \draw[control wire] (26.7,-4.6)--(30.6,-.8)--(30.6,0)
+   (36.4,0)--(36.4,1.8)--(40.2,4.8);
+ \node[ccl small,above] at (28.3,0) {\(-\varepsilon\)};
+ \node[ccl small,below] at (36.5,0) {\(\varepsilon\)};
+ \draw[control arrow] (1.4,0)--(sum.west);
+ \draw[control arrow] (sum.east)--(24.4,0);
+ \draw[control arrow] (42.5,0)--(pid.west);
+ \draw[control arrow] (pid.east)--(act.west);
+ \draw[control arrow] (act.east)--(plant.west);
+ \draw[control arrow] (plant.east)--(120,0);
+ \draw[control wire] (113.6,0)--(113.6,-14.4)--(14.3,-14.4)--(14.3,-10.6)--(16.1,-8.5);
+ \draw[control arrow] (14.3,-8.45)--(sum.south);
+ \node[ccl lab,above] at (4.5,0) {$r(k)$};
+ \node[ccl lab,above] at (20.6,0) {$e(k)$};
+ \node[ccl lab,above] at (46.0,0) {$p(k)$};
+ \node[ccl lab,above] at (66.7,0) {$u(k)$};
+ \node[ccl lab,above] at (116.6,0) {$y(t)$};
+ \node[ccl small,right] at (14.7,-5.0) {$y(k)$};
+ \node[ccl small] at (10.8,1.55) {$+$};
+ \node[ccl small] at (12.7,-2.95) {$-$};
+\end{tikzpicture}

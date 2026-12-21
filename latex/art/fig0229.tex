@@ -1,0 +1,125 @@
+
+\begin{minipage}[t]{.486\linewidth}
+\centering\vspace{0pt}
+\begin{tikzpicture}[cc analog picture,scale=.97]
+ \draw[cc analog dash] (0,0) rectangle (41.4,-39);
+ \draw (8.75,-4.2) rectangle (13.7,-11.7);
+ \node[anchor=north] at (11.23,-4.7) {\&};
+ \draw (0,-5.55)--(8.75,-5.55) (0,-10.42)--(8.75,-10.42);
+ \draw (-8,-5.55)--(0,-5.55) (-4.5,-10.42)--(0,-10.42) (-3.45,-10.42)--(-3.45,-15.4);
+ \CCATGround{-3.45}{-15.4}
+ \CCAOpen{(0,-5.55)}\CCAOpen{(0,-10.42)}
+ \node[anchor=south east,inner sep=.08mm] at (-.12,-5.55) {\(+\,12\)};
+ \node[anchor=south east,inner sep=.08mm] at (-.12,-10.42) {\(-\,11\)};
+ \draw (-13.25,-13.35)--(-9.24,-13.35)--(-9.24,-5.8)--(-5.8,-5.8);
+ \node[anchor=south] at (-10.3,-5.8) {保持};
+ \node[anchor=north] at (-11.1,-13.45) {采样};
+ \node[anchor=south] at (-8.45,-9.1) {1};
+ \node[anchor=south] at (-11.05,-13.35) {0};
+ \draw[dashed] (13.7,-7.98)--(18.65,-7.98)--(18.65,-24.35);
+ \CCAOp{5.4}{-25.2}{1.06}{$\mathrm A_1$}
+ \CCAOp{25.6}{-25.2}{1.06}{$\mathrm A_2$}
+ \draw (16,-25.2)--(18.3,-25.2)--(21.4,-23.5) (22.05,-25.2)--(22.75,-25.2)--(22.75,-28.11)--(25.6,-28.11);
+ \draw (5.4,-22.28)--(2.7,-22.28)--(2.7,-15.4)--(41.4,-15.4);
+ \draw (25.6,-22.28)--(22.9,-22.28)--(22.9,-33.65)--(41.4,-33.65);
+ \draw (5.4,-28.11)--(-4.5,-28.11);\CCAOpen{(0,-28.11)}
+ \node[anchor=east] at (-3.15,-28.11) {$V_{\mathrm{IN}}$};
+ \node[anchor=south west,inner sep=.08mm] at (.32,-27.97) {+IN};
+ \node[anchor=south east,inner sep=.08mm] at (-.34,-27.97) {1};
+ \draw[cc analog arrow] (36.2,-25.2)--(49.2,-25.2) node[right,inner sep=.1mm] {\(V_{\mathrm{OUT}}\)};
+ \foreach \y/\sig/\p in {-15.4/−IN/9,-25.2/OUT/8,-33.65/CH/6}{
+  \CCAOpen{(41.4,\y)}
+  \node[anchor=south east,inner sep=.12mm] at (40.99,\y+.62) {\sig};
+  \node[anchor=south west,inner sep=.12mm] at (41.97,\y+.14) {\p};
+ }
+ \draw (41.4,-15.4)--(45.8,-15.4)--(45.8,-25.2);
+ \CCADot{(45.8,-25.2)}
+ \draw (45.8,-25.2)--(45.8,-29.05) (45.8,-30.05)--(45.8,-33.65)--(41.4,-33.65);
+ \draw (44.3,-29.05)--(47.3,-29.05) (44.3,-30.05)--(47.3,-30.05);
+ \node[anchor=west] at (47.55,-29.7) {$C_{\mathrm H}$};
+ \draw (7,-39)--(7,-31.3) (16,-39)--(16,-35.7)--(11.7,-28.9);
+ \foreach \x/\p in {7/3,16/4,26.8/5,34.3/10}{
+    \CCAOpen{(\x,-39)}%
+    \ifnum\p=3 \node[anchor=north east,inner sep=.05mm] at (\x-.48,-39.56) {\p};
+    \else \node[anchor=north west,inner sep=.05mm] at (\x+.54,-39.56) {\p};\fi
+ }
+ \draw (7,-39)--(7,-43.5)--(9.65,-43.5) (14.1,-43.5)--(16,-43.5)--(16,-39);
+ \draw (9.65,-44.2) rectangle (14.1,-42.8);
+ \draw[cc analog arrow] (12,-47)--(12,-43.75);
+ \draw (12,-47)--(20.1,-47)--(26.8,-39) (26.8,-39)--(26.8,-44.5) (34.3,-39)--(34.3,-44.5);
+ \CCAOpen{(26.8,-44.5)}\CCAOpen{(34.3,-44.5)}
+ \node[anchor=east] at (11.5,-46.4) {调零};
+ \node[anchor=south] at (11.8,-42.9) {10k\(\Omega\)};
+ \node[anchor=south] at (26.8,-38.3) {$-V_{\mathrm S}$};
+ \node[anchor=south] at (34.3,-38.3) {$+V_{\mathrm S}$};
+ \node[anchor=north] at (26.8,-45) {−15V};
+ \node[anchor=north] at (34.3,-45) {15V};
+\end{tikzpicture}\par
+\CCASubcap{fig0229a}{figcall0229a}{AD582}
+\end{minipage}\hfill
+\begin{minipage}[t]{.486\linewidth}
+\centering\vspace{0pt}
+\begin{tikzpicture}[cc analog picture,scale=.97]
+ \draw[cc analog dash] (0,0) rectangle (41.6,-39);
+ \draw (8.8,-3.65) rectangle (13.6,-11.5);
+ \node[anchor=north] at (11.15,-4.18) {\&};
+ \draw (0,-4.9)--(8.8,-4.9) (0,-10.35)--(8.8,-10.35);
+ \draw (-8,-4.9)--(0,-4.9) (-4.7,-10.35)--(0,-10.35) (-3.45,-10.35)--(-3.45,-15.15);
+ \CCATGround{-3.45}{-15.15}
+ \CCAOpen{(0,-4.9)}\CCAOpen{(0,-10.35)}
+ \node[anchor=south east,inner sep=.08mm] at (-.12,-4.9) {\(+\,8\)};
+ \node[anchor=south east,inner sep=.08mm] at (-.12,-10.35) {\(-\,7\)};
+ \draw (-13.25,-13.05)--(-9.24,-13.05)--(-9.24,-5.0)--(-5.8,-5);
+ \node[anchor=south] at (-9.65,-4.85) {采样};
+ \node[anchor=north] at (-11.1,-13.13) {保持};
+ \node[anchor=south] at (-8.45,-8.7) {1};
+ \node[anchor=south] at (-11.05,-13.05) {0};
+ \draw[dashed] (13.6,-7.6)--(21.85,-7.6)--(21.85,-21.75);
+ \CCAOp{5.3}{-24.9}{1.035}{$\mathrm A_1$}
+ \CCAOp{28.3}{-24.9}{1.035}{$\mathrm A_2$}
+ \draw (5.3,-22.05)--(2.7,-22.05)--(2.7,-15.0)--(22.3,-15.0);
+ \draw (22.3,-15.7) rectangle (26.9,-14.3);
+ \draw (26.9,-15)--(40,-15)--(40,-24.9);
+ \draw (28.3,-22.05)--(27.5,-22.05)--(27.5,-15.0);
+ \draw (5.3,-27.75)--(-4.5,-27.75);\CCAOpen{(0,-27.75)}
+ \node[anchor=east] at (-3.15,-27.75) {$V_{\mathrm{IN}}$};
+ \node[anchor=south west,inner sep=.08mm] at (.32,-27.61) {+IN};
+ \node[anchor=south east,inner sep=.08mm] at (-.34,-27.61) {3};
+ \draw (15.65,-24.9)--(18.9,-24.9)--(22.05,-23.35) (22.75,-24.9)--(22.75,-28.07)--(28.3,-28.07);
+ \node at (21.45,-26.25) {S};
+ \draw (18.1,-24)--(18.1,-21.6)--(18.1,-16.45)--(27.5,-16.45)
+       (19.9,-24)--(19.9,-16.45);
+ \draw (16.95,-18.7)--(19.24,-18.7)--(18.1,-21.02)--cycle
+       (16.95,-21.02)--(19.24,-21.02);
+ \draw (18.77,-21.02)--(21.08,-21.02)--(19.9,-18.7)--cycle
+       (18.77,-18.7)--(21.08,-18.7);
+ \draw[cc analog arrow] (38.65,-24.9)--(48.45,-24.9) node[right,inner sep=.02mm] {\(V_{\mathrm{OUT}}\)};
+ \CCAOpen{(41.6,-24.9)}\node[anchor=south west,inner sep=.15mm] at (42.25,-24.72) {5};
+ \draw (22.75,-28.07)--(22.75,-31.3) (22.75,-35.03)--(22.75,-39);
+ \draw (22.03,-35.03) rectangle (23.47,-31.3);
+ \node[anchor=south west] at (22.8,-39) {CH};
+ \draw (22.75,-39)--(22.75,-42.9) (22.75,-43.92)--(22.75,-45.8);
+ \draw (20.9,-42.9)--(24.6,-42.9) (20.9,-43.92)--(24.6,-43.92);
+ \CCATriangleGround{22.75}{-45.8}
+ \node[anchor=west] at (24.85,-43.4) {$C_{\mathrm H}$};
+ \foreach \x/\p in {6.55/1,16.25/2,22.75/6,34.2/4}{
+   \CCAOpen{(\x,-39)}%
+   \ifnum\p=1 \node[anchor=north east,inner sep=.05mm] at (\x-.52,-39.55) {\p};
+   \else \node[anchor=north west,inner sep=.05mm] at (\x+.56,-39.55) {\p};\fi
+ }
+ \draw (6.55,-39)--(6.55,-44.9) (6.55,-39)--(12,-44.85)--(14.25,-44.85)
+       (18.4,-44.85)--(22.75,-44.85);
+ \draw (14.25,-45.57) rectangle (18.4,-44.13);
+ \node[anchor=east] at (13.92,-46.6) {调零};
+ \node[anchor=north] at (16.75,-45.7) {1k\(\Omega\)};
+ \draw (16.25,-39)--(16.25,-35.1)--(11.8,-28.8);
+ \draw[cc analog arrow] (16.25,-39)--(16.25,-44.15);
+ \draw (34.2,-39)--(34.2,-45.7);
+ \CCAOpen{(6.55,-44.9)}\CCAOpen{(34.2,-45.7)}
+ \node[anchor=south] at (6.55,-38.3) {$+V_{\mathrm S}$};
+ \node[anchor=south] at (34.2,-38.3) {$-V_{\mathrm S}$};
+ \node[anchor=north east] at (6.45,-45.25) {15V};
+ \node[anchor=north west] at (34.78,-45.94) {−15V};
+\end{tikzpicture}\par
+\CCASubcap{fig0229b}{figcall0229b}{LF398}
+\end{minipage}

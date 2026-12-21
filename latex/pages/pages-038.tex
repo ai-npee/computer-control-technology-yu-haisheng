@@ -1,0 +1,42 @@
+
+% 原印 38；页末「转」下一叶真续「换精度内」，展示式原刊无编号。
+\bookpage{38}
+\bookparenitem{量化}{itemAnalogQuantization}
+所谓量化，就是采用一组数码（如二进制码）来逼近离散模拟信号的幅值，将其转换为数字信号。将采样信号转换为数字信号的过程称为量化过程，执行量化动作的装置是 A-D 转换器。字长为 \(n\) 的 A-D 转换器把 \(y_{\min}\mathord{\sim}y_{\max}\) 范围内变化的采样信号变换为数字 \(0\mathord{\sim}2^n-1\)，其最低有效位（LSB）所对应的模拟量 \(q\) 称为量化单位
+\[
+ q=\frac{y_{\max}-y_{\min}}{2^n-1}
+\]
+
+量化过程实际上是一个用 \(q\) 去度量采样值幅值高低的小数归整过程，如同人们用单位长度（毫米或其他）去度量人的身高一样。由于量化过程是一个小数归整过程，因而存在量化误差，量化误差为 \((\pm 1/2)q\)。例如，\(q=20\mathrm{mV}\) 时，量化误差为 \(\pm10\mathrm{mV}\)，0.990～1.009V 范围内的采样值，其量化结果是相同的，都是数字 50。
+
+在 A-D 转换器的字长 \(n\) 足够长时，整量化误差足够小，可以认为数字信号近似于采样信号。在这种假设下，数字系统便可沿用采样系统理论分析、设计。
+
+\bookparenitem{采样保持器}{itemSampleHold}
+\bookstepstart
+\bookstepitem{stepApertureError}孔径时间和孔径误差的消除
+
+\CCAShape{1}{9}{67mm}\CCASideFigure{64mm}{4.55mm}{fig0227}{\bookref{figcall0227}{由 \(t_{\mathrm{A-D}}\) 引起的误差}}{art/fig0227.tex}%
+在模拟量输入通道中，A-D 转换器将模拟信号转换成数字量总需要一定的时间，完成一次 A-D 转换所需的时间称之为孔径时间。对于随时间变化的模拟信号来说，孔径时间决定了每一个采样时刻的最大转换误差，即为孔径误差。例如，\CCAFirstFig{fig0227}{figcall0227}所示的正弦模拟电压信号，如果从 \(t_0\) 时刻开始进行 A-D 转换，但转换结束时已为 \(t_1\)，模拟电压信号已发生 \(\Delta u\) 的变化。因此，对于一定的转换时间，最大的误差可能发生在信号过 0 的时刻。因为此时 \(\mathrm du/\mathrm dt\) 最大，孔径时间 \(t_{\mathrm{A-D}}\) 一定，所以此时 \(\Delta u\) 为最大。
+
+令 \(u=U_{\mathrm m}\sin\omega t\)，则
+\[
+ \frac{\mathrm du}{\mathrm dt}=U_{\mathrm m}\omega\cos\omega t=U_{\mathrm m}2\pi f\cos\omega t
+\]
+式中，\(U_{\mathrm m}\) 为正弦模拟信号的幅值；\(f\) 为信号频率。
+
+在坐标的原点上，有
+\[
+ \frac{\Delta u}{\Delta t}=U_{\mathrm m}2\pi f
+\]
+取 \(\Delta t=t_{\mathrm{A-D}}\)，则可得原点处 A-D 转换的不确定电压误差为
+\[
+ \Delta u=U_{\mathrm m}2\pi ft_{\mathrm{A-D}}
+\]
+误差的百分数
+\[
+ \sigma=\frac{\Delta u\times100}{U_{\mathrm m}}=2\pi f t_{\mathrm{A-D}}\times100
+\]
+
+由此可知，对于一定的转换时间 \(t_{\mathrm{A-D}}\)，误差的百分数和信号频率成正比。为了确保 A-D 转换的精度，使它不低于 0.1\%，不得不限制信号的频率范围。
+
+一个 10 位的 A-D 转换器（量化精度 0.1\%），孔径时间为 \(10\mu\mathrm s\)，如果要求转换误差在转

@@ -1,0 +1,32 @@
+\begin{tikzpicture}[x=1mm,y=.949mm,
+ b/.style={control block,minimum width=0mm,minimum height=5.6mm,inner sep=.66mm},
+ m/.style={control wire,line width=.38bp}]
+\node[b,minimum width=61mm,minimum height=8.15mm] (ipc) at (49,75.7) {工控机\,-（IPC研华610BP）};
+\axisbusH{0}{103}{61.55}{1.30}{2.46}{7.1}
+\node[control graph label,anchor=south] at (16,63.07) {ISA总线};
+\node[b,minimum width=19.3mm] (ram) at (12.4,48.1) {双端口RAM};
+\node[b,minimum width=33mm] (pmac) at (49,48.1) {PMAC Lite};
+\node[b,minimum width=15.2mm] (slot) at (82.75,48.1) {ACC-34A};
+\node[b,minimum width=16mm,minimum height=14.55mm] (inout) at (108.4,48.1) {控制面板\\机床电器\\I/O信号};
+\node[b,minimum width=84.5mm,minimum height=4.82mm] (plate) at (53,34.3) {ACC-8P};
+\axisbusV{49}{62.85}{71.62}{.95}{1.67}{1.96}
+\axisbusV{49}{50.9}{60.25}{.95}{1.67}{2.05}
+\axisbusV{11.5}{50.9}{60.25}{.95}{1.67}{2.05}
+\axisbusH{22.05}{32.50}{48.1}{.62}{1.20}{1.89}
+\axisbusH{65.5}{75.15}{48.1}{.62}{1.20}{1.89}
+\axisbusH{90.35}{100.4}{48.1}{.62}{1.20}{1.89}
+\axisbusV{49}{36.71}{45.3}{.90}{1.63}{1.86}
+\node[b,minimum width=15.5mm] (converter) at (15.9,20.0) {变频器};
+\node[b,minimum width=15.5mm] (spindle) at (15.9,7.2) {主轴电动机};
+\axisbusDown{15.9}{31.89}{22.8}{.86}{1.62}{2.15}
+\axisbusDown{15.9}{17.2}{10.0}{.86}{1.62}{2.15}
+\foreach \xx in {40.5,66.25,88.95}{
+ \node[b,minimum width=15.8mm] (stage) at (\xx,20.0) {驱动器};
+ \axisbusV{\xx}{22.8}{31.89}{.86}{1.60}{2.15}
+ \node[b,minimum width=14.1mm,minimum height=10.4mm] (ac) at ({\xx-3.9},5.9) {交流伺服\\电动机};
+ \draw[m] ({\xx-12.8},4.0) rectangle ({\xx-10.95},8);
+ \draw[m] ({\xx+3.15},3.0) rectangle ({\xx+6.35},8.95);
+ \axisbusDown{\xx-4.65}{17.2}{11.10}{.86}{1.62}{1.65}
+ \axisbusDown{\xx+4.60}{17.2}{8.95}{.86}{1.62}{1.78}
+}
+\end{tikzpicture}

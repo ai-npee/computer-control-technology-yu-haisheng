@@ -1,0 +1,39 @@
+\noindent
+\begin{minipage}[t]{.473\linewidth}\centering
+\begin{tikzpicture}[x=7.15mm,y=6.8mm,cc6diagram]
+ \node[cc6box] (A) at (1.91,0){NN1};
+ \node[cc6box] (P) at (6.13,0){对象};
+ \node[cc6box] (B) at (6.13,-3.02){NN2};
+ \node[cc6sum] (S) at (4.12,-1.57){};
+ \draw[cc6arr] (-.48,0)--node[above,draw=none]{\(r(t)\)}(A.west);
+ \draw[cc6arr] (A.east)--node[pos=.5,above,draw=none]{\(u(t)\)}(P.west);
+ \draw[cc6arr] (P.east)--(9.00,0)node[pos=.61,above,draw=none]{\(y(t)\)};
+ \fill (8.13,0) circle (.55bp);
+ \draw[cc6arr] (8.13,0)|-(B.east);
+ \draw[cc6arr] (4.12,0)--(S.north) node[above right,draw=none,inner sep=.5pt]{\(+\)};
+ \draw[cc6arr] (B.west)--(4.12,-3.02) node[below,draw=none,inner sep=.6pt]{\(u_{\mathrm N}(t)\)}
+     --(S.south) node[below right,draw=none,inner sep=.5pt]{\(-\)};
+ \draw (S.west)--(3.12,-1.57) node[below right,draw=none,inner sep=.35pt]{\(e(t)\)}--(2.30,-.49);
+ \draw[cc6arr] (1.65,.49)--(1.07,1.31);
+ \draw[cc6arr] (6.45,-3.51)--(6.98,-4.23);
+ \draw (S.east)--(5.27,-1.57)--(5.88,-2.53);
+\end{tikzpicture}\par\vspace{.4mm}
+\CCChSixDiagramPanel{08}{a}%
+\end{minipage}\hfill
+\begin{minipage}[t]{.473\linewidth}\centering
+\begin{tikzpicture}[x=7.15mm,y=6.8mm,cc6diagram]
+ \node[cc6box] (A) at (1.90,0){NN1};
+ \node[cc6box] (P) at (6.15,0){对象};
+ \node[cc6box,minimum width=21mm] (F) at (3.15,-3.07){评价函数};
+ \path (-.45,-4.23) rectangle (9.00,1.31);
+ \draw[cc6arr] (-.45,0)--node[above,draw=none]{\(r(t)\)}(A.west);
+ \draw[cc6arr] (A.east)--node[pos=.52,above,draw=none]{\(u(t)\)}(P.west);
+ \draw[cc6arr] (P.east)--(9.00,0)node[pos=.56,above,draw=none]{\(y(t)\)};
+ \draw[cc6arr] (1.64,.47)--(1.05,1.31);
+ \draw (3.35,-2.58)--(3.35,-1.50)--(2.94,-1.50) node[left,draw=none,inner sep=.45pt]{\(e(t)\)}--(2.16,-.48);
+ \draw[cc6arr] (.43,0)--(.43,-3.07)--(F.west);
+ \draw[cc6arr] (4.53,0)--(4.53,-1.24)--(6.01,-1.24)--(6.01,-2.77)--(4.64,-2.77);
+ \draw[cc6arr] (7.97,0)--(7.97,-3.35)--(4.64,-3.35);
+\end{tikzpicture}\par\vspace{.4mm}
+\CCChSixDiagramPanel{08}{b}%
+\end{minipage}

@@ -1,0 +1,30 @@
+% 原印54继续图2-48上方文字。真表2-9和2-10，程序步骤1–3留在本印页。
+\bookpage{54}
+\begingroup\fontsize{11.48bp}{16.65bp}\selectfont
+\noindent 动控制信号和隔离前的 A-D 转换状态。
+
+\bookparenitem{寄存器地址分配}{it020402A}
+基地址+04：A-D 转换结果的低字节（只读）；\par
+基地址+05：A-D 转换结果的高字节（只读，包括 A-D 转换准备位）；\par
+基地址+09：增益控制（只写）；\par
+基地址+10：多路转换控制（只写）；\par
+基地址+12：A-D 转换软件触发。
+
+\bookparenitem{寄存器格式}{it020402B}
+PCL-813B 的寄存器格式如\bookmarklocal{tabcall0209}\booktabref{tab0209}所示。DRDY 为数据准备位（A-D 转换状态位），“0”表示准备好，可以读取结果；\bookCCRange{D}{11}{0} 为 A-D 转换结果的数据位；\(G_1\)、\(G_0\) 为增益控制位，其组合用于选择增益及输入范围，如\bookmarklocal{tabcall0210}\booktabref{tab0210}所示；\bookCCRange{C}{4}{0} 为通道选择位，\(C_4\) 为高位，\(C_0\) 为低位，其二进制组合与通道号相对应，全“0”时选择通道 0（CH00），全“1”时选择通道 31（CH31）。
+
+启动 A-D 转换只需向基地址+12 单元进行一次写操作，与写入的内容无关。
+\begin{booktable}{tab0209}{\bookref{tabcall0209}{PCL-813B 寄存器格式}}
+\input{pages/tables/table-054-009.tex}
+\end{booktable}
+\begin{booktable}{tab0210}{\bookref{tabcall0210}{PCL-813B 增益控制}}
+\input{pages/tables/table-054-010.tex}
+\end{booktable}
+
+\bookparenitem{程序设计举例}{it020402C}
+PCL-813B A-D 转换基于查询方式，由软件触发。A-D 转换器被触发后，利用程序检查 A-D 状态寄存器的数据准备位（DRDY）。如果检测到该位为“1”，则 A-D 转换正在进行。当 A-D 转换完成后，该位变为低电平，此时转换数据可由程序读出。其编程的基本步骤如下：
+\CCBoardStepStart
+\CCBoardStep{cc813step1}{设置增益寄存器（base+09），选择输入范围；}
+\CCBoardStep{cc813step2}{设置多路扫描寄存器，选择通道，并延时 \(5\,\mu\mathrm{s}\) 以上；}
+\CCBoardStep{cc813step3}{向触发寄存器 BASE+12 写入任意值，触发 A-D 转换，并延时 \(20\,\mu\mathrm{s}\) 以上；}
+\par\endgroup

@@ -1,0 +1,31 @@
+% 原印53，接52引语，开2.4.2。图2-48后原54续「动控制信号」。
+\bookpage{53}
+\begin{CCBoardC}
+\CCBoardCLine{\leavevmode\bookmarklocal{progPCL730Resume}\bookref{progPCL730Lead}{outportb(0x220,0x55)}}{//隔离开关量输出的奇数通道输出低电平}
+\CCBoardCLine{outportb(0x221,0x55)}{}
+\CCBoardCLine{inportb(0x220)}{//读入隔离开关量输入通道 \(0\mathord{\sim}7\) 的输入电平}
+\CCBoardCLine{inportb(0x221)}{//读入隔离开关量输入通道 \(8\mathord{\sim}15\) 的输入电平}
+\end{CCBoardC}
+汇编语言程序如下：
+{\renewcommand\CCBoardCodeLeading{14.8}
+\begin{CCBoardC}
+\CCBoardCLine{MOV\quad DX,\quad 220H}{; 隔离开关量输出的奇数通道输出低电平}
+\CCBoardCLine{MOV\quad AL,\quad 55H}{}
+\CCBoardCLine{OUT\quad DX,\quad AL}{}
+\CCBoardCLine{MOV\quad DX,\quad 221H}{}
+\CCBoardCLine{OUT\quad DX,\quad AL}{}
+\CCBoardCLine{MOV\quad DX,\quad 220H}{; 读入隔离开关量输入通道 \(0\mathord{\sim}7\) 的输入电平}
+\CCBoardCLine{IN\qquad AL,\quad DX}{}
+\CCBoardCLine{MOV\quad AH,\quad AL}{}
+\CCBoardCLine{MOV\quad DX,\quad 221H}{; 读入隔离开关量输入通道 \(8\mathord{\sim}15\) 的输入电平}
+\CCBoardCLine{IN\qquad AL,\quad DX}{; 读入 16 路隔离开关量输入通道的输入电平存在 AX 中}
+\end{CCBoardC}
+}
+\booksubsection{模拟量输入接口与过程通道模板设计}{sub020402}
+PCL-813B 是研华公司推出的基于 ISA 总线的数据采集卡，分辨率为 12 位，A-D 转换器为 AD574A/1674，转换时间为 \(25/10\,\mu\mathrm{s}\)；提供 32 路单端隔离模拟量输入通道。通过软件编程双极性可选择 \(\pm5\)\,V、\(\pm2.5\)\,V、\(\pm1.25\)\,V、\(\pm0.625\)\,V 电压；单极性可选择 \(0\mathord{\sim}10\)\,V、\(0\mathord{\sim}5\)\,V、\(0\mathord{\sim}2.5\)\,V、\(0\mathord{\sim}1.25\)\,V 电压。
+
+基于 ISA 总线的 A-D 板卡的组成如\bookmarklocal{figcall0248}\bookfigref{fig0248}所示，由总线接口、地址译码及控制电路、光电隔离电路、A-D 转换器、放大器、控制字寄存器、多路开关、滤波电路及连接器等部分组成。\bookfigref{fig0248}中的 \bookCCRange{D}{7}{0}（对应 ISA 总线的 \bookCCRange{SD}{7}{0}）为数据线，\bookCCRange{A}{9}{0}（对应 ISA 总线的 \bookCCRange{SA}{9}{0}）为地址线，\bookCCLow{IOW}、\bookCCLow{IOR} 和 RESET 分别为 I/O 读、I/O 写和复位信号，IRQ 为中断请求输入，CHS 为通道选择线（多条），RDL（RDH）控制读 A-D 转换数据的低（高）字节，GC、SC、MC 分别为增益控制信号、采样控制信号和多路开关控制信号，ADS 表示隔离后的 A-D 转换状态，RL（RH）/ST 和 EOC 分别表示隔离后的低（高）字节读控制、启
+
+\begin{bookfigure}{fig0248}{\bookref{figcall0248}{PCL-813B 数据采集卡组成框图}}
+\input{pages/figures/figure-053-048.tex}
+\end{bookfigure}

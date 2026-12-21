@@ -1,0 +1,26 @@
+\begin{tikzpicture}[x=1mm,y=1mm]
+ \draw[control arrow] (0,0)--(65,0) node[ccl lab,below] {$t$};
+ \draw[control arrow] (0,0)--(0,44) node[ccl lab,left] {$y$};
+ \node[ccl lab,below left] at (0,0) {$O$};
+ \draw[ccl dash] (0,29.8)--(60.6,29.8) (0,36.6)--(60.6,36.6);
+ \draw[control wire] (0,33.2)--(60.6,33.2);
+ \node[ccl lab,left,inner sep=.5mm] at (0,33.2) {$r$};
+ \draw[control plot curve]
+ (0,0).. controls(1.1,23.4) and (5.4,48.4)..(11.0,41.8)
+ ..controls(14.9,39.8)and(18.9,29.4)..(24.3,29.9)
+ ..controls(31.8,29.1)and(35.8,35.8)..(43.4,34.1)
+ ..controls(49.0,34.0)and(51.8,32.8)..(57.8,33.0);
+ \draw[control plot curve]
+ (0,0)..controls(1.8,18.5)and(6.7,33.1)..(13.4,27.8)
+ ..controls(22.8,26.5)and(23.1,21.6)..(36.9,23.9)
+ ..controls(43.1,24.5)and(50.9,24.0)..(59,24.0);
+ \node[ccl lab,above] at (14.1,39.45) {$a$};
+ \node[ccl lab,above] at (31.6,23.1) {$b$};
+ \draw[control wire] (52.2,29.8)--(52.2,36.6);
+ \node[ccl small,right] at (52.4,35.0) {$\beta$};
+ \node[ccl small,right] at (52.4,31.4) {$\beta$};
+ \foreach \a/\b in {0/29.8,29.8/36.6,36.6/44.0}{\draw[ccl dim] (60.7,\a)--(60.7,\b);}
+ \node[ccl small,right] at (60.7,17.1) {PD};
+ \node[ccl small,right] at (60.7,33.2) {PID};
+ \node[ccl small,right] at (60.7,40.2) {PD};
+\end{tikzpicture}

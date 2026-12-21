@@ -1,0 +1,50 @@
+\bookpage{140}
+\CCDFolio{15.80}{3.25}
+\begin{equation}\label{eq0482}
+ \begin{aligned}[b]
+ \phantom{\deg A_{\mathrm m}(z)-\deg B_{\mathrm m}(z)}&=\deg[\,A(z)P(z)\,]-\deg[\,B(z)Q(z)\,]\\
+ &=\deg A(z)-\deg B(z)+\deg P(z)-\deg Q(z)
+ \end{aligned}
+\end{equation}
+\noindent 所以
+\begin{equation}\label{eq0483}
+ \deg A_{\mathrm m}(z)-\deg B_{\mathrm m}(z)\geq \deg A(z)-\deg B(z)
+\end{equation}
+\noindent 式\CCDEqRef{eq0483}给出了为使 \(D(z)\) 物理上可实现时 \(\Phi(z)\) 应满足的条件，该条件的物理意义是：若 \(G(z)\) 的分母比分子高 \(N\) 阶，则确定 \(\Phi(z)\) 时必须至少分母比分子高 \(N\) 阶。
+
+设给定连续被控对象有 \(d\) 拍的纯滞后，即纯滞后时间 \(\tau=dT\)，\(T\) 为采样周期，相应于\bookfigref{fig0416}和式\CCDEqRef{eq0477}的广义对象脉冲传递函数为
+\begin{equation}\label{eq0484}
+ G(z)=\frac{B(z)}{A(z)}z^{-d}
+\end{equation}
+\noindent 则所设计的闭环脉冲传递函数 \(\Phi(z)\) 中必须含有纯滞后，且滞后时间至少要等于被控对象的滞后时间。否则系统的响应超前于被控对象的输入，这实际上是实现不了的。
+
+\bookparenitem{最少拍控制的稳定性问题}{itm0403020303}
+在前面讨论的设计过程中，对 \(G(z)\) 并没有提出限制条件。实际上，只有当 \(G(z)\) 是稳定的（即在 \(z\) 平面单位圆上和圆外没有极点），且不含有纯滞后环节时，式\CCDEqRef{eq0475}才成立。如果 \(G(z)\) 不满足稳定条件，则需对设计原则作相应的限制。
+
+由式
+\begin{equation}\label{eq0485}
+ \Phi(z)=\frac{D(z)G(z)}{1+D(z)G(z)}
+\end{equation}
+\noindent 可以看出，\(D(z)\) 和 \(G(z)\) 总是成对出现的，但却不允许它们的零点、极点互相对消。这是因为，简单地利用 \(D(z)\) 的零点去对消 \(G(z)\) 中的不稳定极点，虽然从理论上可以得到一个稳定的闭环系统，但是这种稳定是建立在零极点完全对消的基础上的。当系统的参数产生漂移，或辨识的参数有误差时，这种零极点对消不可能准确实现，从而将引起闭环系统不稳定。上述分析说明，在单位圆外或圆上 \(D(z)\) 和 \(G(z)\) 不能对消零极点，但并不意味着有这种现象的系统不能补偿成稳定的系统，只是在选择 \(\Phi(z)\) 时必须加一个约束条件，这个约束条件称为稳定性条件。
+
+\booksubsection{最少拍有纹波控制器的设计}{sub040303}
+在\bookfigref{fig0416}所示的系统中，被控对象的传递函数为
+\begin{equation}\label{eq0486}
+ G_{\mathrm c}(s)=G'_{\mathrm c}(s)\,\mathrm{e}^{-\tau s}
+\end{equation}
+\noindent 式中，\(G'_{\mathrm c}(s)\) 是不含滞后部分的传递函数；\(\tau\) 为纯滞后时间。
+
+\noindent 若令
+\begin{equation}\label{eq0487}
+ d=\tau/T
+\end{equation}
+\noindent 则有
+\begin{equation}\label{eq0488}
+ \begin{aligned}[b]
+ G(z)&=Z\left[\frac{1-\mathrm{e}^{-Ts}}sG_{\mathrm c}(s)\right]
+   =Z\left[\frac{1-\mathrm{e}^{-Ts}}sG'_{\mathrm c}(s)\,\mathrm{e}^{-\tau s}\right]\\
+ &=z^{-d}Z\left[\frac{1-\mathrm{e}^{-Ts}}sG'_{\mathrm c}(s)\right]
+   =z^{-d}\frac{B(z)}{A(z)}
+ \end{aligned}
+\end{equation}
+\noindent 这里，当连续被控对象 \(G_{\mathrm c}(s)\) 中不含纯滞后时，\(d=0\)；当 \(G_{\mathrm c}(s)\) 中含有纯滞后时，\(d\geq1\)，即有 \(d\) 拍的纯滞后。一般通过合适选择采样周期 \(T\)，可以使 \(d\) 为自然数（非负整数）。

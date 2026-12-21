@@ -1,0 +1,45 @@
+\begin{tikzpicture}[x=1mm,y=-.90mm]
+\path[use as bounding box](0,0)rectangle(96.3,63.6);
+% Cable, US source and the common mode voltage path.
+\ccEMVoltage{5.72}{22.45}{$U_{\mathrm s}$}
+\ccEMVoltage{23.48}{48.46}{$U_{\mathrm{cm}}$}
+\draw[cc edge](5.72,18.20)--(5.72,9.11)--(20.13,9.11)--(20.13,19.93)--(25.86,19.93)
+ (5.72,26.70)--(5.72,53.21)(20.13,22.82)--(25.86,22.82)
+ (20.13,22.82)--(20.13,33.35)
+ (5.72,38.36)--(25.86,38.36)--(25.86,24.84);
+\ccRh{5.72}{20.13}{33.35}{$Z_{\mathrm s}$}
+\draw[cc hatch](5.72,48.46)--(19.23,48.46)(27.73,48.46)--(42.91,48.46);
+\ccMass{5.72}{53.21}\ccMass{42.91}{53.21}
+\draw[cc edge](42.91,53.21)--(42.91,41.66)--(50.81,41.66);
+\draw[cc edge](25.86,16.50)--(45.71,16.50);
+% Only one shell ellipse is visible; resistance lies in the lower shield boundary.
+\draw[cc edge](25.86,20.93)ellipse[x radius=2.14mm,y radius=4.43mm];
+\ccRh{25.86}{45.71}{25.36}{}
+\node[cc board lab,below=.88mm]at(35.78,25.36){$R_{\mathrm c}$};
+\draw[cc edge](45.71,16.5)..controls (48.68,16.5) and (48.68,25.36)..(45.71,25.36)
+ (47.63,19.43)--(56.25,19.43)--(56.25,14.48)--(71.80,14.48)
+ (47.63,23.21)--(56.25,23.21)--(56.25,28.35)--(71.80,28.35)
+ (45.71,25.36)--(45.71,35.33)--(61.24,35.33);
+\node[cc board lab,above=.35mm]at(46.3,16.40){A};
+\node[cc board lab,below=.34mm]at(47.51,25.28){B};
+% Outer shell, inner shield and the pair of insulation impedances.
+\draw[cc break](50.81,1.39)rectangle(92.10,61.42);
+\draw[cc break](61.24,6.96)rectangle(82.77,46.38);
+\draw[cc break](65.82,11.13)rectangle(76.98,31.44);
+\draw[cc edge](71.80,14.48)--(71.80,28.35);
+\draw[cc edge,fill=white](71.10,19.35)rectangle(72.49,23.75);
+\node[cc board lab,right=.53mm,align=center]at(76.98,21.18){模\\拟\\地};
+\node[cc board lab,right=.54mm,align=center]at(82.77,21.18){内\\屏\\蔽};
+\node[cc board lab,right=.54mm,align=center]at(92.10,21.69){外\\屏\\蔽\\（\\机\\壳\\）};
+\draw[cc edge](68.55,31.44)--(68.55,34.46)--(73.95,34.46)--(73.95,31.44)
+ (76.98,46.38)--(68.16,46.38);
+\draw[cc break](64.68,34.46)rectangle(76.85,42.59)
+ (64.68,49.11)rectangle(76.85,58.11);
+\ccCv{34.46}{46.38}{68.55}{}
+\ccRv{34.46}{46.38}{73.95}{}
+\ccCv{46.38}{61.42}{68.55}{}
+\ccRv{46.38}{61.42}{73.95}{}
+\ccJoint{68.55}{46.38}\ccJoint{73.95}{46.38}
+\node[cc board lab,right=.81mm]at(76.85,38.62){$Z_1$};
+\node[cc board lab,right=.81mm]at(76.85,53.67){$Z_2$};
+\end{tikzpicture}

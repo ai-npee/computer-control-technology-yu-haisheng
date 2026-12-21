@@ -1,0 +1,15 @@
+% 图 3-2，逐步折线路径与理想直线。
+\begin{tikzpicture}[x=8.8mm,y=9.4mm,>=latex,font=\small]
+  \draw[->] (0,0)--(4.38,0) node[below left] {$x$};
+  \draw[->] (0,0)--(0,4.34) node[left] {$y$};
+  \node[below left] at (0,0) {$O$};
+  \coordinate (a) at (.57,.59);
+  \coordinate (b) at (3.18,2.72);
+  \draw[semithick] (a) node[below left=-1pt] {$(x_0,y_0)$} -- (b) node[above right=-2pt] {$(x_e,y_e)$};
+  \foreach \xs/\ys in {.57/.59,1.44/1.30,2.31/2.01} {
+    \draw[->] (\xs,\ys)--++(.45,0);
+    \draw[->] ({\xs+.45},\ys)--++(0,.71);
+    \draw[->] ({\xs+.45},{\ys+.71})--({\xs+.87},{\ys+.71});
+  }
+\end{tikzpicture}
+

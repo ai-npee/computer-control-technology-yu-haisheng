@@ -1,0 +1,49 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{computercontrol-0270-0279}[2026/12/21 Chapter 8 fieldbus and industrial Ethernet]
+\newenvironment{CCFieldPage}[2]{\bookpage{#1}\bookpace{#2}\setlength{\jot}{3pt}}{\par}
+\newcommand{\CCFieldStep}[1]{\par\setlength{\parindent}{2\ccwd}\bookstepitem{#1}}
+\newcommand{\CCFieldCall}[1]{\bookmarklocal{figcall#1}\bookfigref{fig#1}}
+\newenvironment{CCFieldFigure}[2]{%
+ \begin{bookfigure}{fig#1}{\bookref{figcall#1}{#2}}%
+}{\end{bookfigure}}
+\newcommand{\CCFieldH}[1]{\(H_{#1}\)}
+\tikzset{
+ field line/.style={draw=ControlGraph,line width=.53bp,line cap=round,line join=round},
+ field strong/.style={field line,line width=.76bp},
+ field gray/.style={field line,draw=ControlGraph!64},
+ field dashed/.style={field line,dash pattern=on 2.4bp off 1.6bp},
+ field arrow/.style={field line,-{Latex[length=1.8mm,width=1.13mm]}},
+ field double/.style={field line,{Latex[length=1.75mm,width=1.10mm]}-{Latex[length=1.75mm,width=1.10mm]}},
+ field label/.style={text=ControlGraph,inner sep=.27mm,font=\fontsize{8.1bp}{10.15bp}\selectfont,align=center},
+ field small/.style={field label,font=\fontsize{7.3bp}{9.2bp}\selectfont},
+ field block/.style={field strong,field label,minimum width=14mm,minimum height=6mm,fill=white}
+}
+\newcommand{\CCFieldScreen}[1]{%
+ \begin{scope}[shift={#1}]
+ \draw[field strong,fill=white] (-3.7,0) rectangle (3.7,6.8);
+ \fill[ControlGraph!71](-2.9,.8) rectangle (2.9,6.02);
+ \draw[field strong,fill=white](-3.5,0)--(-5.8,-2.2)--(5.8,-2.2)--(3.5,0)--cycle;
+ \end{scope}}
+\newcommand{\CCFieldMotor}[1]{%
+ \begin{scope}[shift={#1}]
+ \draw[field strong,fill=white] (0,0) circle[radius=1.65];
+ \draw[field line](-1.14,-1.14)--(1.14,1.14) (1.14,-1.14)--(-1.14,1.14);
+ \end{scope}}
+\newcommand{\CCFieldRegValve}[1]{%
+ \begin{scope}[shift={#1}]
+ \draw[field strong,fill=white] (-3,-1.5)--(3,1.5)--(3,-1.5)--(-3,1.5)--cycle;
+ \draw[field strong] (0,0)--(0,3.2)
+  (-1.85,3.2) arc[start angle=180,end angle=0,radius=1.85] --cycle;
+ \end{scope}}
+\newcommand{\CCFieldActValve}[1]{%
+ \begin{scope}[shift={#1}]
+ \draw[field line,fill=white](-1.65,2)rectangle(1.65,4.8);
+ \draw[field strong](-1.7,-1.25)--(1.7,1.25)--(1.7,-1.25)--(-1.7,1.25)--cycle;
+ \draw[field line](0,1.25)--(0,2);
+ \end{scope}}
+\newcommand{\CCFieldPump}[1]{%
+ \begin{scope}[shift={#1}]
+ \draw[field strong,fill=white] (0,0) circle[radius=2.2];
+ \draw[field strong,fill=white] (-.3,2.17)--(2.4,2.17)--(2.4,1.38)--(1.7,1.38);
+ \end{scope}}
+\endinput

@@ -1,0 +1,71 @@
+\bookpage{191}%
+\CCGPage{15.75}{2.55}
+\noindent 是线性最小方差估计，但不一定是最小方差估计。
+
+现在的问题变为，寻求 $\CCGb K(k)$ 以使 $\CCGb P(k)$ 极小。可以证明，使 $\CCGb P(k)=E\CCGxt(k)\CCGxt^{\mathrm T}(k)$ 极小等价于使如下的标量函数
+\begin{equation}\label{eq05150}
+ J=E\CCGxt(k)\CCGxt^{\mathrm T}(k)
+\end{equation}
+\noindent 极小。其中 $J$ 表示 $\CCGx(k)$ 的各个分量的方差之和，因而它是标量。下面即按此准则来寻求 $\CCGb K(k)$。根据式\bookeqref{eq05136}和式\bookeqref{eq05146}可求得 $\CCGx(k)$ 的状态估计误差为
+\begin{equation}\label{eq05151}
+ \begin{aligned}[b]
+ \CCGxt(k)&=\CCGx(k)-\CCGxh(k)
+   =\CCGx(k)-\CCGxh(k\mid k-1)-\CCGb K(k)[\CCGy(k)-\CCGb C\CCGxh(k\mid k-1)]\\
+   &=\CCGxt(k\mid k-1)-\CCGb K(k)\CCGb C\CCGxt(k\mid k-1)-\CCGb K(k)\CCGw(k)\\
+   &=[\CCGb I-\CCGb K(k)\CCGb C]\CCGxt(k\mid k-1)-\CCGb K(k)\CCGw(k)
+ \end{aligned}
+\end{equation}
+根据式\bookeqref{eq05151}，进一步求得状态估计误差的协方差阵为
+\begin{align}
+ \CCGb P(k)&=E\CCGxt(k)\CCGxt^{\mathrm T}(k)\notag\\
+   &=E\{[\CCGb I-\CCGb K(k)\CCGb C]\CCGxt(k\mid k-1)-\CCGb K(k)\CCGw(k)\}
+      \{[\CCGb I-\CCGb K(k)\CCGb C]\CCGxt(k\mid k-1)-\CCGb K(k)\CCGw(k)\}^{\mathrm T}\notag\\
+   &=[\CCGb I-\CCGb K(k)\CCGb C]\CCGb P(k\mid k-1)[\CCGb I-\CCGb K(k)\CCGb C]^{\mathrm T}
+       +\CCGb K(k)\CCGb W\CCGb K^{\mathrm T}(k)\label{eq05152}
+\end{align}
+\noindent 在式\bookeqref{eq05152}中，由于 $\CCGw(k)$ 与 $\CCGxt(k\mid k-1)$ 不相关，因此交叉相乘项的期望值为零。
+
+为了在式\bookeqref{eq05152}中寻求 $\CCGb K(k)$ 以使 $\CCGb P(k)$ 极小，可让 $\CCGb K(k)$ 取得一个增量 $\Delta\CCGb K(k)$，即 $\CCGb K(k)$ 变为 $\CCGb K(k)+\Delta\CCGb K(k)$，从而 $\CCGb P(k)$ 相应地变为 $\CCGb P(k)+\Delta\CCGb P(k)$。根据式\bookeqref{eq05152}可以求得
+\begin{align}
+ \Delta\CCGb P(k)
+ &= [-\Delta\CCGb K(k)\CCGb C]\CCGb P(k\mid k-1)[\CCGb I-\CCGb K(k)\CCGb C]^{\mathrm T}+\notag\\
+ &\quad [\CCGb I-\CCGb K(k)\CCGb C]\CCGb P(k\mid k-1)[-\CCGb C^{\mathrm T}\Delta\CCGb K^{\mathrm T}(k)]
+    +\Delta\CCGb K(k)\CCGb W\CCGb K^{\mathrm T}(k)+\CCGb K(k)\CCGb W\Delta\CCGb K^{\mathrm T}(k)\notag\\
+ &=-\Delta\CCGb K(k)\CCGb R^{\mathrm T}-\CCGb R\Delta\CCGb K^{\mathrm T}(k)\label{eq05153}
+\end{align}
+\noindent 式中
+\begin{equation}\label{eq05154}
+ \CCGb R=[\CCGb I-\CCGb K(k)\CCGb C]\CCGb P(k\mid k-1)\CCGb C^{\mathrm T}-\CCGb K(k)\CCGb W
+\end{equation}
+\noindent 如果 $\CCGb K(k)$ 能够使得式\bookeqref{eq05152}中的 $\CCGb P(k)$ 取极小值，那么对于任意的增益 $\Delta\CCGb K(k)$ 均应有 $\Delta\CCGb P(k)=0$，要使该点成立，则必须有
+\begin{equation}\label{eq05155}
+ \begin{aligned}[b]
+ \CCGb R&=[\CCGb I-\CCGb K(k)\CCGb C]\CCGb P(k\mid k-1)\CCGb C^{\mathrm T}
+         -\CCGb K(k)\CCGb W\\
+       &=\CCGb P(k\mid k-1)\CCGb C^{\mathrm T}
+         -\CCGb K(k)[\CCGb C\CCGb P(k\mid k-1)\CCGb C^{\mathrm T}+\CCGb W]=0
+ \end{aligned}
+\end{equation}
+\begin{equation}\label{eq05156}
+ \CCGb K(k)=\CCGb P(k\mid k-1)\CCGb C^{\mathrm T}
+         [\CCGb C\CCGb P(k\mid k-1)\CCGb C^{\mathrm T}+\CCGb W]^{-1}
+\end{equation}
+\noindent 从该式可以看出，原先假设 $\CCGb W$ 为正定对称阵的条件可以放宽为 $[\CCGb W+\CCGb C\CCGb P(k\mid k-1)\CCGb C^{\mathrm T}]$ 是正定对称阵。
+
+最后将所有的 Kalman 滤波递推公式归纳如下
+\begin{gather}\label{eq05157}
+ \CCGxh(k\mid k-1)=\CCGb F\CCGxh(k-1)+\CCGb G\CCGu(k-1)
+\\\label{eq05158}
+ \CCGxh(k)=\CCGxh(k\mid k-1)+\CCGb K(k)[\CCGy(k)-\CCGb C\CCGxh(k\mid k-1)]
+\\\label{eq05159}
+ \CCGb K(k)=\CCGb P(k\mid k-1)\CCGb C^{\mathrm T}
+       [\CCGb C\CCGb P(k\mid k-1)\CCGb C^{\mathrm T}+\CCGb W]^{-1}
+\\\label{eq05160}
+ \CCGb P(k\mid k-1)=\CCGb F\CCGb P(k-1)\CCGb F^{\mathrm T}+\CCGb V
+\\\label{eq05161}
+ \CCGb P(k)=[\CCGb I-\CCGb K(k)\CCGb C]\CCGb P(k\mid k-1)[\CCGb I-\CCGb K(k)\CCGb C]^{\mathrm T}
+             +\CCGb K(k)\CCGb W\CCGb K^{\mathrm T}(k)
+\end{gather}
+\noindent $\CCGxh(0)$ 和 $\CCGb P(0)$ 给定，$k=1,2,\cdots$。
+
+从上面的递推公式可以看出，若 Kalman 滤波增益矩阵 $\CCGb K(k)$ 已知，则根据式\bookeqref{eq05157}和%

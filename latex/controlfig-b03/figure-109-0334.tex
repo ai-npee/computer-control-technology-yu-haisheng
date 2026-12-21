@@ -1,0 +1,29 @@
+\begin{tikzpicture}[x=1mm,y=1mm,
+ b/.style={control block,minimum height=4.55mm,minimum width=0mm,inner sep=.55mm}]
+\node[b,minimum height=8mm,minimum width=13.7mm] (base) at (22,32) {基准信号\\发生器};
+\node[b,minimum height=8mm,minimum width=13.7mm] (phase) at (22,16.85) {脉冲\\调相器};
+\node[b,minimum width=11.8mm] (tester) at (42.2,16.85) {鉴相器};
+\node[b,minimum height=8mm,minimum width=13.8mm] (amp) at (61.5,16.85) {功率\\放大器};
+\node[control wire,circle,minimum size=9.15mm,inner sep=0,control graph label] (motor) at (78.5,16.55) {M};
+\node[control graph label] at (77.4,23.7) {伺服电动机};
+\node[b,minimum width=17.3mm] (f1) at (55.8,30.4) {滤波放大器};
+\node[b,minimum width=17.3mm] (f2) at (62.4,4.6) {滤波放大器};
+\draw[control wire] (88,21.2) rectangle (110.8,26.7);
+\node[control graph label] at (92.2,23.98) {定尺};
+\draw[fill=white,control wire] (97.5,20.65) rectangle (104.1,27.65);
+\node[control graph label,align=center] at (100.8,24.15) {滑\\尺};
+\draw[control dashed,line width=.34bp] (95.4,19.45) rectangle (107.05,31.65);
+\node[control graph label] at (101.55,34.35) {感应同步器};
+\draw[control wire] (93.15,13.92) rectangle (97.72,19.1);
+\draw[control wire] (93.15,15.82)--(97.72,15.82) (93.15,17.07)--(97.72,17.07);
+\draw[control arrow] (base.south)--node[control graph label,right,inner xsep=.6mm]{\(f_0\)}(phase.north);
+\draw[control arrow] (0,16.85)--node[control graph label,above,pos=.45]{指令脉冲\(F\)}(phase.west);
+\draw[control arrow] (phase.east)--node[control graph label,below,inner sep=.43mm,font=\fontsize{7.3bp}{9bp}\selectfont]{\(P_{\mathrm A}(\theta)\)}(tester.west);
+\draw[control arrow] (tester.east)--node[control graph label,above,inner sep=.20mm]{\(\Delta\theta\)}(amp.west);
+\draw[control arrow] (amp.east)--(motor.west);
+\draw[control wire] (motor.east)--(100.6,16.55);
+\draw[control arrow] (28.85,20)--(32.45,20)--(32.45,30.4)--node[control graph label,above,inner sep=.38mm]{励磁信号}(f1.west);
+\draw[control arrow] (f1.east)--(100.8,30.4)--(100.8,27.65);
+\draw[control arrow] (110.8,23.95)--(115.25,23.95)--(115.25,4.6)--node[control graph label,above,pos=.67]{\(u_0\) 位置检测信号}(f2.east);
+\draw[control arrow] (f2.west)--node[control graph label,above,pos=.58]{\(P_{\mathrm B}(\theta)\)}(42.2,4.6)--(tester.south);
+\end{tikzpicture}

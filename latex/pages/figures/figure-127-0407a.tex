@@ -1,0 +1,18 @@
+\begin{tikzpicture}[x=1mm,y=1mm]
+ \CCLSum{sum}{(17.0,0)}
+ \node[ccl process,minimum width=18.0mm,minimum height=12mm] (pid) at (36.5,0) {数字 PID\\位置算法};
+ \node[ccl process,minimum width=16mm] (valve) at (64.5,0) {调节阀};
+ \node[ccl process,minimum width=18.3mm] (plant) at (91,0) {被控对象};
+ \draw[control arrow] (2.2,0)--(sum.west);
+ \draw[control arrow] (sum.east)--(pid.west);
+ \draw[control arrow] (pid.east)--(valve.west);
+ \draw[control arrow] (valve.east)--(plant.west);
+ \draw[control arrow] (plant.east)--(116.5,0);
+ \draw[control arrow] (108.5,0)--(108.5,-11.3)--(17,-11.3)--(sum.south);
+ \node[ccl lab,above] at (6.0,0) {$r(t)$};
+ \node[ccl lab,above] at (22.7,0) {$e(t)$};
+ \node[ccl lab,above] at (50.6,0) {$u$};
+ \node[ccl lab,above] at (112.5,0) {$y(t)$};
+ \node[ccl lab] at (13.4,1.1) {$+$};
+ \node[ccl lab] at (15.5,-3.1) {$-$};
+\end{tikzpicture}

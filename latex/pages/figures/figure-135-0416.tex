@@ -1,0 +1,26 @@
+\begin{tikzpicture}[x=1mm,y=1mm]
+ \CCLSum{s}{(15.1,0)}
+ \node[ccl process,minimum width=12.6mm,minimum height=8.6mm] (ds) at (38.0,0) {\(D(z)\)};
+ \node[ccl process,minimum width=12.8mm,minimum height=8.6mm] (hs) at (66.3,0) {\(H(s)\)};
+ \node[ccl process,minimum width=12.8mm,minimum height=8.6mm] (plant) at (85.4,0) {\(G_{\mathrm c}(s)\)};
+ \draw[control arrow] (1.2,0)--(s.west);
+ \draw[control wire] (s.east)--(23.5,0)--(26.6,3.8);
+ \draw[control wire] (22.6,4.35).. controls(25.3,4.25)and(26.1,3.75)..(27.0,.55);
+ \draw[control arrow] (25.8,0)--(ds.west);
+ \draw[control wire] (ds.east)--(51.9,0)--(55.0,3.8);
+ \draw[control wire] (51.0,4.35)..controls(53.7,4.25)and(54.5,3.75)..(55.4,.55);
+ \draw[control arrow] (54.2,0)--(hs.west);
+ \draw[control arrow] (hs.east)--(plant.west);
+ \draw[control arrow] (plant.east)--(104,0);
+ \draw[control arrow] (98.2,0)--(98.2,-11.3)--(15.1,-11.3)--(s.south);
+ \node[ccl lab,above] at (4.7,0) {\(r(t)\)};
+ \node[ccl lab,above] at (19.6,0) {\(e(t)\)};
+ \node[ccl lab,above] at (29.3,0) {\(e(k)\)};
+ \node[ccl lab,above] at (47.9,0) {\(u(k)\)};
+ \node[ccl lab,above] at (75.9,0) {\(u(t)\)};
+ \node[ccl lab,above] at (101.6,0) {\(y(t)\)};
+ \node[ccl small] at (11.6,1.2) {\(+\)};
+ \node[ccl small] at (13.7,-3.1) {\(-\)};
+ \node[ccl lab,below] at (25.2,0) {\(T\)};
+ \node[ccl lab,below] at (53.8,0) {\(T\)};
+\end{tikzpicture}

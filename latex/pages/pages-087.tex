@@ -1,0 +1,26 @@
+% 原印 87；例 3-1、原解和表 3-3 在下一印页以同一语义对象延续。
+\bookpage{87}
+\bookpace{14.75}
+\bookmajoritem{直线插补计算的程序实现}{major03020103}
+\bookparenitem{数据的输入及存放}{par0302010301}
+在计算机的内存中开辟6个单元XE、YE、NXY、FM、XOY和ZF，分别存放终点横坐标 \(x_e\)、终点纵坐标 \(y_e\)、总步数 \(N_{xy}\)、加工点偏差 \(F_m\)、直线所在象限值 \(xOy\) 和走步方向标志。这里 \(N_{xy}=N_x+N_y\)，\(xOy\) 等于1、2、3、4分别代表第一、第二、第三、第四象限，\(xOy\) 的值可由终点坐标 \((x_e,y_e)\) 的正、负符号来确定，\(F_m\) 的初值为 \(F_0=0\)，\(\mathrm{ZF}=1\)、2、3、4 分别代表 \(+x\)、\(-x\)、\(+y\)、\(-y\) 走步方向。
+
+\bookparenitem{直线插补计算的程序流程}{par0302010302}
+\controlcall{callfig0307}{\bookfigref{fig0307}}为直线插补计算的程序流程图，该图按照插补计算过程的4个步骤即偏差判别、坐标进给、偏差计算、终点判断来实现插补计算程序。偏差判别、偏差计算、终点判断是逻辑运算和算术运算，容易编写程序，而坐标进给通常是给步进电动机发走步脉冲，通过步进电动机带动机床工作台或刀具移动。
+
+\begin{bookfigure}{fig0307}{\bookref{callfig0307}{直线插补计算的程序流程图}}
+\input{controlfig/figure-087-0307.tex}
+\end{bookfigure}
+
+\begin{bookexample}{ex0301}
+设加工第一象限直线 \(OA\)，起点为 \(O\,(0,0)\)，终点坐标为 \(A\,(6,4)\)，试进行插补计算并作出走步轨迹图。
+\begin{booksolution}
+\(N_{xy}=|6-0|+|4-0|=10\)，\(x_e=6\)，\(y_e=4\)，\(F_0=0\)，\(xOy=1\)。插补计算过程如\controlcall{calltab0303}{\booktabref{tab0303}}所示。
+
+\begin{booktable}{tab0303}{\bookref{calltab0303}{插补计算过程}}
+\setcounter{controlrow}{0}
+\begin{controlstepgrid}
+起点 & & & \(F_0=0\) & \(N_{xy}=10\)\\ \hline
+\controltabrow & \(F_0=0\) & \(+x\) & \(F_1=F_0-y_e=-4\) & \(N_{xy}=9\)\\ \hline
+\end{controlstepgrid}
+

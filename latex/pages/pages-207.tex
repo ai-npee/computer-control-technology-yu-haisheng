@@ -1,0 +1,21 @@
+\bookpage{207}\CCSixPace{11.05}{15.9}{3.6}
+\bookmajoritem{模糊控制规则、模糊关系和模糊推理}{itemFuzzyRulesAndRelation}
+对于双输入单输出的系统，一般都采用“If \(A\) and \(B\) then \(C\)”来描述。因此，模糊关系为
+\[
+ R=A\times B\times C
+\]
+\noindent 模糊控制器在某一时刻的输出值为
+\[
+ U(k)=\bigl[E(k)\times EC(k)\bigr]\circ R
+\]
+
+为了节省CPU的运算时间，增强系统的实时性，节省系统存储空间的开销，通常离线进行模糊矩阵 \(R\) 及输出 \(U(k)\) 的计算。本模糊控制器把实际的控制策略归纳为控制规则表，如\CCSixTabMention{05}所示，表中“\(*\)”表示在控制过程中不可能出现的情况，称之为“死区”。
+\begin{booktable}{tab0605}{\bookref{calltab0605}{推理语言规则表}}
+ \input{pages/tables/table-207-005}
+\end{booktable}
+
+\bookmajoritem{清晰化}{itemFuzzyLookupDefuzzification}
+采用隶属度大的规则进行模糊决策，将 \(U(k)\) 经过清晰化转换成相应的确定量，把运算的结果存储在系统中，如\CCSixTabMention{06}所示。系统运行时通过查表得到确定的输出控制量，然后输出控制量乘上适当的比例因子 \(\alpha_u\)，其结果用来进行D-A转换输出控制，完成控制生产过程的任务。
+\begin{booktable}{tab0606}{\bookref{calltab0606}{控制表}}
+ \input{pages/tables/table-207-006}
+\end{booktable}

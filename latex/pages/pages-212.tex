@@ -1,0 +1,28 @@
+\bookpage{212}\CCSixPace{11.05}{16.05}{3.65}
+\noindent 性系统
+\begin{equation}\label{eq0624}
+ y_{k+1}=f(y_k)+g(y_k)u_k
+\end{equation}
+如果利用神经网络对非线性函数 \(f(y_k)\) 和 \(g(y_k)\) 进行离线辨识，得到具有足够逼近精度的估计值 \(\hat f(y_k)\) 和 \(\hat g(y_k)\)，则常规控制律可直接给出为
+\begin{equation}\label{eq0625}
+ u_k=[y_{d,k+1}-\hat f(y_k)]/\hat g(y_k)
+\end{equation}
+\noindent 式中，\(y_{d,k+1}\) 是 \(k+1\) 时刻的期望输出值。
+
+类似地，也可以利用神经网络估计输出响应的特性参数，如上升时间 \(t_s\)、超调量 \(\sigma\%\) 或二阶系统的自然振荡频率 \(\omega_n\) 及阻尼系数 \(\zeta\) 等，然后用常规的极点配置方法调整控制器的参数。
+
+\bookparenitem{神经网络模型参考控制}{itemNeuralModelReference}
+神经网络模型参考控制也有直接与间接控制之分，分别如\CCSixFigMention{10}和\CCSixFigMention{11}所示。
+\CCSixFig{10}{神经网络直接模型参考自适应控制}{figure-212-010}
+\CCSixFig{11}{神经网络间接模型参考自适应控制}{figure-212-011}
+
+\bookstepstart
+\bookstepitem{stepNeuralDirectMRAC}直接模型参考控制
+
+在\CCSixFigRef{10}对应的神经网络直接模型参考控制中，神经网络控制器的作用是使被控对象与参考模型输出之差 \(e_c(t)=y(t)-y^m(t)\to0\) 或 \(e_c(t)\) 的二次型最小。
+\bookstepitem{stepNeuralIndirectMRAC}间接模型参考控制
+
+如\CCSixFigRef{11}所示，神经网络辨识器NNI首先离线辨识被控对象的正向模型，并可由在线学习进行修正。
+
+\bookmajoritem{神经网络内模控制}{itemNeuralInternalModel}
+在内模控制中，系统的正向模型与实际系统并联，两者输出之差被用作反馈信号，此反馈信号又由前向通道的滤波器及控制器进行处理。\CCSixFigMention{12}给出了内模控制的神经网络实现。其中，被控对象的正向模型及控制器（逆模型）均由神经网络实现，滤波器仍然是常规的线性滤波器。

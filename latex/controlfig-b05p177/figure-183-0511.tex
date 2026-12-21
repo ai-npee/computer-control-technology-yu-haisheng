@@ -1,0 +1,32 @@
+\begin{tikzpicture}[x=1mm,y=.97mm]
+\draw[opt frame] (3.35,0) rectangle (57.7,41.45);
+\node[opt label] at (26.6,2.25) {控制器};
+\optSum{err}{(12.2,24.5)}
+\node[opt block,minimum width=8.85mm] (sig) at (24.0,24.5) {\(\Sigma\)};
+\node[opt block,minimum width=8.85mm] (l1) at (37.25,24.5) {\(\ov L_1\)};
+\node[opt block,minimum width=8.85mm] (l3) at (37.25,35.9) {\(\ov L_3\)};
+\node[opt block,minimum width=14.2mm] (obs) at (26.25,13.65) {观测器};
+\node[opt block,minimum width=8.85mm] (l2) at (41.95,13.65) {\(\ov L_2\)};
+\optSum{sum}{(51.8,24.5)}
+\node[opt block,minimum width=16.4mm] (plant) at (71.45,24.5) {被控对象};
+\draw[control arrow] (0,24.5)--node[opt label,above,pos=.06]{\(r(k)\)}(err.west);
+\draw[control arrow] (err.east)--node[opt label,above,yshift=.62mm,inner sep=.18mm]{\(e(k)\)}(sig.west);
+\draw[control arrow] (sig.east)--(l1.west);
+\draw[control arrow] (l1.east)--(sum.west);
+\draw[control arrow] (6.46,24.5)--(6.46,35.9)--(l3.west);
+\draw[control arrow] (l3.east)--node[opt label,above,pos=.48]{\(u_r(k)\)}(51.8,35.9)--(sum.north);
+\draw[control arrow] (sum.east)--node[opt label,above,pos=.68]{\(\ov u(k)\)}(plant.west);
+\draw[control arrow] (71.4,34.2)--(71.4,28.5);
+\node[opt label,anchor=west] at (71.92,33.6) {\(\ov v(k)\)};
+\draw[control arrow] (plant.east)--node[opt label,above,pos=.64]{\(\ov y(k)\)}(88.4,24.5);
+\draw[control arrow] (83.8,24.5)--(83.8,5.65)--(12.2,5.65)--(err.south);
+\draw[control arrow] (12.2,15.53)--(19.15,15.53);
+\draw[control arrow] (56,24.5)--(56,7.85)--(14.3,7.85)--(14.3,11.98)--(19.15,11.98);
+% 原图的观测器与 L2 之间未印线；忠实保留这个空隙。
+\draw[control arrow] (l2.east)--(51.8,13.65)--(sum.south);
+\node[opt label] at (8.65,26.15) {\(+\)};
+\node[opt label] at (10.35,21.17) {\(-\)};
+\node[opt label] at (49.1,28.38) {\(+\)};
+\node[opt label] at (48.4,26.11) {\(+\)};
+\node[opt label] at (50.08,21.17) {\(-\)};
+\end{tikzpicture}

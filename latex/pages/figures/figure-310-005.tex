@@ -1,0 +1,19 @@
+\begin{tikzpicture}[x=6.5mm,y=7.05mm,cc9continuation]
+ \draw[cc9dash] (0,0) rectangle (9,4.4);
+ \node[cc9sum] (mix) at (1.7,3.03) {\(\Sigma\)};
+ \node[cc9block,minimum width=11.1mm] (pid) at (3.85,3.03) {PID};
+ \node[cc9block,minimum width=11.1mm] (da) at (6.93,3.03) {D-A};
+ \node[cc9block,minimum width=11.1mm] (ad) at (5.18,1.35) {A-D};
+ \node[cc9block,minimum width=13.7mm] (rec) at (10.91,3.03) {记录仪};
+ \draw[cc9arr] (.39,3.03) -- (mix.west); \node at (.63,3.28) {\(r\)};
+ \node at (1.16,3.25) {\(+\)};
+ \node at (1.27,2.62) {\(-\)};
+ \draw[cc9arr] (mix)--node[above]{\(e\)}(pid);
+ \draw[cc9arr] (pid)--node[above]{\(u\)}(da);
+ \draw[cc9arr] (da)--(rec);
+ \node[above,scale=.68] at (8.38,3.03){\(0\sim5\,\mathrm V\)};
+ \draw[cc9arr] (9.86,1.35)--(ad.east);
+ \node[above,scale=.68] at (7.94,1.35){\(0\sim5\,\mathrm V\)};
+ \draw[cc9arr] (ad.west)-|(mix.south);
+ \node[anchor=west] at (.55,.46) {计算机};
+\end{tikzpicture}

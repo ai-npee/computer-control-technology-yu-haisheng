@@ -1,0 +1,59 @@
+\bookpage{224}%
+\CCHPage{16.15}{3.15}
+\noindent 式中，$\CCHb e$ 表示参考轨迹与闭环预测值之差，$\CCHb e'$ 表示参考轨迹与零输入下闭环预测值之差。
+
+若取目标函数为
+\begin{equation}\label{eq0642}
+ J=\CCHb e^{\mathrm T}\CCHb e
+\end{equation}
+将式\bookeqref{eq0641}代入式\bookeqref{eq0642}，可以得到无约束条件下目标函数最小时的最优控制量 $\Delta\CCHb u$ 为
+\begin{equation}\label{eq0643}
+ \Delta\CCHb u=(\CCHb A^{\mathrm T}\CCHb A)^{-1}\CCHb A^{\mathrm T}\CCHb e'
+\end{equation}
+如果取预测步长 $P$ 等于控制步长 $M$，则可求得控制向量的精确解为
+\begin{equation}\label{eq0644}
+ \Delta\CCHb u=\CCHb A^{-1}\CCHb e'
+\end{equation}
+需要指出的是，虽然计算出最优控制量 $\Delta\CCHb u$ 序列，但是通常只把第一项 $\Delta u(k)$ 作用于被控制对象，等到下一个采样时刻再重新计算 $\Delta\CCHb u$ 序列，仍然输出该序列中的第一项，以此类推，这也是预测控制算法的特点之一。
+
+\bookmajoritem{模型算法控制（MAC）}{item060403-mac}
+模型算法控制主要由内部预测模型、输入参考轨迹、输出预测和滚动优化几部分组成。
+
+假定对象实际脉冲响应为 $\CCHb h=(h_1,h_2,\cdots,h_N)^{\mathrm T}$，预测模型脉冲响应为 $\widehat{\CCHb h}=(\hat h_1,\hat h_2,\cdots,\hat h_N)^{\mathrm T}$。
+
+已知开环预测模型为
+\begin{equation}\label{eq0645}
+ y_{\mathrm m}(k+i)=\sum_{j=1}^N\hat h_j u(k-j+i)
+\end{equation}
+这里假设预测步长 $P=1$，控制步长 $L=1$，即为单步预测、单步控制问题。实现最优时，应有 $y_{\mathrm r}(k+1)=y_{\mathrm m}(k+1)$，则有
+\[
+ \begin{aligned}
+ y_{\mathrm r}(k+1)&=y_{\mathrm m}(k+1)\\
+ &=\sum_{j=2}^N\hat h_j u(k-j+1)+\hat h_1u(k)
+ \end{aligned}
+\]
+由上式可得
+\begin{equation}\label{eq0646}
+ u(k)=\frac{1}{\hat h_1}\left[y_{\mathrm r}(k+1)-\sum_{j=2}^N\hat h_j u(k-j+1)\right]
+\end{equation}
+假设
+\[
+ \begin{aligned}
+ y_{\mathrm r}(k+1)&=\alpha y(k)+(1-\alpha)y_{\mathrm{sp}}\\
+ \CCHb u(k-1)&=(u(k-1),u(k-2),\cdots,u(k+1-N))^{\mathrm T}\\
+ \CCHb\Phi&=(\CCHb e_2,\CCHb e_3,\cdots,\CCHb e_{N-1},0)^{\mathrm T}
+ \end{aligned}
+\]
+\noindent 式中，第 $i$ 项为 $\CCHb e_i=(0,0,\cdots,1,0,\cdots,0)^{\mathrm T}$。则单步控制 $u(k)$ 为
+\begin{equation}\label{eq0647}
+ u(k)=\frac{1}{\hat h_1}[(1-\alpha)y_{\mathrm{sp}}
+           +(\alpha\CCHb h^{\mathrm T}-\widehat{\CCHb h}^{\mathrm T}\CCHb\Phi)\CCHb u(k-1)]
+\end{equation}
+如果考虑闭环预测控制，用闭环预测模型式\bookeqref{eq0636}代替式\bookeqref{eq0645}，可以得到闭环下的控制 $u(k)$ 为
+\[
+ u(k)=\frac{1}{\hat h_1}\left\{y_{\mathrm r}(k+1)-[y(k)-y_{\mathrm m}(k)]-\sum_{j=2}^N\hat h_j u(k-j+1)\right\}
+\]
+\begin{equation}\label{eq0648}
+ u(k)=\frac{1}{\hat h_1}\{(1-\alpha)y_{\mathrm{sp}}+
+      [\widehat{\CCHb h}^{\mathrm T}(\CCHb I-\CCHb\Phi)-\CCHb h^{\mathrm T}(1-\alpha)]\CCHb u(k-1)\}
+\end{equation}

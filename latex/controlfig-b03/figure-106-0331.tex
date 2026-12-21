@@ -1,0 +1,78 @@
+\setcounter{bookfigpart}{0}
+\begin{tikzpicture}[x=1mm,y=1mm]
+\draw[control wire] (3.15,49.2)--(5.7,49.2) (4.425,49.2)--(4.425,46.5);
+\node[control graph label] at (4.425,51.6) {+5V};
+\driveresistorvertical{4.425}{46.5}{40.9}{1.1}
+\driveresistorvertical{4.425}{36.3}{30.5}{1.1}
+\draw[control wire] (4.425,40.9)--(4.425,36.3) (4.425,30.5)--(4.425,26.5) (2.8,26.5)--(6.05,26.5);
+\node[control graph label,anchor=east] at (3.5,43.4) {\(R_1\)};
+\node[control graph label,anchor=east] at (3.5,33.0) {\(R_2\)};
+\node[control graph label,anchor=east] at (3.3,39.5) {\(V_{\rm ref}\)};
+\draw[control wire] (4.425,38.9)--(10.25,38.9);
+\draw[control wire] (10.25,35) rectangle (16.15,41.45);
+\draw[control wire] (11.85,41)--(11.85,39.48)--(14.05,40.2)--cycle;
+\node[control graph label,inner sep=.22mm] at (11.31,38.65) {\(+\)};
+\node[control graph label,inner sep=.22mm] at (11.31,36.45) {\(-\)};
+\node[control graph label] at (13.15,43.4) {\(\mathrm A_1\)};
+\draw[control wire] (10.25,36.45)--(8.55,36.45)--(8.55,33.7)--(34.6,33.7);
+\node[control graph label] at (10.5,31.6) {\(V_f\)};
+\draw[control wire] (21.85,36.4) rectangle (25.7,43.35);
+\node[control graph label] at (23.8,40.05) {\&};
+\node[control graph label] at (23.55,45.6) {\(\mathrm A_2\)};
+\draw[control arrow] (16.15,38.2)--(21.85,38.2);
+\draw[control arrow] (10.2,48.45)--(18.75,48.45)--(18.75,42.1)--(21.85,42.1);
+\draw[control wire] (9.65,48.45) circle[radius=.55];
+\node[control graph label,anchor=west] at (9.3,51.1) {\(V_{\mathrm{in}}\)};
+\draw[control wire] (25.7,39.9)--(27.45,39.9) (28.55,39.9)--(31.8,39.9);
+\draw[control wire] (28,39.9) circle[radius=.55];
+\node[control graph label] at (28.1,42.6) {\(V_b\)};
+\drivetransistor{34.6}{39.9}{42.4}{36.9}
+\node[control graph label,anchor=west] at (35.25,39.5) {VT};
+\draw[control wire] (34.6,42.4)--(34.6,47.1) (34.6,54)--(34.6,57.3)--(43.8,57.3);
+\drivecoilvertical{34.6}{54}{47.1}{.90}{5}
+\node[control graph label,anchor=west] at (35.15,55.2) {\(L\)};
+\draw[control arrow] (36.55,50)--(36.55,45.35);
+\node[control graph label] at (37.65,50.55) {\(i_L\)};
+\draw[control wire] (44.35,57.3) circle[radius=.55];
+\node[control graph label] at (43.9,59.9) {\(+U\)};
+\draw[control wire] (34.6,44.5)--(40.8,44.5)--(40.8,49.7) (40.8,51.9)--(40.8,57.3);
+\drivediodevertical{40.8}{50.8}{1.35}
+\node[control graph label,anchor=west] at (42.45,50.0) {VD};
+\draw[control wire] (34.6,36.9)--(34.6,32.15) (34.6,26.25)--(34.6,21.85) (32.95,21.85)--(36.25,21.85);
+\driveresistorvertical{34.6}{32.15}{26.25}{1.1}
+\node[control graph label,anchor=east] at (33.35,29.5) {\(R_3\)};
+\fill[ControlGraph] (34.6,33.7) circle[radius=.42];
+\draw[control arrow] (23.5,49.35)--(33.1,49.35);
+\draw[control arrow] (23.5,49.35)--(23.5,54.5);
+\node[control graph label,anchor=east] at (23.15,53.1) {\(V_b\)};
+\node[control graph label,anchor=north] at (32.9,49.45) {\(t\)};
+\draw[control wire] (24.1,49.35)--(24.1,52.35)--(25.45,52.35)--(25.45,49.35)
+ --(26.3,49.35)--(26.3,52.35)--(27.65,52.35)--(27.65,49.35)
+ --(28.5,49.35)--(28.5,52.35)--(29.85,52.35)--(29.85,49.35)
+ --(30.7,49.35)--(30.7,52.35)--(31.5,52.35)--(31.5,49.35);
+\foreach \y/\lab in {56.5/V_{\mathrm{in}},41.2/V_b,25.9/i_L}{
+ \draw[control arrow] (57.1,\y)--(84.3,\y);
+ \draw[control arrow] (57.1,\y)--(57.1,{\y+13.6});
+ \node[control graph label,anchor=south east,inner sep=.3mm] at (54.55,{\y+9.0}) {\(\lab\)};
+ \node[control graph label,anchor=north east,inner sep=.36mm] at (57.1,\y) {\(O\)};
+ \node[control graph label,anchor=north,inner sep=.3mm] at (83.25,\y) {\(t\)};
+}
+\draw[control wire,line width=.63bp] (57.1,56.5)--(60,56.5)--(60,67.1)--(75.9,67.1)--(75.9,56.5);
+\draw[control wire,line width=.63bp] (57.1,41.2)--(60,41.2)--(60,51.2)--(62.85,51.2)--(62.85,41.2)
+ --(64.9,41.2)--(64.9,51.2)--(66.9,51.2)--(66.9,41.2)
+ --(68.6,41.2)--(68.6,51.2)--(70.15,51.2)--(70.15,41.2)
+ --(72,41.2)--(72,51.2)--(73.6,51.2)--(73.6,41.2)
+ --(75.4,41.2)--(75.4,51.2)--(76.35,51.2)--(76.35,41.2);
+\foreach \x in {60,62.85,64.9,66.9,68.6,70.15,72,73.6,75.4,76.35}{
+ \draw[control dashed,line width=.29bp] (\x,41.15)--(\x,36.2);
+}
+\foreach \x/\lab in {60/t_1,62.85/t_2,76.35/t_3}{
+ \draw[control dashed,line width=.28bp] (\x,36.2)--(\x,25.9);
+ \node[control graph label,anchor=north,inner ysep=.47mm] at (\x,25.9) {\(\lab\)};
+}
+\draw[control wire,line width=.63bp] (60,25.9)--(62.85,37.9)--(65.0,36.05)--(66.9,38.1)
+ --(68.7,36.0)--(70.25,38.1)--(72.1,36.0)--(73.65,38.13)--(75.46,36.0)--(76.35,37.73)
+ .. controls (77.2,32.4) and (77.9,27.4) .. (79.5,25.9);
+\node[control graph label] at (20.6,17.5) {\booksubcaption{fig0331a}\,\bookref{callfig0331a}{电路原理}};
+\node[control graph label] at (68.6,17.5) {\booksubcaption{fig0331b}\,\bookref{callfig0331b}{波形}};
+\end{tikzpicture}

@@ -1,0 +1,41 @@
+\input{assets/cover-art}
+\bookfrontcanvas{封面}{ccCover}{%
+ \fill[white](0,0)rectangle(184,260);
+ \ControlCoverRays\ControlCoverBadge
+ \node[anchor=base west,inner sep=0pt,text=ControlCoverInk,font=\ControlHeadingCJK\fontsize{15.0bp}{16.5bp}\selectfont]
+   at(27.8,21.9){普通高等教育“十一五”国家级规划教材};
+ \node[anchor=base,inner sep=0pt,text=ControlCoverInk,font=\ControlCoverTitleCJK\fontsize{53.1bp}{57bp}\selectfont]
+   at(92.5,76.4){计算机控制技术};
+ \node[anchor=base,inner sep=0pt,text=ControlCoverRust,font=\rmfamily\fontsize{20.4bp}{22bp}\selectfont]
+   at(92.5,88.3){Computer Control Technology};
+ \shade[inner color=ControlCoverGold!80!white,outer color=ControlCoverGold]
+   (93.22,101.6)circle[radius=5.24mm];
+ \node[anchor=base,inner sep=0pt,text=ControlCoverInk,font=\normalfont\ControlHeadingCJK\sffamily\fontsize{24.7bp}{25bp}\selectfont]
+   at(92.8,105.1){第\,3\,版};
+ \node[anchor=base,inner sep=0pt,text=ControlCoverInk,font=\ControlHeadingCJK\fontsize{14.1bp}{16bp}\selectfont]
+   at(91.7,125.2){于海生\enspace 等\enspace \ControlDblRing{}编著};
+ \ControlFrontStrip
+ % The seven original printed teacher resources are static text only: no code or external link.
+ \begin{scope}
+  \draw[ControlCoverRust!52!white,line width=.20mm]
+   (16.75,211.45)--(13.4,211.45)--(13.4,254.22)--(53.85,254.22)--(53.85,216.4);
+  \path[fill=ControlCoverRust!62!white](53.85,214.35)--(52.90,216.4)--(54.80,216.4)--cycle;
+  \node[anchor=base west,inner sep=0pt,text=ControlCoverInk,
+    font=\ControlStrongCJK\fontsize{11.95bp}{12.8bp}\selectfont]
+    at(17.75,213.55){面向教师提供：};
+  \foreach \y/\ink/\resource in {
+      219.25/ControlCoverEmber/{多媒体电子课件},
+      224.55/ControlCoverGold!80!ControlCoverWarm/{习题答案},
+      229.85/ControlCoverEmber/{实验指导书},
+      235.15/ControlCoverGold!80!ControlCoverWarm/{试卷及参考答案},
+      240.45/ControlCoverEmber/{课程教学大纲},
+      245.75/ControlCoverGold!80!ControlCoverWarm/{教学重点难点},
+      251.05/ControlCoverEmber/{课程设计任务书}}{
+   \fill[\ink] (19.55,{\y-1.03})circle[radius=1.06mm];
+   \node[anchor=base west,inner sep=0pt,text=ControlCoverInk,
+    font=\ControlHeadingCJK\fontsize{10.0bp}{11bp}\selectfont]
+    at(22.10,\y){\resource};}
+ \end{scope}
+
+ \ControlCoverPublisher
+}

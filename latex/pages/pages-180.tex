@@ -1,0 +1,86 @@
+% 原印180（物理187）：完整续例5-4，之后PI调节引式(5-65)(5-66)，页末引次叶。
+\bookpage{180}
+\bookpace{15.15}
+\optDisplay{1.98}\optTightMath{.86}{1.2}
+\optsolpart{0504}{1}
+设计控制规律
+
+求对应控制极点 \(z_1=0.6,\ z_2=0.8\) 的特征方程
+\[
+ \beta(z)=(z-0.6)(z-0.8)=z^2-1.4z+0.48=0
+\]
+\[
+ \optLead{而}
+ \bigl|z\ov I-\ov F+\ov G\ov L\bigr|
+ =z^2+(0.005L_1+0.1L_2-2)z+1+0.005L_1-0.1L_2=0
+\]
+\[
+ \optLead{由}\beta(z)=\bigl|z\ov I-\ov F+\ov G\ov L\bigr|
+\]
+\[
+ \optLead{可解得}
+ \begin{cases}0.005L_1+0.1L_2-2=-1.4\\1+0.005L_1-0.1L_2=0.48\end{cases}
+ \qquad\text{即}\qquad
+ \begin{cases}L_1=8\\L_2=5.6\end{cases}
+\]
+\[
+ \optLead{故有}\ov L=\begin{pmatrix}8&5.6\end{pmatrix}
+\]
+
+\optsolpart{0504}{2}
+设计预报观测器
+
+求对应观测器极点 \(0.9\pm\mathrm j0.1\) 的特征方程
+\[
+ % 原扫等式右首仅 z，没有二次幂；保留原印。
+ \alpha(z)=(z-0.9-\mathrm j0.1)(z-0.9+\mathrm j0.1)=z-1.8z+0.82=0
+\]
+\[
+ \optLead{而}\bigl|z\ov I-\ov F+\ov K\ov C\bigr|=z^2-(2-k_1)z+1-k_1+0.1k_2=0
+\]
+\[
+ \optLead{由}\alpha(z)=\bigl|z\ov I-\ov F+\ov K\ov C\bigr|
+\]
+\[
+ \optLead{可解得}\begin{cases}2-k_1=1.8\\1-k_1+0.1k_2=0.82\end{cases}
+ \qquad\text{即}\qquad\begin{cases}k_1=0.2\\k_2=0.2\end{cases}
+\]
+\[
+ \optLead{故有}\ov K=\begin{pmatrix}0.2\\0.2\end{pmatrix}
+\]
+
+\optsolpart{0504}{3}
+设计控制器
+
+系统的状态反馈控制器为
+\[
+ \begin{cases}
+ \hat{\ov x}(k+1)=\ov F\hat{\ov x}(k)+\ov G\ov u(k)+\ov K[\ov y(k)-\ov C\hat{\ov x}(k)]\\
+ \ov u(k)=-\ov L\hat{\ov x}(k)
+ \end{cases}
+\]
+\[
+ \optLead{且有}\ov L=\begin{pmatrix}8&5.6\end{pmatrix},
+ \quad\ov K=\begin{pmatrix}0.2\\0.2\end{pmatrix}
+\]
+\end{booksolution}
+\end{bookexample}
+\bookpace{15.15}\optDisplay{1.98}\optTightMath{.86}{1.2}
+
+前面讨论了调节系统的设计，即在\optFigRef{04}中 \(r(k)=0\) 的情况。在调节系统中，控制的目的在于有效地克服干扰的影响，使系统维持在平衡状态。不失一般性，系统的平衡状态可取为零状态，假设干扰为随机的脉冲型干扰，且相邻脉冲干扰之间的间隔大于系统的响应时间。当出现脉冲干扰时，它将引起系统偏离零状态。当脉冲干扰撤除后，系统将从偏离的状态逐渐回到零状态。
+
+然而，对于阶跃型或常值干扰，前面所设计的控制器不一定使系统具有满意的性能。按照前面的设计，其控制规律为状态的比例反馈，因此若在干扰加入点的前面不存在积分作用，则对于常值干扰，系统的输出将存在稳态误差。克服稳态误差的一个有效方法是加入积分控制。下面来研究如何按极点配置设计PI（比例积分）控制器，以克服常值干扰所引起的稳态误差。
+
+设被控对象的离散状态方程为
+\begin{equation}\label{eq0565}
+ \begin{cases}\ov x(k+1)=\ov F\ov x(k)+\ov G\ov u(k)+\ov v(k)\\
+ \ov y(k)=\ov C\ov x(k)\end{cases}
+\end{equation}
+\noindent 其中 \(\ov v(k)\) 为阶跃干扰。显然，当 \(k\geq1\) 时，\(\Delta\ov v(k)=0\)。对上式两边取差分得
+\begin{equation}\label{eq0566}
+ \begin{cases}
+ \Delta\ov x(k+1)=\ov F\Delta\ov x(k)+\ov G\Delta\ov u(k),\quad k\geq1\\
+ \Delta\ov y(k+1)=\ov C\Delta\ov x(k+1)
+ \end{cases}
+\end{equation}
+\noindent 将式\optEq{66}改写成

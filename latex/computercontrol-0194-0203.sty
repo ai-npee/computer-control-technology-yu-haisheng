@@ -1,0 +1,33 @@
+
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{computercontrol-0194-0203}[2026/12/21 Fuzzy control overview, printed 194--203]
+\newcommand\CCFCallFig[1]{\mbox{\bookmarklocal{call#1}\bookfigref{#1}}}
+\newcommand\CCFCallTab[1]{\mbox{\bookmarklocal{call#1}\booktabref{#1}}}
+\newcommand\CCFCentreLine[2]{\par\noindent\makebox[0pt][l]{#1}\makebox[\linewidth][c]{\(\displaystyle #2\)}\par}
+\newcommand\CCFLine[1]{\par\noindent\hspace*{\parindent}#1\par}
+\newcommand\CCFFuzzyRule[4]{\CCFLine{\makebox[7.65mm][l]{\(\mathrm R_{#1}\):}if E is #2 and EC is #3 then U is #4}}
+\newenvironment{CCFIndentedMath}{%
+ \par\noindent\hspace*{2\parindent}\(\begin{array}{@{}l@{}}%
+}{\end{array}\)\par}
+\newcommand\CCFUnnumberedArt[1]{%
+ \par\noindent\makebox[\linewidth][c]{\input{#1}}\par}
+\tikzset{
+ ccf art/.style={control wire,x=1mm,y=1mm,every node/.style={align=center,
+     inner sep=.20mm,outer sep=0pt,font=\fontsize{8.7bp}{10.2bp}\selectfont,text=ControlGraph}},
+ ccf marker/.style={control wire,line width=.42bp},
+ ccf flow/.style={ccf marker,-{Stealth[length=1.70mm,width=.83mm]}},
+ ccf shell/.style={control wire,dash pattern=on 10bp off 1bp on .8bp off 1.1bp}
+}
+\newcommand\CCFBox[5]{\draw (#1,#2) rectangle (#3,#4);
+ \node at ({(#1+#3)/2},{(#2+#4)/2}) {#5};}
+\newcommand\CCFDiagonalMembershipHead{%
+ \begin{tikzpicture}[x=1mm,y=1mm,baseline=(current bounding box.center),
+  every node/.style={font=\fontsize{8.8bp}{10.2bp}\selectfont,inner sep=0mm,outer sep=0mm}]
+   \path[use as bounding box] (0,0) rectangle (42.0,14.1);
+   \draw[overlay,line width=.36bp] (0,15.16)--(42.96,0.01) (21.3,15.16)--(42.96,0.01);
+   \foreach \x/\y/\g in {3.9/6.06/模,10.2/4.93/糊,16.4/3.56/变,22.65/2.1/量,
+                          15.5/11.72/隶,21.2/9.87/属,26.6/7.72/度,30.27/11.12/等,38.28/10.91/级}{
+      \node at (\x,\y) {\g};
+   }
+ \end{tikzpicture}}
+\endinput

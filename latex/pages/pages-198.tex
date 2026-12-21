@@ -1,0 +1,63 @@
+
+\bookpage{198}
+\noindent 算得矩阵 \(\mathbf R\) 如下：
+\[
+ \mu_{\text{小}\to\text{大}}(x,y)=
+ \begin{pmatrix}
+ 0&0&0&0.5&1\\
+ 0.5&0.5&0.5&0.5&0.5\\
+ 1&1&1&1&1\\
+ 1&1&1&1&1\\
+ 1&1&1&1&1
+ \end{pmatrix}
+ =\mathbf R
+\]
+矩阵中各元素的值是按隶属函数算出来的。如第 2 行第 4 列中的 0.5 是这样算得的：
+\[
+ \begin{aligned}
+ \mu_{\text{小}\to\text{大}}(2,4)&=[\mu_{\text{小}}(2)\wedge\mu_{\text{大}}(4)]\vee[1-\mu_{\text{小}}(2)]\\
+ &=[0.5\wedge0.5]\vee[1-0.5]=0.5
+ \end{aligned}
+\]
+\noindent 然后，进行合成运算，由模糊集合较小的定义，可进行如下的合成运算：
+\begin{CCFIndentedMath}
+ \begin{aligned}
+ [\text{较小}]\circ[\text{若 }x\text{ 小则 }y\text{ 大}]&=A_1\circ\mathbf R
+ =(1\quad0.4\quad0.2\quad0\quad0)\circ\mathbf R\\
+ &=(0.4\quad0.4\quad0.4\quad0.5\quad1)
+ \end{aligned}
+\end{CCFIndentedMath}
+\noindent 结果与 \([\text{大}]=\dfrac01+\dfrac02+\dfrac03+\dfrac{0.5}{4}+\dfrac15\) 相比较，可得到“\(Y\) 比较大”。
+
+\bookparenitem{模糊条件语句}{itemFuzzyConditional}
+在模糊自动控制中，应用较多的是模糊条件语句。它的一般语言格式为“若 \(A\) 则 \(B\)，否则 \(C\)”。用模糊关系表示为
+\begin{equation}\label{eq0605}
+ R=(A\times B)\cup(\overline A\times C)
+\end{equation}
+\noindent 或表示为
+\begin{equation}\label{eq0606}
+ R=(a\to b)\cup(\overline a\to c)
+\end{equation}
+\noindent 式中，\(a\) 在论域 \(X\) 上，对应于 \(X\) 上的模糊子集 \(A\)；\(b\)、\(c\) 在论域 \(Y\) 上，对应于 \(Y\) 上的模糊子集 \(B\)、\(C\)。\((a\to b)\cup(\overline a\to c)\) 表示 \(X\times Y\) 的一个模糊子集 \(R\)，\(R=(A\times B)\cup(\overline A\times C)\)，则隶属函数：
+\begin{equation}\label{eq0607}
+ \mu_{(A\to B)\vee(\overline A\to C)}(x,y)
+ =[\mu_A(x)\wedge\mu_B(y)]\vee[(1-\mu_A(x))\wedge\mu_C(y)]
+\end{equation}
+\noindent 若输入 \(A\) 时，根据模糊关系的合成规则，即可按下式求得
+\begin{equation}\label{eq0608}
+ B=A\circ R=A\circ[(A\times B)\cup(\overline A\times C)]
+\end{equation}
+\noindent 即
+\begin{equation}\label{eq0609}
+ B=A\circ[(A\to B)\vee(\overline A\to C)]
+\end{equation}
+例如，若 \(x\) 轻则 \(y\) 重，否则 \(y\) 不很重。已知 \(x\) 很轻，试问 \(y\) 如何？已知 \(X=Y=\{1,2,3,4,5\}\)。
+\[
+ \begin{aligned}
+ A&=[\text{轻}]=\dfrac11+\dfrac{0.8}{2}+\dfrac{0.6}{3}+\dfrac{0.4}{4}+\dfrac{0.2}{5}\\[1mm]
+ B&=[\text{重}]=\dfrac{0.2}{1}+\dfrac{0.4}{2}+\dfrac{0.6}{3}+\dfrac{0.8}{4}+\dfrac15\\[1mm]
+ C&=[\text{不很重}]=\dfrac{0.96}{1}+\dfrac{0.84}{2}+\dfrac{0.64}{3}+\dfrac{0.36}{4}+\dfrac05\\[1mm]
+ A'&=[\text{很轻}]=\dfrac11+\dfrac{0.64}{2}+\dfrac{0.36}{3}+\dfrac{0.16}{4}+\dfrac{0.04}{5}
+ \end{aligned}
+\]
+为了求得输出，首先利用公式算出 \((A\to B)\vee(\overline A\to C)\) 的模糊矩阵 \(\mathbf R\) 为

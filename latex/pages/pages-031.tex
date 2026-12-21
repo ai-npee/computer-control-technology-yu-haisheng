@@ -1,0 +1,45 @@
+% 原印第31页。
+\bookpage{31}
+\bookcircitem{it020301ABb} 大功率输入调理电路。在大功率系统中，需要从电磁离合等大功率器件的触点输入信号。在这种情况下，为了使触点工作可靠，触点两端至少要加 24\,V 的直流电压。因为直流电平的响应快、不易产生干扰、电路又简单，因而被广泛采用。
+
+但是这种电路，由于所带电压高，所以高压与低压之间，用光电耦合器进行隔离，如\bookmarklocal{callFig0211}\bookfigref{fig0211}所示。
+\begin{bookfigure}{fig0211}{\bookref{callFig0211}{大功率输入调理电路}}
+\input{pages/figures/figure-031-011.tex}
+\end{bookfigure}
+
+\noindent
+\begin{minipage}[t]{.621\linewidth}
+\setlength{\parindent}{2\ccwd}
+\bookparenitem{数字量输入接口}{it020301AC}
+对生产过程进行控制，往往要收集生产过程的状态信息，根据状态信息，再给出控制量，因此，数字量输入接口可用三态门缓冲器 74HCT244 作为输入缓冲器来获得状态信息，如\bookmarklocal{callFig0212}\bookfigref{fig0212}所示。经过端口地址译码，得到片选信号 \bookCCLow{CS}，当在执行 IN 指令周期时，产生 \bookCCLow{IOR} 信号，则被测的状态信息可通过三态门送到 PC 总线工业控制机的数据总线，然后装入 AL 寄存器，设片选端口地址为 port，可用如下指令来完成取数：
+\begin{bookCCCode}
+\bookCCCodeLine{MOV}{DX,}{port}
+\bookCCCodeLine{IN}{AL,}{DX}
+\end{bookCCCode}
+三态门缓冲器 74HCT244 用来隔离输入和输出线路，
+\end{minipage}\hfill
+\begin{minipage}[t]{.369\linewidth}
+\vspace{0pt}\bookfigurestart{fig0212}\centering
+\input{pages/figures/figure-031-012.tex}
+\bookfigurecaption{\bookref{callFig0212}{数字量输入接口}}
+\end{minipage}\par
+\noindent 在两者之间起缓冲作用。另外，74HCT244 有 8 个通道，可输入 8 个开关状态。
+
+\bookmajoritem{数字量输出接口与过程通道}{it020301B}
+\bookparenitem{数字量输出接口与过程通道的结构}{it020301BA}
+数字量输出通道主要由数字量输出接口、输出信号驱动电路、输出口地址译码电路等组成，如\bookmarklocal{callFig0213}\bookfigref{fig0213}所示。
+
+\noindent
+\begin{minipage}[t]{.526\linewidth}
+\setlength{\parindent}{2\ccwd}
+\bookparenitem{输出信号驱动电路}{it020301BB}
+\bookcircstart
+\bookcircitem{it020301BBa} 小功率直流驱动电路。功率晶体管输出驱动继电器电路：采用功率晶体管输出驱动继电器的电路如\bookmarklocal{callFig0214}\bookfigref{fig0214}所示。因负载呈电感性，所以输出必须加装克服反电动势的保护二极管 VD。J 为继电器的线圈，其触点须串联在负载回路中。
+\end{minipage}\hfill
+\begin{minipage}[t]{.461\linewidth}
+\vspace{0pt}\bookfigurestart{fig0213}\centering
+\input{pages/figures/figure-031-013.tex}
+\bookfigurecaption{\bookref{callFig0213}{数字量输出接口与过程通道结构}}
+\end{minipage}\par
+
+达林顿阵列输出驱动继电器电路：MC1416 是达林顿阵列驱动器，它内含 7 个达林顿复合管，每个复合管的电流都在 500\,mA 以上，截止时承受 100\,V 电压。\bookmarklocal{callFig0215}\bookfigref{fig0215}给出了 MC1416

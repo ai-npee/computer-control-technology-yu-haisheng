@@ -1,0 +1,23 @@
+
+\begin{tikzpicture}[x=1mm,y=1mm,line width=.4pt,
+  every node/.style={font=\small,align=center,inner sep=.3mm},
+  ccFlow/.style={-{Stealth[length=1.65mm,width=1mm]}},
+  ccBoth/.style={{Stealth[length=1.65mm,width=1mm]}-{Stealth[length=1.65mm,width=1mm]}}]
+\draw (34.3,.25) rectangle (45.15,-34.15);
+\draw (97.9,.12) rectangle (108.55,-32.9);
+\node at (39.74,-16.7) {计\\[4.35mm]算\\[4.35mm]机};
+\node at (103.25,-16.4) {生\\[2.1mm]产\\[2.1mm]过\\[2.1mm]程};
+\foreach \y/\nm in {0/CRT,-9/打印机,-18/报\enspace 警,-27.65/操作台}{
+  \draw (0,\y) rectangle (18.35,\y-7.9);
+  \node at (9.17,\y-3.95) {\nm};
+  \draw[ccBoth] (18.35,\y-3.85)--(34.3,\y-3.85);
+}
+\draw (57.8,-1.57) rectangle (84.75,-13.0);
+\draw (57.8,-22.55) rectangle (84.75,-34.04);
+\node at (71.27,-7.28) {输入通道\\[-.5mm](AI,DI)};
+\node at (71.27,-28.29) {输出通道\\[-.5mm](AO,DO)};
+\draw[ccFlow] (97.9,-7.15)--(84.75,-7.15);
+\draw[ccFlow] (57.8,-7.1)--(45.15,-7.1);
+\draw[ccFlow] (45.15,-27.85)--(57.8,-27.85);
+\draw[ccFlow] (84.75,-27.85)--(97.9,-27.85);
+\end{tikzpicture}

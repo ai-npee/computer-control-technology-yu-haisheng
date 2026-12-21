@@ -1,0 +1,36 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{computercontrol-p0167-p0176}[2026/12/21 editable state-space diagrams and local source tools]
+\RequirePackage{bm}
+\DeclareRobustCommand\CCFiveV[1]{\boldsymbol{#1}}
+\newcommand\CCFiveEq[1]{\mbox{\bookeqref{eq05#1}}}
+\newcommand\CCFiveFigRef[1]{\mbox{\bookfigref{fig05#1}}}
+\newcommand\CCFiveFigMention[1]{\bookmarklocal{fig05#1call}\CCFiveFigRef{#1}}
+\newcommand\CCFiveFig[3]{\begin{bookfigure}{fig05#1}{\bookref{fig05#1call}{#2}}\input{pages/figures/#3}\end{bookfigure}}
+\newcommand\CCFiveSide[4]{%
+ \par\noindent
+ \begin{minipage}[t]{#1\linewidth}\vspace{0pt}\setlength\parindent{2\ccwd}\setlength\parskip{0pt}#3\end{minipage}\hfill
+ \begin{minipage}[t]{#2\linewidth}\vspace{0pt}#4\end{minipage}\par}
+\newcommand\CCFiveCont{\begin{cases}
+ \dot{\CCFiveV x}(t)=\CCFiveV A\CCFiveV x(t)+\CCFiveV B\CCFiveV u(t)\\
+ \CCFiveV y(t)=\CCFiveV C\CCFiveV x(t)
+ \end{cases}}
+\newcommand\CCFiveDisc{\begin{cases}
+ \CCFiveV x(k+1)=\CCFiveV F\CCFiveV x(k)+\CCFiveV G\CCFiveV u(k)\\
+ \CCFiveV y(k)=\CCFiveV C\CCFiveV x(k)
+ \end{cases}}
+\newcommand\CCFiveFG{\CCFiveV F=\mathrm e^{\CCFiveV A T},\qquad
+ \CCFiveV G=\int_0^T\mathrm e^{\CCFiveV A\tau}\,\mathrm d\tau\,\CCFiveV B}
+\newcommand\CCFiveDisplayTune[1]{\abovedisplayskip=#1bp\relax\belowdisplayskip=#1bp\relax
+ \abovedisplayshortskip=.55\abovedisplayskip\relax\belowdisplayshortskip=.85\belowdisplayskip\relax}
+\newcommand\CCFivePace[3]{\fontsize{#1bp}{#2bp}\selectfont\CCFiveDisplayTune{#3}}
+\tikzset{
+ cc5diagram/.style={line width=.39bp,draw=ControlInk,text=ControlInk,inner sep=1.15pt,outer sep=0pt,
+  font=\fontsize{8.45bp}{9.9bp}\selectfont,align=center},
+ cc5drawarrow/.style={-{Stealth[length=1.45mm,width=1.05mm]}},
+ cc5tube/.style={-{Stealth[open,length=2mm,width=1.65mm]},double=white,double distance=.75mm},
+ cc5frame/.style={dash pattern=on 21pt off 1.25pt on .5pt off 1.25pt},
+ cc5node/.style={draw,minimum height=7.0mm,minimum width=14.0mm,inner sep=1.7pt,align=center},
+ cc5sum/.style={draw,circle,minimum size=4.5mm,inner sep=.25pt,font=\fontsize{7bp}{9bp}\selectfont},
+ cc5held/.style={cc5node,minimum width=15.8mm,minimum height=11.6mm}
+}
+\endinput

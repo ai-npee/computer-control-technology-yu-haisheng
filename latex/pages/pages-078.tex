@@ -1,0 +1,40 @@
+% 续77的「相」，图2-77/78/79。章末习题在本页只起第1题。
+\bookpage{78}
+\begingroup\bookpace{15.14}
+\CCEMWrap{.516}{%
+ \noindent 同，土壤的电阻率因地层结构各异也相差甚大，使得接地电阻和接地电位可能有很大的差值。这种接地电位的不相等，几乎每个工业现场都要碰到，一定要引起注意。
+
+ 为了克服双端接地的缺点，应将\bookfigref{fig0276}输入回路改为单端接地方式。当单端接地点位于信号源端时，放大器电源不接地；当单端接地点位于放大器端时，信号源不接地。
+
+ \bookstepitem{it020603BC2} 电缆屏蔽层的接地\par
+ 当信号电路是一点接地时，低频电缆的屏蔽层也应一点接地。如欲将屏蔽一点接地，则应选择较好的接地点。
+
+ 当一个电路有一个不接地的信号源与一个接地的（即使不是接大地）放大器相连时，输入线的屏蔽应接至放大器的公共端；当接地信号源与不接地放大器相连时，即使信号源端接
+}{%
+ \bookfigurestart{fig0277}
+ \input{pages/figures/figure-078-077.tex}
+ \CCEMNarrowCaption{\bookref{figcall0277}{在低频时屏蔽电缆的单端接地方式}}
+}
+\noindent 的不是大地，输入线的屏蔽层也应接到信号源的公共端。这种单端接地方式如\bookmarklocal{figcall0277}\bookfigref{fig0277}所示。
+
+\CCEMWrap{.780}{%
+ \bookparenitem{主机外壳接地但机芯浮空}{it020603BD}
+ 为了提高计算机的抗干扰能力，将主机外壳作为屏蔽罩接地。而把机内器件架与外壳绝缘，绝缘电阻大于 \(50\,\mathrm M\Omega\)，即机内信号地浮空，如\bookmarklocal{figcall0278}\bookfigref{fig0278}所示。这种方法安全可靠，抗干扰能力强，但制造工艺复杂，一旦绝缘电阻降低就会引入干扰。
+
+ \bookparenitem{多机系统的接地}{it020603BE}
+ 在计算机网络系统中，多台计算机之间相互通信，资源共享。如果接地不合理，将使整个网络系统无法正常工作。近距离的几台计算机安装在同一机房内，可采用类似\bookmarklocal{figcall0279}\bookfigref{fig0279}那样的多机一点接地方法。对于远
+}{%
+ \bookfigurestart{fig0278}
+ \input{pages/figures/figure-078-078.tex}
+ \CCEMNarrowCaption{\bookref{figcall0278}{外壳接地、\allowbreak\mbox{机芯浮空}}}
+}
+\noindent 距离的计算机网络，多台计算机之间的数据通信，通过隔离的办法把地分开，如采用变压器隔离技术、光电隔离技术和无线电通信技术。
+\begin{bookfigure}{fig0279}{\bookref{figcall0279}{多机系统的接地}}
+\input{pages/figures/figure-078-079.tex}
+\end{bookfigure}
+
+\bookexerciseheading{exercises02}
+\begin{bookexercise}{exercise0201}
+ 什么是接口、接口技术和过程通道？
+\end{bookexercise}
+\par\endgroup

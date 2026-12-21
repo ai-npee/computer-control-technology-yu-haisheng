@@ -1,0 +1,32 @@
+% 原印275（扫描物理282），前续CAN第6条，末承HART开段。
+\begin{CCFieldPage}{275}{15.96}
+\noindent 了极低的信息出错率。
+\CCFieldStep{stepFieldbusCAN7}CAN节点具有自动关闭功能，当节点错误严重的情况下，则自动切断与总线的联系，这样不影响总线正常工作。
+\CCFieldStep{stepFieldbusCAN8}CAN单片机：Motorola公司生产带CAN模块的MC68HC05x4，Philips公司生产的82C200，Intel公司生产带CAN模块的P8XC592。
+\CCFieldStep{stepFieldbusCAN9}CAN控制器：Philips公司生产的82C200，Intel公司生产的82527。
+\CCFieldStep{stepFieldbusCAN10}CAN I/O器件：Philips公司生产的82C150，具有数字和模拟I/O接口。
+
+\bookmajoritem{LONWORKS（局部操作网络）}{itemFieldbusLonworks}
+局部操作网络（Local Operating Network）LONWORKS由美国Echelon公司研制，主要有如下特性：
+\bookstepstart
+\CCFieldStep{stepFieldbusLon1}LONWORKS通信速率为\(78\,\mathrm{kbit}\cdot\mathrm{s}^{-1}/2700\,\mathrm m\)、\(1.25\,\mathrm{Mbit}\cdot\mathrm{s}^{-1}/130\,\mathrm m\)，节点数32000个，传输介质为双绞线、同轴电缆、光纤、电源线等。
+\CCFieldStep{stepFieldbusLon2}LONWORKS采用Lon Talk通信协议，该协议遵循国际标准化组织（ISO）定义的开放系统互连（Open System Interconnection，OSI）全部\(7\)层模型。
+\CCFieldStep{stepFieldbusLon3}LONWORKS的核心是Neuron（神经元）芯片，内含了\(3\)个\(8\)位的CPU：第\(1\)个CPU为介质访问控制处理器，实现Lon Tank协议的第\(1\)层和第\(2\)层；第\(2\)个CPU为网络处理器，实现Lon Talk协议的第\(3\sim6\)层；第\(3\)个CPU为应用处理器，实现Lon Talk协议的第\(7\)层，执行用户编写的代码及为用户代码所调用的操作系统服务。
+\CCFieldStep{stepFieldbusLon4}Neuron芯片的编程语言为Neuron C，它是从ANSI C派生出来的。LONWORKS提供了一套开发工具LonBuilder与NodeBuilder。
+\CCFieldStep{stepFieldbusLon5}Lon Talk协议提供了\(5\)种基本类型的报文服务：确认（Acknowledged），非确认（Unacknowledged），请求/响应（Request/Response），重复（Repeated），非确认重复（Unacknowledged Repeated）。
+\CCFieldStep{stepFieldbusLon6}Lon Talk协议的介质访问控制子层（MAC）对CSMA做了改进，采用一种新的称作Predictive P-Persistent CSMA的协议，根据总线负载随机调整时间槽\(n\)（\(1\sim63\)），从而在负载较轻时使介质访问延迟最小化，而在负载较重时使冲突的可能最小化。
+
+\bookmajoritem{PROFIBUS（过程现场总线）}{itemFieldbusProfibus}
+过程现场总线（Process Field Bus）PROFIBUS是德国标准，1991年在DIN 19245中公布了标准，PROFIBUS有几种改进型，分别用于不同的场合，例如：
+\bookstepstart
+\CCFieldStep{stepFieldbusProfibus1}PROFIBUS-PA（Process Automation）用于过程自动化，通过总线供电，提供本质安全型，可用于危险防爆区域。
+\CCFieldStep{stepFieldbusProfibus2}PROFIBUS-FMS（Fieldbus Message Specification）用于一般自动化。
+\CCFieldStep{stepFieldbusProfibus3}PROFIBUS-DP（Decentralized Periphery）用于加工自动化，适用于分散的外围设备。
+
+PROFIBUS引入功能模块的概念，不同的应用需要使用不同的模块。在一个确定的应用中，按照PROFIBUS规范来定义模块，写明其硬件和软件的性能，规范设备功能与PROFIBUS通信功能的一致性。
+
+PROFIBUS为开放系统协议，为了保证产品质量，在德国建立了FZI信息研究中心，对制造厂和用户开放，对其产品进行一致性检测和实验性检测。
+
+\bookmajoritem{HART（可寻址远程传感数据通路）}{itemFieldbusHART}
+可寻址远程传感数据通路（Highway Addressable Remote Transducer，HART）是美国
+\end{CCFieldPage}

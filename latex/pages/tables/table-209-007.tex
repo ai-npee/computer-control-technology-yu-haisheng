@@ -1,0 +1,30 @@
+\begingroup
+\newcommand\CCSixTableCell[3]{\node at (#1,#2){#3};}
+\newcommand\CCSixTableRow[4]{%
+ \pgfmathsetmacro{\crY}{5.70+(#1-.5)*27.25}%
+ \CCSixTableCell{6.12}{\crY}{#1}%
+ \CCSixTableCell{24.90}{\crY}{#2}%
+ \CCSixTableCell{68.7}{\crY}{\(\displaystyle #3\)}%
+ \CCSixTableCell{132.2}{\crY}{\CCSixPlotsmall{#4}}%
+}
+\begin{tikzpicture}[cc6grid,font=\fontsize{8.95bp}{10.6bp}\selectfont]
+ \pgfmathsetmacro{\crW}{(\the\linewidth)/(1mm)-.26}
+ \draw[line width=.66bp] (0,0)--(\crW,0) (0,169.20)--(\crW,169.20);
+ \foreach \x in {12.24,37.5,99.9}{\draw (\x,0)--(\x,169.20);}
+ \foreach \k in {0,...,5}{\draw (0,{5.70+27.25*\k})--(\crW,{5.70+27.25*\k});}
+ \CCSixTableCell{6.12}{2.85}{序号}
+ \CCSixTableCell{24.90}{2.85}{变换函数}
+ \CCSixTableCell{68.7}{2.85}{数学表达式}
+ \CCSixTableCell{132.2}{2.85}{曲线形状}
+ \CCSixTableRow{1}{比例函数}{y=f(s)=s}{1}
+ \CCSixTableRow{2}{符号函数}{y=f(s)=\begin{cases}1,s\ge0\\-1,s<0\end{cases}}{2}
+ \CCSixTableRow{3}{阶跃函数}{y=f(s)=\begin{cases}1,s\ge0\\0,s<0\end{cases}}{3}
+ \CCSixTableRow{4}{饱和函数}{y=f(s)=\begin{cases}
+     \phantom{-}1,s>\dfrac{1}{k}\\[3pt]
+     ks,-\dfrac{1}{k}\le s\le\dfrac{1}{k}\\[3pt]
+     -1,s<-\dfrac{1}{k}
+  \end{cases}}{4}
+ \CCSixTableRow{5}{双曲函数}{y=f(s)=\dfrac{1-e^{-\mu s}}{1+e^{-\mu s}}}{5}
+ \CCSixTableRow{6}{\(s\)形函数}{y=f(s)=\dfrac{1}{1+e^{-\mu s}}}{6}
+\end{tikzpicture}
+\endgroup

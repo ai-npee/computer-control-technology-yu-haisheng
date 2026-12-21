@@ -1,0 +1,37 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{control-batch-0080-0089}[2026/12/21 Layout helpers for source folios 80--89]
+\RequirePackage{multirow}
+\usetikzlibrary{shapes.geometric}
+\newcommand\controlarc[1]{\overset{\frown}{#1}}
+\newcommand\controlcall[2]{\leavevmode\bookmarklocal{#1}#2}
+\newenvironment{controlside}[2]{%
+ \par\noindent\def\controlsidewidth{#2\linewidth}%
+ \begin{minipage}[t]{#1\linewidth}\vspace{0pt}%
+ \setlength\parindent{2\ccwd}%
+}{\end{minipage}\par}
+\newcommand\controlaside{%
+ \end{minipage}\hfill\begin{minipage}[t]{\controlsidewidth}\vspace{0pt}}
+\newcommand\controlfigpart[3]{%
+ \par\noindent#3\par\nopagebreak\smallskip
+ \noindent{\booksubcaption{#1}\,\small #2}\par\smallskip}
+\newcounter{controlrow}
+\newcommand\controltabrow{\stepcounter{controlrow}\arabic{controlrow}}
+\newcommand\controlcontinuedtable{%
+ \par\noindent\makebox[\linewidth][r]{（续）}\par\nobreak}
+\newenvironment{controlstepgrid}{%
+ \setlength\tabcolsep{3pt}\renewcommand\arraystretch{1.27}%
+ \begin{tabular}{@{}>{\centering\arraybackslash}p{.145\linewidth}|>{\centering\arraybackslash}p{.195\linewidth}|>{\centering\arraybackslash}p{.195\linewidth}|>{\centering\arraybackslash}p{.195\linewidth}|>{\centering\arraybackslash}p{.195\linewidth}@{}}
+  \hline
+  步数 & 偏差判别 & 坐标进给 & 偏差计算 & 终点判断\\ \hline
+}{\end{tabular}\par}
+% The box is authored within the true solution but set next to Figure 3-9,
+% after the new subsection's introductory text, on the same printed folio.
+\newsavebox\controlheldfigure
+\newcommand\controlholdfigure[3]{%
+ \global\setbox\controlheldfigure=\hbox{%
+  \begin{minipage}[t]{.47\linewidth}\vspace{0pt}%
+   \begin{bookfigure}{#1}{#2}#3\end{bookfigure}%
+  \end{minipage}}}
+\newcommand\controlplacefigure{\usebox{\controlheldfigure}}
+\endinput
+

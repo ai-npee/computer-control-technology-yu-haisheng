@@ -1,0 +1,39 @@
+\bookpage{160}%
+\CCFPage{16.0}{3.4}
+\noindent 因引起的给水流量的扰动，这个扰动主要由内回路闭环反馈控制进行补偿；不管由于何种原因（包括前馈控制未能对蒸汽流量变化进行完全补偿的情况），锅筒水位偏离设定值时，串级主控回路以闭环反馈控制进行总补偿控制，使锅筒水位维持在设定值。
+\end{bookexample}
+\CCFPage{16.0}{3.4}
+
+\booksubsection{数字前馈-反馈控制算法}{sub040603}
+以前馈-反馈控制系统为例，介绍计算机前馈控制系统的算法步骤和算法流程图。\bookmarklocal{fig0434-call}\bookfigref{fig0434}是计算机前馈-反馈控制系统的方框图。图中：$T$ 为采样周期，$D_n(z)$ 为前馈控制器，$D(z)$ 为反馈控制器，$H(s)$ 为零阶保持器。
+\CCFArt{fig0434}{figure-160-0434}{\bookref{fig0434-call}{计算机前馈-反馈控制系统}}
+$D_n(z)$、$D(z)$ 是由数字计算机实现的。
+
+若 $G_n(s)=\dfrac{K_1}{1+T_1s}\mathrm e^{-\tau_1s}$ 和 $G(s)=\dfrac{K_2}{1+T_2s}\mathrm e^{-\tau_2s}$，令 $\tau=\tau_1-\tau_2$，则
+\begin{equation}\label{eq04149}
+ D_n(s)=\frac{U_n(s)}{N(s)}
+       =K_{\mathrm f}\frac{s+\dfrac{1}{T_2}}{s+\dfrac{1}{T_1}}\mathrm e^{-\tau s}
+\end{equation}
+\noindent 式中，$K_{\mathrm f}=\dfrac{K_1T_2}{K_2T_1}$。
+
+由式\bookeqref{eq04149}可得前馈调节器的微分方程
+\begin{equation}\label{eq04150}
+ \frac{\mathrm du_n(t)}{\mathrm dt}+\frac{1}{T_1}u_n(t)
+ =K_{\mathrm f}\left[\frac{\mathrm dn(t-\tau)}{\mathrm dt}
+           +\frac{1}{T_2}n(t-\tau)\right]
+\end{equation}
+
+假如选择采样频率 $f_{\mathrm s}$ 足够高，也即采样周期 $T=\dfrac{1}{f_{\mathrm s}}$ 足够短，可对微分离散化，得到差分方程。设纯滞后时间 $\tau$ 是采样周期 $T$ 的整数倍，即 $\tau=mT$，离散化时，令
+\[
+ \begin{gathered}
+ u_n(t)\approx u_n(k),\quad n(t-\tau)\approx n(k-m),\quad
+ \mathrm dt\approx T\\
+ \frac{\mathrm du_n(t)}{\mathrm dt}\approx\frac{u_n(k)-u_n(k-1)}{T}\\
+ \frac{\mathrm dn(t-\tau)}{\mathrm dt}\approx\frac{n(k-m)-n(k-m-1)}{T}
+ \end{gathered}
+\]
+\noindent 由式\bookeqref{eq04149}和式\bookeqref{eq04150}可得到差分方程
+\begin{equation}\label{eq04151}
+ u_n(k)=A_1u_n(k-1)+B_m n(k-m)+B_{m+1}n(k-m+1)
+\end{equation}
+\noindent 式中，$A_1=\dfrac{T_1}{T+T_1}$；$B_m=K_{\mathrm f}\dfrac{T_1(T+T_2)}{T_2(T+T_1)}$；$B_{m+1}=-K_{\mathrm f}\dfrac{T_1}{T+T_1}$。

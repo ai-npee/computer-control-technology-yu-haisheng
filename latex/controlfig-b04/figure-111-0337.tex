@@ -1,0 +1,24 @@
+\begin{tikzpicture}[x=1mm,y=.922mm,
+ b/.style={control block,minimum width=0mm,minimum height=5.4mm,inner sep=.59mm}]
+\draw[control box dash] (0,0) rectangle (58.4,55.8);
+\node[control graph label] at (29.25,52.55) {PC+多轴运动控制器（卡）};
+\draw[control wire] (2.6,3.1) rectangle (23.8,49.4) (30.55,3.1) rectangle (55.8,49.4);
+\node[b,minimum width=16.2mm,minimum height=8.9mm] at (13.3,41.6) {上位机\\应用软件};
+\node[b,minimum width=16.2mm] at (13.3,26.1) {操作系统};
+\node[b,minimum width=16.2mm] at (13.3,14.35) {PC硬件};
+\node[control graph label] at (13.3,5.63) {IPC};
+\node[b,minimum width=20.8mm,minimum height=8.9mm] at (43.1,41.6) {下位机\\控制软件};
+\node[b,minimum width=20.8mm,minimum height=8.9mm] at (43.1,29.4) {嵌入式操作系\\统（非必需）};
+\node[b,minimum width=20.8mm,minimum height=8.9mm] at (43.1,15.6) {控制器\\硬件模块};
+\node[control graph label] at (43.1,5.63) {运动控制};
+\draw[control bidir] (23.8,26.6)--(30.55,26.6);
+\draw[control box dash] (67.8,9) rectangle (95.0,51.6);
+\node[b,minimum height=12.7mm] (drive) at (73.9,40.8) {驱\\动\\器};
+\node[b,minimum height=12.7mm] (act) at (88.7,40.8) {执\\行\\器};
+\draw[control bidir] (drive.east)--(act.west);
+\node[b,minimum width=20.1mm] at (81.7,25.4) {其他控制单元};
+\node[b,minimum width=20.1mm] at (81.7,14.6) {检测反馈装置};
+\node[b,minimum height=16mm,minimum width=5.3mm] (obj) at (106.8,29) {被\\控\\对\\象};
+\draw[control bidir] (58.4,29.75)--(67.8,29.75);
+\draw[control bidir] (95,29)--(obj.west);
+\end{tikzpicture}

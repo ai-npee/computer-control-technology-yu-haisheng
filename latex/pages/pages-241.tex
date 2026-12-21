@@ -1,0 +1,30 @@
+\bookpage{241}
+\bookpace{15.92}\CCSevenDisplays{3.2}
+在计算机控制中，常用的 A-D 和 D-A 转换器字长为 $8$ 位、$10$ 位和 $12$ 位，按照上述公式估算出的字长取整后再选这两种之一。特殊被控对象，可选更高分辨率（如 $14$ 位、$16$ 位）的 A-D 和 D-A 转换器。
+
+目前，计算机中的数据处理常采用浮点数而不是定点数，浮点数的运算精度和字长可以不用考虑。
+
+\booksection{数字控制器的工程实现}{sec0704}
+数字控制器的算法程序可被所有的控制回路公用，只是各控制回路提供的原始数据不同。因此，必须为每个回路提供一段内存数据区（即线性表），以便存放参数。既然数字控制器是公共子程序，那就应该在设计时，必须考虑各种工程实际问题，并含有多种功能，以便用户选择。数字控制器算法的工程实现可分为 $6$ 部分，如\CCSevenCall{fig0707}所示。此外，为了便于数字控制器的操作显示，通常给每个数字控制器配置一个回路操作显示器，它与模拟的调节器的面板操作显示相类似。下面以数字 PID 控制器为例来说明数字控制器的工程实现。
+\begin{bookfigure}{fig0707}{\CCSevenBack{fig0707}{数字控制器的工程实现}}
+\input{controlfig-b07p237/figure-241-0707.tex}
+\end{bookfigure}
+
+\booksubsection{给定值和被控量处理}{sub070401}
+\bookmajoritem{给定值处理}{major07040101}
+给定值处理包括选择给定值 $SV$ 和给定值变化率限制 $SR$ 两部分，如\CCSevenCall{fig0708}所示。通过选择软开关 $CL/CR$，可以构成内给定状态或外给定状态；通过选择软开关 $CAS/SCC$，可以构成串级控制或 $SCC$ 控制。
+
+\begin{CCSevenSide}{.456}{.535}
+\bookparenitem{内给定状态}{subitem0704010101}
+当软开关 $CL/CR$ 切向 $CL$ 位置时，选择操作员设置的给定值 $SVL$。这时系统处于单回路控制的内给定状态，利用给定值键可以改变给定值。
+\CCSevenAside
+\begin{bookfigure}{fig0708}{\CCSevenBack{fig0708}{给定值处理}}
+\input{controlfig-b07p237/figure-241-0708.tex}
+\end{bookfigure}
+\end{CCSevenSide}
+\bookparenitem{外给定状态}{subitem0704010102}
+当软开关 $CL/CR$ 切向 $CR$ 位置时，给定值来自上位计算机、主回路或运算模块。这时系统处于外给定状态。在此状态下，可以实现以下两种控制方式。
+\bookstepstart
+\bookstepitem{step070401010201}SCC 控制
+
+当软开关 $CAS/SCC$ 切向 $SCC$ 位置时，接收来自上位计算机的给定值 $SVC$，以便实现二级计算机控制（监督控制）。

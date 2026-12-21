@@ -1,0 +1,20 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{computercontrol-p0320-p0322}[2026/12/21 final original leaves of chapter 9]
+\RequirePackage{computercontrol-p0310-p0319}
+\RequirePackage{computercontrol-exercises}
+\newcommand\ccendvec[1]{\boldsymbol{#1}}
+\newcommand\ccendsubfigure[3]{%
+  \noindent{\fontsize{8.85bp}{11bp}\selectfont
+  \booksubcaption{#1}\bookref{#2}{#3}}\par}
+\newcommand\ccendchain{%
+ \path[use as bounding box] (-.28,-.07) rectangle (9.20,5.40);
+ \coordinate (commonline) at (0,1.26);
+ \node[cc9block,minimum width=5.35mm,minimum height=25.5mm] (reg) at (2.50,1.52){控\\[.54em]制\\[.54em]器};
+ \node[cc9block,minimum width=5.35mm,minimum height=25.5mm] (amp) at (4.33,1.52){放\\[.54em]大\\[.54em]器};
+ \node[cc9block,minimum width=5.35mm,minimum height=25.5mm] (mot) at (6.14,1.52){驱\\[.54em]动\\[.54em]器};
+ \node[cc9block,minimum width=5.35mm,minimum height=25.5mm] (rob) at (7.96,1.52){机\\[.54em]器\\[.54em]人};
+ \draw[cc9arr] (reg.east|-commonline)--node[above]{\(\ccendvec U_1\)}(amp.west|-commonline);
+ \draw[cc9arr] (amp.east|-commonline)--node[above]{\(\ccendvec U_2\)}(mot.west|-commonline);
+ \draw[cc9arr] (mot.east|-commonline)--node[above]{\(\ccendvec\tau\)}(rob.west|-commonline);
+}
+\endinput

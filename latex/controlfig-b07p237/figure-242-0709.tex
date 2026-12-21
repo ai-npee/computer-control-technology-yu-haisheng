@@ -1,0 +1,31 @@
+\begin{tikzpicture}[x=.91mm,y=.94mm,every node/.append style={font=\fontsize{8.2bp}{9.2bp}\selectfont,inner sep=.4mm}]
+\path[use as bounding box](0,-2) rectangle(93,41);
+\draw[control wire](15.2,12.5)rectangle(26.5,39.5)(15.2,.3)rectangle(26.5,10.25);
+\foreach \y/\lab in {32.5/PH,26.2/PL,19.1/HY,5.1/PR}{\node at(20.85,\y){$\lab$};}
+\draw[control arrow](0,27.2)--node[above,pos=.42]{$PV$}(15.2,27.2);
+\draw[control arrow](9.4,27.2)|-(15.2,5.2);
+\foreach \y/\lab in {32.15/PHA,22.2/PLA,5.2/CPV}{\draw[control arrow](26.5,\y)--node[above,pos=.55]{$\lab$}(39.2,\y);}
+\draw[control arrow](53.5,20.9)--(92.6,20.9)node[below left]{$t$};
+\draw[control arrow](53.5,20.9)--(53.5,35.7) node[left]{$PV$};
+\node[below left]at(53.5,20.9){$O$};
+\foreach \y/\lab in {32.6/PH,25.25/PL}{\draw[control wire,black!66](53.5,\y)--(92.1,\y);\node[left]at(53.5,\y){$\lab$};}
+\draw[control wire,line width=.60pt](56.6,28.9) .. controls (57.8,30.65) and (59.1,31.84) .. (59.9,32.6)
+ .. controls (63.5,35.88) and (66.35,33.32) .. (69.15,28.8)
+ .. controls (70.35,27.07) and (71.56,26.02) .. (72.55,25.25)
+ .. controls (75.30,22.45) and (77.60,21.32) .. (82.05,27.8)
+ .. controls (82.82,28.92) and (83.48,29.71) .. (83.82,30.12);
+\foreach \x/\from/\to in {59.9/32.6/4.9,69.15/28.8/12.8,72.55/25.25/4.9,82.05/27.8/4.9}{
+ \draw[control wire,dashed,black!59](\x,\from)--(\x,\to);
+}
+\draw[control wire,line width=.53pt](53.5,12.8)--(59.9,12.8)--(59.9,16.55)--(69.15,16.55)--(69.15,12.8)--(92.4,12.8);
+\draw[control wire,line width=.53pt](53.5,4.9)--(72.55,4.9)--(72.55,8.75)--(82.05,8.75)--(82.05,4.9)--(92.4,4.9);
+\node[left]at(53.5,12.8){$PHA$};\node[left]at(53.5,4.9){$PLA$};
+\draw[control arrow](70.5,35.0)--(70.5,32.65);
+\draw[control arrow](70.5,25.75)--(70.5,28.8);
+\draw[control wire,black!70](67.6,28.8)--(72.5,28.8);
+\node[right]at(70.8,30.8){$HY$};
+\draw[control arrow](84.8,30.5)--(84.8,27.8);
+\draw[control arrow](84.8,22.55)--(84.8,25.12);
+\draw[control wire,black!70](81.55,27.8)--(87.1,27.8);
+\node[right]at(86,29.4){$HY$};
+\end{tikzpicture}

@@ -1,0 +1,46 @@
+
+\bookpage{203}
+\begingroup\bookpace{15.55}\abovedisplayskip=3.65bp plus 1bp\belowdisplayskip=3.65bp plus 1bp
+\booksubsection{模糊控制器设计}{sub060103}
+根据\bookfigref{fig0601}和\bookfigref{fig0602}可知，设计一个模糊控制系统的关键是设计模糊控制器，而设计一个模糊控制器需要选择模糊控制器的结构、选取模糊规则、确定模糊化和清晰化方法、确定模糊控制器的参数、编写模糊控制算法程序。
+
+\bookmajoritem{模糊控制器的结构设计}{itemFuzzyControllerStructure}
+\bookparenitem{单输入单输出结构}{itemFuzzyControllerSISO}
+在单输入单输出系统中，受人类控制过程的启发，一般可设计成一维或二维模糊控制器。在极少情况下，才有设计成三维控制器的要求。这里所讲的模糊控制器的维数，通常是指其输入变量的个数。
+
+\bookcircstart
+\bookcircitem{circFuzzyControllerOneDim}一维模糊控制器。这是一种最为简单的模糊控制器，其输入和输出变量均只有一个。假设模糊控制器输入变量为 \(X\)，输出变量为 \(Y\)，此时的模糊规则（\(X\) 一般为控制误差，\(Y\) 为控制量）为
+\begin{CCFIndentedMath}
+ \mathrm R_1:\ \text{if }X\text{ is }A_1\quad\text{then }Y\text{ is }B_1\text{ or}\\
+ \hphantom{\mathrm R_1:\ \text{if }X\text{ is }}\vdots\\[-.45mm]
+ \mathrm R_2:\ \text{if }X\text{ is }A_n\quad\text{then }Y\text{ is }B_n
+\end{CCFIndentedMath}
+这里，\(A_1,\ldots,A_n\) 和 \(B_1,\ldots,B_n\) 均为输入/输出论域上的模糊子集。这类模糊规则的模糊关系为
+\begin{equation}\label{eq0617}
+ R_{(x,y)}=\bigcup_{i=1}^{n}A_i\times B_i
+\end{equation}
+\bookcircitem{circFuzzyControllerTwoDim}二维模糊控制器。这里的二维指的是模糊控制器的输入变量有两个，而控制器的输出只有一个。这类模糊规则的一般形式为
+\[
+ R_i\!:\ \text{if}\quad X_1\quad\text{is }A_i^1\text{ and }X_2\quad\text{is }A_i^2\text{ then }Y\text{ is }B_i
+\]
+\noindent 这里，\(A_i^1\)、\(A_i^2\) 和 \(B_i\) 均为论域上的模糊子集。这类模糊规则的模糊关系为
+\begin{equation}\label{eq0618}
+ R_{(x,y)}=\bigcup_{i=1}^{n}(A_i^1\times A_i^2)\times B_i
+\end{equation}
+在实际系统中，\(X_1\) 一般取为误差，\(X_2\) 一般取为误差变化率，\(Y\) 一般取为控制量。
+
+\bookparenitem{多输入多输出结构}{itemFuzzyControllerMIMO}
+工业过程中的许多被控对象比较复杂，往往具有一个以上的输入和输出变量。
+
+以二输入三输出为例，则有
+\[
+ R_i\!:\ \text{if}\,(X_1\text{ is }A_i^1\text{ and }X_2\text{ is }A_i^2)
+       \,\text{then}\,(Y_1\text{ is }B_i^1\text{ and }Y_2\text{ is }B_i^2\text{ and }Y_3\text{ is }B_i^3)
+\]
+由于人对具体事物的逻辑思维一般不超过三维，因而很难对多输入多输出系统直接提取控制规则。例如，已有样本数据 \((X_1,\,X_2,\,Y_1,\,Y_2,\,Y_3)\)，则可将之变换为 \((X_1,\,X_2,\,Y_1)\)、\((X_1,\,X_2,\,Y_2)\)、\((X_1,\,X_2,\,Y_3)\)。这样，首先把多输入多输出系统化为多输入单输出的结构形式，然后用单输入单输出系统的设计方法进行模糊控制器设计。这样做不仅设计简单，而且经人们的长期实践检验也是可行的，这就是多变量控制系统的模糊解耦问题。
+
+\bookmajoritem{模糊规则的选择和模糊推理}{itemFuzzyRuleSelection}
+\bookparenitem{模糊规则的选择}{itemFuzzyRuleSelectionMethod}
+\bookcircstart
+\bookcircitem{circFuzzyLinguisticVariables}模糊语言变量的确定。一般说来，一个语言变量的语言值越多，对事物的描述就越准确，可能得到的控制效果就越好。当然，过细的划分反而使规则变得复杂，因此应视
+\par\endgroup

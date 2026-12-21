@@ -1,0 +1,23 @@
+\begin{tikzpicture}[x=.96mm,y=.97mm,
+ b/.style={control block,minimum width=0mm,minimum height=4.75mm,inner sep=.55mm,
+          font=\fontsize{8.55bp}{9.45bp}\selectfont}]
+\node[b,minimum width=5.0mm,minimum height=11.5mm,inner sep=.18mm] (pc) at (2,25.3) {工\\控\\机};
+\node[b,minimum width=5mm,minimum height=46.6mm,inner sep=.18mm] (control) at (17.2,25.3) {运\\动\\控\\制\\器};
+\node[b,minimum width=5mm,minimum height=52.0mm,inner sep=.18mm] (load) at (78,25.3) {被\\控\\对\\象};
+\draw[control bidir] (pc.east)--(control.west);
+\foreach \y/\lab in {47.8/1,39.3/2,28.2/{\(n\)}}{
+ \node[b,minimum width=14.5mm] (driver) at (38.2,\y) {驱动器\lab};
+ \node[b,minimum width=12.1mm] (motor) at (59.9,\y) {电动机\lab};
+ \draw[control bidir] (19.7,\y)--(driver.west);
+ \draw[control arrow] (driver.east)--(motor.west);
+ \draw[control arrow] (motor.east)--(75.5,\y);
+}
+\node[control graph label] at (38.2,34.0) {\(\vdots\)};
+\node[control graph label] at (59.9,34.0) {\(\vdots\)};
+\node[b,minimum width=14.5mm,minimum height=8.45mm] (io) at (38.2,17.9) {开关量\\I/O单元};
+\node[b,minimum width=14.5mm,minimum height=8.45mm] (test) at (38.2,4.0) {检测反\\馈装置};
+\draw[control bidir] (19.7,17.9)--(io.west);
+\draw[control bidir] (io.east)--(75.5,17.9);
+\draw[control arrow] (75.5,4)--(test.east);
+\draw[control arrow] (test.west)--(19.7,4);
+\end{tikzpicture}

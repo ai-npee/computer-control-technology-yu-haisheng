@@ -1,0 +1,33 @@
+% 原印第33页，从上一印页的输出指令例接入；不是新的编号例题。
+\bookpage{33}
+\begin{bookCCCode}
+\bookCCCodeLine{MOV}{AL,}{DATA}
+\bookCCCodeLine{MOV}{DX,}{port}
+\bookCCCodeLine{OUT}{DX,}{AL}
+\end{bookCCCode}
+74HCT273 有 8 个通道，可输出 8 个开关状态，并可驱动 8 个输出装置。
+
+\booksubsection{模拟量输入接口与过程通道}{sub020302}
+在计算机控制系统中，模拟量输入接口与过程通道的任务是把从系统生产过程中检测到的模拟信号变成二进制数字信号，并送往计算机。传感器是将生产过程工艺参数转换为电参数的装置。大多数传感器的输出是直流电压（或电流）信号，也有一些传感器把电阻值、电容值、电感值的变化作为输出量。传感器的输出经过信号调理电路变成 \(0\mathord{\sim}5\)\,V 或 \(1\mathord{\sim}5\)\,V 的标准信号。为了避免弱小电压模拟信号传输带来的麻烦，经常要将传感器的输出信号经变送器（如温度变送器、压力变送器、流量变送器等）变送，即将温度、压力、流量等信号变成 \(0\mathord{\sim}10\)\,mA 或 \(4\mathord{\sim}20\)\,mA 的标准信号。
+
+\bookmajoritem{模拟量输入接口与过程通道的组成}{it020302A}
+模拟量输入接口与过程通道的组成结构如\bookmarklocal{callFig0218}\bookfigref{fig0218}所示，一般由信号调理或 I/V 变换、多路转换器、采样保持器、A-D 转换器、接口逻辑电路等环节组成。
+
+\begin{bookfigure}{fig0218}{\bookref{callFig0218}{模拟量输入接口与过程通道的组成结构}}
+\input{pages/figures/figure-033-018.tex}
+\end{bookfigure}
+
+\bookmajoritem{信号调理或 I/V 变换}{it020302B}
+\bookparenitem{信号调理电路}{it020302BA}
+信号调理电路主要通过非电量的转换、信号的变换、放大、滤波、线性化、共模抑制及隔离等方法，将非电量和非标准的电信号转换成标准的电信号。信号调理电路是传感器和 A-D 之间以及 D-A 和执行机构之间的桥梁，也是测控系统中重要的组成部分。
+
+\bookstepstart
+\bookstepitem{it020302BAA} 非电信号的检测——不平衡电桥
+
+电桥是将电阻、电感、电容等参数的变化变换为电压或电流输出的一种测量电路。由于电桥电路具有灵敏度高、测量范围宽、容易实现温度补偿等优点，因此被广泛采用。\bookmarklocal{callFig0219}\bookfigref{fig0219}为一个热电阻测量电桥，由 3 个精密电阻 \(R_1\)、\(R_2\)、\(R_3\) 和热电阻 \(R_{\mathrm{Pt}}\) 构成。激励源（电压或电流）接到 E 端，AB 两端接到测量放大电路。
+
+一般情况下，\(R_2=R_3\)，\(R_1=100\,\Omega\)，当测量温度为 \(0\,{}^\circ\mathrm C\) 时，\(R_{\mathrm{Pt}}=100\,\Omega\)（铂热电阻分度号为 Pt100），此时电桥平衡，输出电压 \(V_{\mathrm{OUT}}=0\,\mathrm V\)。当温度变化时，\(R_{\mathrm{Pt}}\) 的阻值是温度的函数，即
+\[
+  R_{\mathrm{Pt}}(t)=R_0+\alpha(t)t=R_0+\Delta R
+\]
+式中，\(R_0\) 为 \(0\,{}^\circ\mathrm C\) 时的电阻值；\(\alpha(t)\) 是电阻温度系数；\(t\) 为被测量温度。在某温度情况下，若产生不平衡电压 \(\Delta V\)，由 \(\Delta V\) 即可推算出温度值。

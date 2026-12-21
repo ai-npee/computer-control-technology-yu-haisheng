@@ -1,0 +1,22 @@
+\bookpage{167}\normalsize
+\bookchapter{现代控制技术}{ch05}
+在经典控制理论中，用传递函数模型来设计和分析单输入单输出系统，但传递函数模型只能反映出系统的输出变量与输入变量之间的关系，而不能了解到系统内部的变化情况。在现代理论中，用状态空间模型来设计和分析多输入多输出系统，便于计算机求解，同时也为多变量系统的分析研究提供了有力的工具。
+
+\booksection{采用状态空间的输出反馈设计法}{sec0501}
+设线性定常系统被控对象的连续状态方程为
+\begin{equation}\label{eq0501}
+\begin{cases}
+ \dot{\CCFiveV{x}}(t)=\CCFiveV A\CCFiveV x(t)+\CCFiveV B\CCFiveV u(t)
+ \quad \CCFiveV x(t)\big|_{t=t_0}=\CCFiveV x(t_0)\\
+ \CCFiveV y(t)=\CCFiveV C\CCFiveV x(t)
+\end{cases}
+\end{equation}
+\noindent 式中，\(\CCFiveV x(t)\) 是 \(n\) 维状态向量；\(\CCFiveV u(t)\) 是 \(r\) 维控制向量；\(\CCFiveV y(t)\) 是 \(m\) 维输出向量；\(\CCFiveV A\) 是 \(n\times n\) 维状态矩阵；\(\CCFiveV B\) 是 \(n\times r\) 维控制矩阵；\(\CCFiveV C\) 是 \(n\times m\) 维输出矩阵。采用状态空间的输出反馈设计法的目的是：利用状态空间表达式，设计出数字控制器 \(\CCFiveV D(z)\)，使得多变量计算机控制系统满足所需要的性能指标，即在控制器 \(\CCFiveV D(z)\) 的作用下，系统输出 \(\CCFiveV y(t)\) 经过 \(N\) 次采样（\(N\) 拍）后，跟踪参考输入函数 \(\CCFiveV r(t)\) 的瞬变响应时间为最小。具有输出反馈的多变量计算机控制系统如\CCFiveFigMention{01}所示。
+
+\CCFiveFig{01}{具有输出反馈的多变量计算机控制系统}{figure-167-001}
+
+假设参考输入函数 \(\CCFiveV r(t)\) 是 \(m\) 维阶跃函数向量，即
+\begin{equation}\label{eq0502}
+ \CCFiveV r(t)=\CCFiveV r_0\cdot1(t)=(r_{01}r_{02}\cdots r_{0m})^{\mathrm T}\cdot1(t)
+\end{equation}
+\noindent 先找出在 \(\CCFiveV D(z)\) 的作用下，输出是最少 \(N\) 拍跟踪输入的条件。设计时，应首先把被控对象离散化，用离散状态空间方程表示被控对象。

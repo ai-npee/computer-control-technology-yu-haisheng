@@ -1,0 +1,46 @@
+\begin{tikzpicture}[x=1mm,y=1mm]
+ \CCFSum{e1}{(12.0,0)}
+ \CCFSum{e2}{(12.0,-29.0)}
+ \CCFSum{y1}{(91.8,0)}
+ \CCFSum{y2}{(84.4,-41.0)}
+ \node[ccf box,minimum width=17.3mm](d1)at(36,0){\(D_1(s)\)};
+ \node[ccf box,minimum width=17.3mm](d2)at(36,-29){\(D_2(s)\)};
+ \node[ccf box,minimum width=16.6mm](g11)at(69,0){\(G_{11}(s)\)};
+ \node[ccf box,minimum width=16.6mm](g21)at(69,-12.5){\(G_{21}(s)\)};
+ \node[ccf box,minimum width=16.6mm](g12)at(69,-29){\(G_{12}(s)\)};
+ \node[ccf box,minimum width=16.6mm](g22)at(69,-41){\(G_{22}(s)\)};
+ \draw[ccf envelope](24.7,-34.1)rectangle(46.9,5.0);
+ \draw[ccf envelope](57.1,-47.3)rectangle(80.2,5.0);
+ \node[ccf tiny,above]at(35.8,5.0){\(D(s)\)};
+ \node[ccf tiny,above]at(68.8,5.0){\(G(s)\)};
+ \draw[ccf arrow](3.0,0)--(e1.west);
+ \draw[ccf arrow](3.0,-29)--(e2.west);
+ \draw[ccf arrow](e1.east)--(d1.west);
+ \draw[ccf arrow](e2.east)--(d2.west);
+ \draw[ccf arrow](d1.east)--(g11.west);
+ \draw[ccf arrow](d2.east)--(g12.west);
+ \draw[ccf arrow](51.2,0)--(51.2,-12.5)--(g21.west);
+ \draw[ccf arrow](51.2,-29)--(51.2,-41)--(g22.west);
+ \draw[ccf arrow](g11.east)--(y1.west);
+ \draw[ccf arrow](g12.east)--(91.8,-29)--(y1.south);
+ \draw[ccf arrow](g21.east)--(84.4,-12.5)--(y2.north);
+ \draw[ccf arrow](g22.east)--(y2.west);
+ \draw[ccf arrow](y1.east)--(103.0,0);
+ \draw[ccf arrow](y2.east)--(104.0,-41);
+ \draw[ccf arrow](97.0,0)--(97.0,14.5)--(12.0,14.5)--(e1.north);
+ \draw[ccf arrow](92.5,-41)--(92.5,-49.4)--(12.0,-49.4)--(e2.south);
+ \node[ccf tiny,above]at(5.7,0){\(R_1(s)\)};
+ \node[ccf tiny,above]at(5.7,-29){\(R_2(s)\)};
+ \node[ccf tiny,above]at(20.2,0){\(E_1(s)\)};
+ \node[ccf tiny,above]at(20.2,-29){\(E_2(s)\)};
+ \node[ccf tiny,above]at(51.3,0){\(U_1(s)\)};
+ \node[ccf tiny,above]at(51.3,-29){\(U_2(s)\)};
+ \node[ccf tiny,above]at(101,0){\(Y_1(s)\)};
+ \node[ccf tiny,above]at(101,-41){\(Y_2(s)\)};
+ \foreach \x/\y in {12/0,12/-29,91.8/0,84.4/-41}{%
+  \node[ccf tiny]at({\x-3.40},{\y-1.40}){\(+\)};}
+ \node[ccf tiny]at(10.8,3.18){\(-\)};
+ \node[ccf tiny]at(10.8,-32.48){\(-\)};
+ \node[ccf tiny]at(93.3,-3.10){\(+\)};
+ \node[ccf tiny]at(85.74,-37.8){\(+\)};
+\end{tikzpicture}

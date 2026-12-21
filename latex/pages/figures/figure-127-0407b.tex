@@ -1,0 +1,18 @@
+\begin{tikzpicture}[x=1mm,y=1mm]
+ \CCLSum{sum}{(16.3,0)}
+ \node[ccl process,minimum width=19mm,minimum height=12mm] (pid) at (36,0) {数字 PID\\增量算法};
+ \node[ccl process,minimum width=18.4mm] (act) at (66.5,0) {步进电动机};
+ \node[ccl process,minimum width=18mm] (plant) at (95.5,0) {被控对象};
+ \draw[control arrow] (2.2,0)--(sum.west);
+ \draw[control arrow] (sum.east)--(pid.west);
+ \draw[control arrow] (pid.east)--(act.west);
+ \draw[control arrow] (act.east)--(plant.west);
+ \draw[control arrow] (plant.east)--(123,0);
+ \draw[control arrow] (113.5,0)--(113.5,-11.4)--(16.3,-11.4)--(sum.south);
+ \node[ccl lab,above] at (6.0,0) {$r(t)$};
+ \node[ccl lab,above] at (21.8,0) {$e(t)$};
+ \node[ccl lab,above] at (51.0,0) {$\Delta u$};
+ \node[ccl lab,above] at (118.3,0) {$y(t)$};
+ \node[ccl lab] at (12.8,1.1) {$+$};
+ \node[ccl lab] at (14.9,-3.1) {$-$};
+\end{tikzpicture}

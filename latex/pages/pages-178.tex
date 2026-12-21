@@ -1,0 +1,85 @@
+% 原印178（物理185）：续例5-3解（2）（3）后真关；5.2.3另开，末γ式连179。
+\bookpage{178}
+\bookpace{15.10}
+\optDisplay{2.04}\optTightMath{.83}{1.1}
+\optsolpart{0503}{2}
+由已知条件知
+\begin{equation}\label{eq0556}
+ \alpha(z)=(z-z_1)(z-z_2)=(z-0.2)^2=z^2-0.4z+0.04=0
+\end{equation}
+\begin{equation}\label{eq0557}
+ \begin{aligned}[b]
+ \bigl|z\ov I-\ov F+\ov K\ov C\ov F\bigr|
+ &=\left|\begin{pmatrix}z&0\\0&z\end{pmatrix}-\begin{pmatrix}1&0.1\\0&1\end{pmatrix}
+  +\begin{pmatrix}k_1\\k_2\end{pmatrix}\begin{pmatrix}1&0\end{pmatrix}
+   \begin{pmatrix}1&0.1\\0&1\end{pmatrix}\right|\\
+ &=z^2+(k_1+0.1k_2-2)z+1-k_1=0
+ \end{aligned}
+\end{equation}
+\noindent 比较式\optEq{56}和式\optEq{57}，得
+\[
+ \begin{cases}k_1+0.1k_2-2=-0.4\\1-k_1=0.04\end{cases}
+\]
+\[
+ \optLead{解得}\begin{cases}k_1=0.96\\k_2=6.4\end{cases}
+ \qquad\text{即}\qquad \ov K=\begin{pmatrix}0.96\\6.4\end{pmatrix}
+\]
+\optsolpart{0503}{3}
+由前面知
+\[
+ \ov F=\begin{pmatrix}1&0.1\\0&1\end{pmatrix}
+  =\begin{pmatrix}\ov F_{aa}&\ov F_{ab}\\\ov F_{ba}&\ov F_{bb}\end{pmatrix}
+\]
+\begin{equation}\label{eq0558}
+ \alpha(z)=z-0.2=0
+\end{equation}
+\begin{equation}\label{eq0559}
+ \bigl|z\ov I-\ov F_{bb}+K\ov F_{ab}\bigr|=z-1+0.1K
+\end{equation}
+\noindent 比较式\optEq{58}和式\optEq{59}，得
+\[
+ K=0.8
+\]
+\end{booksolution}
+\end{bookexample}
+\bookpace{15.10}\optDisplay{2.04}\optTightMath{.83}{1.1}
+
+\booksubsection{按极点配置设计控制器}{sub050203}
+前面分别讨论了按极点配置设计的控制规律和状态观测器，这两部分组成了状态反馈控制器，如\optFigRef{04}所示的调节系统（\(r(k)=0\)的情况）。
+
+\bookmajoritem{控制器的组成}{major05020301}
+设被控对象的离散状态方程为
+\begin{equation}\label{eq0560}
+ \begin{cases}\ov x(k+1)=\ov F\ov x(k)+\ov G\ov u(k)\\
+ \ov y(k)=\ov C\ov x(k)\end{cases}
+\end{equation}
+设控制器由预报观测器和状态反馈控制规律组合而成，即
+\begin{equation}\label{eq0561}
+ \begin{cases}
+ \hat{\ov x}(k+1)=\ov F\hat{\ov x}(k)+\ov G\ov u(k)+\ov K[\ov y(k)-\ov C\hat{\ov x}(k)]\\
+ \ov u(k)=-\ov L\hat{\ov x}(k)
+ \end{cases}
+\end{equation}
+
+\bookmajoritem{分离性原理}{major05020302}
+由式\optEq{60}和式\optEq{61}构成的闭环系统（见\optFigRef{04}）的状态方程可写成
+\begin{equation}\label{eq0562}
+ \begin{cases}
+ \ov x(k+1)=\ov F\ov x(k)-\ov G\ov L\hat{\ov x}(k)\\
+ \hat{\ov x}(k+1)=\ov K\ov C\ov x(k)+(\ov F-\ov G\ov L-\ov K\ov C)\hat{\ov x}(k)
+ \end{cases}
+\end{equation}
+\noindent 再将式\optEq{62}改写成
+\begin{equation}\label{eq0563}
+ \begin{pmatrix}\ov x(k+1)\\\hat{\ov x}(k+1)\end{pmatrix}
+ =\begin{pmatrix}\ov F&-\ov G\ov L\\
+ \ov K\ov C&\ov F-\ov G\ov L-\ov K\ov C\end{pmatrix}
+ \begin{pmatrix}\ov x(k)\\\hat{\ov x}(k)\end{pmatrix}
+\end{equation}
+\noindent 由式\optEq{63}构成的闭环系统的特征方程为
+\par\bookmarklocal{eq0564lead}
+\[
+ \bookref{eq0564}{\ensuremath{\gamma(z)}}=
+ \left|z\ov I-\begin{pmatrix}\ov F&-\ov G\ov L\\
+ \ov K\ov C&\ov F-\ov G\ov L-\ov K\ov C\end{pmatrix}\right|
+\]

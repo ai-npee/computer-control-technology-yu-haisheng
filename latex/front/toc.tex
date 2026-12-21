@@ -1,0 +1,33 @@
+% B04 stage-only pagination wrapper; preserve actual TOC entries and destinations.
+\makeatletter
+\begingroup
+\def\ccBookTocCutA{subsection.5.1.2}%
+\def\ccBookTocCutAA{subsection.7.2.2}%
+\def\ccBookTocCutAAA{subsection.8.5.1}%
+
+\let\ccStageOriginalContentsLine\contentsline
+\let\ccStageOriginalFontsize\fontsize
+\def\ccStageRightOfFirst{subsection.2.4.1}%
+\def\ccStageSecondLeaf{section.3.5}%
+\def\ccStageTocSize{9.75bp/14.25bp}%
+\def\fontsize#1#2{%
+  \def\ccStageGivenSize{#1/#2}%
+  \ifx\ccStageTocSize\ccStageGivenSize
+    \ccStageOriginalFontsize{#1}{13.68bp}%
+  \else
+    \ccStageOriginalFontsize{#1}{#2}%
+  \fi
+}%
+\def\contentsline#1#2#3#4{%
+  \edef\ccStageTarget{#4}%
+  \ifx\ccStageTarget\ccStageRightOfFirst\columnbreak\fi
+  \ifx\ccStageTarget\ccStageSecondLeaf\columnbreak\fi
+\ifx\ccStageTarget\ccBookTocCutA\columnbreak\fi
+\ifx\ccStageTarget\ccBookTocCutAA\columnbreak\fi
+\ifx\ccStageTarget\ccBookTocCutAAA\columnbreak\fi
+
+  \ccStageOriginalContentsLine{#1}{#2}{#3}{#4}%
+}%
+\bookmaketoc
+\endgroup
+\makeatother

@@ -1,0 +1,32 @@
+% 原印47：承DA12OUT的五行，随后落图2-38。两个电压式均未编号。
+\bookpage{47}
+\begingroup\bookpace{15.96}
+\abovedisplayskip=2.0bp\belowdisplayskip=2.0bp\abovedisplayshortskip=1.6bp\belowdisplayshortskip=1.6bp
+\begin{CCBoardAsm}
+\CCBoardAsmLine{}{\leavevmode\bookmarklocal{progDA12Resume}\bookref{progDA12Lead}{OUT}}{DX, AL}{}
+\CCBoardAsmLine{}{MOV}{DX, BASE+0}{}
+\CCBoardAsmLine{}{MOV}{AL, dataL}{; 送低 4 位数据}
+\CCBoardAsmLine{}{OUT}{DX, AL}{; 12 位数据进行转换}
+\CCBoardAsmLine{}{RET}{}{}
+\end{CCBoardAsm}
+\begin{bookfigure}{fig0238}{\bookref{figcall0238}{12 位 D-A 转换器与工控机接口原理图}}
+\input{pages/figures/figure-047-038.tex}
+\end{bookfigure}
+
+\bookmajoritem{单极性与双极性电压输出电路}{it020303C}
+在实际应用中，通常采用 D-A 转换器外加运算放大器的方法，把 D-A 转换器的电流输出转换为电压输出。\bookmarklocal{figcall0239}\bookfigref{fig0239}给出了 D-A 转换器的单极性与双极性输出电路。电阻 \(R_1\)、\(R_2\)、\(R_3\) 都为精密电阻。
+
+\ccPV{OUT1} 为单极性输出，若 \(D\) 为输入数字量，\ccPV{REF} 为基准参考电压，且为 \(n\) 位 D-A 转换器，则有
+\[
+  V_{\mathrm{OUT1}}=-V_{\mathrm{REF}}\frac{D}{2^n}
+\]
+\ccPV{OUT2} 为双极性输出，且可推导得到
+\[
+  V_{\mathrm{OUT2}}=-\left(\frac{R_3}{R_1}V_{\mathrm{REF}}+\frac{R_3}{R_2}V_{\mathrm{OUT1}}\right)
+  =V_{\mathrm{REF}}\left(\frac{D}{2^{n-1}}-1\right)
+\]
+
+\begin{bookfigure}{fig0239}{\bookref{figcall0239}{D-A 转换器的单极性与双极性输出电路}}
+\input{pages/figures/figure-047-039.tex}
+\end{bookfigure}
+\par\endgroup

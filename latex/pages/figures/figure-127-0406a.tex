@@ -1,0 +1,15 @@
+\begin{tikzpicture}[x=1mm,y=1mm]
+ \fill[pattern=north east lines,pattern color=ControlGraph!83] (0,8)--(0,29.5)--(6.1,29.5)--(6.1,8)--cycle;
+ \draw[control wire] (0,8)--(6.1,8)--(6.1,10)--(12.2,10)--(12.2,14.3)--(18.3,14.3)
+ --(18.3,18.6)--(24.4,18.6)--(24.4,22.9)--(30.5,22.9)--(30.5,27.5)--(36.6,27.5);
+ \draw[control wire] (0,29.5)--(6.1,29.5)--(6.1,8);
+ \draw[ccl dash] (0,5.9)--(39.5,5.9);
+ \draw[control arrow] (0,0)--(41.5,0);
+ \draw[control arrow] (0,0)--(0,34.1);
+ \node[ccl lab,above left,inner sep=.4mm] at (0,32.5) {$u(k)$};
+ \node[ccl lab,below left] at (0,0) {$O$};
+ \node[ccl lab,below] at (40.2,0) {$t$};
+ \node[ccl lab] at (3.3,19.1) {D};
+ \node[ccl lab] at (22.5,14.3) {I};
+ \node[ccl lab] at (13.9,1.7) {P};
+\end{tikzpicture}

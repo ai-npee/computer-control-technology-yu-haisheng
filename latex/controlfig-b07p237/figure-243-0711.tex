@@ -1,0 +1,16 @@
+\begin{tikzpicture}[x=.95mm,y=.95mm,every node/.append style={font=\fontsize{8.35bp}{9.4bp}\selectfont,inner sep=.45mm}]
+\path[use as bounding box](-24,-19) rectangle(24.4,23);
+\draw[control arrow](-24,0)--(24.4,0) node[below left=.15mm] {$DV$};
+\draw[control arrow](0,-18.3)--(0,22.8) node[left] {$DVC$};
+\draw[control wire,line width=.64pt](-21,-18.2)--(-11.5,-4.35)--(11.5,4.35)--(20.4,17.65);
+\draw[control wire,black!80,line width=.51pt](-21,-13.85)--(-11.5,0) (11.5,0)--(20.4,13.3);
+\draw[control wire,dashed,black!62](-11.5,-4.35)--(-11.5,0)(11.5,0)--(11.5,4.35);
+\node[above]at(-11.9,0){$-A$};
+\node[below]at(11.9,0){$+A$};
+\node[below right=.16mm]at(0,0){$O$};
+\node[above right=.40mm]at(.2,.7){$K$};
+\draw[control wire,black!76](-14.2,0)arc[start angle=180,end angle=226,radius=2.7mm];
+\draw[control wire,black!76](14.2,0)arc[start angle=0,end angle=46,radius=2.7mm];
+\node[below left=.65mm]at(-13.1,-.1){$45^{\circ}$};
+\node[above right=.1mm]at(14.1,.0){$45^{\circ}$};
+\end{tikzpicture}

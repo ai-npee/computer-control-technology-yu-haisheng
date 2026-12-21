@@ -1,0 +1,13 @@
+\begin{tikzpicture}[x=1mm,y=-1mm]
+\path[use as bounding box](0,0)rectangle(114.0,22.1);
+\ccClosedBlock{12.73}{3.9}{30.48}{17.22}{整形\\电路}
+\ccClosedBlock{38.18}{4.06}{55.94}{17.22}{高速光电\\隔离电路}
+\ccClosedBlock{63.32}{4.09}{81.04}{17.36}{脉冲信号\\比较电路}
+\ccClosedBlock{88.37}{4.26}{106.15}{17.56}{脉冲信号\\放大电路}
+\foreach \x/\xx in {5.31/12.73,30.48/38.18,55.94/63.32,81.04/88.37,106.15/113.09}{
+ \foreach \y in {6.10,9.02,14.99}{\draw[cc dir](\xx,\y)--(\x,\y);}
+ \ccVdots{{(\x+\xx)/2}}{11.11}
+}
+\node[cc board lab,align=center,left=.38mm]at(5.31,10.27){计\\数\\器};
+\node[cc board lab,align=center,right=.55mm]at(113.09,10.50){生\\产\\过\\程};
+\end{tikzpicture}

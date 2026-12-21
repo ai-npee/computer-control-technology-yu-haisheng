@@ -1,0 +1,17 @@
+\begin{tikzpicture}[x=1mm,y=-.91mm]
+ \node[cc9pill,minimum width=27mm](start)at(0,0){开始};
+ \node[cc9box,minimum width=37.8mm](a)at(0,14.5){甲方提供任务委托书};
+ \node[cc9box,minimum width=37.8mm](b)at(0,29){乙方研究任务委托书};
+ \node[cc9box,minimum width=37.8mm,minimum height=8.55mm](c)at(0,43.5){双方对委托书进行\\确认方案修改};
+ \node[cc9box,minimum width=37.8mm,minimum height=8.55mm](d)at(0,58){乙方初步进行系统\\总体方案设计};
+ \node[cc9box,minimum width=37.8mm](e)at(0,72.5){乙方进行可行性论证};
+ \path[control wire] (0,83.0)--(15.8,89.05)--(0,95.1)--(-15.8,89.05)--cycle;
+ \node[control graph label] at (0,89.1){可行？};
+ \node[cc9box,minimum width=37.8mm](f)at(0,107.5){双方签订合同书};
+ \node[cc9pill,minimum width=27mm](stop)at(0,123){结束};
+ \foreach \from/\to in {start/a,a/b,b/c,c/d,d/e,f/stop}{\draw[control arrow](\from.south)--(\to.north);}
+ \draw[control arrow](e.south)--(0,83);
+ \draw[control arrow](0,95.1)--(f.north)node[control graph label,right,pos=.27]{Y};
+ \draw[control arrow](15.8,89.05)--(24.4,89.05)|-(0,22);
+ \node[control graph label] at(18.4,87.6){N};
+\end{tikzpicture}

@@ -1,0 +1,24 @@
+\bookpage{128}
+\CCLFolio{15.75}{2.65}
+\CCLSide[.558]{%
+ \noindent\hspace*{2\ccwd}\CCLFigRef{fig0408}给出了式\bookeqref{eq0453}所示的实际微分数字 PID 增量型控制算法流程图。实际微分数字 PID 位置型控制算法流程，仅需按式\bookeqref{eq0454}进行修改即可。\par
+ \booksubsection{数字 PID 控制器的改进}{sub040204}
+ 如果单纯地用数字 PID 控制器去模仿模拟调节器，就不会获得更好的效果。只有在工程上发挥计算机运算速度快、逻辑判断功能强、编程灵活等优势，才能在控制性能上超过模拟调节器。这里只介绍积分项、微分项的改进方法，数字控制器工程实现的详细内容详见\mbox{\bookref{sec0704}{第 7.4 节}}。\par
+ \bookmajoritem{积分项的改进}{itm04020401}
+ 在 PID 控制中，积分的作用是消除残差，为了提高控制性能，对积分项可采取以下 4 条改进措施。\par
+ \bookparenitem{积分分离}{itm0402040101}
+ 在一般的 PID 控制中，当有较大的扰动或大幅度改变给定值时，由于此时有较大的偏差，以及系统有惯性和滞后，故在积分项的作用下，往往会产生较大的超调和长时间的波动。特别对于温度、成分等变化缓慢的过程，这一现象更为严重。为此，可采用\CCLFigRef{fig0409}曲线 \(a\) 的积分分离措施，即偏差 \(e(k)\) 较大时，取消积分作用；当偏差 \(e(k)\) 较小时才将积分作用投入。亦即\par
+}{\begin{bookfigure}{fig0408}{\parbox[t]{.74\linewidth}{\raggedright 实际微分数字 PID 增量型\\控制算法流程图}}
+   \input{pages/figures/figure-128-0408}
+  \end{bookfigure}}
+当 \(\lvert e(k)\rvert>\beta\) 时，采用 PD 控制；当 \(\lvert e(k)\rvert\leq\beta\) 时，采用 PID 控制。
+
+积分分离阈值 \(\beta\) 应根据具体对象及控制要求确定。若 \(\beta\) 值过大，达不到积分分离的目的；%
+\CCLSide[.540]{%
+ \noindent 若 \(\beta\) 值过小，一旦被控量 \(y(t)\) 无法跳出各积分分离区，只进行 PD 控制将会出现残差，如\CCLFigRef{fig0409}所示的曲线 \(b\)。为了实现积分分离，编写程序时必须从数字 PID 差分方程式中分离出积分项，进行特殊处理。\par
+ \bookparenitem{抗积分饱和}{itm0402040102}
+ 因长时间出现偏差或偏差较大，计算出的控制量有可能溢出或小于零。所谓溢出就是计算机运算得出的控制量 \(u(k)\) 超出 D-A 转换器所能表示的数值范围。例如，8 位 D-A 的数据范围为 00H～FFH（H 表示十六进制）。一般执行机构有\par
+}{\begin{bookfigure}{fig0409}{积分分离曲线}
+   \input{pages/figures/figure-128-0409}
+  \end{bookfigure}}
+\noindent 两个极限位置，如调节阀全开或全关。设 \(u(k)\) 为 FFH 时，调节阀全开；反之，\(u(k)\) 为 00H 时，调节阀全关。为了提高运算精度，通常采用双字节或浮点数计算 PID 差分方程式。

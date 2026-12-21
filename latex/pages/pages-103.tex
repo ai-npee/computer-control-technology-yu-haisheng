@@ -1,0 +1,40 @@
+% 原印103：图3-25--27；表3-6首3行，其后3行在104，表号只建立一次。
+\bookpage{103}
+\bookpace{16.33}
+\begin{driveside}{.49}{.49}
+\vspace*{3.75mm}
+\begin{bookfigure}{fig0325}{\bookref{callfig0325}{双三拍工作的电压波形}}
+ \input{controlfig-b03/figure-103-0325.tex}
+\end{bookfigure}
+\driveaside
+\begin{bookfigure}{fig0326}{\bookref{callfig0326}{三相六拍工作的电压波形}}
+ \input{controlfig-b03/figure-103-0326.tex}
+\end{bookfigure}
+\end{driveside}\smallskip
+
+\bookmajoritem{步进电动机控制接口及输出字表}{major03040104}
+过去常规的步进电动机控制电路主要由脉冲分配器和驱动电路组成。采用微机控制，主要取代脉冲分配器，而给步进电动机提供驱动电源的驱动电路是必不可省的，同时用微机实现对步进电动机的走步数、转向以及速度控制等。
+
+\bookparenitem{步进电动机控制接口}{par0304010401}
+假定微机通过ISA总线同时控制 \(x\) 轴和 \(y\) 轴两台三相步进电动机，控制接口如\drivecall{callfig0327}{\bookfigref{fig0327}}所示。此接口电路选用研华公司推出的32通道隔离型I/O板卡PCL-730，PCL-730提供16路开关量输入通道和16路开关量输出通道。开关量输出低8位（由基地址 \(+0\) 输出）中的 \(\mathrm{DO}_0\)、\(\mathrm{DO}_1\)、\(\mathrm{DO}_2\) 控制 \(x\) 轴三相步进电动机，开关量输出高8位（由基地址 \(+1\) 输出）中的 \(\mathrm{DO}_8\)、\(\mathrm{DO}_9\)、\(\mathrm{DO}_{10}\) 控制 \(y\) 轴三相步进电动机。只要确定了步进电动机的工作方式，就可以控制各相绕组的通电顺序，实现步进电动机正转或反转。
+
+\bookparenitem{步进电动机控制的输出字表}{par0304010402}
+在\bookfigref{fig0327}所示的步进电动机控制接口电路中，选定由 \(\mathrm{DO}_0\)、\(\mathrm{DO}_1\)、\(\mathrm{DO}_2\) 通过驱动电路来控制 \(x\) 轴步进电动机，由 \(\mathrm{DO}_8\)、\(\mathrm{DO}_9\)、\(\mathrm{DO}_{10}\) 通过驱动电路来控制 \(y\) 轴步进电动机，并假定数据输出为“1”时，相应的绕组通电；为“0”时，相应的绕组断电。下面以三相六拍控制方式为例确定步进电动机控制的输出字。
+
+\vspace{1.7mm}
+\begin{bookfigure}{fig0327}{\bookref{callfig0327}{两台三相步进电动机控制接口示意图}}
+ \input{controlfig-b03/figure-103-0327.tex}
+\end{bookfigure}
+
+当步进电动机的相数和控制方式确定之后，\(\mathrm{DO}_0\)、\(\mathrm{DO}_1\)、\(\mathrm{DO}_2\) 和 \(\mathrm{DO}_8\)、\(\mathrm{DO}_9\)、\(\mathrm{DO}_{10}\) 输出数据变化的规律就确定了，这种输出数据变化规律可用输出字来描述。为了便于寻找，输出字以表的形式存放在计算机指定的存储区域。\drivecall{calltab0306}{\booktabref{tab0306}}给出了三相六拍控制方式的输出字表。
+
+\vspace{1.9mm}
+\begin{booktable}{tab0306}{\bookref{calltab0306}{三相六拍控制方式输出字表}}
+\begin{driveocttable}
+\multicolumn{2}{c|}{\(x\)轴步进电动机输出字表}&\multicolumn{2}{c}{\(y\)轴步进电动机输出字表}\\\hline
+存储地址标号&低8位输出字&存储地址标号&高8位输出字\\\hline
+\driveoutputrow{1}{00000001}{01}
+\driveoutputrow{2}{00000011}{03}
+\driveoutputrow{3}{00000010}{02}
+\end{driveocttable}
+\end{booktable}

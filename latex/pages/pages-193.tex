@@ -1,0 +1,36 @@
+\bookpage{193}%
+\CCGPage{16.35}{3.5}
+\noindent 能。因此，对于跟踪系统，可首先按调节系统来设计，使其具有好的抗干扰性能，然后再按一定的方式引入参考输入，使其满足跟踪性能的要求。
+
+由于这里的 LQG 系统与\bookref{sec0502}{5.2}节的采用状态空间的极点配置法设计的系统具有完全相同的结构，因此这里可用\bookref{sub050204}{5.2.4}节所介绍的同样方法来引入参考输入。在\bookref{sec0502}{5.2}节中主要讨论了单输入单输出的情况，本节 LQG 问题可适合于一般的多变量系统。为了消除由于模型参数不准所引起的跟踪稳态误差和常值干扰所产生的稳态误差，可采用与\bookfigref{fig0511}相类似的系统结构，如\bookmarklocal{fig0514-call}\bookfigref{fig0514}所示。
+\begin{bookfigure}{fig0514}{\bookref{fig0514-call}{带最优估计器及 PI 和顺馈控制的跟踪系统}}
+ \input{pages/figures/figure-193-0514}
+\end{bookfigure}
+在\bookfigref{fig0514}中，状态最优估计按\bookref{sub050302}{5.3.2}节中给出的方法进行设计，$\CCGb L_1$ 和 $\CCGb L_2$ 按\bookref{sub050304}{5.3.4}节中介绍 PI 调节的方法进行设计。如果进一步提高系统的无静差度，可以引入顺馈增益矩阵 $\CCGb L_3$，参考式\bookeqref{eq0586}可求得（假设控制量和输出量的维数相等）
+\begin{equation}\label{eq05166}
+ \CCGb L_3=[\CCGb C(\CCGb I-\CCGb F+\CCGb G\CCGb L_2)^{-1}\CCGb G]^{-1}
+\end{equation}
+\bookexerciseheading{exercises05}
+\begin{bookexercise}{exercise05-01}\CCGProblem{一阶系统最少拍无纹波控制器}
+ 设一阶单输入单输出系统的状态方程为
+ \[
+  \begin{cases}
+  \dot x(t)=ax(t)+bu(t)\\
+  y(t)=cx(t)
+  \end{cases}
+ \]
+ \par\noindent 采样周期为 $T$，试设计最少拍无纹波控制器 $D(z)$。
+\end{bookexercise}
+\begin{bookexercise}{exercise05-02}\CCGProblem{极点配置与状态反馈}
+ 被控对象的传递函数为
+ \[
+  G(s)=\frac{1}{s(0.1s+1)}
+ \]
+ \par\noindent 采样周期 $T=0.1\,\mathrm s$，采用零阶保持器。按极点配置方法设计状态反馈控制规律 $\CCGb L$，使闭环系统的极点配置在 $Z$ 平面 $z_{1,2}=0.8\pm\mathrm j\,0.25$ 处，求 $\CCGb L$ 和 $u(k)$。
+\end{bookexercise}
+\begin{bookexercise}{exercise05-03}\CCGProblem{预报观测器的增益矩阵}
+ 在\bookref{exercise05-02}{上题}中，进行全状态直接反馈，但只能测到一个状态变量。现设计一个状态观测器（预报观测器），极点配置在 $z_{1,2}=0.3\pm\mathrm j\,0.5$ 处，试求观测器的增益矩阵。
+\end{bookexercise}
+\begin{bookexercise}{exercise05-04}\CCGProblem{分离性原理}
+ 什么是分离性原理？该原理有何指导意义？
+\end{bookexercise}

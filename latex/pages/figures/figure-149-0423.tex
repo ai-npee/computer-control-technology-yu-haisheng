@@ -1,0 +1,31 @@
+\begin{tikzpicture}[x=1mm,y=1mm]
+ \CCESum{s1}{(13.1,0)}
+ \CCESum{s2}{(35.8,0)}
+ \node[cce node,minimum width=17.6mm](pid)at(55.7,0){数字 PID};
+ \node[cce node,minimum width=14.2mm,minimum height=11mm](hold)at(92.5,0){\(\displaystyle\frac{1-\mathrm{e}^{-Ts}}s\)};
+ \node[cce node,minimum width=17.5mm](plant)at(113.4,0){\(G_{\mathrm P}(s)\mathrm{e}^{-\tau s}\)};
+ \node[cce node,minimum width=25.1mm](pred)at(53.0,-12.6){史密斯预估器};
+ \draw[control arrow] (1.1,0)--(s1.west);
+ \draw[control wire] (s1.east)--(20.5,0);
+ \CCESwitch{20.5}{23.4}{0}
+ \draw[control arrow] (23.95,0)--(s2.west);
+ \draw[control arrow] (s2.east)--(pid.west);
+ \draw[control wire] (pid.east)--(77.8,0);
+ \CCESwitch{77.8}{80.9}{0}
+ \draw[control arrow] (81.5,0)--(hold.west);
+ \draw[control arrow] (hold.east)--(plant.west);
+ \draw[control arrow] (plant.east)--(131.7,0);
+ \draw[control arrow] (126.4,0)--(126.4,-20.3)--(13.1,-20.3)--(s1.south);
+ \draw[control arrow] (69.7,0)--(69.7,-12.6)--(pred.east);
+ \draw[control arrow] (pred.west)--(35.8,-12.6)--(s2.south);
+ \node[cce label,above]at(4.3,0){\(r(t)\)};
+ \node[cce tick,above]at(18.4,0){\(e_1(t)\)};
+ \node[cce tick,above]at(27.75,.85){\(e_1(k)\)};
+ \node[cce tick,above]at(41.7,0){\(e_2(k)\)};
+ \node[cce label,above]at(69.6,0){\(u(k)\)};
+ \node[cce label,above]at(128.4,0){\(y(t)\)};
+ \node[cce label,above left]at(35.8,-12.35){\(y_\tau(k)\)};
+ \foreach \x in {13.1,35.8}{
+  \node[cce tick]at({\x-3.45},1.25){\(+\)};
+  \node[cce tick]at({\x-1.5},-3.0){\(-\)};}
+\end{tikzpicture}

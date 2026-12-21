@@ -1,0 +1,30 @@
+
+\begin{tikzpicture}[x=1mm,y=.94mm,line width=.34pt,every node/.style={font=\small,inner sep=0pt},
+ ccBox/.style={draw,minimum height=6.7mm,minimum width=16mm},
+ ccArrow/.style={-{Stealth[length=1.7mm,width=1.06mm]}},
+ ccArea/.style={dash pattern=on 11mm off .7mm on .7mm off .7mm}]
+\node[circle,draw,minimum size=4.3mm] (sum) at (16,0) {};
+\draw (sum.north east) -- (sum.south west) (sum.north west) -- (sum.south east);
+\node[font=\scriptsize] at (12.5,1.2) {$+$};
+\node[font=\scriptsize] at (13,-3.1) {$-$};
+\node[ccBox] (ctr) at (32.8,0) {控制器};
+\node[ccBox,minimum width=14.7mm] (dac) at (54.9,0) {D-A};
+\node[ccBox,minimum width=17.8mm] (act) at (77.6,0) {执行机构};
+\node[ccBox,minimum width=17.1mm] (obj) at (105.6,0) {被控对象};
+\node[ccBox,minimum width=18.3mm] (sen) at (85.9,-17.3) {传感变送};
+\node[ccBox,minimum width=14.7mm] (adc) at (54.9,-17.3) {A-D};
+\draw[ccArrow] (-3,0) -- (sum.west) node[pos=.32,above=1mm] {输入量$r$};
+\draw[ccArrow] (sum.east) -- (ctr.west);
+\draw[ccArrow] (ctr.east) -- (dac.west);
+\draw[ccArrow] (dac.east) -- (act.west);
+\draw[ccArrow] (act.east) -- (obj.west);
+\draw[ccArrow] (obj.east) -- (128.4,0) node[pos=.95,above=1mm] {输出量$y$};
+\draw[ccArrow] (120,0) |- (sen.east);
+\draw[ccArrow] (sen.west) -- (adc.east);
+\draw[ccArrow] (adc.west) -| (sum.south);
+\draw[ccArea] (10.1,5.6) rectangle (44.3,-13);
+\node at (33.2,-10.35) {计算机};
+\draw[ccArea] (9.2,7.5) rectangle (122,-25.25) (66.2,7.5) -- (66.2,-25.25);
+\node at (33,-22.4) {工业控制机};
+\node at (102.5,-22.4) {生产过程};
+\end{tikzpicture}

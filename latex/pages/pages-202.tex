@@ -1,0 +1,48 @@
+
+\bookpage{202}
+\bookmajoritem{清晰化接口}{itemDefuzzificationInterface}
+通过模糊决策所得到的输出是模糊量，要进行控制必须经过清晰化接口将其转换成精确量。若通过模糊决策所得的输出量为
+\begin{equation}\label{eq0613}
+ B_1=\{\mu_{C(\mu_1)}/\mu_1,\mu_{C(\mu_2)}/\mu_2,\ldots,\mu_{C(\mu_n)}/\mu_n\}
+\end{equation}
+经常采用下面 3 种方法，将其转换成精确的执行量。
+
+\bookparenitem{选择隶属度大的原则}{itemDefuzzyMaximum}
+若对应的模糊决策的模糊集 \(C\) 中，元素 \(u^*\in U\) 满足
+\begin{equation}\label{eq0614}
+ \mu_{C(u^*)}\geqslant\mu_{C(u)}\qquad u\in U
+\end{equation}
+\noindent 则取 \(u^*\)（精确量）作为输出控制量。
+
+如果这样的隶属度最大点 \(u^*\) 不唯一，就取它们的平均值 \(\overline{u^*}\) 或 \((u_1^*,\,u_p^*)\) 的中点 \((\overline{u_1^*}+\overline{u_p^*})/2\) 作为输出执行量（其中 \(u_1^*\leqslant u_2^*\leqslant\cdots\leqslant u_p^*\)）。这种方法简单、易行、实时性好，但它概括的信息量少。
+
+例如，若
+\[
+ C=\frac{0.2}{2}+\frac{0.7}{3}+\frac14+\frac{0.7}{5}+\frac{0.2}{6}
+\]
+\noindent 则按最大隶属度原则应取执行量 \(u^*=4\)。
+
+又如，若
+\[
+ C=\frac{0.1}{-4}+\frac{0.4}{-3}+\frac{0.8}{-2}+\frac{1}{-1}+\frac10+\frac{0.4}{1}
+\]
+\noindent 则按平均值法，应取 \(u^*=\dfrac{0+(-1)}2=\dfrac{-1}2=-0.5\)
+
+\bookparenitem{加权平均原则}{itemDefuzzyWeightedMean}
+该方法的输出控制量 \(u^*\) 的值由下式来决定
+\begin{equation}\label{eq0615}
+ u^*=\frac{\displaystyle\sum_i\mu_{C(u_i)}u_i}
+          {\displaystyle\sum_i\mu_{C(u_i)}}
+\end{equation}
+在这种方法中，可以选择权系数 \(K_i\)，其计算公式为
+\begin{equation}\label{eq0616}
+ u^*=\frac{\displaystyle\sum_i K_i u_i}{\displaystyle\sum_i K_i}
+\end{equation}
+加权直接影响着系统的响应特性，因此该方法可以通过修改加权系数，以改善系统的响应特性。例如，若 \(C=\dfrac{0.2}{2}+\dfrac{0.7}{3}+\dfrac14+\dfrac{0.7}{5}+\dfrac{0.2}{6}\)，则可求得 \(u^*\) 为
+\[
+ u^*=\frac{2\times0.2+3\times0.7+4\times1+5\times0.7+6\times0.2}
+           {0.2+0.7+1+0.7+0.2}=4
+\]
+
+\bookparenitem{中位数判决}{itemDefuzzyMedian}
+在最大隶属度判决法中，只考虑了最大隶属数，而忽略了其他信息的影响。中位数判决法是将隶属函数曲线与横坐标所围成的面积平均分成两部分，以分界点所对应的论域元素 \(u_i\) 作为判决输出。

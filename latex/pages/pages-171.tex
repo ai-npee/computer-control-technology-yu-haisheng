@@ -1,0 +1,70 @@
+\bookpage{171}
+\CCFivePace{10.74}{15.25}{2.15}
+\setlength\jot{3pt}
+\noindent \(\CCFiveV D(z)\)。
+\bookmarklocal{ex0501sol}\begin{booksolution}
+\(\displaystyle
+ \CCFiveV F=\mathrm e^{\CCFiveV A T}
+  =\begin{pmatrix}\mathrm e^{-1}&0\\1-\mathrm e^{-1}&1\end{pmatrix}
+  =\begin{pmatrix}0.368&0\\0.632&1\end{pmatrix},\quad
+ \CCFiveV G=\int_0^T\mathrm e^{\CCFiveV A\tau}\,\mathrm d\tau\,\CCFiveV B
+  =\begin{pmatrix}1-\mathrm e^{-1}\\\mathrm e^{-1}\end{pmatrix}
+  =\begin{pmatrix}0.632\\0.368\end{pmatrix}\)
+
+\noindent 离散状态方程为
+\[
+ \CCFiveDisc
+\]
+\noindent 要设计无纹波系统，跟踪条件应满足
+\[
+ (N+1)r\geq(m+n)
+\]
+而 \(n=2,\ r=1,\ m=1\)，因此取 \(N=2\) 即可满足上式条件。
+
+由式\CCFiveEq{17}可得\qquad
+\(\displaystyle
+ \begin{pmatrix}\CCFiveV C\CCFiveV F\CCFiveV G&\CCFiveV C\CCFiveV G&0\\
+ \CCFiveV A\CCFiveV F\CCFiveV G&\CCFiveV A\CCFiveV G&\CCFiveV B\end{pmatrix}
+ \begin{pmatrix}u(0)\\u(1)\\u(2)\end{pmatrix}=\begin{pmatrix}r_0\\0\\0\end{pmatrix}\)
+
+\noindent 即
+\[
+ \begin{pmatrix}0.768&0.368&0\\-0.232&-0.632&1\\0.232&0.632&0\end{pmatrix}
+ \begin{pmatrix}u(0)\\u(1)\\u(2)\end{pmatrix}=\begin{pmatrix}r_0\\0\\0\end{pmatrix}
+\]
+\noindent 进一步得\qquad
+\(\displaystyle
+ \begin{pmatrix}u(0)\\u(1)\\u(2)\end{pmatrix}=\begin{pmatrix}P(0)\\P(1)\\P(2)\end{pmatrix}r_0
+ =\begin{pmatrix}1.58\\-0.58\\0\end{pmatrix}r_0\)
+\[
+ P(0)=1.58,\ P(1)=-0.58,\ P(2)=0
+\]
+由式\CCFiveEq{19}和 \(N=2\) 知
+\[
+\begin{aligned}
+ U(z)&=\left[\sum_{k=0}^{N-1}P(k)z^{-k}+\frac{P(N)z^{-N}}{1-z^{-1}}\right]r_0
+ =\left[P(0)+P(1)z^{-1}+\frac{P(2)z^{-2}}{1-z^{-1}}\right]r_0\\
+     &=(1.58-0.58z^{-1})r_0
+\end{aligned}
+\]
+\noindent 由式\CCFiveEq{20}和 \(N=2\) 知
+\[
+\begin{aligned}
+ E(z)&=\sum_{k=0}^{N-1}\left[\CCFiveV I-\sum_{j=0}^{k-1}\CCFiveV C\CCFiveV F^{(k-j-1)}
+            \CCFiveV G P(j)\right]r_0z^{-k}
+  =\left\{\CCFiveV I+\left[\CCFiveV I-\CCFiveV C\CCFiveV G P(0)\right]z^{-1}\right\}r_0\\
+     &=(1+0.418z^{-1})r_0
+\end{aligned}
+\]
+\noindent 所以数字控制器 \(D(z)\) 为
+\[
+ D(z)=\frac{U(z)}{E(z)}=\frac{1.58-0.58z^{-1}}{1+0.418z^{-1}}
+\]
+\end{booksolution}\end{bookexample}
+\CCFivePace{10.74}{15.25}{2.15}
+
+\booksection{采用状态空间的极点配置设计法}{sec0502}
+在计算机控制系统中，除了使用输出反馈控制外，还较多地使用状态反馈控制，因为由状态输入就可以完全地确定系统的未来行为。\CCFiveFigMention{02}给出了计算机控制系统的典型结构。在\bookref{sub050101}{5.1.1节}中，讨论了连续的被控对象同零阶保持器一起进行离散化的问题，同时忽略数字控制器的量化效应，则\CCFiveFigRef{02}可以简化为如\CCFiveFigMention{03}所示的离散系统。
+
+下面按离散系统的情况来讨论控制器的设计。本节讨论利用状态反馈的极点配置方法来
+\par\normalsize\setlength\jot{3pt}

@@ -1,0 +1,43 @@
+% 原印249／扫描物理256。先接7.5.4的两行代码，然后章尾习题1–8。
+\begin{CCSevenTailPage}{249}{16.12}
+\CCSevenSafeInstruction{trap070504-002}{\bookref{trap070504-001}{NOP}}
+\CCSevenSafeInstruction{trap070504-003}{JMP ERR}
+
+软件陷阱安排在以下\(4\)种地方：
+\begin{CCSevenTrapSites}
+\bookstepitem{trap070504-site1}未使用的中断向量区。
+\bookstepitem{trap070504-site2}未使用的大片ROM空间。
+\bookstepitem{trap070504-site3}表格。
+\bookstepitem{trap070504-site4}程序区。
+\end{CCSevenTrapSites}
+
+由于软件陷阱都安排在正常程序执行不到的地方，故不影响程序执行效率，在当前EPROM容量不成问题的条件下，还是多多益善。
+
+\bookexerciseheading{exercises07}
+\begin{CCSevenPrintedExercises}
+\begin{bookexercise}{exercise0701}\CCSevenExerciseContinuation
+什么是模块化程序设计和结构化程序设计？程序设计通常分为哪\(5\)个步骤？
+\end{bookexercise}
+\begin{bookexercise}{exercise0702}\CCSevenExerciseContinuation
+HMI/SCADA的含义是什么？监控组态软件设计有哪两种方法？基于监控组态软件可实现哪些功能？
+\end{bookexercise}
+\begin{bookexercise}{exercise0703}\CCSevenExerciseContinuation
+某热处理炉温度变化范围为\(0\sim1350\,{}^\circ\mathrm C\)，经温度变送器变换为\(1\sim5\,\mathrm V\)电压送至ADC0809，ADC0809的输入范围为\(0\sim5\,\mathrm V\)。当\(t=kT\)时，ADC0809的转换结果为6AH，问此时的炉内温度为多少度？
+\end{bookexercise}
+\begin{bookexercise}{exercise0704}\CCSevenExerciseContinuation
+为使数字PID控制器实现从手动到自动的无平衡无扰动切换，应采取哪些措施？
+\end{bookexercise}
+\begin{bookexercise}{exercise0705}\CCSevenExerciseContinuation
+某炉温度变化范围为\(0\sim1500\,{}^\circ\mathrm C\)，要求分辨率为\(3\,{}^\circ\mathrm C\)，温度变送器输出范围为\(0\sim5\,\mathrm V\)。若A-D转换器的输入范围也为\(0\sim5\,\mathrm V\)，则求A-D转换器的字长应为多少位？若A-D转换器的字长不变，现在通过变送器零点迁移而将信号零点迁移到\(600\,{}^\circ\mathrm C\)，此时系统对炉温变化的分辨率为多少？
+\end{bookexercise}
+\begin{bookexercise}{exercise0706}\CCSevenExerciseContinuation
+某执行机构的输入变化范围为\(4\sim20\,\mathrm{mA}\)，灵敏度为\(0.05\,\mathrm{mA}\)，应选D-A转换器的字长为多少位？
+\end{bookexercise}
+\begin{bookexercise}{exercise0707}\CCSevenExerciseContinuation
+数字控制器算法的工程实现可分为哪几个部分？请图示说明。
+\end{bookexercise}
+\begin{bookexercise}{exercise0708}\CCSevenExerciseContinuation
+编制一个能完成\bookref{major07050102}{中位值滤波}加上算术平均值滤波的子程序。设对变量采样测量\(7\)次，\(7\)个采样值排序后取中间的\(3\)个采样值平均，每个采样值为\(12\)位二进制数。
+\end{bookexercise}
+\end{CCSevenPrintedExercises}
+\end{CCSevenTailPage}

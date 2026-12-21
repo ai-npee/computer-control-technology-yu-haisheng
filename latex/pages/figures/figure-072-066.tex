@@ -1,0 +1,17 @@
+\begin{tikzpicture}[x=1mm,y=-1mm]
+\path[use as bounding box](0,0)rectangle(83.8,29.1);
+\ccTerm{2.1}{7.63}\node[cc board lab,above=.57mm]at(3.01,7.63){信号};
+\ccEMInv{13.51}{7.63}{A}\ccEMInv{68.91}{7.63}{B}
+\draw[cc edge](2.56,7.63)--(13.51,7.63)
+ (29.61,7.63)--(30.91,7.63)--(33.69,9.00)
+ (33.69,9.0)--(31.49,10.49)--(31.49,26.3)
+ (47.32,9.0)--(49.59,7.63)--(68.91,7.63)
+ (47.32,9.0)--(49.59,10.49)--(51.23,10.49)--(51.23,26.3)
+ (74.10,7.63)--(83.02,7.63);
+\ccRh{18.70}{29.61}{7.63}{}
+\node[cc board lab,below=.76mm]at(24.15,7.63){$R_{\mathrm{sc}}$};
+\ccEMTwist{33.69}{47.32}{9.0}
+\node[cc board lab,above=1.45mm]at(40.50,9.0){双绞线};
+\node[cc board lab,below=1.37mm]at(40.50,9.0){$R_{\mathrm p}$};
+\ccGnd{31.49}{26.3}\ccGnd{51.23}{26.3}\ccTerm{83.02}{7.63}
+\end{tikzpicture}

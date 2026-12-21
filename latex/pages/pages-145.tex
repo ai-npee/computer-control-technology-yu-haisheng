@@ -1,0 +1,43 @@
+\bookpage{145}
+\CCDFolio{15.70}{3.30}
+\begin{bookfigure}{fig0419}{输出序列波形}
+ \begin{minipage}[t]{.385\linewidth}\centering
+  \input{pages/figures/figure-145-0419a}\par\smallskip
+  \CCDSubfig{fig0419a}{fig0419-callout}{控制器输出}
+ \end{minipage}\hspace{.028\linewidth}%
+ \begin{minipage}[t]{.385\linewidth}\centering
+  \input{pages/figures/figure-145-0419b}\par\smallskip
+  \CCDSubfig{fig0419b}{fig0419-callout}{系统输出}
+ \end{minipage}
+\end{bookfigure}
+\end{booksolution}
+\end{bookexample}
+\CCDFolio{15.70}{3.30}
+
+\booksubsection{最少拍无纹波控制器的设计}{sub040304}
+按最少拍有纹波系统设计的控制器，其系统的输出值跟踪输入值后，在非采样点有纹波存在。原因在于数字控制器的输出序列 \(u(k)\) 经过若干拍后，不为常值或零，而是振荡收敛的。非采样时刻的纹波现象不仅造成非采样时刻有偏差，而且浪费执行机构的功率，增加机械磨损，因此必须消除。
+
+\bookmajoritem{设计最少拍无纹波控制器的必要条件}{itm04030401}
+无纹波系统要求系统的输出信号在采样点之间不出现纹波，必须满足：
+
+\bookstepstart
+\bookstepitem{itm0403040101} 对阶跃输入，当 \(t\geq NT\) 时，有 \(y(t)=\text{常数}\)。
+
+\bookstepitem{itm0403040102} 对速度输入，当 \(t\geq NT\) 时，有 \(\dot y(t)=\text{常数}\)。
+
+\bookstepitem{itm0403040103} 对加速度输入，当 \(t\geq NT\) 时，有 \(\ddot y(t)=\text{常数}\)。
+
+这样，被控对象 \(G_{\mathrm c}(s)\) 必须有能力给出与系统输入 \(r(t)\) 相同的且平滑的输出 \(y(t)\)。如果针对速度输入函数进行设计，那么稳态过程中 \(G_{\mathrm c}(s)\) 的输出也必须是速度函数，为了产生这样的速度输出函数，\(G_{\mathrm c}(s)\) 中必须至少有一个积分环节，使得控制信号 \(u(k)\) 为常值（包括零）时，\(G_{\mathrm c}(s)\) 的稳态输出是所要求的速度函数。同理，若针对加速度输入函数设计的无纹波控制器，则 \(G_{\mathrm c}(s)\) 中必须至少有两个积分环节。因此，设计最少拍无纹波控制器时，\(G_{\mathrm c}(s)\) 中必须含有足够的积分环节，以保证 \(u(t)\) 为常数时，\(G_{\mathrm c}(s)\) 的稳态输出完全跟踪输入，且无纹波。
+
+\bookmajoritem{最少拍无纹波系统确定 \texorpdfstring{\(\Phi(z)\)}{Φ(z)} 的约束条件}{itm04030402}
+要使系统的稳态输出无纹波，就要求稳态时的控制信号 \(u(k)\) 为常数或零。控制信号 \(u(k)\) 的 \(Z\) 变换为
+\begin{equation}\label{eq04103}
+ U(z)=\sum_{k=0}^\infty u(k)z^{-k}
+ =u(0)+u(1)z^{-1}+\cdots+u(l)z^{-l}+u(l+1)z^{-(l+1)}+\cdots
+\end{equation}
+\noindent 如果系统经过 \(l\) 个采样周期到达稳态，无纹波系统要求 \(u(l)=u(l+1)=u(l+2)=\cdots=\text{常数}\) 或零。
+
+设广义对象 \(G(z)\) 含有 \(d\) 个采样周期的纯滞后
+\begin{equation}\label{eq04104}
+ G(z)=\frac{B(z)}{A(z)}z^{-d}
+\end{equation}

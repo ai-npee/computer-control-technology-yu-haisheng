@@ -1,0 +1,27 @@
+
+% 原印 3；硬件第⑤项末段断到原印 4，圈号不重置。
+\bookpage{3}
+\booksubsection{计算机控制系统的组成}{subSystemComponents}
+计算机控制系统主要由计算机（工业控制机）和生产过程两大部分组成。\bookmarklocal{figcall0103}\bookfigref{fig0103}给出了计算机控制系统的组成框图。
+\begin{bookfigure}{fig0103}{\bookref{figcall0103}{计算机控制系统的组成框图}}
+  \input{art/fig0103.tex}
+\end{bookfigure}
+
+\bookmajoritem{工业控制机}{itemIndustrialComputer}
+工业控制机（Industrial Personal Computer，IPC）是指按生产过程控制的特点和要求而设计的计算机，它包括硬件和软件两个组成部分。硬件包括主机（CPU、RAM、ROM 等）、系统总线和外部总线、人机接口、系统支持、磁盘系统、通信接口、输入/输出接口与过程通道。软件包括系统软件、应用软件和支持软件。
+
+\bookparenitem{工业控制机的硬件组成}{itemIndustrialHardware}
+\bookcircstart
+\bookcircitem{itemHost}主机。由中央处理器（CPU）、内存储器（RAM、ROM）等部件组成的主机是工业控制机的核心。在控制系统中，主机主要进行必要的数值计算、逻辑判断、数据处理等工作。
+
+\bookcircitem{itemSystemBus}系统总线。系统总线是工业控制机内部各组成部分进行信息传送的公共通道，它是一组信号线的集合。常用的系统总线有 PC 总线、ISA 总线、PCI 总线和 PCI-E 总线。
+
+\bookcircitem{itemExternalBus}外部总线。外部总线是工业控制机与其他计算机和智能设备进行信息传送的公共通道，常用外部总线有 RS-232C、USB 和 LAN（Local Area Network）接口。
+
+\bookcircitem{itemHumanMachineInterface}人机接口。人机接口是一种标准结构，即由标准的 PC 键盘、显示器、鼠标和打印机组成。
+
+\bookcircitem{itemSystemSupport}系统支持。工业控制机的系统支持功能主要包括如下部分：
+
+监控定时器：俗称“看门狗”（Watchdog）。其主要作用是当系统因干扰或软故障等原因出现异常时，如“飞程序”或程序进入死循环，Watchdog 可以使系统自动恢复运行，从而提高系统的可靠性。
+
+电源掉电检测：工业控制机在工业现场运行过程中如出现电源掉电故障，应及时发现并保护当时的重要数据和计算机各寄存器的状态，一旦上电后，工业控制机能从断电处继续运

@@ -1,0 +1,12 @@
+\begin{tikzpicture}[x=.97mm,y=1mm,every node/.append style={font=\fontsize{8.3bp}{9.45bp}\selectfont,inner sep=.5mm},
+ schem/.style={draw=black!82,line width=.5pt,minimum width=12.8mm,minimum height=8.3mm,align=center}]
+\path[use as bounding box](0,0)rectangle(85.5,26.9);
+\node[schem,minimum width=14.2mm](pc)at(8.2,21.1){主机\\（带网卡）};
+\node[schem,minimum width=14.1mm](sw)at(29.2,11.1){Ethernet\\交换机};
+\node[schem,minimum width=8.6mm,minimum height=4.35mm](a)at(41.55,2.35){6018};
+\node[schem,minimum width=8.6mm,minimum height=4.35mm](b)at(52.45,2.35){6050};
+\node[schem,minimum width=20mm,minimum height=4.35mm](c)at(73.65,2.35){其他6000模块};
+\draw[control wire] (pc.south) -- (pc.south |- sw.west) -- node[above] {RJ-45} (sw.west);
+\draw[control wire](sw.east)--node[above,pos=.34]{工业以太网} (c.north|-0,11.1)--(c.north);
+\draw[control wire](a.north)--(a.north|-0,11.1)(b.north)--(b.north|-0,11.1);
+\end{tikzpicture}

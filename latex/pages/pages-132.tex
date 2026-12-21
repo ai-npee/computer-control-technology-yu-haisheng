@@ -1,0 +1,29 @@
+\bookpage{132}
+\CCLFolio{15.20}{2.95}
+\[
+ \text{控制度}=
+ \frac{\left[\int_0^\infty e^2(t)\,\mathrm{d}t\right]_{\mathrm{DDC}}}
+      {\left[\int_0^\infty e^2(t)\,\mathrm{d}t\right]_{\text{模拟}}}
+\]
+实际应用中并不需要计算出两个误差二次方积分，控制度仅表示控制效果的物理概念。例如，当控制度为 1.05 时，就是指 DDC 与模拟控制效果相当；当控制度为 2.0 时，是指 DDC 比模拟控制效果差。
+
+\CCLParenSubstep{itm040205020104} 根据选定的控制度，查\CCLTabRef{tab0401}，求得 \(T\)、\(K_{\mathrm P}\)、\(T_{\mathrm I}\)、\(T_{\mathrm D}\) 的值。
+\begin{booktable}{tab0401}{按扩充临界比例度法整定参数}
+ \input{pages/tables/table-132-0401}
+\end{booktable}
+
+\bookparenitem{扩充响应曲线法}{itm0402050202}
+在模拟控制系统中可用响应曲线法代替临界比例度法，在 DDC 中也可以用扩充响应曲线法代替扩充临界比例度法。
+\CCLSide[.595]{%
+ \noindent 用扩充响应曲线法整定 \(T\) 和 \(K_{\mathrm P}\)、\(T_{\mathrm I}\)、\(T_{\mathrm D}\) 的步骤如下。\par
+ \bookstepstart
+ \CCLParenSubstep{itm040205020201} 数字控制器不接入控制系统，让系统处于手动操作状态下，将被调量调节到给定值附近，并使之稳定下来。然后突然改变给定值，给对象一个阶跃输入信号。\par
+ \CCLParenSubstep{itm040205020202} 用记录仪表记录被调量在阶跃输入下的整个变化过程曲线，如\CCLFigRef{fig0413}所示。\par
+ \CCLParenSubstep{itm040205020203} 在曲线最大斜率处作切线，求得滞后时间 \(\tau\)，被控对象时间常数 \(T_\tau\) 以及它们的比值 \(T_\tau/T\)，查\CCLTabRef{tab0402}，即可得数字控制器的 \(K_{\mathrm P}\)、\(T_{\mathrm I}\)、\(T_{\mathrm D}\) 及采样周期 \(T\)。
+}{\begin{bookfigure}{fig0413}{\parbox[t]{.70\linewidth}{\raggedright 被调量在阶跃输入\\下的变化过程曲线}}
+    \input{pages/figures/figure-132-0413}
+  \end{bookfigure}}
+
+\begin{booktable}{tab0402}{\bookref{tab0402-cont}{按扩充响应曲线}}
+ \input{pages/tables/table-132-0402}
+\end{booktable}

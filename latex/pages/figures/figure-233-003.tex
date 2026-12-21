@@ -1,0 +1,20 @@
+\begin{tikzpicture}[cc soft picture,x=1mm,y=-1mm]
+\path[use as bounding box] (-.6,-1.5) rectangle(92,29.4);
+\draw[cc soft wire] (17.5,1.0) rectangle(24.8,17.7);
+\node[align=center,inner sep=0pt] at (21.15,9.34){多\\路\\开\\关};
+\node[align=center,inner sep=0pt] at (2.0,8.8){模\\拟\\输\\入};
+\foreach \y in {2.35,5.0,7.7,13.9}
+ \draw[cc soft wire] (4.9,\y)--(17.5,\y);
+\node[inner sep=0pt] at (11.6,10.75){\(\vdots\)};
+\draw[cc soft wire] (17.5,16.0)--(10.15,16.0)--(10.15,18.55);
+\draw[cc soft wire] (8.77,18.55)--(11.53,18.55)--(10.15,21.2)--cycle;
+\foreach \x in {18.48,21.14,23.71}
+ \draw[cc soft wire] (\x,17.7)--(\x,24.7);
+\node[anchor=north,inner sep=0pt] at (21.14,25.0){控制信号};
+\node[cc soft box,minimum width=24.05mm,minimum height=4.8mm] (amp) at (41.0,8.85){输入及放大电路};
+\node[cc soft box,minimum width=15.0mm,minimum height=4.8mm] (ad) at (65.7,8.85){A-D转换};
+\node[cc soft box,minimum width=12.1mm,minimum height=4.8mm] (cpu) at (83.1,8.85){计算机};
+\draw[cc soft arrow] (24.8,8.85)--(amp.west);
+\draw[cc soft arrow] (amp.east)--(ad.west);
+\draw[cc soft arrow] (ad.east)--(cpu.west);
+\end{tikzpicture}

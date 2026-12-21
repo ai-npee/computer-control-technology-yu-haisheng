@@ -1,0 +1,32 @@
+\begin{tikzpicture}[x=1mm,y=-0.93mm]
+\path[use as bounding box](0,0)rectangle(53.6,65.4);
+\draw[cc ink](18.7,4.47)rectangle(33.54,48.5);
+\node[cc lab,above=.24mm]at(26.12,4.47){74HCT273};
+\foreach \i in {1,...,8}{
+ \pgfmathsetmacro\yy{8.65+4.93*(\i-1)}
+ \pgfmathtruncatemacro\bus{\i-1}
+ \draw[cc ink](12.50,\yy)--(18.7,\yy)(33.54,\yy)--(43.05,\yy);
+ \node[cc lab,left=.44mm]at(12.5,\yy){$\mathrm D_{\bus}$};
+ \node[cc lab,right=.46mm]at(18.7,\yy){$\mathrm D_{\i}$};
+ \node[cc lab,left=.44mm]at(33.54,\yy){$\mathrm Q_{\i}$};
+}
+\draw[cc ink,decorate,decoration={brace,amplitude=2.07mm,mirror}](3.35,8.1)--(3.35,64.05);
+\node[cc tiny,align=center,left=.63mm]at(2.65,40.02){\phantom{PC}\\\phantom{总}\\\phantom{线}};
+\node[cc tiny,overlay,align=center,left=.63mm]at(1.60,34.15){PC\\总\\线};
+\draw[cc ink,decorate,decoration={brace,amplitude=2.1mm}](44.40,8.36)--(44.40,43.82);
+\node[cc tiny,align=center,right=.62mm]at(46.3,28.00){接\\输\\出\\信\\号\\驱\\动\\电\\路};
+\draw[cc ink](22.75,48.5)--(23.8,46.92)--(24.88,48.5);
+\node[cc tiny,left=.50mm]at(23.80,50.28){CLK};
+\ccTerm{29.37}{48.98}
+\node[cc tiny,right=.62mm]at(29.37,50.25){CLR};
+\draw[cc ink](17.7,56.31)rectangle(21.50,62.08);
+\node[cc tiny,font=\fontsize{6.55bp}{8bp}\selectfont]at(19.6,59.194){$\geq1$};
+\draw[cc ink](12.25,57.54)--(17.7,57.54)(12.25,60.34)--(17.7,60.34)
+ (21.50,59.10)--(23.8,59.10)--(23.8,48.5);
+\node[cc tiny,left=.44mm]at(12.25,57.54){$\overline{\mathrm{CS}}$};
+\node[cc tiny,left=.44mm]at(12.25,60.34){$\overline{\mathrm{IOW}}$};
+\ccClosedBlock{17.7}{62.10}{21.51}{66.08}{1}
+\draw[cc ink](12.25,63.88)--(17.7,63.88)(22.43,63.88)--(29.37,63.88)--(29.37,49.47);
+\ccTerm{21.97}{63.88}
+\node[cc tiny,left=.42mm]at(12.25,63.88){RESET};
+\end{tikzpicture}

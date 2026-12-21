@@ -1,0 +1,21 @@
+
+% 原印 42；次项 12 位转换器，两幅真图；末圆码②、符号 D11～ 跨原印43。
+\bookpage{42}
+\bookparenitem{12 位 A-D 转换器及其接口技术}{itemAD12}
+\bookstepstart
+\bookstepitem{stepAD574}12 位 A-D 转换器 AD574A/AD1674
+
+AD574A/AD1674 是一种高性能的 12 位逐次逼近式 A-D 转换器，转换时间约为 \(25\mu\mathrm s/10\mu\mathrm s\)，线性误差为 \(\pm1/2\mathrm{LSB}\)，内部有时钟脉冲源和基准电压源，单通道单极性或双极性电压输入，采用 28 引脚双立直插式封装，其原理结构如\CCAFirstFig{fig0232}{figcall0232}所示。AD574A 不带采样保持器，而 AD1674 自带采样保持器。AD1674 是 AD574A 的升级替代产品，与 AD574A 引脚兼容。AD574A 由 12 位 A-D 转换器、控制逻辑、三态输出数据锁存器、10V 参考电压源四部分构成。
+\begin{bookfigure}{fig0232}{\bookref{figcall0232}{AD574A 原理图}}
+  \input{art/fig0232.tex}
+\end{bookfigure}
+
+\bookcircstart
+\bookcircitem{circAD12Conversion}12 位 A-D 转换器。这个 12 位的 A-D 转换器的模拟输入，可以是单极性的，也可以是双极性的。单极性应用时，将 BIPOFF 接 0V，双极性时接 10V。输入量程可以是 10V，也可以是 20V。输入信号在 10V 范围内变化时，将信号接至 \(10\mathrm V_{\mathrm{IN}}\)；在 20V 范围内变化时，接至 \(20\mathrm V_{\mathrm{IN}}\)。量程为 10V 和 20V 时，A-D 转换器的量化单位分别为 \(10\mathrm V/2^{12}\) 和 \(20\mathrm V/2^{12}\)。
+
+\CCAFirstFig{fig0233}{figcall0233}是 AD574A 的单、双极性应用时的线路连接方法，以及零点和满度调整方法。
+\begin{bookfigure}{fig0233}{\bookref{figcall0233}{AD574A 的输入信号连接方法}}
+  \input{art/fig0233.tex}
+\end{bookfigure}
+
+\bookcircitem{circAD12Buffer}三态输出锁存缓冲器。该缓冲器用于存放 12 位转换结果 \(D\)［\(D=0\mathord{\sim}(2^{12}-1)\)］。\(D\) 的输出方式有两种，引脚 \(12/\overline 8=1\) 时，\(D\) 的 \(\mathrm D_{11}\mathord{\sim}\mathrm D_0\) 并行输出；\(12/\overline 8=0\) 时，\(D\) 的高 8 位 \(\mathrm D_{11}\mathord{\sim}\)

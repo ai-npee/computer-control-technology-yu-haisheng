@@ -1,0 +1,30 @@
+\bookpage{205}\CCSixPace{11.05}{16.00}{3.55}
+\CCSixStep{stepFuzzyProgram03}启动A-D转换，进行数据采集和数字滤波等。
+\CCSixStep{stepFuzzyProgram04}计算 \(e\) 和 \(ec\)，并判断它们是否已超过上（下）限值，若已超过，则将其设定为上（下）限值。
+\CCSixStep{stepFuzzyProgram05}按给定的输入比例因子 \(\alpha_e,\ \alpha_c\) 量化（模糊化）并由此查询控制表。
+\CCSixStep{stepFuzzyProgram06}查得控制量的量化值清晰化后，乘上适当的比例因子 \(\alpha_u\)。若 \(u\) 已超过上（下）限值，则设置为上（下）限值。
+\CCSixStep{stepFuzzyProgram07}启动D-A转换，作为模糊控制器实际模拟量输出。
+\CCSixStep{stepFuzzyProgram08}判断控制时间是否已到，若是则停机，否则，转第二步。
+
+\booksubsection{双输入单输出模糊控制系统设计}{sub060104}
+一般的模糊控制器都是采用双输入单输出的系统，即在控制过程中，不仅对实际偏差自动进行调节，还要求对实际误差变化率进行调节，这样才能保证系统稳定，不致产生振荡。
+
+\bookmajoritem{模糊控制器的基本结构}{itemFuzzyClosedLoop}
+对于双输入单输出系统，采用模糊控制器的闭环系统如\CCSixFigMention{03}所示。
+\CCSixFig{03}{双输入单输出系统采用模糊控制器的闭环系统框图}{figure-205-003}
+
+图中：\(e\) 为实际偏差，\(\alpha_e\) 为偏差比例因子；\(ec\) 为实际偏差变化率，\(\alpha_c\) 为偏差变化率比例因子；\(u\) 为控制量，\(\alpha_u\) 为控制量的比例因子。
+
+\bookmajoritem{模糊化}{itemFuzzyMembershipDesign}
+设置输入/输出变量的论域，并预置常数 \(\alpha_e,\ \alpha_c,\ \alpha_u\)，如果偏差 \(e\in(-|e_{\max}|,\ |e_{\max}|)\)，且 \(l=6\)，则由式\CCSixEq{19}知误差的比例因子为 \(\alpha_e=6/|e_{\max}|\)，这样就有
+\[
+ E=\alpha_e\cdot e
+\]
+采用就近取整的原则，得 \(E\) 的论域为
+
+\(\{-6,-5,-4,-3,-2,-1,-0,0,1,2,3,4,5,6\}\)
+
+利用负大［NL］、负中［NM］、负小［NS］、负零［NO］、正零［PO］、正小［PS］、正中［PM］、正大［PL］8个模糊状态来描述变量 \(e\)，那么 \(e\) 的赋值如\CCSixTabMention{02}所示。
+\begin{booktable}{tab0602}{\bookref{calltab0602}{偏差 \(e\) 的}\bookref{tab0602resume}{赋值表}}
+ \input{pages/tables/table-205-002-start}
+\end{booktable}

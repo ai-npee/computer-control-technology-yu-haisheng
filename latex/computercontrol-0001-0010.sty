@@ -1,0 +1,31 @@
+
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{computercontrol-0001-0010}[2026/12/20 Local side-figure flow for the introduction]
+\RequirePackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+% First #1 full lines, #2 shorter lines beside a figure reserving #3 on the right.
+% A completed paragraph clears its shape; only the source paragraphs involved opt in.
+\ExplSyntaxOn
+\NewDocumentCommand \BookTenShape {mmm}
+ {
+  \tex_parshape:D \int_eval:n { #1 + #2 + 1 } ~
+   \prg_replicate:nn {#1}{0pt~\dim_use:N\linewidth~}
+   \prg_replicate:nn {#2}{0pt~\dim_eval:n{\linewidth-#3}~}
+   0pt~\dim_use:N\linewidth~
+ }
+\ExplSyntaxOff
+% Insert a real bookfigure in the margin of the current paragraph; \BookTenShape
+% separately reserves its visual space. [0pt] is for printed unindented continuation.
+\NewDocumentCommand \BookTenSideFigure {O{\parindent} m m m m m}{%
+  \leavevmode
+  \makebox[0pt][l]{%
+    \hspace*{\dimexpr\linewidth-#1-#2\relax}%
+    \raisebox{\dimexpr-#3-\height\relax}[0pt][0pt]{%
+      \begin{minipage}[t]{#2}%
+        \begin{bookfigure}{#4}{#5}%
+          \input{#6}%
+        \end{bookfigure}%
+      \end{minipage}%
+    }%
+  }\ignorespaces
+}

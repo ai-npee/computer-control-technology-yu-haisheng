@@ -1,0 +1,16 @@
+\begin{tikzpicture}[x=6.65mm,y=6.47mm]
+ \draw[control arrow] (0,0)--(6.85,0) node[cce label,below] {\(t\)};
+ \draw[control arrow] (0,0)--(0,6.60) node[cce label,left] {\(y\)};
+ \node[cce tick,below left] at (0,0) {\(0\)};
+ \foreach \x in {1,2,3,4,5,6}{
+  \draw[cce axis] (\x,0)--(\x,.18);
+  \node[cce tick,below] at(\x,0){\(\x T\)};}
+ \foreach \y in {1,3,5}{
+  \draw[cce axis] (0,\y)--(.19,\y);
+  \node[cce tick,left] at(0,\y){\(\y\)};}
+ \draw[cce trace] (0,0)--(5.63,5.63);
+ \draw[cce dashed trace] (1,0)
+  ..controls(1.60,.15)and(1.83,.55)..(2,1.41)
+  ..controls(2.20,2.42)and(2.73,2.77)..(3,3);
+ \foreach \x/\y in {2/1.41,3/3,4/4,5/5}{\node[control dot,minimum size=.73mm]at(\x,\y){};}
+\end{tikzpicture}

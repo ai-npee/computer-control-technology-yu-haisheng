@@ -1,0 +1,29 @@
+% 原印48：V/I，表2-7，图2-40、2-41。
+\bookpage{48}
+\bookmajoritem{V/I 变换}{it020303D}
+在实现 \(0\mathord{\sim}5\)\,V、\(0\mathord{\sim}10\)\,V、\(1\mathord{\sim}5\)\,V 直流电压信号到 \(0\mathord{\sim}10\)\,mA、\(4\mathord{\sim}20\)\,mA 转换时，可直接采用集成 V/I 转换电路来完成。AD694 是 16 引脚的 \(4\mathord{\sim}20\)\,mA 集成 V/I 转换器，适当接线也可使其输出范围为 \(0\mathord{\sim}20\)\,mA。
+
+AD694 的主要特点是：
+\begin{bookbulletlist}
+ \item 输出范围：\(4\mathord{\sim}20\)\,mA，\(0\mathord{\sim}20\)\,mA。
+ \item 输入范围：\(0\mathord{\sim}2\)\,V 或 \(0\mathord{\sim}10\)\,V。
+ \item 电源范围：\(4.5\mathord{\sim}36\)\,V。
+ \item 可与电流输出型 D-A 转换器直接配合使用，实现程控电流输出。
+ \item 具有开路或超限报警功能。
+\end{bookbulletlist}
+AD694 对于不同的电源电压、输入和输出范围，其引脚接线也各不相同。\bookmarklocal{tabcall0207}\booktabref{tab0207}为不同场合使用时的接线表。
+\begin{booktable}{tab0207}{\bookref{tabcall0207}{AD694 引脚接线表}}
+\input{pages/tables/table-048-007.tex}
+\end{booktable}
+
+AD694 的使用也较为简单，对于 \(0\mathord{\sim}10\)\,V 输入，\(4\mathord{\sim}20\)\,mA 输出，电源电压高于 12.5\,V 的情况，可参考\bookmarklocal{figcall0240}\bookfigref{fig0240}的基本接法，在这种情况下，输出能驱动的最大负载电阻 \(R_{\mathrm L}\) 为
+\[
+ R_{\mathrm L}=(V_{\mathrm S}-2)/20\,\mathrm{mA}
+\]
+当电源电压 \(V_{\mathrm S}=12.5\)\,V 时，其最大负载电阻 \(R_{\mathrm L}=525\,\Omega\)。
+
+AD694 还可与 8 位、10 位、12 位等电流型 D-A 转换器直接配合使用，如利用 12 位 D-A 转换器 DAC1210 时，可参考\bookmarklocal{figcall0241}\bookfigref{fig0241}的接法。其中 DAC1210 用单电源供电，AD694 输出范围为 \(4\mathord{\sim}20\)\,mA。AD694 还设有调零端和满度调整端，具体调整方法可参考其使用手册，这里不再讨论。
+
+\CCBoardTwin
+ {\bookfigurestart{fig0240}\input{pages/figures/figure-048-040.tex}}{\bookref{figcall0240}{AD694 的基本应用}}
+ {\bookfigurestart{fig0241}\input{pages/figures/figure-048-041.tex}}{\bookref{figcall0241}{DAC1210 与 AD694 的接口}}

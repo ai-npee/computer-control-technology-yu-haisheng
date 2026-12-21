@@ -1,0 +1,20 @@
+\begin{tikzpicture}[x=7.0mm,y=7.5mm,cc5diagram]
+ \draw[cc5frame] (.13,.53) rectangle (9.76,3.55);
+ \node[cc5node,minimum width=18.3mm] (sys) at (3.29,4.29){对象 \(\CCFiveV F,\CCFiveV G\)};
+ \node[cc5node,minimum width=18.3mm] (model) at (3.29,2.73){模型 \(\CCFiveV F,\CCFiveV G\)};
+ \node[cc5node,minimum width=8.3mm] (cout) at (6.38,4.29){\(\CCFiveV C\)};
+ \node[cc5node,minimum width=8.3mm] (cmod) at (6.38,2.73){\(\CCFiveV C\)};
+ \node[cc5node,minimum width=8.1mm] (gain) at (5.30,1.30){\(\CCFiveV K\)};
+ \node[cc5sum] (err) at (8.82,2.73){\(\times\)};
+ \draw[cc5drawarrow] (.23,4.29)--(sys.west);
+ \node[above,anchor=south west] at (.24,4.33){\(\CCFiveV u(k)\)};
+ \draw[cc5drawarrow] (.94,4.29)--(.94,2.98)--([yshift=1.9mm]model.west);
+ \draw[cc5drawarrow] (sys.east)--node[above]{\(\CCFiveV x(k)\)}(cout.west);
+ \draw[cc5drawarrow] (cout.east)--node[above]{\(\CCFiveV y(k)\)}(8.82,4.29)--(err.north);
+ \draw[cc5drawarrow] (model.east)--node[above]{\(\hat{\CCFiveV x}(k)\)}(cmod.west);
+ \draw[cc5drawarrow] (cmod.east)--node[above]{\(\hat{\CCFiveV y}(k)\)}(err.west);
+ \draw[cc5drawarrow] (err.south)--(8.82,1.30)--(gain.east);
+ \draw[cc5drawarrow] (gain.west)--(.94,1.30)--(.94,2.48)--([yshift=-1.9mm]model.west);
+ \node at (8.61,3.28){\(+\)};
+ \node at (8.40,2.48){\(-\)};
+\end{tikzpicture}

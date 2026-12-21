@@ -1,0 +1,46 @@
+
+\begin{tikzpicture}[cc analog picture]
+ \draw (0,0) rectangle (26.5,-57.55);
+ \node at (12.2,-25.4) {ADC0809};
+ \draw (-29.3,-3.8)--(0,-3.8) node[right] {EOC};
+ \node[anchor=east] at (-30.15,-3.8) {\(\mathrm{IRQ}_{10}\)};
+ \node[anchor=west] at (0,-10.0) {\(\mathrm D_7\mathord{\sim}\mathrm D_0\)};
+ \node[anchor=east] at (-30.4,-10.0) {\(\mathrm D_7\mathord{\sim}\mathrm D_0\)};
+ \draw (-28.9,-8.85)--(-1.75,-8.85)--(-1.75,-8.2)--(0,-10.0)--(-1.75,-11.8)--(-1.75,-11.15)
+       --(-28.9,-11.15)--(-28.9,-11.8)--(-30.1,-10.0)--(-28.9,-8.2)--cycle;
+ \foreach \a/\lbl/\internal/\yin in {-20.7/{\CCABar{IOR}}/OE/-19.48,-30.45/{\CCABar{IOW}}/START/-32.4}{
+   \draw (-15.45,\a+4.3) rectangle (-9.62,\a-4.1);
+   \node at (-12.54,\a) {\(\geqslant1\)};
+   \draw (-9.62,\a)--(0,\a) node[right] {\internal};
+   \CCAOpen{(-9.14,\a)}
+   \draw (-29.85,\yin)--(-15.45,\yin);
+   \node[anchor=east] at (-30.2,\yin) {\lbl};
+ }
+ \draw (-29.85,-28.78)--(-15.45,-28.78) (-22.4,-28.78)--(-22.4,-22.1)--(-15.45,-22.1);
+ \node[anchor=east] at (-30.2,-28.78) {\(\overline{\mathrm Y}_0\)};
+ \node[anchor=south] at (-12.55,-16.4) {74HCT02};
+ \node[anchor=north] at (-12.55,-34.52) {74HCT02};
+ \draw (-3.08,-30.45)--(-3.08,-35.9)--(0,-35.9) node[right] {ALE};
+ \draw (-23.55,-38.7) rectangle (-12.35,-45.65);
+ \node at (-17.95,-42.18) {分频};
+ \draw (-29.85,-42.6)--(-23.55,-42.6) (-12.35,-42.6)--(0,-42.6) node[right] {CLK};
+ \node[anchor=east] at (-30.2,-42.6) {时钟};
+ \foreach \y/\sig/\nm in {-47.5/2/C,-51.1/1/B,-54.65/0/A}{
+   \draw (-29.85,\y)--(0,\y) node[right] {\nm};
+   \node[anchor=east] at (-30.2,\y) {\(\mathrm A_{\sig}\)};
+ }
+ \foreach \y/\sig/\power in {-4.1/{$V_{\mathrm{REF}(+)}$}/+5V,-8.9/{$V_{\mathrm{CC}}$}/+5V,
+  -18.2/{\(\mathrm{IN}_0\)}/{\(\mathrm{IN}_0\)},-23.15/{\(\mathrm{IN}_1\)}/{\(\mathrm{IN}_1\)},
+  -35.4/{\(\mathrm{IN}_7\)}/{\(\mathrm{IN}_7\)}}{
+   \draw (26.5,\y)--(39.0,\y);
+   \node[anchor=east] at (26.1,\y) {\sig};
+   \node[anchor=south] at (34.55,\y+.15) {\power};
+ }
+ \node at (34.55,-28.93) {\(\vdots\)};
+ \draw (26.5,-42.75)--(39,-42.75)--(39,-45.95) (26.5,-54.35)--(39,-54.35)--(39,-57.98)
+       (31.95,-42.75)--(31.95,-54.35);
+ \CCATriangleGround{39}{-45.95}
+ \CCATGround{39}{-57.98}
+ \node[anchor=east] at (26.1,-42.75) {$V_{\mathrm{REF}(-)}$};
+ \node[anchor=east] at (26.1,-54.35) {DGND};
+\end{tikzpicture}

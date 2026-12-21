@@ -1,0 +1,12 @@
+
+\begin{tabularx}{\linewidth}{@{}*3{>{\centering\arraybackslash\hsize=.70\hsize\linewidth=\hsize}X|}>{\centering\arraybackslash\hsize=1.37\hsize\linewidth=\hsize}X|>{\centering\arraybackslash\hsize=.70\hsize\linewidth=\hsize}X|>{\hsize=1.83\hsize\linewidth=\hsize}X@{}}
+\hline
+CE & \CCABar{CS} & \(\mathrm R/\overline{\mathrm C}\) & \(12/\overline 8\) & \(\mathrm A_0\) & \multicolumn{1}{c@{}}{工作状态}\\\hline
+0 & \(\times\) & \(\times\) & \(\times\) & \(\times\) & 禁止\\\hline
+\(\times\) & 1 & \(\times\) & \(\times\) & \(\times\) & 禁止\\\hline
+1 & 0 & 0 & \(\times\) & 0 & 启动 12 位转换\\\hline
+1 & 0 & 0 & \(\times\) & 1 & 启动 8 位转换\\\hline
+1 & 0 & 1 & 接 1 脚（+5V） & \(\times\) & 12 位并行输出有效\\\hline
+1 & 0 & 1 & 接 15 脚（地） & 0 & 高 8 位并行输出有效\\\hline
+1 & 0 & 1 & 接 15 脚（地） & 1 & 低 4 位加上尾随 4 个 0 有效\\\hline
+\end{tabularx}

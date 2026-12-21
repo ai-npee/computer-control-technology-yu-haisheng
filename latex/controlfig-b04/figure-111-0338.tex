@@ -1,0 +1,53 @@
+\begin{tikzpicture}[x=1mm,y=.952mm,
+ b/.style={control block,minimum width=0mm,minimum height=5.2mm,inner sep=.46mm},
+ s/.style={control graph label,align=center,inner sep=.36mm}]
+\node[b,minimum width=4.65mm,minimum height=12.9mm] (pc) at (2.6,47.9) {工\\控\\机};
+\draw[control wire] (12.4,7.3) rectangle (42,82.2);
+\draw[control wire] (19,7.3)--(19,82.2) (25.5,7.3)--(25.5,82.2);
+\draw[control wire] (19,46.9)--(42,46.9);
+\node[s] at (15.7,49.3) {通\\信\\接\\口};
+\node[s] at (22.25,64.75) {运\\动\\控\\制\\功\\能};
+\node[s] at (22.2,26.4) {I/O\\处\\理\\功\\能};
+\foreach \yy in {70.55,58.95,37.5,27.85,18.7}{\draw[control wire] (25.5,\yy)--(42,\yy);}
+\foreach \yy/\name in {76.4/{脉冲\\输出通道},64.75/{D-A\\输出通道},52.9/{编码器\\反馈通道},42.3/{数字量\\输入通道},32.65/{数字量\\输出通道},23.25/{A-D\\输入通道},13.25/{脉冲\\输入通道}}{
+ \node[s] at (33.75,\yy) {\name};}
+\node[s] at (34.3,85.1) {运动控制器};
+\draw[control bidir] (pc.east)--(12.4,47.9);
+\draw[control box dash] (56,51.4) rectangle (98.85,82.2);
+\node[s] at (75,85.15) {伺服单元};
+\node[b,minimum width=5.25mm,minimum height=26.6mm] (drive) at (61.4,66.3) {电\\动\\机\\驱\\动\\器};
+\draw[control wire] (86.1,53.1) rectangle (95.8,80.2);
+\draw[control wire] (86.1,67.4)--(95.8,67.4) (86.1,60.0)--(95.8,60.0);
+\node[s] at (90.97,74.1) {伺服\\电动机};
+\node[s] at (90.97,63.35) {抱闸};
+\node[s] at (90.97,56.65) {编码器};
+\draw[control arrow] (42,76.35)--(58.75,76.35);
+\node[s,anchor=south west,font=\fontsize{8.3bp}{9.2bp}\selectfont] at (42.02,76.72) {\(\pm\)PULSE、\\\(\pm\)DIR};
+\draw[control arrow] (42,65.7)--node[s,above]{\(\pm10\mathrm V\)}(58.75,65.7);
+\draw[control arrow] (58.75,54.55)--(42,54.55);
+\node[s,anchor=south west] at (42.1,54.85) {\(\pm\)A、\(\pm\)B、\\\(\pm\)C};
+\draw[control arrow] (64.05,74.55)--node[s,above]{U、V、W}(86.1,74.55);
+\draw[control arrow] (86.1,55.75)--node[s,above]{\(\pm\)A、\(\pm\)B、\(\pm\)C}(64.05,55.75);
+\draw[control box dash] (61.8,2.3) rectangle (92.7,50.15);
+\node[s] at (77.25,-.42) {外围辅助器件};
+\node[b,minimum width=26mm,minimum height=8.6mm] (limit) at (77.3,43.0) {限位开关等\\按钮输入信号};
+\node[b,minimum width=26mm,minimum height=8.6mm] (relay) at (77.3,30.7) {继电器、接触器、\\指示灯等输出信号};
+\node[b,minimum width=26mm] (sensor) at (77.3,19.8) {模拟信号传感器};
+\node[b,minimum width=26mm,minimum height=8.6mm] (pulse) at (77.3,9.65) {手轮、编码器、光\\栅尺等脉冲信号};
+\draw[control arrow] (limit.west |- 0,42.3)--(42,42.3);
+\draw[control arrow] (42,32.05)--(relay.west |- 0,32.05);
+\draw[control arrow] (sensor.west)--(42,19.8);
+\node[s,above] at (53,20.4) {\(\pm10\mathrm V\)\\(4～20mA)};
+\draw[control arrow] (pulse.west)--(42,9.65);
+\node[b,minimum width=5mm,minimum height=65.2mm] (power) at (122.5,38.4) {配\\电\\系\\统};
+\draw[control wire] (122.5,71)--(122.5,90)--(25.5,90);
+\draw[control arrow] (25.5,90)--(25.5,82.2);
+\draw[control arrow] (61.4,90)--(61.4,79.6);
+\node[s,above] at (83.4,90.4) {AC 220V/AC 380V};
+\node[s,anchor=east] at (24.7,85.35) {AC 220V};
+\draw[control arrow] (120,63.35)--node[s,above]{DC 24V}(95.8,63.35);
+\draw[control arrow] (120,43.0)--node[s,above]{DC 24V}(limit.east);
+\draw[control arrow] (120,31.4)--node[s,above]{DC 24V/AC 220V}(relay.east |- 0,31.4);
+\draw[control arrow] (120,19.8)--(sensor.east);
+\draw[control arrow] (120,9.65)--node[s,above]{DC 5V}(pulse.east);
+\end{tikzpicture}

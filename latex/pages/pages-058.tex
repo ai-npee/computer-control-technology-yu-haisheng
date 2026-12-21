@@ -1,0 +1,22 @@
+
+\bookpage{58}
+\booksection{基于外部总线的计算机控制系统硬件设计}{sec0205}
+前面介绍了基于系统总线的计算机控制系统硬件设计技术，本节主要介绍基于外部总线的计算机控制系统硬件技术。计算机控制系统硬件设计常用外部总线 RS-232C、USB 或外部扩展总线 RS-485、RS-422。在工业控制方面，RS-485 总线由于平衡差分传输特性具有的抗干扰性好、传输距离远、互联方便等特点，非常适合于组成工业级的多机通信系统并得到了广泛的应用。
+
+\booksubsection{基于外部总线的硬件设计方案}{sub020501}
+基于外部总线 RS-485 可构成主从分布式测控系统。IPC 作为测控系统主站，并配有 RS-232/485 转换器，实现对系统的监控与管理。可编程控制器（PLC）、智能调节器、智能远程 I/O 模块等装置大都具有 RS-485 总线，可作为测控系统的从站，实现控制功能。
+
+\bookmajoritem{基于 IPC+RS-232/RS-485 转换模块的硬件设计}{itemExternalBusConverter}
+基于 IPC+RS-232/RS-485 转换模块的硬件设计方案如\CCBFirstFig{fig0251}所示。
+\begin{bookfigure}{fig0251}{\CCBFigureReturn{fig0251}{基于 IPC+RS-232/RS-485 转换模块的硬件设计方案}}
+  \input{art/fig0251.tex}
+\end{bookfigure}
+
+\bookmajoritem{基于 IPC+ISA/PCI/PCI-E 总线 RS-485 转换卡的硬件设计}{itemExternalBusExpansion}
+基于 IPC+ISA/PCI/PCI-E 总线 RS-485 转换卡的硬件设计方案如\CCBFirstFig{fig0252}所示。
+\begin{bookfigure}{fig0252}{\CCBFigureReturn{fig0252}{基于 IPC+ISA/PCI/PCI-E 总线 RS-485 转换卡的硬件设计方案}}
+  \input{art/fig0252.tex}
+\end{bookfigure}
+
+\booksubsection{远程 I/O 模块}{sub020502}
+智能远程 I/O 模块是传感器和执行机构到计算机的多功能远程 I/O 单元，专为恶劣环境

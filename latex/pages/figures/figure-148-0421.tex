@@ -1,0 +1,16 @@
+\begin{tikzpicture}[x=1mm,y=1mm]
+ \CCESum{sum}{(16.0,0)}
+ \node[cce node,minimum width=16.7mm,minimum height=9.2mm](ctrl)at(39.7,0){\(D(s)\)};
+ \node[cce node,minimum width=19.2mm,minimum height=9.2mm](plant)at(69.75,0){\(G_{\mathrm P}(s)\mathrm{e}^{-\tau s}\)};
+ \draw[control arrow] (1.0,0)--(sum.west);
+ \draw[control arrow] (sum.east)--(ctrl.west);
+ \draw[control arrow] (ctrl.east)--(plant.west);
+ \draw[control arrow] (plant.east)--(93.4,0);
+ \draw[control arrow] (84.2,0)--(84.2,-15.6)--(16,-15.6)--(sum.south);
+ \node[cce label,above] at(4.4,0){\(r(t)\)};
+ \node[cce label,above] at(21.6,0){\(e(t)\)};
+ \node[cce label,above] at(53.3,0){\(u(t)\)};
+ \node[cce label,above] at(89.7,0){\(y(t)\)};
+ \node[cce tick]at(12.5,1.35){\(+\)};
+ \node[cce tick]at(14.4,-3.10){\(-\)};
+\end{tikzpicture}

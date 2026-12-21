@@ -1,0 +1,12 @@
+% 图 3-10，保持真实 C/D、动点和向负 y 的一步。
+\begin{tikzpicture}[x=8.95mm,y=8.95mm,>=latex,font=\small]
+ \draw[->] (0,0)--(5.05,0) node[below left] {$x$};
+ \draw[->] (0,0)--(0,3.52) node[left] {$y$};
+ \node[below left] at (0,0) {$O$};
+ \draw[semithick] (0,0)--(3.48,2.42) node[above] {$m(x_m,y_m)$};
+ \draw[->] (3.48,2.42)--(3.48,1.03);
+ \draw[semithick] (1.33,3.11) .. controls (2.92,2.99) and (3.50,1.65) .. (3.52,.27);
+ \draw[fill=white] (1.33,3.11) circle (1.65pt) node[above] {$C(x_0,y_0)$};
+ \draw[fill=white] (3.52,.27) circle (1.65pt) node[right] {$D(x_e,y_e)$};
+\end{tikzpicture}
+

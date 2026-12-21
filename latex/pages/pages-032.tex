@@ -1,0 +1,33 @@
+% 原印第32页，先接MC1416说明，后并列原图2-14和2-15。
+\bookpage{32}
+\noindent 内部电路原理图和使用方法。为了防止 MC1416 组件反向击穿，可使用内部保护二极管。\bookCCRange{J}{1}{7} 为 7 个继电器的线圈，其触点分别串联在各自的负载回路中。
+
+\noindent
+\begin{minipage}[b]{.464\linewidth}
+\bookfigurestart{fig0214}\centering
+\input{pages/figures/figure-032-014.tex}
+\bookfigurecaption{\bookref{callFig0214}{功率晶体管输出驱动继电器}}
+\end{minipage}\hfill
+\begin{minipage}[b]{.503\linewidth}
+\bookfigurestart{fig0215}\centering
+\input{pages/figures/figure-032-015.tex}
+\bookfigurecaption{\bookref{callFig0215}{MC1416 内部电路原理图和使用方法}}
+\end{minipage}\par
+
+\bookcircitem{it020301BBb} 大功率交流驱动电路。固态继电器（SSR）是一种四端有源器件，\bookmarklocal{callFig0216}\bookfigref{fig0216}为固态继电器的结构和使用方法。输入/输出之间采用光电耦合器进行隔离。零交叉电路可使交流电压变化到 0\,V 附近时让电路接通，从而减少干扰。电路接通以后，由触发电路给出晶闸管器件的触发信号。
+
+\begin{bookfigure}{fig0216}{\bookref{callFig0216}{固态继电器的结构和使用方法}}
+\input{pages/figures/figure-032-016.tex}
+\end{bookfigure}
+
+\noindent
+\begin{minipage}[t]{.653\linewidth}
+\setlength{\parindent}{2\ccwd}
+\bookparenitem{数字量输出接口}{it020301BC}
+当对生产过程进行控制时，一般控制状态需进行保持，直到下次给出新的值为止，这时输出就要锁存。因此，数字量输出接口可用 74HCT273 作 8 位输出锁存器，对状态输出信号进行锁存，如\bookmarklocal{callFig0217}\bookfigref{fig0217}所示。由于 PC 总线工业控制机的 I/O 端口写总线周期时序关系中，总线数据 \bookCCRange{D}{0}{7} 比 \bookCCLow{IOW} 前沿（下降沿）稍晚，因此利用 \bookCCLow{IOW} 的后沿产生的上升沿锁存数据。经过端口地址译码，得到片选信号 \bookCCLow{CS}，当在执行 OUT 指令周期时，产生 \bookCCLow{IOW} 信号，设片选端口地址为 port，可用以下指令完成数据输出控制
+\end{minipage}\hfill
+\begin{minipage}[t]{.329\linewidth}
+\vspace{0pt}\bookfigurestart{fig0217}\centering
+\input{pages/figures/figure-032-017.tex}
+\bookfigurecaption{\bookref{callFig0217}{数字量输出接口}}
+\end{minipage}\par

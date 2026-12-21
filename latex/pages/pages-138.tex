@@ -1,0 +1,72 @@
+\bookpage{138}
+\begingroup
+\CCDFolio{14.40}{1.30}
+\abovedisplayshortskip=1.0bp plus .45bp
+\belowdisplayshortskip=1.0bp plus .45bp
+\setlength\jot{1.55bp}
+\[
+ =1\cdot z^{0}+0\cdot z^{-1}+0\cdot z^{-2}+\cdots
+\]
+\noindent 进一步求得
+\[
+ Y(z)=R(z)\Phi(z)=\frac1{1-z^{-1}}z^{-1}=z^{-1}+z^{-2}+z^{-3}+\cdots
+\]
+以上两式说明，只需一拍（一个采样周期）输出就能跟踪输入，误差为零，过渡过程结束。
+
+\bookparenitem{单位速度输入 \texorpdfstring{\((q=2)\)}{（q=2）}}{itm0403020202}
+输入函数 \(r(t)=t\)，其 \(Z\) 变换和拉普拉斯变换分别为
+\[
+ R(z)=\frac{Tz^{-1}}{(1-z^{-1})^2},\qquad R(s)=\frac1{s^2}
+\]
+\noindent 由式\CCDEqRef{eq0475}知，有
+\[
+ \Phi(z)=1-(1-z^{-1})^2=2z^{-1}-z^{-2}
+\]
+\noindent 且有
+\begin{gather*}
+ E(z)=R(z)\Phi_{\mathrm e}(z)=R(z)[1-\Phi(z)]
+  =\frac{Tz^{-1}}{(1-z^{-1})^2}(1-2z^{-1}+z^{-2})=Tz^{-1}\\
+ Y(z)=R(z)\Phi(z)=2Tz^{-2}+3Tz^{-3}+4Tz^{-4}+\cdots
+\end{gather*}
+以上两式说明，只需两拍（两个采样周期）输出就能跟踪输入，达到稳态。
+
+\bookparenitem{单位加速度输入 \texorpdfstring{\((q=3)\)}{（q=3）}}{itm0403020203}
+单位加速度输入 \(r(t)=\dfrac12t^2\)，其 \(Z\) 变换和拉普拉斯变换分别为
+\[
+ R(z)=\frac{T^2z^{-1}(1+z^{-1})}{2(1-z^{-1})^3},\qquad
+ R(s)=\frac1{s^3}
+\]
+\noindent 根据式\CCDEqRef{eq0475}，有
+\[
+ \Phi(z)=1-(1-z^{-1})^3=3z^{-1}-3z^{-2}+z^{-3}
+\]
+\noindent 同理
+\[
+ E(z)=\frac12T^2z^{-1}+\frac12T^2z^{-2}
+\]
+\noindent 上式说明，只需三拍（三个采样周期）输出就能跟踪输入，达到稳态。
+
+\bookmajoritem{最少拍控制器的局限性}{itm04030203}
+\bookparenitem{最少拍控制器对典型输入的适应性差}{itm0403020301}
+最少拍控制器的设计是使系统对某一典型输入的响应为最少拍，但对于其他典型输入不一定为最少拍，甚至会引起大的超调和静差。例如，当 \(\Phi(z)\) 是按等速输入设计时有
+\[
+ \Phi(z)=1-(1-z^{-1})^2=2z^{-1}-z^{-2}
+\]
+\noindent 三种不同输入时对应的输出如下：
+
+\bookmarklocal{case0403020301step}\bookref{fig0417a}{阶跃输入时}
+\begin{gather*}
+ r(t)=1(t),\qquad R(z)=1/(1-z^{-1})\\
+ Y(z)=R(z)\Phi(z)=\frac{2z^{-1}-z^{-2}}{1-z^{-1}}
+    =2z^{-1}+z^{-2}+z^{-3}+\cdots
+\end{gather*}
+
+\bookmarklocal{case0403020301ramp}\bookref{fig0417b}{等速输入时}
+\begin{gather*}
+ r(t)=t,\qquad R(z)=\frac{Tz^{-1}}{(1-z^{-1})^2}\\
+ Y(z)=\frac{Tz^{-1}}{(1-z^{-1})^2}(2z^{-1}-z^{-2})
+     =2Tz^{-2}+3Tz^{-3}+4Tz^{-4}+\cdots
+\end{gather*}
+
+\bookmarklocal{case0403020301acceleration}\bookref{fig0417c}{等加速输入时}
+\par\endgroup

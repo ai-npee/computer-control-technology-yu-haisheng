@@ -1,0 +1,11 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{ccbuslayout}[2026/12/21 Chapter 2 bus notation companions]
+\newenvironment{bookbulletlist}{%
+ \begin{itemize}[leftmargin=0pt,itemindent=2.90\ccwd,label={\scalebox{1.20}{\textbullet}},labelwidth=.63em,labelsep=.29em,
+   listparindent=\parindent,topsep=0pt,parsep=0pt,partopsep=0pt,itemsep=0pt]%
+}{\end{itemize}}
+\newcommand\bookCCPin[2]{\ensuremath{\mathrm{#1}_{#2}}}
+\newcommand\bookCCRange[3]{\ensuremath{\mathrm{#1}_{#2}\mathord{\sim}\mathrm{#1}_{#3}}}
+\newcommand\bookCCLow[1]{\ensuremath{\overline{\mathrm{#1}}}}
+\newcommand\bookCCTextFit{\fontsize{11.48bp}{16.50bp}\selectfont}
+\endinput

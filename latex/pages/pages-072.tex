@@ -1,0 +1,38 @@
+% 公式(2-5)真续71末，另外两个公式按原印不编号。底新2.6.2。
+\bookpage{72}
+\begingroup\bookpace{15.34}\abovedisplayskip=3bp\belowdisplayskip=3bp
+\begin{equation}
+ R_{\mathrm p}=\sqrt{\frac{L_0}{C_0}}\label{eq0205}
+\end{equation}
+\noindent 式中，\(L_0\) 为单位长度的电感（H）；\(C_0\) 为单位长度的电容（F）。
+
+最简单的终端匹配方法如\bookmarklocal{figcall0265a}\bookfigref{fig0265a}所示，如果传输线的波阻抗是 \(R_{\mathrm p}\)，那么当 \(R=R_{\mathrm p}\) 时，便实现了终端匹配，消除了波反射。此时终端波形和始端波形的形状相一致，只是时间上滞后。由于终端电阻变低，则加大负载，使波形的高电平下降，从而降低了高电平的抗干扰能力，但对波形的低电平没有影响。
+\begin{bookfigure}{fig0265}{终端匹配}
+\input{pages/figures/figure-072-065.tex}
+\end{bookfigure}
+
+为了克服上述匹配方法的缺点，可采用\bookmarklocal{figcall0265b}\bookfigref{fig0265b}所示的终端匹配方法。其等效电阻 \(R\) 为
+\[
+ R=\frac{R_1R_2}{R_1+R_2}
+\]
+
+适当调整 \(R_1\) 和 \(R_2\) 的阻值，可使 \(R=R_{\mathrm p}\)。这种匹配方法也能消除波反射，优点是波形的高电平下降较少，缺点是低电平抬高，从而降低了低电平的抗干扰能力。为了同时兼顾高电平和低电平两种情况，可选取 \(R_1=R_2=2R_{\mathrm p}\)，此时等效电阻 \(R=R_{\mathrm p}\)。实践中，宁可使高电平降低得稍多一些，而让低电平抬高得少一些，可通过适当选取电阻 \(R_1\) 和 \(R_2\)，使 \(R_1>R_2\) 达到此目的，当然还要保证等效电阻 \(R=R_{\mathrm p}\)。
+
+\bookstepitem{it020601CB2} 始端匹配\par
+\CCEMWrap{.466}{%
+ 在传输线始端串入电阻 \(R\)，如\bookmarklocal{figcall0266}\bookfigref{fig0266}所示，也能基本上消除反射，达到改善波形的目的。一般选择始端匹配电阻 \(R\) 为
+ \[
+  R=R_{\mathrm p}-R_{\mathrm{sc}}
+ \]
+ \noindent 式中，\(R_{\mathrm{sc}}\) 为门 A 输出低电平时的输出阻抗。
+}{%
+ \bookfigurestart{fig0266}
+ \input{pages/figures/figure-072-066.tex}
+ \bookfigurecaption{\bookref{figcall0266}{始端匹配}}
+}
+
+这种匹配方法的优点是波形的高电平不变，缺点是波形低电平会抬高。其原因是终端门 B 的输入电流 \(I_{\mathrm{sr}}\) 在始端匹配电阻 \(R\) 上的压降所造成的。显然，终端所带负载门个数越多，则低电平抬高越显著。
+
+\booksubsection{主机抗干扰技术}{sub020602}
+计算机控制系统的 CPU 抗干扰措施常常采用 Watchdog（俗称“看门狗”）、电源监控（掉电检测及保护）、复位等方法。这些方法可用微处理器监控电路 MAX1232 来实现。
+\par\endgroup

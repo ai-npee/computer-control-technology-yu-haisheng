@@ -1,0 +1,69 @@
+\bookpage{125}
+\CCFolioPace{15.15}{2.45}
+\noindent 实际微分项的差分方程为
+\begin{equation}\label{eq0442}
+ u_{\mathrm D}(k)=K_{\mathrm P}\,\frac{T_{\mathrm D}}{T_\alpha}
+   [\,e(k)-e(k-1)\,]+\alpha u_{\mathrm D}(k-1)
+\end{equation}
+\noindent 式中，\(\displaystyle T_\alpha=\frac{T_{\mathrm D}}{K_{\mathrm D}}+T;\quad
+ \alpha=\frac{\dfrac{T_{\mathrm D}}{K_{\mathrm D}}}{\dfrac{T_{\mathrm D}}{K_{\mathrm D}}+T}\)。
+
+根据以上容易推导得出
+\begin{equation}\label{eq0443}
+ u(k)=u_{\mathrm{PI}}(k)+u_{\mathrm D}(k)
+\end{equation}
+\noindent 于是，实际微分数字 PID 位置型控制算式为
+\begin{equation}\label{eq0444}
+ u(k)=K_{\mathrm P}\left\{e(k)+\frac T{T_{\mathrm I}}\sum_{i=0}^k e(i)
+ +\frac{T_{\mathrm D}}{T_\alpha}[\,e(k)-e(k-1)\,]\right\}+\alpha u_{\mathrm D}(k-1)
+\end{equation}
+
+\CCRightItem{itm040203010202} 实际微分数字 PID 增量型控制算法\par
+由于
+\begin{equation}\label{eq0445}
+ u(k-1)=K_{\mathrm P}\left\{e(k-1)+\frac T{T_{\mathrm I}}\sum_{i=0}^{k-1}e(i)
+ +\frac{T_{\mathrm D}}{T_\alpha}[\,e(k-1)-e(k-2)\,]\right\}+\alpha u_{\mathrm D}(k-2)
+\end{equation}
+\begin{equation}\label{eq0446}
+ \Delta u(k)=u(k)-u(k-1)
+\end{equation}
+\noindent 因此，实际微分数字 PID 增量型控制算式为
+\begin{multline}\label{eq0447}
+ \Delta u(k)=K_{\mathrm P}\left\{e(k)-e(k-1)+\frac T{T_{\mathrm I}}e(k)
+ +\frac{T_{\mathrm D}}{T_\alpha}[\,e(k)-2e(k-1)+e(k-2)\,]\right\}\\
+ {}+\alpha[\,u_{\mathrm D}(k-1)-u_{\mathrm D}(k-2)\,]
+\end{multline}
+
+\bookmajoritem{不完全微分 PID 控制器算式}{itm04020302}
+\bookparenitem{不完全微分模拟 PID 控制器算式}{itm0402030201}
+\noindent\begin{minipage}[t]{.605\linewidth}
+ \vspace{0pt}\hspace*{2\ccwd}为了使微分控制作用有效，对于实际 PID 控制器算式，还可以在理想 PID 控制的输出部分串联一阶惯性环节，这就组成了不完全微分 PID 控制器，如\bookfigref{fig0405}所示。
+\end{minipage}\hfill
+\begin{minipage}[t]{.369\linewidth}
+ \vspace{0pt}
+ \begin{bookfigure}{fig0405}{不完全微分 PID 控制器}
+ \input{pages/figures/figure-125-0405}
+ \end{bookfigure}
+\end{minipage}\par
+一阶惯性环节 \(D_{\mathrm f}(s)\) 的传递函数为
+\begin{equation}\label{eq0448}
+ D_{\mathrm f}(s)=\frac{1}{T_{\mathrm f}s+1}
+\end{equation}
+\noindent 由于理想模拟 PID 调节器的传递函数为
+\[
+ D'(s)=\frac{U'(s)}{E(s)}
+      =K_{\mathrm P}\left(1+\frac1{T_{\mathrm I}s}+T_{\mathrm D}s\right)
+\]
+\noindent 因此\bookfigref{fig0405}的不完全微分 PID 控制器的传递函数为
+\[
+ D(s)=\frac{U(s)}{E(s)}
+ =\frac1{T_{\mathrm f}s+1}\cdot K_{\mathrm P}\left(1+\frac1{T_{\mathrm I}s}+T_{\mathrm D}s\right)
+ =\frac{K_{\mathrm P}(1+T_{\mathrm I}s+T_{\mathrm I}T_{\mathrm D}s^2)}
+         {T_{\mathrm I}s(T_{\mathrm f}s+1)}
+\]
+令
+\[
+ K_{\mathrm P}=K_{\mathrm c}\frac{T_1+T_2}{T_1},\qquad
+ T_{\mathrm I}=T_1+T_2,\qquad T_{\mathrm D}=\frac{T_1T_2}{T_1+T_2},\qquad
+ T_{\mathrm f}=\gamma T_2
+\]

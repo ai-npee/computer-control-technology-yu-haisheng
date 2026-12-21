@@ -1,0 +1,54 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{controlchaptersixtail}[2026/12/21 Expert and predictive control, chapter exercises]
+\RequirePackage{bm}
+\RequirePackage{computercontrol-exercises}
+\DeclareRobustCommand\CCHb[1]{\bm{#1}}
+\newcommand\CCHPage[2]{%
+ \normalsize\bookpace{#1}%
+ \abovedisplayskip=#2bp plus .85bp minus .70bp\relax
+ \belowdisplayskip=#2bp plus .85bp minus .70bp\relax
+ \abovedisplayshortskip=1.95bp plus .4bp minus .32bp\relax
+ \belowdisplayshortskip=1.95bp plus .4bp minus .32bp\relax
+ \jot=1.75bp\relax\def\CCHMatrixStretch{.80}}
+\newcommand\CCHDenseVectors{%
+ \jot=1.03bp\relax\def\CCHMatrixStretch{.72}%
+ \abovedisplayshortskip=1.3bp plus .35bp minus .30bp\relax
+ \belowdisplayshortskip=1.4bp plus .35bp minus .30bp\relax}
+\newcommand\CCHArt[3]{\begin{bookfigure}{#1}{#3}\input{pages/figures/#2}\end{bookfigure}}
+\newcommand\CCHPartRef[2]{\mbox{\bookref{#1}{图\,#2}}}
+\newcommand\CCHSubfig[3]{%
+ {\fontsize{8.7bp}{10.7bp}\selectfont\booksubcaption{#1}\,\bookref{#2}{#3}}}
+\newcommand\CCHRuleOne[1]{\par\nobreak\smallskip\noindent\makebox[\linewidth]{#1}\par\smallskip}
+\newcommand\CCHRuleLines[2]{\par\nobreak\smallskip\noindent
+ \makebox[\linewidth]{\begin{tabular}{@{}l@{}}#1\\#2\end{tabular}}\par\smallskip}
+\newenvironment{CCHMatrix}{\begingroup\renewcommand{\arraystretch}{\CCHMatrixStretch}\begin{pmatrix}}
+ {\end{pmatrix}\endgroup}
+\newcommand\CCHHistory[1]{\begin{CCHMatrix}
+ \hat #1_N&\hat #1_{N-1}&\cdots&\hat #1_2\\
+ &\hat #1_N&\cdots&\hat #1_3\\
+ 0&\ddots&&\vdots\\
+ &&\hat #1_N\cdots&\hat #1_{p+1}
+ \end{CCHMatrix}}
+\newcommand\CCHTriangular[1]{\begin{CCHMatrix}
+ \hat #1_1&&&\\
+ \hat #1_2&\hat #1_1&0&\\
+ \vdots&\vdots&\ddots&\\
+ \hat #1_p&\hat #1_{p-1}&\cdots&\hat #1_1
+ \end{CCHMatrix}}
+\makeatletter
+\newcommand\CCHProblem[1]{\bookmark[level=2,dest=\@currentHref]{\thebookexercise.\space #1}\ignorespaces}
+\makeatother
+\tikzset{
+ cch wire/.style={control wire,line width=.41bp},
+ cch arrow/.style={cch wire,-{Stealth[length=1.35mm,width=.82mm]}},
+ cch twoway/.style={cch wire,{Stealth[length=1.35mm,width=.82mm]}-{Stealth[length=1.35mm,width=.82mm]}},
+ cch box/.style={control block,minimum width=12.0mm,minimum height=7.0mm,inner sep=.8mm,
+  outer sep=0pt,line width=.41bp,font=\fontsize{8.65bp}{9.9bp}\selectfont},
+ cch label/.style={inner sep=.44mm,outer sep=0pt,font=\fontsize{8.1bp}{9.5bp}\selectfont,text=ControlInk},
+ cch axis/.style={cch arrow,line width=.39bp},
+ cch dash/.style={cch wire,line width=.36bp,dash pattern=on 2.65bp off 1.55bp},
+ cch curve/.style={control wire,line width=.69bp,line cap=round,line join=round}}
+\newcommand\CCHSum[3]{%
+ \node[control sum,minimum size=4.15mm,outer sep=0pt,line width=.41bp](#1)at#2{};%
+ \ifnum#3=1\relax\draw[cch wire] (#1.45)--(#1.225) (#1.135)--(#1.315);\fi}
+\endinput

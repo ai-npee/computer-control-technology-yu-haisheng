@@ -1,0 +1,50 @@
+\bookpage{153}
+\CCEPage{15.70}{3.10}
+\noindent 求得极点 \(z=\mathrm{e}^{-T/T_\tau}\)，显然 \(z\) 永远是大于零的。故得出结论：在带纯滞后的一阶惯性环节组成的系统中，数字控制器输出对输入的脉冲传递函数不存在负实轴上的极点，这种系统不存在振铃现象。
+
+\bookstepitem{itm040402020102} 带纯滞后的二阶惯性环节
+
+被控对象为带纯滞后的二阶惯性环节时，其脉冲传递函数 \(G(z)\) 为式\bookeqref{eq04119}，闭环系统的期望传递函数 \(\Phi(z)\) 仍为式\bookeqref{eq04116}，把 \(G(z)\) 和 \(\Phi(z)\) 代入式\bookeqref{eq04123}后有
+\begin{equation}\label{eq04125}
+ \Phi_u(z)=\frac{\Phi(z)}{G(z)}
+ =\frac{(1-\mathrm{e}^{-T/T_\tau})(1-\mathrm{e}^{-T/T_1}z^{-1})(1-\mathrm{e}^{-T/T_2}z^{-1})}
+        {KC_1(1-\mathrm{e}^{-T/T_\tau}z^{-1})\left(1+\dfrac{C_2}{C_1}z^{-1}\right)}
+\end{equation}
+\noindent 式\bookeqref{eq04125}有两个极点，第一个极点在 \(z=\mathrm{e}^{-T/T_\tau}\)，不会引起振铃现象；第二个极点在 \(z=-\dfrac{C_2}{C_1}\)。由式\bookeqref{eq04120}，在 \(T\to0\) 时，有
+\[
+ \lim_{T\to0}\left[-\frac{C_2}{C_1}\right]=-1
+\]
+\noindent 说明可能出现负实轴上与 \(z=-1\) 相近的极点，这一极点将引起振铃现象。
+
+\bookparenitem{振铃幅度 \texorpdfstring{\(RA\)}{RA}}{itm0404020202}
+振铃幅度 \(RA\) 是用来衡量振铃强烈的程度。为了描述振铃强烈的程度，应找出数字控制器输出量的最大值 \(u_{\max}\)。由于这一最大值与系统参数的关系难于用解析的式子描述出来，所以常用单位阶跃作用下数字控制器第 0 次输出量与第 1 次输出量的差值来衡量振铃现象强烈的程度。
+
+由式\bookeqref{eq04123}，\(\Phi_u(z)=\Phi(z)/G(z)\) 是 \(z\) 的有理分式，写成一般形式为
+\begin{equation}\label{eq04126}
+ \Phi_u(z)=\frac{1+b_1z^{-1}+b_2z^{-2}+\cdots}{1+a_1z^{-1}+a_2z^{-2}+\cdots}
+\end{equation}
+\noindent 在单位阶跃输入函数的作用下，数字控制器输出量的 \(Z\) 变换是
+\[
+ \begin{aligned}
+ U(z)&=R(z)\Phi_u(z)=\frac{1}{1-z^{-1}}\frac{1+b_1z^{-1}+b_2z^{-2}+\cdots}
+                                        {1+a_1z^{-1}+a_2z^{-2}+\cdots}\\
+ &=\frac{1+b_1z^{-1}+b_2z^{-2}+\cdots}{1+(a_1-1)z^{-1}+(a_2-a_1)z^{-2}+\cdots}\\
+ &=1+(b_1-a_1+1)z^{-1}+\cdots
+ \end{aligned}
+\]
+\noindent 所以
+\begin{equation}\label{eq04127}
+ RA=1-(b_1-a_1+1)=a_1-b_1
+\end{equation}
+
+对于带纯滞后的二阶惯性环节组成的系统，其振铃幅度由式\bookeqref{eq04125}可得
+\begin{equation}\label{eq04128}
+ RA=\frac{C_2}{C_1}-\mathrm{e}^{-T/T_\tau}+\mathrm{e}^{-T/T_1}+\mathrm{e}^{-T/T_2}
+\end{equation}
+\noindent 根据式\bookeqref{eq04120}及式\bookeqref{eq04128}，当 \(T\to0\) 时，可得
+\[
+ \lim_{T\to0}RA=2
+\]
+
+\bookparenitem{振铃现象的消除}{itm0404020203}
+有两种方法可用来消除振铃现象。第一种方法是先找出 \(D(z)\) 中引起振铃现象的因子%

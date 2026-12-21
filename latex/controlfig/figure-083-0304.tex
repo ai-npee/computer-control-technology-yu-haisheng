@@ -1,0 +1,24 @@
+% 图 3-4。a 的位置反馈取自工作台输出；b 改从电动机轴端取样。
+\newcommand\controlfeedbackdiagram[1]{%
+\begin{tikzpicture}[x=1mm,y=1mm,>=latex,node font=\small,
+    ctrlblock/.style={draw,align=center,inner sep=1mm},
+    every path/.style={line width=.32pt}]
+  \node[ctrlblock,minimum width=19mm,minimum height=10mm] (pos) at (19.5,0) {位置\\控制器};
+  \node[ctrlblock,minimum width=19mm,minimum height=10mm] (spd) at (46.2,0) {速度\\控制器};
+  \node[ctrlblock,minimum width=13mm,minimum height=10mm] (motor) at (69.1,0) {伺服\\电动机};
+  \node[ctrlblock,minimum width=14mm,minimum height=5.9mm] (table) at (88.0,0) {工作台};
+  \node[ctrlblock,minimum width=16.6mm,minimum height=6.7mm] (spdmeas) at (62.2,-12.1) {速度测量};
+  \node[ctrlblock,minimum width=16.6mm,minimum height=6.7mm] (posmeas) at (55.1,-21.4) {位置测量};
+  \draw[->] (0,0) node[above right] {指令}--(pos.west);
+  \draw[->] (pos.east)--(spd.west);
+  \draw[->] (spd.east)--(motor.west);
+  \draw[->] (motor.east)--(table.west);
+  \draw[->] (table.east)--(105,0);
+  \draw[->] (78.3,0)|-(spdmeas.east);
+  \draw[->] (spdmeas.west)-|(44.0,-5.0);
+  \draw[->] (#1,0)|-(posmeas.east);
+  \draw[->] (posmeas.west)-|(18.8,-5.0);
+\end{tikzpicture}}
+\controlfigpart{fig0304a}{\bookref{callfig0304a}{闭环数字控制}}{\controlfeedbackdiagram{98.5}}
+\controlfigpart{fig0304b}{\bookref{callfig0304b}{半闭环数字控制}}{\controlfeedbackdiagram{78.3}}
+

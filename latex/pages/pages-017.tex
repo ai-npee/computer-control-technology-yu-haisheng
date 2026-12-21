@@ -1,0 +1,25 @@
+% 原印第17页，承接外部总线段。
+\bookpage{17}
+\bookpace{16.82}
+\noindent 线，常用的外部总线有 RS-232C、USB、IEEE-488 等总线。
+
+计算机控制系统的输入/输出接口与过程通道，主要基于工控机的系统总线和外部总线进行硬件设计。
+
+\booksubsection{系统总线简介}{sub020102}
+\bookmajoritem{PC 总线简介}{it020102A}
+1981 年，伴随以 Intel 8088 为 CPU 的 IBM PC/XT 计算机的问世，62 线的 IBM PC 总线诞生了。PC 总线是 IBM PC 总线的简称，是 8 位的系统总线，工作频率为 4.77\,MHz，最大数据传输速率为 2.38\,MB/s，其插槽引脚共有 62 根信号线。
+
+\bookmajoritem{ISA 总线简介}{it020102B}
+1984 年，IBM PC/AT 问世。为了开发与 IBM PC 兼容的外围设备，行业内便逐渐确立了以 IBM PC 总线规范为基础的 ISA（Industry Standard Architecture）总线。1987 年，IEEE 正式制定了 ISA 总线标准。ISA 是 8/16 位的系统总线，工作频率为 8\,MHz，最大数据传输速率为 8\,MB/s，插槽引脚共有 98 根信号线（$62+36$）。ISA 总线插槽由上下两部分组成：62 引脚的 8 位基本插槽和 36 引脚的 16 位扩充插槽。16 位的 ISA 总线与 8 位的 PC 总线向下兼容。
+
+ISA 总线基本插槽可以独立使用，但只能有 8 位的数据宽度和 20 位的地址。如果需要 16 位的数据或者需要 20 位以上的地址，则需要采用 8 位基本插槽加 16 位扩充插槽的方式。但是 16 位扩充插槽不能独立工作。16 位扩充插槽部分除了增加数据宽度和地址宽度以外，还扩充了中断和 DMA 请求等信号。
+
+ISA 总线数据线宽度为 16 位，地址线宽度为 24 位，总线时钟为 8\,MHz，中断源为边沿触发，其特点是硬件配置技术性强，但欠灵活。ISA 总线主要用于基于 Intel 处理器 80x86（或兼容产品）的 PC，它的信号线与 Intel 系列处理器和控制器的信号线非常相似。下面对 ISA 信号作简要说明。
+
+\begin{bookbulletlist}
+\item \bookCCRange{A}{0}{19}输出，地址信号线。
+\item \bookCCRange{SA}{17}{23}输出，扩展地址信号线，为基于 80386CPU 以上的系统输出高位地址 \bookCCRange{A}{17}{23}。地址线 \bookCCRange{A}{0}{19} 可以访问 ISA 的 1\,MB 地址空间。而扩展地址信号线 \bookCCRange{SA}{17}{23} 用于确定 16\,MB 地址空间的高位。\bookCCRange{A}{0}{19} 是经过锁存的地址信号，在整个 ISA 总线访问周期内一直保持有效。\bookCCRange{SA}{17}{23} 为非锁存信号，但它比 \bookCCRange{A}{0}{19} 提前有效，可以使地址译码电路提前开始译码。
+\item \bookCCRange{D}{0}{7}、\bookCCRange{SD}{8}{15} 输入/输出，数据信号线。
+\item \bookCCLow{SBHE} 输出，高位字节选择信号。高 8 位数据总线 \bookCCRange{SD}{8}{15} 是 16 位 ISA 扩充插槽的信号。\bookCCLow{SBHE} 为高位数据选择信号，\bookCCLow{SBHE} 有效时高 8 位数据通过 \bookCCRange{SD}{8}{15} 传送，这样可同时进行 16 位的操作。
+\item ALE 输出，地址锁存信号。其作用同 80x86 的 ALE。
+\item AEN 输出，DMA 地址使用信号，高电平有效。AEN 信号用来指出当前是 DMA 工作周期还是 CPU 工作周期。当 AEN 为高电平时，DMA 控制器控制总线，实现 DMA 传送，即系统由 DMA 提供读写、地址等总线信号；当 AEN 为低电平时，CPU 控制总线。通常 AEN 用于连接地址译码器的输入功能，用来选择 DMA 要访问的设备或者选择 CPU 将要访问的设备。

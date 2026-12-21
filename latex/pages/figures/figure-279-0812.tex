@@ -1,0 +1,21 @@
+% 图8-12：原书上方虚框字样“传输层”照录，不擅改为另一层。
+\begin{tikzpicture}[x=1mm,y=1mm]
+ \path[use as bounding box](0,0)rectangle(53.5,45.75);
+ \draw[field strong](.7,0.75)rectangle(18.5,37.82);
+ \foreach \row/\txt in{0/物理层,1/数据链路层,2/网络层,3/传输层,4/会话层,5/表示层,6/应用层}{
+  \node[field label]at(9.6,{.75+5.295*\row+2.6475}){\txt};
+  \ifnum\row>0\draw[field line](.7,{.75+5.295*\row})--(18.5,{.75+5.295*\row});\fi
+ }
+ \node[field label,anchor=south]at(9.58,38.0){ISO/OSI 模型};
+ \draw[field strong](35.3,.75)rectangle(52.85,21.94)
+   (35.3,11.35)--(52.85,11.35) (35.3,16.645)--(52.85,16.645);
+ \node[field label]at(44.06,6.05){IEEE 802.3};
+ \node[field label]at(44.06,14.00){IP};
+ \node[field label]at(44.06,19.3){TCP/UDP};
+ \foreach \y in{6.045,14.00,19.3}{\draw[field double,dashed] (18.5,\y)--(35.3,\y);}
+ \draw[field strong] (35.3,31.7)rectangle(52.85,37.0);
+ \draw[field gray,dashed] (35.3,37.45)rectangle(52.85,42.8);
+ \node[field label]at(44.06,34.3){应用层};
+ \node[field label]at(44.06,40.02){传输层};
+ \node[field label,anchor=south]at(44.06,43.1){工业以太网};
+\end{tikzpicture}

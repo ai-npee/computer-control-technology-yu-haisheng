@@ -1,0 +1,41 @@
+% 原印236承235末「或」。末句待真印237开头续 SC_1 与 SC_0。
+\bookpage{236}
+\begingroup
+\fontsize{11.20bp}{15.36bp}\selectfont
+\CCSoftDenseDisplays
+\setlength\abovedisplayskip{3.4bp plus 1.1bp minus 1.2bp}\setlength\belowdisplayskip{3.4bp plus 1.1bp minus 1.2bp}
+\setlength\abovedisplayshortskip{3.2bp plus .7bp}\setlength\belowdisplayshortskip{3.2bp plus .7bp}
+\begin{equation}\label{eq0709}
+ y(n)=y(n-1)+\frac12\left[\frac{x}{y(n-1)}-y(n-1)\right]
+\end{equation}
+\noindent 关于牛顿迭代法的原理，以及初始值 \(y(0)\) 的选取，读者可参考有关文献。
+
+\bookmajoritem{气体体积流量的非线性补偿}{item070302GasFlow}
+来自被控对象的某些检测信号，与真实值有偏差。例如，用孔板测量气体的体积流量，当被测气体的温度和压力与设计孔板的基准温度和基准压力不同时，必须对用式\bookeqref{eq0707}计算出的流量 \(Q\) 进行温度和压力补偿。一种简单的补偿公式为
+\begin{equation}\label{eq0710}
+ Q_0=Q\sqrt{\frac{T_0p_1}{T_1p_0}}
+\end{equation}
+\noindent 式中，\(T_0\) 为设计孔板的基准绝对温度（K）；\(p_0\) 为设计孔板的基准绝对压力；\(T_1\) 为被测气体的实际绝对温度（K）；\(p_1\) 为被测气体的实际绝对压力。
+
+对于某些无法直接测量的参数，必须首先检测与其有关的参数，然后依照某种计算公式，才能间接求出它的真实数值。例如，精馏塔的内回流流量是可检测的外回流流量、塔顶气相温度与回流液温度之差的函数，即
+\begin{equation}\label{eq0711}
+ Q_1=Q_2\left(1+\frac{C_{\mathrm p}}{\lambda}\Delta T\right)
+\end{equation}
+\noindent 式中，\(Q_1\) 为内回流流量；\(Q_2\) 为外回流流量；\(C_{\mathrm p}\) 为液体比热；\(\lambda\) 为液体汽化潜热；\(\Delta T\) 为塔顶气相温度与回流液温度之差。
+
+\booksubsection{标度变换方法}{sub070303}
+计算机控制系统在读入被测模拟信号并转换成数字量后，往往要转换成操作人员所熟悉的工程值。这是因为被测对象的各种数据的量纲与 A-D 转换的输入值是不一样的。例如，压力的单位为 Pa，流量的单位为 \(\mathrm{m^3/h}\)，温度的单位为 ℃ 等。这些参数经传感器和 A-D 转换后得到一系列的数码，这些数码值并不一定等于原来带有量纲的参数值，它仅仅对应于参数值的大小，故必须把它转换成带有量纲的数值后才能运算、显示或打印输出，这种转换就是标度变换。标度变换有各种类型，它取决于被测参数的传感器的类型，应根据实际要求来选用适当的标度变换方法。
+
+\bookmajoritem{线性变换公式}{item070303Linear}
+这种标度变换的前提是参数值与 A-D 转换结果之间为线性关系，是最常用的变换方法。它的变换公式如下：
+\begin{equation}\label{eq0712}
+ Y=(Y_{\max}-Y_{\min})(X-N_{\min})/(N_{\max}-N_{\min})+Y_{\min}
+\end{equation}
+\noindent 式中，\(Y\) 表示参数测量值；\(Y_{\max}\) 表示参数量程最大值；\(Y_{\min}\) 表示参数量程最小值；\(N_{\max}\) 表示 \(Y_{\max}\) 对应的 A-D 转换后的输入值；\(N_{\min}\) 表示量程起点 \(Y_{\min}\) 对应的 A-D 转换后的输入值；\(X\) 表示测量值 \(Y\) 对应的 A-D 转换值。
+
+一般情况：在编程序时，\(Y_{\max}\)、\(Y_{\min}\)、\(N_{\max}\)、\(N_{\min}\) 都是已知的，因而可把式\bookeqref{eq0712}变成如下形式：
+\begin{equation}\label{eq0713}
+ Y=SC_1X+SC_0
+\end{equation}
+\noindent 式中，\(SC_1\)、\(SC_0\) 为一次多项式的两个系数，\(SC_0\) 取决于零点值，\(SC_1\) 为扩大因子。使用式\bookeqref{eq0713}进行标度变换时，只需进行一次乘法和一次加法。如直接按式\bookeqref{eq0712}计算，则需进行四次加减法、一次乘法、一次除法。在编程前，应根据 \(Y_{\max}\)、\(Y_{\min}\)、\(N_{\max}\)、\(N_{\min}\) 先算出
+\par\endgroup

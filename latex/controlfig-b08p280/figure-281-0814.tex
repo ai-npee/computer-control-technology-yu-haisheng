@@ -1,0 +1,45 @@
+\begin{tikzpicture}[x=1mm,y=1.045mm,every node/.append style={font=\fontsize{8.5bp}{10bp}\selectfont,inner sep=.52mm}]
+\path[use as bounding box](-10,-3.8)rectangle(105,69.3);
+\newcommand\CCEightADAMicon[2]{%
+ \begin{scope}[shift={(#1,#2)},rotate=-22]
+ \draw[draw=black!72,fill=black!54,line width=.46pt,rounded corners=.85mm](-3.05,0)--(-2.8,7.5)--(-1.4,9.7)--(2,9.7)--(3.2,7.2)--(3.28,1.25)--(2.65,-.35)--(-2.3,-.5)--cycle;
+ \draw[draw=black!53,fill=black!19,line width=.37pt,rounded corners=.53mm](-2.82,2.55)--(-2.62,7.5)--(-1.4,9.1)--(1.82,9.12)--(2.94,7.32)--(3.02,3.1)--(1.9,2.0)--(-1.52,1.8)--cycle;
+ \draw[draw=black!45,fill=black!32,line width=.32pt](-2.12,5.15) .. controls(-2.15,7.35)and(2.00,7.35)..(2.05,5.37)
+ .. controls(2.1,3.65)and(-2.12,3.35)..(-2.12,5.15);
+ \draw[black!72,line width=.40pt](-1.6,6.4)--(1.6,6.4)(-1.43,7.9)--(1.5,7.9);
+ \foreach \xx in {-1.34,-.67,0,.67,1.34}{\fill[black!65](\xx,5.24)circle(.15mm);}
+ \draw[black!70,line width=.32pt](-2.25,.55)--(2.66,.55);
+ \end{scope}}
+\newcommand\CCEightConverter[2]{%
+ \draw[draw=black!70,fill=black!61,line width=.43pt,rounded corners=.52mm](#1-2.15,#2-3.75)--(#1-2.42,#2+3.42)--(#1-.2,#2+4.1)--(#1+2.44,#2+3.8)--(#1+2.44,#2-3.46)--(#1+.32,#2-4.11)--cycle;
+ \draw[black!52,line width=.31pt](#1+1.65,#2-3.6)--(#1+1.65,#2+3.75);}
+\draw[black!83,line width=.80pt](4,54.4)--(87.6,54.4);
+\draw[black!75,line width=.63pt](22.5,54.4)--(22.5,62.4);
+\CCEightADAMicon{18.45}{58.7}
+\node[right]at(25.1,64.6){主模块};
+\node[left]at(13.4,61.2){\underline{ADAM-6050}};
+\draw[black!66,fill=black!57,line width=.53pt,rounded corners=.6mm]
+  (87.2,46.0)--(87.2,67.8)--(94.3,69.1)--(100.5,68.67)--(100.5,49.2)--(92.0,45.5)--cycle;
+\draw[black!73,fill=black!69,line width=.41pt](87.2,46.0)--(91.1,45.6)--(91.1,67.45)--(87.2,67.8)--cycle;
+\draw[black!55,line width=.39pt](91.2,67.5)--(100.55,68.7);
+\draw[black!77,fill=black!76,line width=.4pt](91.5,68.5)rectangle(96.6,70);
+\foreach \yy in {49,51.35,53.7,56.05,58.4,60.75,63.1,65.45}{
+ \draw[draw=black!52,line width=.34pt](88.18,\yy)rectangle(89.75,\yy+.8);
+}
+\node[left]at(85.6,64.3){\underline{EKI-2528}};
+\node[below]at(95.1,45.2){主控室HUB};
+\foreach \x/\i in {14.4/1,35.05/2,56.0/3,76.8/4}{
+ \draw[black!79,line width=.63pt](\x,54.4)--(\x,8.0);
+ \CCEightConverter{\x}{44.8} \CCEightConverter{\x}{25.8}
+ \CCEightADAMicon{\x-2}{2.75}
+ \node[below]at(\x-1.2,.45){模块\i};
+}
+\node[right]at(17.6,45.3){光电转换};
+\node[right]at(17.6,35.9){N米光纤};
+\node[right]at(17.6,25.45){光电转换};
+\node[right]at(17.6,16.9){本地网线};
+\node[right]at(17.6,8.85){本地报警};
+\node[left]at(9,45.1){\underline{EKI-2541S}};
+\node[left]at(9,25.8){\underline{EKI-2541S}};
+\node[left]at(6.9,6.4){\underline{ADAM-6050}};
+\end{tikzpicture}

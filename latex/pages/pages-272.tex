@@ -1,0 +1,29 @@
+% 原印272（扫描物理279），承271步1，以下真实列2–5，第三主目再重开局部序列。
+\begin{CCFieldPage}{272}{16.02}
+\CCFieldStep{stepFieldbusChangeDCS2}\bookfigref{fig0809}所示的FCS的系统结构是全分散式，它废弃了\CCFieldCall{0810}所示的DCS的输入/输出单元和控制站，由现场设备或现场仪表取而代之，即把DCS控制站的功能化整为零，分散地分配给现场仪表，从而构成虚拟控制站，实现彻底的分散控制。
+\CCFieldStep{stepFieldbusChangeDCS3}FCS的现场设备具有互操作性，不同厂商的现场设备既可互连也可互换，并可以统一组态，彻底改变传统DCS控制层的封闭性和专用性。
+\CCFieldStep{stepFieldbusChangeDCS4}FCS的通信网络为开放式互连网络，既可同层网络互连，也可与不同层网络互连，用户可极方便地共享网络数据库。
+\CCFieldStep{stepFieldbusChangeDCS5}FCS的技术和标准实现了全开放，无专利许可要求，可供任何人使用。
+
+以上变革导致了一个全数字化、全分散式、全开放、可互操作和开放式互连网络的新一代FCS的出现。
+
+\begin{CCFieldFigure}{0810}{传统DCS控制层}
+ \input{pages/figures/figure-272-0810.tex}
+\end{CCFieldFigure}
+
+\bookmajoritem{现场总线产生的原因}{itemFieldbusReasons}
+\bookparenstart
+现场总线变革传统的模拟仪表和DCS，有人表示不理解，认为模拟仪表和DCS技术相当成熟，几十年形成的标准和系列已被世界公认，一旦变革可能吃力不讨好。为此有必要分析模拟仪表的缺点和现场总线的优点，两者比较促使了现场总线的产生。
+
+\bookparenitem{模拟仪表的缺点}{partFieldbusAnalogWeakness}
+\bookstepstart
+\CCFieldStep{stepAnalogWeak1}一对一结构。一台仪表，一对传输线，单向传输一个信号，如\bookfigref{fig0810}所示。这种一对一结构造成接线庞杂、工程周期长、安装费用高、维护困难。
+\CCFieldStep{stepAnalogWeak2}可靠性差。模拟信号传输不仅精度低而且易受干扰。为此采用各种抗干扰措施和提高精度措施，其结果增加了成本。
+\CCFieldStep{stepAnalogWeak3}失控状态。操作员在控制室既不了解模拟仪表工作状态，也不能对其进行参数调整，更不能预测故障，导致操作员对其处于“失控”状态。由于操作员不能及时发现现场仪表的故障而发生的事故已屡见不鲜。
+\CCFieldStep{stepAnalogWeak4}互换性差。尽管模拟仪表统一了信号标准DC \(4\sim20\,\mathrm{mA}\)，可是大部分技术参数仍由制造厂商自定，致使不同厂商的仪表无法互换。
+
+\bookparenitem{现场总线的优点}{partFieldbusAdvantages}
+\bookstepstart
+\CCFieldStep{stepFieldbusAdv1}一对\(N\)结构。一对传输线，\(N\)台仪表，双向传输多个信号，如\bookfigref{fig0808}所示。这种一对\(N\)结构使得接线简单、工程周期短、安装费用低、维护容易。如果增加现场设备或现场仪表，只需并行挂接到电缆上，无须架设新的电缆。
+\CCFieldStep{stepFieldbusAdv2}可靠性高。数字信号传输抗干扰强、精度高，无须采用抗干扰措施和提高精度的措
+\end{CCFieldPage}

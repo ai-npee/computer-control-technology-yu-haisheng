@@ -1,0 +1,40 @@
+\begin{tikzpicture}[x=1mm,y=1mm]
+ \CCESum{s1}{(13.6,0)}
+ \CCESum{s2}{(44.8,0)}
+ \node[cce node,minimum width=12.3mm](d1)at(27.1,0){\(D_1(z)\)};
+ \node[cce node,minimum width=12.5mm](d2)at(57.7,0){\(D_2(z)\)};
+ \node[cce node,minimum width=10.9mm](hold)at(80.8,0){\(H(s)\)};
+ \node[cce node,minimum width=14.0mm](inner)at(96.4,0){副对象};
+ \node[cce node,minimum width=13.5mm](outer)at(116.3,0){主对象};
+ \node[cce node,minimum width=13.30mm](derivative)at(64.5,-11.2){\(D_{2\mathrm d}(z)\)};
+ \draw[control wire] (3.0,0)--(6.3,0);\CCESwitch{6.3}{9.4}{0}
+ \draw[control arrow] (9.8,0)--(s1.west);
+ \draw[control arrow] (s1.east)--(d1.west);
+ \draw[control wire] (d1.east)--(37.0,0);\CCESwitch{37.0}{40.1}{0}
+ \draw[control arrow] (40.6,0)--(s2.west);
+ \draw[control arrow] (s2.east)--(d2.west);
+ \draw[control wire] (d2.east)--(68.5,0);\CCESwitch{68.5}{71.6}{0}
+ \draw[control arrow] (72.2,0)--(hold.west);
+ \draw[control arrow] (hold.east)--(inner.west);
+ \draw[control arrow] (inner.east)--(outer.west);
+ \draw[control arrow] (outer.east)--(133.0,0);
+ \draw[control wire] (106.1,0)--(106.1,-11.2)--(89.9,-11.2);
+ \CCESwitch{86.2}{89.5}{-11.2}
+ \draw[control arrow] (86.2,-11.2)--(derivative.east);
+ \draw[control arrow] (derivative.west)--(44.8,-11.2)--(s2.south);
+ \draw[control wire] (128.0,0)--(128,-21.5)--(61.8,-21.5);
+ \CCESwitch{57.95}{61.4}{-21.5}
+ \draw[control arrow] (57.95,-21.5)--(13.6,-21.5)--(s1.south);
+ \foreach \x in {13.6,44.8}{
+  \node[cce tick]at({\x-2.85},1.12){\(+\)};
+  \node[cce tick]at({\x-1.35},-3.0){\(-\)};}
+ \node[cce label,above]at(3.1,3.1){\(r_1(t)\)};
+ \node[cce tick,above]at(18.2,3.95){\(e_1(k)\)};
+ \node[cce tick,above]at(36.8,3.95){\(u_1(k)\)};
+ \node[cce tick,above]at(47.95,4.22){\(e_2(k)\)};
+ \node[cce tick,above]at(68.0,3.95){\(u_2(k)\)};
+ \node[cce tick,above]at(106.4,3.95){\(y_2(t)\)};
+ \node[cce label,above]at(129.0,3.95){\(y_1(t)\)};
+ \node[cce label,below]at(77.65,-11.2){\(y_2(k)\)};
+ \node[cce label,below]at(51.7,-11.2){\(y_{2\mathrm d}(k)\)};
+\end{tikzpicture}

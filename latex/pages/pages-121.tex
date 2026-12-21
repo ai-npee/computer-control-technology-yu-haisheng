@@ -1,0 +1,65 @@
+\bookpage{121}
+\CCFolioPace{16.00}{3.70}
+\begin{equation}\label{eq0412}
+ D(s)=\frac{U(s)}{E(s)}=\frac1s
+\end{equation}
+\noindent 当用梯形法求积分运算，可得算式如下
+% 原扫描（4-13）在方括号中确印减号，即使与梯形法及下一式不合，也不静改。
+\begin{equation}\label{eq0413}
+ u(k)=u(k-1)+\frac T2[\,e(k)-e(k-1)\,]
+\end{equation}
+\noindent 式\bookeqref{eq0413}两边求 \(Z\) 变换后可推导得出数字控制器为
+\begin{equation}\label{eq0414}
+ D(z)=\frac{U(z)}{E(z)}
+ =\frac{1}{\dfrac2T\cdot\dfrac{z-1}{z+1}}
+ =\left.D(s)\right|_{s=\frac2T\cdot\frac{z-1}{z+1}}
+\end{equation}
+
+\bookparenitem{前向差分法}{itm0402010302}
+利用级数展开可将 \(z=\mathrm{e}^{Ts}\) 写成以下形式
+\begin{equation}\label{eq0415}
+ z=\mathrm{e}^{sT}=1+sT+\cdots\approx1+sT
+\end{equation}
+\noindent 式\bookeqref{eq0415}称为前向差分法或欧拉法的计算公式。
+
+为了由 \(D(s)\) 求取 \(D(z)\)，由式\bookeqref{eq0415}可得
+\begin{equation}\label{eq0416}
+ s=\frac{z-1}{T}
+\end{equation}
+\noindent 且
+\begin{equation}\label{eq0417}
+ D(z)=\left.D(s)\right|_{s=\frac{z-1}{T}}
+\end{equation}
+\noindent 式\bookeqref{eq0417}便是前向差分法由 \(D(s)\) 求取 \(D(z)\) 的计算公式。
+
+前向差分法也可由数值微分中得到。设微分控制规律为
+\begin{equation}\label{eq0418}
+ u(t)=\frac{\mathrm{d}e(t)}{\mathrm{d}t}
+\end{equation}
+\noindent 两边求拉普拉斯变换后可推导出控制器为
+\begin{equation}\label{eq0419}
+ D(s)=\frac{U(s)}{E(s)}=s
+\end{equation}
+\noindent 对式\bookeqref{eq0419}采用前向差分近似可得
+\begin{equation}\label{eq0420}
+ u(k)\approx\frac{e(k+1)-e(k)}{T}
+\end{equation}
+\noindent 式\bookeqref{eq0420}两边求 \(Z\) 变换后可推导出数字控制器为
+\begin{equation}\label{eq0421}
+ D(z)=\frac{U(z)}{E(z)}=\frac{z-1}{T}
+ =\left.D(s)\right|_{s=\frac{z-1}{T}}
+\end{equation}
+
+\bookparenitem{后向差分法}{itm0402010303}
+利用级数展开还可将 \(z=\mathrm{e}^{sT}\) 写成以下形式
+\begin{equation}\label{eq0422}
+ z=\mathrm{e}^{sT}=\frac1{\mathrm{e}^{-sT}}\approx\frac1{1-sT}
+\end{equation}
+\noindent 由式\bookeqref{eq0422}可得
+\begin{equation}\label{eq0423}
+ s=\frac{z-1}{Tz}
+\end{equation}
+\noindent 且有
+\begin{equation}\label{eq0424}
+ D(z)=\left.D(s)\right|_{s=\frac{z-1}{Tz}}
+\end{equation}

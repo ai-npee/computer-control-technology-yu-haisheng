@@ -1,0 +1,30 @@
+% 原印46：接原印45的DAC0832段，无新牌。DA12OUT 前两行接原印47。
+\bookpage{46}
+\begingroup\fontsize{11.48bp}{17.30bp}\selectfont\renewcommand\CCBoardCodeLeading{16.80}
+\noindent I/O 端口写信号作为 \ccPB{WR}{1}，接口地址译码信号作为 \bookCCLow{CS} 信号，使 DAC0832 接为单缓冲形式，数据 \(D\) 写入输入寄存器即可改变其模拟输出。在要求多个 D-A 同步工作（多个模拟输出同时改变）时，才将 DAC0832 接为双缓冲，此时，\bookCCLow{XFER}、\ccPB{WR}{2} 分别受接口地址译码信号、I/O 端口信号驱动。
+
+DAC0832 工作在单缓冲寄存器方式，即当 \bookCCLow{CS} 信号来时，\bookCCRange{D}{0}{7} 数据线送来的数据直通进行 D-A 转换，当 \bookCCLow{IOW} 变高时，则此数据便被锁存在输入寄存器中，因此 D-A 转换的输出也保持不变。
+
+DAC0832 将输入的数字量转换成差动的电流输出（\ccPO{1} 和 \ccPO{2}），为了使其能变成电压输出，所以又经过运算放大器 A，将形成单极性电压输出 \(0\mathord{\sim}5\)\,V（\ccPV{REF} 为 \(-5\)\,V）或 \(0\mathord{\sim}10\)\,V（\ccPV{REF} 为 \(-10\)\,V）。若要形成负电压输出，则 \ccPV{REF} 需接正的基准电压。为了保证输出电流的线性度，两个电流输出端 \ccPO{1} 和 \ccPO{2} 的电位应尽可能地接近 0 电位，只有这样，将数字量转换后得到的输出电流将通过内部的反馈电阻 \ccPR{fb} 流到放大器的输出端，否则运放两输入端微小的电位差，将导致很大的线性误差。
+
+若 DAC0832 \bookCCLow{CS} 的端口地址为 BASE，则 7FH 转换为模拟电压的接口程序为
+\begin{CCBoardAsm}
+\CCBoardAsmLine{DAOUT:}{MOV}{DX, BASE}{}
+\CCBoardAsmLine{}{MOV}{AL, 7FH}{}
+\CCBoardAsmLine{}{OUT}{DX, AL}{}
+\CCBoardAsmLine{}{RET}{}{}
+\end{CCBoardAsm}
+
+\bookparenitem{12 位 D-A 转换器及其接口}{itemDAC12}
+DAC1210 的原理和控制信号（\bookCCLow{CS}、\ccPB{WR}{1}、\ccPB{WR}{2}、\bookCCLow{XFER}）功能基本上和 DAC0832 相同，但有两点区别：一是它是 12 位的，有 12 条数据输入线（\bookCCRange{DI}{0}{11}），其中 \bookCCPin{DI}{0} 为最低有效位 LSB，\bookCCPin{DI}{11} 为最高有效位 MSB。由于它比 DAC0832 多了 4 条数据输入线，故采用 24 引脚双列直插式封装。二是可以用字节控制信号 \ccPByte\ 控制数据的输入，当该信号为高电平时，12 位数据（\bookCCRange{DI}{0}{11}）同时存入第一级的两个输入寄存器；反之，当该信号为低电平时，只将低 4 位数据（\bookCCRange{DI}{0}{3}）存入 4 位输入寄存器。
+
+D-A 转换器与工控机接口由 12 位 D-A 转换芯片 DAC1210、运算放大器和总线接口逻辑组成，如\bookmarklocal{figcall0238}\bookfigref{fig0238}所示。端口地址译码器译出 \ccPB{Y}{0} 地址为基地址 BASE，则 D-A 高 8 位地址为 BASE+1，低 8 位地址为 BASE+0。
+
+该电路的转换过程是：当 \ccPB{Y}{0} 信号有效且 \(A_0=1\)，则 \ccPByte\ 为高电平，同时当 \bookCCLow{IOW} 信号来时，高 8 位数据被写入 DAC1210 的高 8 位输入寄存器和低 4 位输入寄存器。当又一次 \bookCCLow{IOW} 信号来时，\(A_0=0\)，由于 \ccPByte\ 为低电平，则高 8 位输入数据被锁存，低 4 位数据写入低 4 位输入寄存器，原先写入的内容被冲掉，同时 DAC1210 内的 12 位 DAC 寄存器和高 8 位及低 4 位输入第二级寄存器直通，因而这一新的数据由片内的 12 位 D-A 转换器开始转换。
+
+接口程序为
+\begin{CCBoardAsm}
+\CCBoardAsmLine{\leavevmode\bookmarklocal{progDA12Lead}\bookref{progDA12Resume}{DA12OUT:}}{MOV}{DX, BASE+1}{}
+\CCBoardAsmLine{}{MOV}{AL, dataH}{; 送高 8 位数据}
+\end{CCBoardAsm}
+\par\endgroup

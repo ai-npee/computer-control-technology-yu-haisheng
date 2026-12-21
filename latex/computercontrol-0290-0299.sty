@@ -1,0 +1,25 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{computercontrol-0290-0299}[2026/12/21 Networked control, IoT, and Chapter 8 exercises]
+\RequirePackage{computercontrol-exercises}
+\newenvironment{CCNcsPage}[2]{\bookpage{#1}\bookpace{#2}\setlength{\jot}{3pt}}{\par}
+\newcommand{\CCNcsBullet}[1]{\par\leavevmode\hspace{.27em}\raisebox{.12ex}{\(\bullet\)}\enspace#1\par}
+\newcommand{\CCNcsStep}[1]{\par\bookstepitem{#1}}
+\newcommand{\CCNcsCall}[1]{\bookmarklocal{figcall#1}\bookfigref{fig#1}}
+\newenvironment{CCNcsFigure}[2]{%
+ \begin{bookfigure}{fig#1}{\bookref{figcall#1}{#2}}%
+}{\end{bookfigure}}
+\newcommand{\CCNcsDisplayCompact}{%
+ \setlength{\abovedisplayskip}{3bp plus 1bp minus 1bp}%
+ \setlength{\belowdisplayskip}{3bp plus 1bp minus 1bp}%
+ \setlength{\abovedisplayshortskip}{2bp plus 1bp}%
+ \setlength{\belowdisplayshortskip}{2bp plus 1bp}}
+\newenvironment{CCNcsExercises}{\fontsize{10.25bp}{14.67bp}\selectfont}{\par}
+\tikzset{
+ ncs line/.style={draw=ControlGraph,line width=.57bp,line cap=round,line join=round},
+ ncs strong/.style={ncs line,line width=.77bp},
+ ncs gray/.style={ncs line,draw=ControlGraph!62},
+ ncs arrow/.style={ncs line,-{Latex[length=1.6mm,width=1.0mm]}},
+ ncs label/.style={text=ControlGraph,inner sep=.36mm,font=\fontsize{8.15bp}{10.15bp}\selectfont,align=center},
+ ncs block/.style={ncs strong,ncs label,minimum width=23.2mm,minimum height=5.1mm,fill=white}
+}
+\endinput

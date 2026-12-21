@@ -1,0 +1,12 @@
+\begin{tikzpicture}[x=7.05mm,y=38.25mm]
+ \draw[control arrow] (0,0)--(6.35,0) node[ccd graphtext,below] {\(t\)};
+ \draw[control arrow] (0,-.36)--(0,.62) node[ccd graphtext,left] {\(u\)};
+ \foreach \x in {1,2,3,4,5}{
+  \draw[ccd axis] (\x,0)--(\x,.031);
+  \node[ccd tick,below right,inner sep=.24mm] at (\x,0){\(\x T\)};}
+ \foreach \y/\lab in {-.3/-0.3,-.1/-0.1,0/0,.2/0.2,.4/0.4,.5/0.5}{
+  \draw[ccd axis] (0,\y)--(.19,\y);
+  \node[ccd tick,left] at (0,\y) {\(\lab\)};}
+ \draw[ccd plotted] (1,0)--(1,.54)--(2,.54)--(2,-.32)--(3,-.32)--(3,.40)
+   --(4,.40)--(4,-.12)--(5,-.12)--(5,.25)--(5.72,.25);
+\end{tikzpicture}

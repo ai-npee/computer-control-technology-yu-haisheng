@@ -1,0 +1,26 @@
+\begin{tikzpicture}[x=1mm,y=-0.91mm]
+\path[use as bounding box](0,0)rectangle(69.0,78);
+\draw[cc ink](5.5,1.6)rectangle(33.15,76.2);
+\draw[cc ink](28.96,6.6)--(28.96,72.2)--(33.15,72.2);
+\draw[cc ink](52.7,6.6)--(52.7,72.2)(52.7,6.6)--(58.25,6.6);
+\ccTerm{58.72}{6.6}
+\node[cc lab,right=.62mm]at(58.72,6.6){$+V$};
+\foreach \i/\pin in {1/16,2/15,3/14,4/13,5/12,6/11,7/10}{
+ \pgfmathsetmacro\y{6.6+10.02*(\i-1)}
+ \draw[cc ink](1.10,{\y-1.22})rectangle(5.5,{\y+1.22}); \node[cc tiny]at(3.30,\y){\i};
+ \ccClosedBlock{8.28}{\y-1.76}{10.94}{\y+1.76}{1}
+ \ccTerm{11.42}{\y}
+ \draw[cc ink](33.15,{\y-1.22})rectangle(37.47,{\y+1.22}); \node[cc tiny]at(35.31,\y){\pin};
+ \ccClosedBlock{43.45}{\y-3.4}{47.30}{\y+3.4}{$J_{\i}$}
+ \draw[cc ink](5.50,\y)--(8.28,\y)(11.89,\y)--(33.15,\y)
+ (37.47,\y)--(43.45,\y)(47.30,\y)--(52.7,\y)
+ (13.75,\y)--(13.75,{\y+5.55})--(18.42,{\y+5.55})
+ (21.01,{\y+5.55})--(28.96,{\y+5.55});
+ \ccDiodeH{19.72}{\y+5.55}{1}
+}
+\draw[cc ink](1.10,71.03)rectangle(5.5,73.47); \node[cc tiny]at(3.30,72.25){8};
+\draw[cc ink](5.5,72.25)--(8.8,72.25)--(8.8,74.75);
+\ccGnd{8.8}{74.75}
+\draw[cc ink](33.15,70.98)rectangle(37.47,73.42); \node[cc tiny]at(35.31,72.20){9};
+\draw[cc ink](37.47,72.2)--(52.7,72.2);
+\end{tikzpicture}

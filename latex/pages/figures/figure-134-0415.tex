@@ -1,0 +1,35 @@
+\begin{tikzpicture}[x=1mm,y=1mm]
+ \CCLSum{s}{(13.5,0)}
+ \node[ccl process,minimum width=19mm,minimum height=5.6mm](ctrl)at(42,8.8){PID 控制器};
+ \node[ccl process,minimum width=15mm,minimum height=5.8mm](plant)at(81,4.6){被控对象};
+ \draw[control wire] (31.7,-20.6) rectangle(52.1,-2.4);
+ \draw[control arrow] (34.6,-11.5)--(50.4,-11.5);
+ \draw[control arrow] (41.6,-19.2)--(41.6,-3.6);
+ \draw[control wire] (36.4,-16.2)--(44.15,-16.2)--(44.15,-6.8)--(46.3,-6.8)
+   (39.1,-16.2)--(39.1,-6.8)--(46.35,-6.8);
+ \draw[control arrow] (44.2,-6.8)--(42.4,-6.8);
+ \draw[control arrow] (39.2,-16.2)--(41,-16.2);
+ \node[ccl small,above left]at(39.15,-7.1){\(d\)};
+ \node[ccl small,below right]at(44.2,-16.05){\(-d\)};
+ \node[ccl small,above]at(36.3,-11.55){\(-h\)};
+ \node[ccl small,above]at(47.5,-11.55){\(h\)};
+ \draw[control arrow] (2.0,0)--(s.west);
+ \draw[control arrow] (s.east)--(24.35,0);
+ \draw[control arrow] (24.35,0)|-(ctrl.west);
+ \draw[control arrow] (24.35,0)|-(31.7,-11.5);
+ \draw[control wire] (ctrl.east)-|(59,2.2) (52.1,-11.5)-|(59,-6.2);
+ \draw[control wire] (57.5,-7.2)--(67.3,-.4)--(67.3,4.6);
+ \draw[control arrow] (67.3,4.6)--(plant.west);
+ \draw[control arrow] (plant.east)--(97.6,4.6);
+ \draw[control arrow] (92.9,4.6)--(92.9,-26.5)--(13.5,-26.5)--(s.south);
+ \node[ccl lab,above]at(5.5,0){\(r\)};
+ \node[ccl lab,above]at(20,0){\(e\)};
+ \node[ccl lab,above]at(69.7,4.6){\(u\)};
+ \node[ccl lab,above]at(96.7,4.6){\(y\)};
+ \node[ccl small]at(10.2,1.4){\( + \)};
+ \node[ccl small]at(12.2,-3.2){\( - \)};
+ \node[ccl small,left]at(59.0,2.7){A};
+ \node[ccl small,left]at(57.0,-7.6){T};
+ \node[ccl small]at(65.8,-6.5){S};
+ \node[ccl small,right]at(52.4,-18.5){继电器};
+\end{tikzpicture}

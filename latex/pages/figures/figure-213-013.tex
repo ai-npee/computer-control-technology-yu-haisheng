@@ -1,0 +1,32 @@
+\begin{tikzpicture}[x=6.35mm,y=6.65mm,cc6diagram,
+ box13/.style={cc6box,minimum width=16.8mm,minimum height=7.0mm}]
+ \node[box13] (I) at (2.47,0){接\quad 口};
+ \node[box13] (K) at (9.07,0){知识库};
+ \node[box13] (P) at (6.54,-1.81){解释器};
+ \node[box13] (B1) at (2.47,-3.58){计\quad 划};
+ \node[box13] (B2) at (2.47,-5.54){议\quad 程};
+ \node[box13] (B3) at (2.47,-7.76){中间解};
+ \node[box13] (M1) at (7.92,-3.58){调度器};
+ \node[box13] (M2) at (7.92,-5.54){协调器};
+ \node[box13] (M3) at (7.92,-7.76){执行器};
+ \draw[line width=.27bp] (.48,-2.68) rectangle (4.65,-9.61)
+   (5.95,-2.68) rectangle (10.10,-9.61);
+ \node[draw=none] at (2.57,-9.30){黑板};
+ \node[draw=none] at (8.02,-9.30){推理机};
+ \draw[cc6both] (-.44,0)--node[above,draw=none,inner sep=.35pt]{用户}(I.west);
+ \draw[cc6arr] (I.east)--(K.west);
+ \draw[cc6arr] (P.north)--(6.54,-.20)--(7.76,-.20);
+ \draw[cc6arr] (1.85,-3.05)--(1.85,-.54);
+ \draw[cc6arr] (3.07,-1.52)--(3.07,-.54);
+ \draw[cc6arr] (3.07,-1.52)--(5.23,-1.52);
+ \draw[cc6arr] (3.04,-3.05)--(3.04,-2.09)--(5.23,-2.09);
+ \draw[cc6both] (B1.south)--(B2.north);
+ \draw[cc6both] (B2.south)--(B3.north);
+ \draw[cc6both] (M2.south)--(M3.north);
+ \draw[cc6arr] (M1.west)--(B1.east);
+ \draw[cc6arr] (M2.west)--(B2.east);
+ \draw[cc6arr] (M3.west)--(B3.east);
+ \draw[cc6arr] (K.east)--(10.95,0)--(10.95,-7.76)--(M3.east);
+ \draw[cc6arr] (10.95,-3.58)--(M1.east);
+ \draw[cc6arr] (10.95,-5.54)--(M2.east);
+\end{tikzpicture}

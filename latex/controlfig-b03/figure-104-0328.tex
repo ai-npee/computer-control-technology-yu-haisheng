@@ -1,0 +1,39 @@
+\begin{tikzpicture}[x=1mm,y=1mm,
+ b/.style={control wire,rectangle,font=\fontsize{8.3bp}{9.4bp}\selectfont,
+  text=ControlGraph,align=center,inner sep=1mm,minimum height=5.2mm},
+ q/.style={control wire,diamond,aspect=4.2,inner sep=.30mm,
+  font=\fontsize{7.9bp}{9bp}\selectfont,text=ControlGraph},
+ yn/.style={font=\fontsize{7.6bp}{9bp}\selectfont,text=ControlGraph,inner sep=.4mm}]
+\node[b,minimum width=40mm,minimum height=9.5mm] (start) at (67,89) {ADX, ADY分别指向\\输出字表首址};
+\node[q,minimum width=33mm] (xy) at (67,73) {\(\mathrm{ZF}=1,2\)？};
+\node[b,minimum width=54mm] (fy) at (36,63.2) {取ADY输出字，送高8位寄存器首址};
+\node[b,minimum width=58mm] (fx) at (99.5,63.2) {取ADX输出字，送低8位寄存器首址};
+\node[q,minimum width=27mm] (sy) at (31.5,53.3) {\(\mathrm{ZF}=3\)？};
+\node[q,minimum width=20mm] (sx) at (101.5,53.3) {\(\mathrm{ZF}=1\)？};
+\node[q,minimum width=29mm] (yh) at (15,43.5) {ADY是表首？};
+\node[q,minimum width=29mm] (yt) at (48,43.5) {ADY是表尾？};
+\node[q,minimum width=29mm] (xh) at (81,43.5) {ADX是表首？};
+\node[q,minimum width=29mm] (xt) at (114,43.5) {ADX是表尾？};
+\draw[control arrow] (start)--(xy);
+\draw[control arrow] (xy.west)--node[yn,above,pos=0.1]{N} (31.5,73)--(31.5,65.9);
+\draw[control arrow] (xy.east)--node[yn,above,pos=0.1]{Y} (103,73)--(103,65.9);
+\draw[control arrow] (31.5,60.5)--(sy.north);
+\draw[control arrow] (101.5,60.5)--(sx.north);
+\foreach \s/\leftq/\rightq in {sy/yh/yt,sx/xh/xt}{
+ \draw[control arrow] (\s.west)--node[yn,above,pos=.55]{N} (\leftq.north |- \s.west)--(\leftq.north);
+ \draw[control arrow] (\s.east)--node[yn,above,pos=.55]{Y} (\rightq.north |- \s.east)--(\rightq.north);
+}
+\foreach \id/\xx/\label in {z1/11.5/{ADY=ADY\(-1\)},z2/27.8/{ADY=表尾},z3/44.1/{ADY=ADY\(+1\)},z4/60.4/{ADY=表首},z5/76.7/{ADX=ADX\(-1\)},z6/93/{ADX=表尾},z7/109.3/{ADX=ADX\(+1\)},z8/125.6/{ADX=表首}}{
+ \node[b,minimum width=15.5mm,inner xsep=.23mm,font=\fontsize{7.12bp}{9.4bp}\selectfont] (\id) at (\xx,31.6) {\label};
+}
+\foreach \d/\n/\y/\at in {yh/z1/z2/15,yt/z3/z4/48,xh/z5/z6/81,xt/z7/z8/114}{
+ \draw[control arrow] (\d.south)--node[yn,right,pos=.38]{N} (\at,34.25);
+ \draw[control arrow] (\d.east)--node[yn,above,pos=.48]{Y} ({\at+15.4},43.5)--({\at+15.4},34.25);
+ \draw[control wire] (\n.south)--++(0,-3)--(\y.south |- 0,26)--(\y.south);
+ \draw[control wire] (\at,26)--(\at,19.5);
+}
+\draw[control wire] (15,19.5)--(114,19.5);
+\node[b,minimum width=20mm,minimum height=6.5mm] (delay) at (70,12.1) {延时};
+\draw[control arrow] (70,19.5)--(delay.north);
+\draw[control arrow] (delay.south)--(70,2.4)--(140,2.4)--(140,81.1)--(67,81.1);
+\end{tikzpicture}

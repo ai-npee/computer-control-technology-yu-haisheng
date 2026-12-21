@@ -1,0 +1,18 @@
+% 图8-20：三节点、两条传递方向及两个已标延时，全部是真矢量。
+\begin{tikzpicture}[x=1mm,y=1mm]
+ \path[use as bounding box](0,0)rectangle(91.8,33.6);
+ \draw[ncs gray,dash pattern=on 11mm off .45mm on .7mm off .45mm] (4.6,8.0)rectangle(87.8,22.9);
+ \node[ncs block] (act) at(11.6,30.75){执行器节点};
+ \node[ncs block] (plant) at(45.5,30.75){被控对象};
+ \node[ncs block] (sensor) at(80.15,30.75){传感器节点};
+ \node[ncs block] (ctrl) at(45.75,3.55){控制器节点};
+ \node[ncs block,minimum width=9.5mm] (cato) at(12.45,15.1){\(T_{\mathrm{ca}}\)};
+ \node[ncs block,minimum width=9.5mm] (scto) at(80.95,16.0){\(T_{\mathrm{sc}}\)};
+ \node[ncs label]at(45.8,14.9){网络};
+ \draw[ncs arrow](act.east)--(plant.west);
+ \draw[ncs arrow](plant.east)--(sensor.west);
+ \draw[ncs arrow](80.55,28.16)--(80.55,18.56);
+ \draw[ncs arrow](80.55,13.43)|-(ctrl.east);
+ \draw[ncs arrow](ctrl.west)-|(11.80,12.52);
+ \draw[ncs arrow](11.80,17.65)--(11.80,28.18);
+\end{tikzpicture}

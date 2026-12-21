@@ -1,0 +1,39 @@
+\begin{tikzpicture}[x=1mm,y=.94mm]
+ \draw[ccf process] (11.6,17.5)circle[radius=5.6mm];
+ \draw[ccf process] (6.18,17.0)--(17.02,17.0);
+ \draw[ccf process,control dashed] (6.5,15.5)--(16.65,15.5) (7.1,14.1)--(16.1,14.1);
+ \draw[ccf process](11.6,23.1)--(11.6,40.2)--(44.3,40.2);
+ \node[ccf tiny,above]at(11.6,23.1){锅筒};
+ \node[ccf tiny,left]at(6,17.5){\(H\)};
+ \draw[ccf process](45.8,37.9)--(45.8,42.5) (47.5,37.9)--(47.5,42.5) (49.3,40.2)--(63.3,40.2);
+ \draw[ccf arrow](57,42.1)--(61.9,42.1);
+ \node[ccf tiny,right]at(63.3,40.2){\(G\)};
+ \draw[ccf process](47.5,37.9)--(47.5,35.2);
+ \CCFSum{gauge}{(47.5,33.5)}
+ \CCFSum{drum}{(23,17.5)}
+ \CCFSum{supply}{(65.9,8.27)}
+ \node[draw=ControlInk,line width=.38bp,circle,minimum size=5.8mm,inner sep=.26mm,
+   font=\fontsize{7.7bp}{9bp}\selectfont](hc)at(34.7,17.5){HC};
+ \node[draw=ControlInk,line width=.38bp,circle,minimum size=5.8mm,inner sep=.26mm,
+   font=\fontsize{7.7bp}{9bp}\selectfont](dc)at(65.9,17.5){DC};
+ \node[ccf box,minimum width=12.2mm,minimum height=4.95mm](gc)at(47.5,25.4){\(G_{\mathrm c}(s)\)};
+ \node[ccf box,minimum width=12.2mm,minimum height=5.6mm](total)at(47.5,10.0){\(\Sigma\)};
+ \draw[ccf arrow](17.2,17.5)--(drum.west);
+ \draw[ccf arrow](drum.east)--(hc.west);
+ \draw[ccf arrow](gauge.south)--(gc.north);
+ \draw[ccf arrow](gc.south)--(total.north);
+ \draw[ccf arrow](hc.east)--(43.1,17.5)--(43.1,12.8);
+ \draw[ccf arrow](dc.north)--(65.9,20.8)--(51.9,20.8)--(51.9,12.8);
+ \draw[ccf arrow](supply.north)--(dc.south);
+ \draw[ccf arrow](total.south)--(47.5,0.1);
+ \CCFValveNoLabel{47.5}{-4.4}
+ \draw[ccf process](11.6,11.9)--(11.6,7.2);
+ \draw[ccf process](5.6,7.2)rectangle(15.8,.6);
+ \draw[ccf process](5.6,4.3)--(14.1,6.6)--(9.9,3.9)--(11.6,.6)--(11.6,-4.4)--(45.15,-4.4);
+ \draw[ccf process](49.85,-4.4)--(64.6,-4.4);
+ \draw[ccf process](64.6,-6.5)--(64.6,-2.8) (65.9,-6.5)--(65.9,-2.4)
+   (67.8,-4.4)--(73.2,-4.4) (65.9,-2.4)--(supply.south);
+ \draw[ccf arrow](74.6,-6.8)--(69.0,-6.8);
+ \node[ccf tiny,right]at(72.5,-7.05){\phantom{\(D\)}};
+ \node[ccf tiny,right,overlay]at(72.5,-8.45){\(D\)};
+\end{tikzpicture}

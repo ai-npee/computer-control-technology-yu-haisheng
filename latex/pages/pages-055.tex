@@ -1,0 +1,47 @@
+% 原印55继续步骤4、5。原刊两处 ourportb 如印保留，见净包说明。
+\bookpage{55}
+\CCBoardStep{cc813step4}{等待 A-D 转换完成，直到数据准备好信号变为低电平；}
+\CCBoardStep{cc813step5}{读 A-D 数据寄存器（BASE+5 和 BASE+4）得到二进制数据。先读高字节，再读低字节，并将二进制转换成整数。}
+
+C 语言参考程序段如下（基地址为 220H，单极性输入）：
+{\renewcommand\CCBoardCodeLeading{16.50}
+\begin{CCBoardC}
+\CCBoardCLine{int i,adch,adcl;}{}
+\CCBoardCLine{outportb(0x229,0x01);}{//置增益地址、选择 \(0\mathord{\sim}5\)\,V 输入范围}
+\CCBoardCLine{for(i=0;i\textless20;i++);}{//延时}
+\CCBoardCLine{ourportb(0x22a,chno);}{//写入通道号}
+\CCBoardCLine{for(i=0;i\textless50;i++);}{//延时}
+\CCBoardCLine{ourportb(0x22c,0);}{//启动 A-D 转换}
+\CCBoardCLine{do \{}{}
+\CCBoardCLine{adch=inportb(0x225);}{//读 A-D 转换器状态}
+\CCBoardCLine{\} while ((adch \& 0x10)==0x10);}{}
+\CCBoardCLine{adch=inportb(0x225);}{//读高字节}
+\CCBoardCLine{adcl=inportb(0x224);}{//读低字节}
+\CCBoardCLine{i = (adch\&0x0f) * 256 +adcl;}{//拼装成整数}
+\end{CCBoardC}
+汇编语言参考程序段如下（基地址为 220H，单极性输入）：
+\begin{CCBoardAsm}
+\CCBoardAsmLine{}{MOV}{DX,0229H}{; 置增益地址}
+\CCBoardAsmLine{}{MOV}{AL,01H}{; 选择 \(0\mathord{\sim}5\)\,V 输入范围}
+\CCBoardAsmLine{}{OUT}{DX,AL}{}
+\CCBoardAsmLine{}{CALL}{L1}{; L1 为延时 \(5\,\mu\mathrm{s}\) 子程序}
+\CCBoardAsmLine{}{MOV}{DX,022AH}{; 写入通道号}
+\CCBoardAsmLine{}{MOV}{AL,00H}{}
+\CCBoardAsmLine{}{OUT}{DX,AL}{}
+\CCBoardAsmLine{}{CALL}{L2}{; L2 为延时 \(20\,\mu\mathrm{s}\) 子程序}
+\CCBoardAsmLine{}{MOV}{DX,022CH}{; 写入通道号}
+\CCBoardAsmLine{}{MOV}{AL,00H}{; 启动 A-D 转换}
+\CCBoardAsmLine{}{OUT}{DX,AL}{}
+\CCBoardAsmLine{}{MOV}{DX,0225H}{; 置状态口地址}
+\CCBoardAsmLine{POLLING:}{IN}{AL,DX}{; 读 A-D 转换器状态}
+\CCBoardAsmLine{}{TEST}{AL,00010000B}{; 检测 DRDY 是否为 1}
+\CCBoardAsmLine{}{JNZ}{POLLING}{}
+\CCBoardAsmLine{}{MOV}{DX,0225H}{; 读高字节，存于 BH 中}
+\CCBoardAsmLine{}{IN}{AL,DX}{}
+\CCBoardAsmLine{}{AND}{AL,0FH}{}
+\CCBoardAsmLine{}{MOV}{BH,AL}{}
+\CCBoardAsmLine{}{MOV}{DX,0224H}{; 读低字节，存于 BL 中}
+\CCBoardAsmLine{}{IN}{AL,DX}{}
+\CCBoardAsmLine{}{MOV}{BL,AL}{}
+\end{CCBoardAsm}
+}

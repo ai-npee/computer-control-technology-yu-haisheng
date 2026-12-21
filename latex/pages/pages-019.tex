@@ -1,0 +1,37 @@
+% 原印第19页。
+\bookpage{19}
+\noindent 全兼容。
+
+\bookparenitem{PCI 总线的主要性能}{it020102CB}
+\begin{bookbulletlist}
+\item 支持 10 台外设
+\item 总线时钟频率 33.3\,MHz/66\,MHz
+\item 最大数据传输速率 133\,MB/s
+\item 时钟同步方式
+\item 与 CPU 及时钟频率无关
+\item 总线宽度 32 位（5\,V）/64 位（3.3\,V）
+\item 能自动识别外设
+\item 特别适合与 Intel 的 CPU 协同工作
+\end{bookbulletlist}
+
+\bookparenitem{其他性能}{it020102CC}
+\begin{bookbulletlist}
+\item 具有与处理器和存储器子系统完全并行操作的能力
+\item 具有隐含的中央仲裁系统
+\item 采用多路复用方式（地址线和数据线）减少了引脚数
+\item 支持 64 位寻址
+\item 完全的多总线主控能力
+\item 提供地址和数据的奇偶校验
+\item 可以转换 5\,V 和 3.3\,V 的信号环境
+\end{bookbulletlist}
+
+\bookmajoritem{PCI-E 总线简介}{it020102D}
+PCI-E（PCI-Express）是 Intel 公司于 2001 年提出的高速串行全双工多通道差分传输计算机总线标准。PCI-E 保持与传统 PCI 的软件兼容性，它的主要优势是数据传输速率高，目前最高可达到 10\,GB/s 以上，而且还有相当大的发展潜力。因为体系结构发生了改变，所以插槽并不兼容。但是，目前大部分计算机主板将既提供 PCI 插槽又提供 PCI-E 插槽，从而提高了硬件的兼容性和灵活性。
+
+\bookparenitem{PCI-E 总线与 PCI 总线相比具有的主要技术优势}{it020102DA}
+\bookcircstart
+\bookcircitem{it020102DAa} PCI-E 是高速串行差分传输总线，进行点对点传输，每个传输通路独享带宽，总线频率为 2500\,MHz（100\,MHz 基准频率下）。
+\bookcircitem{it020102DAb} PCI-E 总线支持双向传输模式和数据分通路传输模式，其中数据分通路传输模式支持 1、2、4、8、12、16 和 32 个数据通路（Lane），即 x1、x2、x4、x8、x12、x16 和 x32 宽度的 PCI-E 链路，x1 单向传输带宽即可达到 250\,MB/s，双向传输带宽更能达到 500\,MB/s。
+\bookcircitem{it020102DAc} PCI-E 总线充分利用先进的点到点互连、基于交换的技术、基于包的协议来实现新的总线性能和特征。电源管理、服务质量、热插拔支持、数据完整性、错误处理机制等也是 PCI-E 总线所支持的高级特征。
+\bookcircitem{it020102DAd} 与 PCI 总线良好的继承性，可以保持软件的继承和可靠性。PCI-E 总线关键的 PCI 特征，比如应用模型、存储结构、软件接口等与传统 PCI 总线保持一致，但是并行的 PCI 总线被一种具有高度扩展性的、完全串行的总线所替代。
+\bookcircitem{it020102DAe} PCI-E 总线充分利用先进的点到点互连，降低了系统硬件平台设计的复杂性和难度，从而大大降低了系统的开发制造设计成本，极大地提高了系统的性价比和健壮性。系统总线带宽提高的同时，减少了硬件 PIN 的数量，硬件的成本直接下降。

@@ -1,0 +1,18 @@
+# Generated books and private/temporary working files
+/dist/
+/tmp/
+/build/
+*.pdf
+*.zip
+*.aux
+*.log
+*.fls
+*.toc
+*.out
+*.xdv
+*.synctex.gz
+*.png
+*.jpg
+*.ttf
+*.ttc
+*.otf

@@ -1,0 +1,38 @@
+\bookpage{149}
+\CCEPage{15.65}{3.4}
+\begin{bookfigure}{fig0422}{带史密斯预估器的控制系统}
+ \input{pages/figures/figure-149-0422}
+\end{bookfigure}
+
+由史密斯预估器和调节器 \(D(s)\) 组成的补偿回路称为纯滞后补偿器，其传递函数为 \(D'(s)\)，即
+\[
+ D'(s)=\frac{D(s)}{1+D(s)G_{\mathrm P}(s)(1-\mathrm{e}^{-\tau s})}
+\]
+\noindent 经补偿后的系统闭环传递函数为
+\begin{equation}\label{eq04111}
+ \Phi(s)=\frac{D'(s)G_{\mathrm P}(s)\mathrm{e}^{-\tau s}}
+             {1+D'(s)G_{\mathrm P}(s)\mathrm{e}^{-\tau s}}
+ =\frac{D(s)G_{\mathrm P}(s)}{1+D(s)G_{\mathrm P}(s)}\,\mathrm{e}^{-\tau s}
+\end{equation}
+\noindent 式\bookeqref{eq04111}说明，经补偿后，消除了纯滞后部分对控制系统的影响，因为式中的 \(\mathrm{e}^{-\tau s}\) 在闭环控制回路之外，不影响系统的稳定性。拉普拉斯变换的位移定理说明，\(\mathrm{e}^{-\tau s}\) 仅将控制作用在时间坐标上推移了一个时间 \(\tau\)，控制系统的过渡过程及其他性能指标都与对象特性为 \(G_{\mathrm P}(s)\) 时完全相同。
+
+\bookmajoritem{具有纯滞后补偿的数字控制器}{itm04040102}
+由\bookfigref{fig0423}可见，纯滞后补偿的数字控制器由两部分组成：一部分是数字 PID 控制器（由 \(D(s)\) 离散化得到）；另一部分是史密斯预估器。
+\begin{bookfigure}{fig0423}{具有纯滞后补偿的控制系统}
+ \input{pages/figures/figure-149-0423}
+\end{bookfigure}
+
+\bookparenitem{史密斯预估器}{itm0404010201}
+滞后环节使信号延迟，为此，在内存中专门设定 \(N+1\) 个单元作为存放信号 \(m(k)\) 的历史数据，\(N\) 由下式决定：
+\[
+ N=\tau/T
+\]
+\noindent 式中，\(\tau\) 为纯滞后时间；\(T\) 为采样周期。
+
+每采样一次，把 \(m(k)\) 记入 0 单元，同时把 0 单元原来存放数据移到 1 单元，1 单元原来存放数据移到 2 单元，\(\cdots\)，依此类推。从单元 \(N\) 输出的信号，就是滞后 \(N\) 个采样周期的 \(m(k-N)\) 信号。
+
+史密斯预估器的输出可按\bookfigref{fig0424}的顺序计算。图中，\(u(k)\) 是 PID 数字控制器的输出，\(y_\tau(k)\) 是史密斯预估器的输出。从图中可知，必须先计算传递函数 \(G_{\mathrm P}(s)\) 的输出 \(m(k)\) 后，才能计算预估器的输出
+\[
+ y_\tau(k)=m(k)-m(k-N)
+\]
+许多工业对象可近似用一阶惯性环节和纯滞后环节的串联来表示

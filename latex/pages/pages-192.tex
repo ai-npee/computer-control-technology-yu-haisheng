@@ -1,0 +1,40 @@
+\bookpage{192}%
+\CCGPage{16.3}{3.45}
+\noindent 式\bookeqref{eq05158}便可依次计算出状态最优估计 $\CCGxh(k)$，$k=1,2,\cdots$，因此必须先计算出 $\CCGb K(k)$。
+\bookmajoritem{Kalman 滤波增益矩阵 \texorpdfstring{$\CCGb K(k)$}{K(k)} 的计算}{major050302-gain-calculation}
+$\CCGb K(k)$ 可以直接根据式\bookeqref{eq05159}～式\bookeqref{eq05161}的递推公式进行计算，下面给出迭代计算的程序流程：
+\bookstepstart
+\bookstepitem{step050302-kalman-start} 给定参数 $\CCGb F$、$\CCGb C$、$\CCGb V$、$\CCGb W$、$\CCGb P(0)$，给定迭代计算总步数 $N$，并置 $k=1$。
+\bookstepitem{step050302-kalman-predict} 按式\bookeqref{eq05160}计算 $\CCGb P(k\mid k-1)$。
+\bookstepitem{step050302-kalman-covariance} 按式\bookeqref{eq05161}计算 $\CCGb P(k)$。
+\bookstepitem{step050302-kalman-gain} 按式\bookeqref{eq05159}计算 $\CCGb K(k)$。
+\bookstepitem{step050302-kalman-limit} 如果 $k=N$，转\bookref{step050302-kalman-result}{7）}，否则转\bookref{step050302-kalman-next}{6）}。
+\bookstepitem{step050302-kalman-next} $k\leftarrow k+1$，转\bookref{step050302-kalman-predict}{2）}。
+\bookstepitem{step050302-kalman-result} 输出 $\CCGb K(k)$ 和 $\CCGb P(k)$，$k=1,2,\cdots,N$。
+
+在上述迭代过程中，当 $k$ 逐渐增加时，$\CCGb K(k)$ 和 $\CCGb P(k)$ 将趋于稳态值。而且只要初始 $\CCGb P(0)$ 是非负定对称阵，则 $\CCGb K(k)$ 和 $\CCGb P(k)$ 的稳态值将与 $\CCGb P(0)$ 无关。因此，如果只需要计算 $\CCGb K(k)$ 的稳态值，则可取 $\CCGb P(0)=0$ 或 $\CCGb P(0)=\CCGb I$。
+\booksubsection{LQG 最优控制器设计}{sub050303}
+由 LQ 最优控制器和状态最优估计器两部分，就组成了 LQG 最优控制器。设连续被控对象即式\bookeqref{eq05118}的离散状态方程即式\bookeqref{eq05135}和式\bookeqref{eq05136}为
+\begin{equation}\label{eq05162}
+ \left\{\begin{aligned}
+ \CCGx(k+1)&=\CCGb F\CCGx(k)+\CCGb G\CCGu(k)+\CCGvd(k)\\
+ \CCGy(k)&=\CCGb C\CCGx(k)+\CCGw(k)
+ \end{aligned}\right.
+\end{equation}
+由 LQ 最优控制器和状态最优估计器组成的 LQG 最优控制器的方程为
+\begin{equation}\label{eq05163}
+ \CCGxh(k\mid k-1)=\CCGb F\CCGxh(k-1)+\CCGb G\CCGu(k-1)
+\end{equation}
+\begin{equation}\label{eq05164}
+ \CCGxh(k)=\CCGxh(k\mid k-1)+\CCGb K(k)[\CCGy(k)-\CCGb C\CCGxh(k\mid k-1)]
+\end{equation}
+\begin{equation}\label{eq05165}
+ \CCGu(k)=-\CCGb L(k)\CCGxh(k)
+\end{equation}
+\noindent 显然，设计 LQG 最优控制器的关键是按分离性原理分别计算 Kalman 滤波器增益矩阵 $\CCGb K$ 和最优控制器 $\CCGb L$。\bookfigref{fig0512}已给出了采用 LQG 最优控制器的系统框图。
+
+为了计算 LQG 最优控制器，首先按式\bookeqref{eq05159}～式\bookeqref{eq05161}迭代计算 $\CCGb K(k)$，直至趋于稳态值 $\CCGb K$ 为止；然后按式\bookeqref{eq05102}～式\bookeqref{eq05104}迭代计算 $\CCGb L(k)$，直到趋于稳态值 $\CCGb L$ 为止。
+
+闭环系统的调节性能取决于最优控制器，而最优控制器的设计又依赖于被控对象的模型（矩阵 $\CCGb A$、$\CCGb B$、$\CCGb C$）、干扰模型（协方差阵 $\CCGb V$、$\CCGb W$）和二次型性能指标函数中加权矩阵（$\CCGb Q_0$、$\overline{\CCGb Q}_1$、$\overline{\CCGb Q}_2$）的选取。被控对象的模型可通过机理分析方法、实验方法和系统辨识方法来获取。Kalman 滤波器增益矩阵 $\CCGb K$ 的计算取决于过程干扰协方差阵 $\CCGb V$ 和量测噪声协方差阵 $\CCGb W$，而最优控制器 $\CCGb L$ 的计算又取决于加权矩阵。在设计过程中，一般凭经验或试凑给出 $\CCGb V$、$\CCGb W$ 和加权矩阵，通过计算不断调整，逐步达到满意的调节系统。
+\booksubsection{跟踪系统设计}{sub050304}
+前面讨论了调节系统（见\bookfigref{fig0512}）的设计，它主要考虑了系统的抗干扰性能。对于跟踪系统，除了考虑系统应有好的抗干扰性能外，还要求系统对参考输入具有好的跟踪响应性%

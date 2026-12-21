@@ -1,0 +1,36 @@
+% 原印 81。表后「矩。」续原印80的「扭」。
+\bookpage{81}
+\bookpace{15.03}
+\begin{booktable}{tab0301}{\bookref{calltab0301}{数控技术的现状和发展趋势}}
+\fontsize{9.0bp}{11.7bp}\selectfont
+\setlength{\tabcolsep}{3.05pt}
+\renewcommand{\arraystretch}{1.23}
+\begin{tabular}{@{}>{\centering\arraybackslash}p{.106\linewidth}|>{\centering\arraybackslash}p{.108\linewidth}|>{\centering\arraybackslash}p{.215\linewidth}|>{\centering\arraybackslash}p{.130\linewidth}|>{\centering\arraybackslash}p{.227\linewidth}|>{\centering\arraybackslash}p{.130\linewidth}@{}}
+\hline
+特征阶段 & 年代 & 典型应用 & 工艺方法 & 数控功能 & 驱动特点\\ \hline
+研究开发 & 1952—1969 & 数控车床、钻床、铣床 & 简单工艺 & NC & 3轴以下步进、液压电动机\\ \hline
+推广应用 & 1970—1985 & 加工中心、电加工、锻压 & 多种工艺方法 & CNC、刀具自动交换、五轴联动、较好的人机界面 & 直流伺服电动机\\ \hline
+系统化 & 1982 & 柔性制造单元（FMU）、柔性制造系统（FMS） & 复合设计加工 & 友好的人机界面 & 交流伺服电动机\\ \hline
+高性能\newline 集成化 & 1990 至今 & 计算机集成制造系统（CIMS）、无人化工厂 & 复合设计加工 & 多过程、多任务调度、模板化和复合化、智能化 & 直线驱动\\ \hline
+\end{tabular}
+\end{booktable}
+\noindent 矩。调节控制是数控装置发出运动的指令信号，驱动装置快速响应跟踪指令信号。检测装置将坐标的实际值检测出来，反馈给数控装置的调节电路中的比较器，有差值就发出运动控制信号，从而实现偏差控制。数控装置包括输入装置、输出装置、控制器和插补器4大部分，这些功能都由计算机来完成。
+
+\booksubsection{数字控制原理}{sub030102}
+首先分析\controlcall{callfig0301}{\bookfigref{fig0301}}所示的平面图形，如何用计算机在绘图仪或数控加工机床上重现，以此来简要说明数字控制的基本原理。
+
+\bookstepstart
+\begin{controlside}{.675}{.295}
+\bookstepitem{step030101}将\bookfigref{fig0301}所示的曲线分割成若干段，可以是直线段，也可以是曲线段，图中分割成了3段，即 \(\overline{\mathrm{ab}}\)、\(\overline{\mathrm{bc}}\) 和 \(\controlarc{\mathrm{cd}}\)，然后把 \(\mathrm{a}\)、\(\mathrm{b}\)、\(\mathrm{c}\)、\(\mathrm{d}\) 4点坐标记下来并送给计算机。图形分割的原则应保证线段所连的曲线（或折线）与原图形的误差在允许范围之内。由图可见，显然采用 \(\overline{\mathrm{ab}}\)、\(\overline{\mathrm{bc}}\) 和 \(\controlarc{\mathrm{cd}}\) 比 \(\overline{\mathrm{ab}}\)、\(\overline{\mathrm{bc}}\) 和 \(\overline{\mathrm{cd}}\) 要精确得多。
+\controlaside
+\begin{bookfigure}{fig0301}{\bookref{callfig0301}{曲线分段}}
+\input{controlfig/figure-081-0301.tex}
+\end{bookfigure}
+\end{controlside}
+
+\bookstepitem{step030102}当给定 \(\mathrm{a}\)、\(\mathrm{b}\)、\(\mathrm{c}\)、\(\mathrm{d}\) 各点坐标 \(x\) 和 \(y\) 值之后，如何确定各坐标值之间的中间值？求得这些中间值的数值计算方法称为插值或插补。插补计算的宗旨是通过给定的基点坐标，以一定的速度连续定出一系列中间点，而这些中间点的坐标值是以一定的精度逼近给定的线段。从理论上讲，插补可用任意函数形式，但为了简化插补运算过程和加快插补速度，常用的是直线插补和二次曲线插补两种形式。所谓直线插补是指在给定的两个基点之间用一条近似直线来逼近，也就是由此定出中间点连接起来的折线近似于一条直线，并不是真正的直线。所谓二次曲线插补是指在给定的两个基点之间用一条近似曲线来逼近，也就是实际的中间点连线是一条近似于曲线的折线弧。常用的二次曲线有圆弧、抛物线和双曲线等。对\bookfigref{fig0301}所示的曲线来说，显然 \(\mathrm{ab}\) 和 \(\mathrm{bc}\) 段用直线插补、\(\mathrm{cd}\) 段用圆弧插补是合理的。
+
+\bookstepitem{step030103}把插补运算过程中定出的各中间点，以脉冲信号形式去控制 \(x\)、\(y\) 方向上的步进电动机，带动绘图笔、刀具等，从而绘出图形或加工出所要求的轮廓来。这里的每一个脉冲信号代表步进电动机走一步，即绘图笔或刀具在 \(x\) 或 \(y\) 方向移动一个位置。把对应于每个脉冲移动的相对位置称为脉冲当量，又称为步长，常用 \(\Delta x\) 和 \(\Delta y\) 来表示，并且总是取 \(\Delta x=\Delta y\)。
+
+\controlcall{callfig0302}{\bookfigref{fig0302}}是一段用折线逼近直线的直线插补线段，其中 \((x_0,y_0)\) 代表该线段的起点坐标值，\((x_e,y_e)\) 代表终点坐标值，则 \(x\) 方向和 \(y\) 方向应移动的总步数 \(N_x\) 和 \(N_y\) 分别为
+

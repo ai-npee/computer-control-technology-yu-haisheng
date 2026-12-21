@@ -1,0 +1,12 @@
+\begin{tikzpicture}[x=1mm,y=.868mm]
+\node[opt block,minimum width=19.5mm,minimum height=12mm] (lq) at (15.6,23) {LQ\\最优控制器};
+\node[opt block,minimum width=28mm,minimum height=12mm] (plant) at (48.9,23)
+ {\resizebox{26.5mm}{!}{\(\ov x(k+1)=\ov F\ov x(k)+\ov G\ov u(k)\)}};
+\node[opt block,minimum width=9.9mm,minimum height=12mm] (c) at (75.4,23) {\(\ov C\)};
+\node[opt block,minimum width=7.7mm,minimum height=10mm] (gain) at (40.3,5.2) {\(-\ov L\)};
+\draw[control arrow] (lq.east)--node[opt label,above,yshift=.62mm,inner sep=.21mm]{\(\ov u(k)\)}(plant.west);
+\draw[control arrow] (plant.east)--node[opt label,above,yshift=.80mm,inner sep=.17mm]{\(\ov x(k)\)}(c.west);
+\draw[control arrow] (c.east)--node[opt label,above,pos=.63]{\(\ov y(k)\)}(89.95,23);
+\draw[control arrow] (84.25,23)--(84.25,5.2)--(gain.east);
+\draw[control arrow] (gain.west)--(.2,5.2)--(.2,23)--(lq.west);
+\end{tikzpicture}

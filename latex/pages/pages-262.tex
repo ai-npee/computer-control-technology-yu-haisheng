@@ -1,0 +1,13 @@
+% 原印262真主3，历史民用DCS组成图8-7；页尾SV-NET叙述续263。
+\bookpage{262}
+\fontsize{11.27bp}{16.04bp}\selectfont
+\bookmajoritem{典型的 DCS}{itemDCSTypical}
+CENTUM-XL 是日本横河电机公司推出的分散型控制系统，其结构如\bookmarklocal{callfig0807}\bookfigref{fig0807}所示。CENTUM 采用 HF 通信总线，基本长度为 \(2\,\mathrm{km}\)，使用中继器可延长到 \(10\,\mathrm{km}\)，通信速度为 \(1\,\mathrm{Mbit/s}\)。另外备有光导纤维通信系统 YEWLINK32，环形结构，节点间长度为 \(5\,\mathrm{km}\)，环形线总长为 \(20\,\mathrm{km}\)，通信速度为 \(32\,\mathrm{Mbit/s}\)。同时采用两根同轴电缆，实现冗余化通信。HF 通信总线上可以连接 32 台设备，\bookfigref{fig0807}中，YEWCOM-9000 为管理计算机，AIWS 为人工智能站，ECM 为计算机站，ENGS 为工程师站，EOPS 为中央操作站，PRIN 为打印机，COPY 为复制机，COPSV 为局部操作站，CFCS2/EFCS 为现场控制站，CFCD2/EFCD 为双重化控制站，CFMS2/EFMS 为现场监视站，CFBS2 为高分散控制站。
+
+\begin{bookfigure}{fig0807}{\bookref{callfig0807}{CENTUM-XL 控制系统结构}}
+\input{pages/figures/figure-262-0807.tex}
+\end{bookfigure}
+
+现场控制站（CFCS2）和双重化现场控制站（CFCD2）内部有 255 个软功能模块（亦称内部仪表）和 40 张命令表，使用填表语言构成 40 个回路的控制系统。高分散现场控制站（CFBS2）内安装 6 个独立的现场控制单元（CFCU2），每个 CFCU2 具有 63 个软功能模块和 4 张顺序命令表，可以组成 8 个控制回路。现场监视站（CFMS2）可以输入 255 点模拟信号，如热电偶、热电阻和 DC mV 等。
+
+为了提高系统的可靠性，控制站采用两种冗余方式，一种是 1 对 1 备用（如 CFCD2），另一种是 \(N\) 对 1（\(N\) 最大为 12）备用（如 CFBS2）。CFCD2 内有两套完全相同的 CPU、输入/输出、电源和内部总线，其中一套处于工作状态，另一套处于热备状态。一旦发生故障，进入无扰动切换。CFBS2 是高分散型现场控制站，其内部有 6 个独立的现场控制单元 CFCU2，当某一个单元发生故障时，备用单元 BCU 便立即投入运行。CENTUM 从 1975 年问世以来，不断加以改进，1988 年又推出 CENTUM-XL 分散控制系统，如\bookfigref{fig0807}所示。该系统将控制、操作、管理、专家系统、开发和维护等功能融为一体，并且有计算机辅助设计（CAD）功能。它所采用的 SV-NET 通信总线按国际标准 MAP（Manufacture Automation Proto\-col）设计，通信速度为 \(10\,\mathrm{Mbit/s}\)，传送距离标准为 \(500\,\mathrm m\)，加光适配器可达 \(5500\,\mathrm m\)，最多可

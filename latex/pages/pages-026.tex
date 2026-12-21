@@ -1,0 +1,11 @@
+% 原印第26页。先排真实图2-3，正文仍为上印页的同一板内译码段。
+\bookpage{26}
+\begin{bookfigure}{fig0203}{\bookref{it020201D}{ISA 总线端口扩展模板线路原理图}}
+\input{pages/figures/figure-026-003.tex}
+\end{bookfigure}
+\noindent 输入信号接地址线 \(\mathrm A_0\mathrm A_1\mathrm A_2\)，译码器 74HCT138 的输出选通各输入/输出端口，其中 \(\overline{\mathrm Y}_0\) 选通端口 1（端口地址\(=\)基地址\(+0\)），\(\overline{\mathrm Y}_1\) 选通端口 2（端口地址\(=\)基地址\(+1\)），\(\overline{\mathrm Y}_2\) 选通端口 3（端口地址\(=\)基地址\(+2\)），\(\overline{\mathrm Y}_3\) 选通端口 4（端口地址\(=\)基地址\(+3\)）。
+
+\bookparenitem{总线驱动及逻辑控制}{it020201DB}
+数据总线缓冲器采用 74HCT245，其有效控制端 \bookCCLow{G} 由板选译码 74HCT688 输出控制，其方向控制端 DIR 由 \bookCCLow{IOR} 控制。
+
+地址总线因板上只接一个负载，省去了地址总线驱动器。

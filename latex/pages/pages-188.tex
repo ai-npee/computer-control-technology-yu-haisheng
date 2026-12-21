@@ -1,0 +1,83 @@
+\bookpage{188}%
+\CCGPage{15.58}{2.65}\CCGComfortDisplay
+\bookmajoritem{连续被控对象的状态方程的离散化}{major050302-discretization}
+为了设计离散的 Kalman 滤波器，可首先将式\bookeqref{eq05118}所示的连续模型进行离散化，从而采样系统的 Kalman 滤波问题便转化为相应的离散系统的设计问题。
+
+方程式\bookeqref{eq05118}的解可写为
+\begin{equation}\label{eq05121}
+ \CCGx(t)=\CCGe^{\CCGb A(t-t_0)}\CCGx(t_0)
+ +\CCGInt{{t_0}}{{t}}\CCGe^{\CCGb A(t-\tau)}\CCGb B\CCGu(\tau)\CCGd\tau
+ +\CCGInt{{t_0}}{{t}}\CCGe^{\CCGb A(t-\tau)}\CCGvc(\tau)\CCGd\tau
+\end{equation}
+这里也假定在连续的被控对象前面有一个零阶保持器，因而有
+\begin{equation}\label{eq05122}
+ \CCGu(t)=\CCGu(kT)\qquad kT\le t\le(k+1)T
+\end{equation}
+\noindent 其中 $T$ 为采样周期，令 $t_0=kT$，$t=(k+1)\,T$，则由式\bookeqref{eq05121}可得
+\begin{equation}\label{eq05123}
+ \CCGx(k+1)=\CCGe^{\CCGb AT}\CCGx(k)
+ +\CCGInt{0}{T}\CCGe^{\CCGb A\tau}\CCGd\tau\,\CCGb B\CCGu(k)
+ +\CCGInt{0}{T}\CCGe^{\CCGb A\tau}\CCGvc(kT+T-\tau)\CCGd\tau
+\end{equation}
+\noindent 式\bookeqref{eq05123}可写成
+\begin{equation}\label{eq05124}
+ \CCGx(k+1)=\CCGb F\CCGx(k)+\CCGb G\CCGu(k)+\CCGvd(k)
+\end{equation}
+\noindent 其中
+\begin{gather}\label{eq05125}
+ \CCGb F=\CCGe^{\CCGb AT},\quad
+ \CCGb G=\CCGInt{0}{T}\CCGe^{\CCGb A\tau}\CCGd\tau\,\CCGb B
+\\\label{eq05126}
+ \CCGvd(k)=\CCGInt{0}{T}\CCGe^{\CCGb A\tau}\CCGvc(kT+T-\tau)\CCGd\tau
+\end{gather}
+\noindent 式\bookeqref{eq05124}便是等效的离散模型，$\CCGvd(k)$ 是等效的离散随机序列，可以求得
+\begin{equation}\label{eq05127}
+ \begin{aligned}[b]
+ E\CCGvd(k)
+   &= E\left[\CCGInt{0}{T}\CCGe^{\CCGb A\tau}\CCGvc(kT+T-\tau)\CCGd\tau\right]\\
+   &= \CCGInt{0}{T}\CCGe^{\CCGb A\tau}[E\CCGvc(kT+T-\tau)]\CCGd\tau=0
+ \end{aligned}
+\end{equation}
+\begin{equation}\label{eq05128}
+ \begin{aligned}[b]
+ E\CCGvd(k)\CCGvd^{\mathrm T}(j)
+   &= E\left[\CCGInt{0}{T}\CCGe^{\CCGb A\tau}\CCGvc(kT+T-\tau)\CCGd\tau\right]
+        \left[\CCGInt{0}{T}\CCGe^{\CCGb A\sigma}\CCGvc(jT+T-\sigma)\CCGd\sigma\right]^{\mathrm T}\\
+   &=\CCGInt{0}{T}\!\!\CCGInt{0}{T}\CCGe^{\CCGb A\tau}
+       [E\CCGvc(kT+T-\tau)\CCGvc^{\mathrm T}(jT+T-\sigma)]
+       \CCGe^{\CCGb A^{\mathrm T}\sigma}\CCGd\tau\CCGd\sigma=\CCGb V\delta_{kj}
+ \end{aligned}
+\end{equation}
+\noindent 其中
+\begin{equation}\label{eq05129}
+ \CCGb V=\CCGInt{0}{T}\!\!\CCGInt{0}{T}\CCGe^{\CCGb A\tau}\CCGb V_{\mathrm c}\delta(\sigma-\tau)
+     \CCGe^{\CCGb A^{\mathrm T}\sigma}\CCGd\tau\CCGd\sigma
+   =\CCGInt{0}{T}\CCGe^{\CCGb A\tau}\CCGb V_{\mathrm c}\CCGe^{\CCGb A^{\mathrm T}\tau}\CCGd\tau
+\end{equation}
+\begin{equation}\label{eq05130}
+ \delta_{kj}=\CCGCases{1,&k=j\\0,&k\ne j}
+\end{equation}
+\noindent 故有
+\begin{gather}\label{eq05131}
+ E\CCGvd(k)=0
+\\\label{eq05132}
+ E\CCGvd(k)\CCGvd^{\mathrm T}(j)=\CCGb V\delta_{kj}
+\end{gather}
+\noindent 同理，有
+\begin{equation}\label{eq05133}
+ E\CCGw(k)\CCGw^{\mathrm T}(j)=\CCGb W\delta_{kj}
+\end{equation}
+\noindent 可见，$\CCGvd(k)$ 是等效的离散白噪声序列，其协方差可以由式\bookeqref{eq05129}计算出来。
+
+进一步将系统的量测方程离散化为
+\begin{equation}\label{eq05134}
+ \CCGy(k)=\CCGb C\CCGx(k)+\CCGw(k)
+\end{equation}
+\noindent 这样，就得到连续被控对象式\bookeqref{eq05118}所对应的离散被控对象为
+\begin{gather}\label{eq05135}
+ \CCGx(k+1)=\CCGb F\CCGx(k)+\CCGb G\CCGu(k)+\CCGvd(k)
+\\\label{eq05136}
+ \CCGy(k)=\CCGb C\CCGx(k)+\CCGw(k)
+\end{gather}
+\noindent 从而系统式\bookeqref{eq05118}的状态最优估计问题便转化成了离散系统式\bookeqref{eq05135}、式\bookeqref{eq05136}的%
+\CCGRestoreCompact

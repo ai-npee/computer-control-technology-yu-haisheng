@@ -1,0 +1,53 @@
+\bookpage{169}
+\CCFivePace{11.05}{15.6}{3.0}
+\booksubsection{输出反馈设计法的设计步骤}{sub050103}
+\bookparenitem{将连续状态方程进行离散化}{paren05010301}
+对于由式\CCFiveEq{01}给出的被控对象的连续状态方程，用采样周期 \(T\) 对其进行离散化，通过计算式\CCFiveEq{07}，可求得离散状态方程为式\CCFiveEq{06}。
+
+\bookparenitem{求满足跟踪条件式\texorpdfstring{\CCFiveEq{08}}{（5-8）}和附加条件式\texorpdfstring{\CCFiveEq{09}}{（5-9）}的 \texorpdfstring{\(\CCFiveV U(z)\)}{U(z)}}{paren05010302}
+被控对象的离散状态方程式\CCFiveEq{06}的解为
+\begin{equation}\label{eq0513}
+ \CCFiveV x(k)=\CCFiveV F^k\CCFiveV x(0)+
+ \sum_{j=0}^{k-1}\CCFiveV F^{\,k-j-1}\CCFiveV G\CCFiveV u(j)
+\end{equation}
+\noindent 被控对象在 \(N\) 步控制信号 \(\lvert\CCFiveV u(0)\quad\CCFiveV u(1)\quad\cdots\quad\CCFiveV u(N-1)\rvert\) 作用下的状态为
+\[
+ \CCFiveV x(N)=\CCFiveV F^N\CCFiveV x(0)+
+ \sum_{j=0}^{N-1}\CCFiveV F^{\,N-j-1}\CCFiveV G\CCFiveV u(j)
+\]
+\noindent 假定系统的初始条件 \(\CCFiveV x(0)=\CCFiveV 0\)，则有
+\begin{equation}\label{eq0514}
+ \CCFiveV x(N)=\sum_{j=0}^{N-1}\CCFiveV F^{\,N-j-1}\CCFiveV G\CCFiveV u(j)
+\end{equation}
+\noindent 根据条件式\CCFiveEq{08}，有
+\[
+ \CCFiveV r_0=\CCFiveV y(N)=\CCFiveV C\CCFiveV x(N)=
+ \sum_{j=0}^{N-1}\CCFiveV C\CCFiveV F^{\,N-j-1}\CCFiveV G\CCFiveV u(j)
+\]
+
+用分块矩阵形式来表示，得到
+\begin{equation}\label{eq0515}
+  \CCFiveV r_0=\sum_{j=0}^{N-1}\CCFiveV C\CCFiveV F^{\,N-j-1}\CCFiveV G\CCFiveV u(j)
+ =\bigl(\CCFiveV C\CCFiveV F^{N-1}\CCFiveV G\mathbin{\raisebox{3bp}{$\vcenter{\hbox{$\scriptstyle\vdots$}}$}}
+ \CCFiveV C\CCFiveV F^{N-2}\CCFiveV G\mathbin{\raisebox{3bp}{$\vcenter{\hbox{$\scriptstyle\vdots$}}$}}\cdots\mathbin{\raisebox{3bp}{$\vcenter{\hbox{$\scriptstyle\vdots$}}$}}
+ \CCFiveV C\CCFiveV F\CCFiveV G\mathbin{\raisebox{3bp}{$\vcenter{\hbox{$\scriptstyle\vdots$}}$}}\CCFiveV C\CCFiveV G\bigr)
+ \begin{pmatrix}\CCFiveV u(0)\\\CCFiveV u(1)\\\vdots\\\CCFiveV u(N-2)\\\CCFiveV u(N-1)\end{pmatrix}
+\end{equation}
+\noindent 再由条件式\CCFiveEq{09}和式\CCFiveEq{01}知，有
+\[
+ \dot{\CCFiveV x}(N)=\CCFiveV A\CCFiveV x(N)+\CCFiveV B\CCFiveV u(N)=\CCFiveV 0
+\]
+\noindent 将式\CCFiveEq{04}代入上式，得
+\[
+ \sum_{j=0}^{N-1}\CCFiveV A\CCFiveV F^{\,N-j-1}\CCFiveV G\CCFiveV u(j)+\CCFiveV B\CCFiveV u(N)=\CCFiveV 0
+\]
+\noindent 或
+\begin{equation}\label{eq0516}
+ \bigl(\CCFiveV A\CCFiveV F^{N-1}\CCFiveV G\mathbin{\raisebox{3bp}{$\vcenter{\hbox{$\scriptstyle\vdots$}}$}}
+ \CCFiveV A\CCFiveV F^{N-2}\CCFiveV G\mathbin{\raisebox{3bp}{$\vcenter{\hbox{$\scriptstyle\vdots$}}$}}\cdots\mathbin{\raisebox{3bp}{$\vcenter{\hbox{$\scriptstyle\vdots$}}$}}
+ \CCFiveV A\CCFiveV G\mathbin{\raisebox{3bp}{$\vcenter{\hbox{$\scriptstyle\vdots$}}$}}\CCFiveV B\bigr)
+ \begin{pmatrix}\CCFiveV u(0)\\\CCFiveV u(1)\\\vdots\\\CCFiveV u(N-1)\\\CCFiveV u(N)\end{pmatrix}
+   =\CCFiveV 0
+\end{equation}
+\noindent 由式\CCFiveEq{15}和式\CCFiveEq{16}可以组成确定 \((N+1)\) 个控制序列 \(\lvert\CCFiveV u(0)\;\CCFiveV u(1)\;\cdots\;\CCFiveV u(N-1)\;\CCFiveV u(N)\rvert\) 的统一方程组为
+\par\normalsize

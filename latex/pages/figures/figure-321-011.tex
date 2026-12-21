@@ -1,0 +1,27 @@
+\begin{minipage}[t]{.476\linewidth}
+ \centering\begin{tikzpicture}[x=7.12mm,y=-8.8mm,cc9continuation]
+  \ccendchain
+  \node[cc9block,minimum width=18.3mm,minimum height=9.95mm] (sense) at (5.42,4.39) {传感器};
+  \draw[cc9arr] (-.23,1.26)--(reg.west|-commonline);
+  \node[anchor=south west,inner sep=.35pt,font=\fontsize{8.0bp}{9.15bp}\selectfont] at (-.14,1.27){\(\ccendvec q_d,\dot{\ccendvec q}_d,\ddot{\ccendvec q}_d\)};
+  \draw[cc9arr] (rob.east|-commonline)--(9.04,1.26)|-(sense.east);
+  \draw[cc9arr] (sense.west)-|node[above,pos=.22]{\(\ccendvec q,\dot{\ccendvec q}\)}(reg.south);
+  \path (0,5.21);
+ \end{tikzpicture}
+ \par\smallskip
+ \ccendsubfigure{fig0911a}{fig0911acall}{关节空间控制结构}
+\end{minipage}\hfill
+\begin{minipage}[t]{.476\linewidth}
+ \centering\begin{tikzpicture}[x=7.12mm,y=-8.8mm,cc9continuation]
+  \ccendchain
+  \node[cc9block,minimum width=10.35mm,minimum height=10.5mm] (sense) at (7.46,4.39) {传感器};
+  \node[cc9block,minimum width=10.35mm,minimum height=16.9mm] (motion) at (4.75,4.39) {运动\\方程\\传感器};
+  \draw[cc9arr] (-.23,1.26)--(reg.west|-commonline);
+  \node[anchor=south west,inner sep=.35pt,font=\fontsize{7.45bp}{9bp}\selectfont] at (-.19,1.27){\(\ccendvec X_d,\dot{\ccendvec X}_d,\ddot{\ccendvec X}_d\)};
+  \draw[cc9arr] (rob.east|-commonline)--(9.04,1.26)|-(sense.east);
+  \draw[cc9arr] (sense.west)--node[above]{\(\ccendvec q,\dot{\ccendvec q}\)}(motion.east);
+  \draw[cc9arr] (motion.west)-|node[above,pos=.23]{\(\ccendvec X,\dot{\ccendvec X}\)}(reg.south);
+ \end{tikzpicture}
+ \par\smallskip
+ \ccendsubfigure{fig0911b}{fig0911bcall}{直角坐标空间控制结构}
+\end{minipage}

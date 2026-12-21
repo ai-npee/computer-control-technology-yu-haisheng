@@ -1,0 +1,19 @@
+\begin{tikzpicture}[x=1mm,y=1mm,
+ every node/.append style={font=\fontsize{8.5bp}{10bp}\selectfont,inner sep=.5mm},
+ panel/.style={draw=black!82,line width=.44pt,align=center,inner sep=.9mm,minimum width=11mm,minimum height=18mm}]
+\path[use as bounding box](0,-18) rectangle (105,18);
+\node[panel,minimum width=17mm,minimum height=9.7mm](sv)at(15,12){给定值处理};
+\node[panel,minimum width=17mm,minimum height=9.7mm](pv)at(15,-12){被控量处理};
+\node[panel](err) at(39,0){偏差\\[1.2mm]处理};
+\node[panel](ctl) at(56.2,0){控制\\[1.2mm]算法};
+\node[panel](m) at(73.4,0){控制量\\[1.2mm]处理};
+\node[panel](am) at(90.6,0){自动手\\[1.2mm]动处理};
+\draw[control arrow](0,12)--node[above,pos=.34]{$SV$}(sv.west);
+\draw[control arrow](0,-12)--node[above,pos=.4]{$PV$}(pv.west);
+\draw[control arrow](sv.east)--node[above,pos=.65,inner sep=.27mm,font=\fontsize{6.15bp}{8bp}\selectfont]{$CSV$}(28.4,12)|-(err.west|-0,4);
+\draw[control arrow](pv.east)--node[below,pos=.65,inner sep=.27mm,font=\fontsize{6.15bp}{8bp}\selectfont]{$CPV$}(28.4,-12)|-(err.west|-0,-4);
+\draw[control arrow](err.east)--node[above,inner sep=.27mm,yshift=.36mm,font=\fontsize{6.05bp}{8bp}\selectfont]{\scalebox{.80}[1]{$CDV$}}(ctl.west);
+\draw[control arrow](ctl.east)--node[above]{$U_k$}(m.west);
+\draw[control arrow](m.east)--node[above,inner sep=.27mm,yshift=.36mm,font=\fontsize{6.05bp}{8bp}\selectfont]{\scalebox{.80}[1]{$CMV$}}(am.west);
+\draw[control arrow](am.east)--node[above]{$MV$}(104.7,0);
+\end{tikzpicture}

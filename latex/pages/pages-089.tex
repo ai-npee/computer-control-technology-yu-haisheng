@@ -1,0 +1,66 @@
+% 原印 89。止于第一象限顺圆弧的式 3-10；原印90开同一大项第(2)小项。
+\bookpage{89}
+\bookpace{14.90}
+为了简化偏差判别式\bookeqref{eq0304}的计算，下面推导出简化的偏差计算的递推公式。
+
+\bookcircstart
+\bookcircitem{cir030202010101}设加工点正处于 \(m\,(x_m,y_m)\) 点，当 \(F_m\geq 0\) 时，应沿 \(-x\) 方向进给一步至 \((m+1)\) 点，其坐标值为
+\begin{equation}
+ \begin{gathered}
+  x_{m+1}=x_m-1\\
+  y_{m+1}=y_m
+ \end{gathered}
+ \label{eq0305}
+\end{equation}
+\noindent 新的加工点的偏差为
+\begin{equation}
+ F_{m+1}=x_{m+1}^2+y_{m+1}^2-R^2
+ =(x_m-1)^2+y_m^2-R^2=F_m-2x_m+1
+ \label{eq0306}
+\end{equation}
+
+\bookcircitem{cir030202010102}设加工点正处于 \(m\,(x_m,y_m)\) 点，当 \(F_m<0\) 时，应沿 \(+y\) 方向进给一步至 \((m+1)\) 点，其坐标值为
+\begin{equation}
+ \begin{gathered}
+ x_{m+1}=x_m\\
+ y_{m+1}=y_m+1
+ \end{gathered}
+ \label{eq0307}
+\end{equation}
+\noindent 新的加工点偏差为
+\begin{equation}
+ F_{m+1}=x_{m+1}^2+y_{m+1}^2-R^2
+ =x_m^2+(y_m+1)^2-R^2=F_m+2y_m+1
+ \label{eq0308}
+\end{equation}
+
+由式\bookeqref{eq0306}和式\bookeqref{eq0308}可知，只要知道前一点的偏差和坐标值，就可求出新的一点的偏差。因为加工点是从圆弧的起点开始，故起点的偏差 \(F_0=0\)。
+
+\bookparenitem{终点判断方法}{par0302020102}
+圆弧插补的终点判断方法和直线插补相同。可将 \(x\) 方向的走步步数 \(N_x=|x_e-x_0|\) 和 \(y\) 方向的走步步数 \(N_y=|y_e-y_0|\) 的总和 \(N_{xy}\) 作为一个计数器，每走一步，从 \(N_{xy}\) 中减1，当 \(N_{xy}=0\) 时发出终点到信号。
+
+\bookparenitem{插补计算过程}{par0302020103}
+圆弧插补计算比直线插补计算多一个环节，即要计算加工点瞬时坐标（动点坐标）值，其计算公式为式\bookeqref{eq0305}和式\bookeqref{eq0307}。因此圆弧插补计算过程分为5个步骤，即偏差判别、坐标进给、偏差计算、坐标计算、终点判断。
+
+\bookmajoritem{四个象限的圆弧插补}{major03020202}
+其他各象限中逆、顺圆弧都可以同第一象限比较而得出各自的偏差计算公式及进给方向。前面介绍了第一象限逆圆弧的插补计算，为了导出其他各象限的插补计算，下面先来推导一下第一象限顺圆弧的偏差计算公式。
+
+\begin{controlside}{.65}{.32}
+\bookparenitem{第一象限顺圆弧的插补计算}{par0302020201}
+设第一象限顺圆弧 \(\controlarc{CD}\)，圆弧的圆心在坐标原点，并已知起点 \(C\,(x_0,y_0)\)，终点 \(D\,(x_e,y_e)\)，如\controlcall{callfig0310}{\bookfigref{fig0310}}所示。设加工点现处于 \(m\,(x_m,y_m)\) 点，若 \(F_m\geq 0\)，则沿 \(-y\) 方向进给一步到 \((m+1)\) 点，新加工点坐标将是 \((x_m,y_m-1)\)，可求出新的偏差为
+\begin{equation}
+ F_{m+1}=F_m-2y_m+1
+ \label{eq0309}
+\end{equation}
+\controlaside
+\begin{bookfigure}{fig0310}{\bookref{callfig0310}{第一象限顺圆弧}}
+\input{controlfig/figure-089-0310.tex}
+\end{bookfigure}
+\end{controlside}
+
+\noindent 若 \(F_m<0\)，则沿 \(+x\) 方向进给一步至 \((m+1)\) 点，新加工点的坐标将是 \((x_m+1,y_m)\)，同样可求出新的偏差为
+\begin{equation}
+ F_{m+1}=F_m+2x_m+1
+ \label{eq0310}
+\end{equation}
+

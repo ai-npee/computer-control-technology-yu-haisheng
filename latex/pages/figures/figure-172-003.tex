@@ -1,0 +1,10 @@
+\begin{tikzpicture}[x=10.5mm,y=8.2mm,cc5diagram]
+ \node[cc5node,minimum width=18.3mm] (controller) at (2.12,1.57){控制器};
+ \node[cc5node,minimum width=19.3mm] (plant) at (4.90,1.57){被控对象};
+ \draw[cc5drawarrow] (.27,1.57)--(controller.west);
+ \node[above] at (.50,1.57){\(\CCFiveV r(k)\)};
+ \draw[cc5drawarrow] (controller.east)--node[above]{\(\CCFiveV u(k)\)}(plant.west);
+ \draw[cc5drawarrow] (plant.east)--(6.81,1.57);
+ \node[anchor=west] at (6.83,1.58){\(\CCFiveV y(k)\)};
+ \draw[cc5drawarrow] (6.25,1.57)--(6.25,.58)--(2.12,.58)--(controller.south);
+\end{tikzpicture}

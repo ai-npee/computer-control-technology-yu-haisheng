@@ -1,0 +1,43 @@
+\bookpage{317}
+\noindent 计算各个采样周期的给定值 \(r(k)\)，即
+\begin{equation}\label{eq0904}
+ r(k)=r_{n-1}+\frac{r_n-r_{n-1}}{t_n-t_{n-1}}(t_k-t_{n-1})
+\end{equation}
+\noindent 其中，\(t_{n-1}\leq t_k<t_n\)，\((t_{n-1},\,r_{n-1})\) 和 \((t_n,\,r_n)\) 分别是第 \(n\) 段折线的两个端点坐标。
+\bookparenitem{控制算法}{paren0903030205}
+针对被控对象的特性，本系统采用两种控制算式。
+\bookstepstart
+\bookstepitem{step090303020501}PID控制算式加特殊处理。控制器采用实际微分PID位置型控制算式
+\[
+ D(s)=\frac{U(s)}{E(s)}=K_{\mathrm P}\left(1+\frac{1}{T_{\mathrm I}s}+\frac{T_{\mathrm D}s}{\dfrac{T_{\mathrm D}}{K_d}s+1}\right)
+\]
+\noindent 这里，\(\displaystyle T_\alpha=\frac{T_{\mathrm D}}{K_d}+T\)，\(\displaystyle \alpha=\frac{\dfrac{T_{\mathrm D}}{K_d}}{\dfrac{T_{\mathrm D}}{K_d}+T}\)。
+
+实际微分项的差分方程为
+\[
+ u_{\mathrm D}(k)=K_{\mathrm P}\frac{T_{\mathrm D}}{T_\alpha}\bigl[e(k)-e(k-1)\bigr]+\alpha u_{\mathrm D}(k-1)
+\]
+\noindent 实际微分数字PID位置型控制算法为
+\begin{equation}\label{eq0905}
+ u(k)=u(k-1)+\Delta u(k)
+\end{equation}
+\begin{equation}\label{eq0906}
+ \Delta u=q'_0e(k)+q'_1e(k-1)+q'_2e(k-2)+\alpha\bigl[u_{\mathrm D}(k-1)-u_{\mathrm D}(k-2)\bigr]
+\end{equation}
+\[
+\begin{aligned}
+&\begin{cases}
+ q'_0=K_{\mathrm P}\left(1+\dfrac{T}{T_{\mathrm I}}+\dfrac{T_{\mathrm D}}{T_\alpha}\right)\\[.65em]
+ q'_1=-K_{\mathrm P}\left(1+\dfrac{2T_{\mathrm D}}{T_\alpha}\right)\\[.65em]
+ q'_2=K_{\mathrm P}\dfrac{T_{\mathrm D}}{T_\alpha}
+ \end{cases}\\[.45em]
+&\quad e(k)=r(k)-y(k)
+\end{aligned}
+\]
+\noindent 式中，\(r(k)\) 为第 \(k\) 个采样周期的给定温度值，它由式\bookeqref{eq0904}确定；\(y(k)\) 为第 \(k\) 个采样周期的实测温度值，它由式\bookeqref{eq0901}确定；\(T\) 为采样周期（\(T=2\,\mathrm{s}\)）。
+
+根据被控对象的特点，在以上PID控制算式（实际系统还采用了积分分离措施，这里不再赘述）的基础上，进行了以下特殊处理：在保温段，\(r(k)\) 不变，采用PI控制算式；降温段采用PID控制算式；为了减小被控对象纯滞后的影响，在给定温度曲线转折处作特殊处理，即由保温段转至降温段时提前开大调节阀，而在降温段转至保温段时提前关小调节阀，其目的是使温度转折时平滑过度。
+
+由于系统中12位D-A转换采用了IPC5486板卡，该板卡将\ccrange{000H}{FFFH}的二进制12位数转换成DC \ccrange{4}{20}\,mA信号，并控制调节阀（4\,mA时阀门全关，20\,mA时阀门全开），因此计算机送给IPC5486必须是\ccrange{000H}{FFFH}（即十进制数\ccrange{0}{4095}）的控制量。对于计算机，因十进制浮点数\ccrange{0}{4095}的中间值为浮点数2047.5，故对控制量进行以下处理。
+
+首先，整定数字PID控制器的参数。由于计算机中浮点数计算很方便，误差 \(e(k)\) 是有

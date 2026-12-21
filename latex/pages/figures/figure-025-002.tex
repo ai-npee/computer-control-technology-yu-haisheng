@@ -1,0 +1,78 @@
+% 原印第25页：DIP6、上拉电阻、比较器、译码器、与门均为可编辑路径与标签。
+\begin{tikzpicture}[x=1mm,y=-1mm,wire/.style={control wire},
+ term/.style={font=\fontsize{8.4bp}{10.2bp}\selectfont,inner sep=0pt}]
+\path[use as bounding box] (0,0) rectangle (109.0,76.0);
+% 74HCT688 comparator
+\draw[wire](50.0,3.4)rectangle(71.0,75);
+\node[term,above=1pt]at(60.5,3.4){74HCT688};
+\foreach \i in {0,...,7}{
+ \pgfmathsetmacro{\y}{7.25+3.64*\i}
+ \node[term,right=.67mm]at(50.0,\y){$\mathrm P_{\i}$};
+ \ifnum\i<7
+  \draw[wire](42.7,\y)--(50.0,\y);
+  \ifnum\i<6
+   \pgfmathtruncatemacro{\signal}{\i+10}
+   \node[term,above right=.11mm and .22mm]at(42.7,\y){$\mathrm A_{\signal}$};
+  \else
+   \node[term,above right=.11mm and .22mm]at(42.7,\y){AEN};
+  \fi
+ \else
+  \draw[wire](50.0,\y)--(45.15,\y)--(45.15,36.1);
+  \draw[wire](43.18,36.1)--(47.12,36.1);
+ \fi
+}
+\node[term,left=.62mm]at(71.0,7.25){$\overline{\mathrm P=\mathrm Q}$};
+\draw[wire](71.51,7.25)circle[radius=.49mm];
+\draw[wire](72.0,7.25)--(86.45,7.25);
+\node[term,above=.24mm]at(73.8,7.25){$\overline{\mathrm Y}$};
+
+% Left DIP switches and one pull-up per independent Q wire.
+\draw[wire](4.9,36.25)rectangle(14.10,62.20);
+\node[term,above=1pt]at(9.50,36.25){DIP6};
+\draw[wire](1.4,40.15)--(1.4,64.65);
+\draw[wire](.0,64.65)--(3.12,64.65);
+\node[term,above=.33mm]at(9.6,20.3){+5V};
+\draw[wire](9.6,21.05)circle[radius=.59mm];
+\draw[wire](9.6,21.65)--(9.6,25.45)--(35.85,25.45);
+\foreach \i in {0,...,5}{
+ \pgfmathsetmacro{\y}{40.15+3.63*\i}
+ \pgfmathsetmacro{\x}{18.1+3.55*\i}
+ \draw[wire](1.4,\y)--(8.28,\y)--(10.64,{\y-2.23});
+ \draw[wire](10.4,\y)--(50.0,\y);
+ \draw[wire](\x,25.45)--(\x,31.55);
+ \draw[wire]({\x-.72},31.55)rectangle({\x+.72},35.54);
+ \draw[wire](\x,35.54)--(\x,\y);
+ \node[term,right=.67mm]at(50.0,\y){$\mathrm Q_{\i}$};
+}
+\draw[wire](50.0,61.93)--(45.27,61.93)--(45.27,75.0);
+\draw[wire](50.0,65.56)--(45.27,65.56)(50.0,71.50)--(45.27,71.50);
+\draw[wire](43.3,75.0)--(47.25,75.0);
+\node[term,right=.67mm]at(50.0,61.93){$\mathrm Q_6$};
+\node[term,right=.67mm]at(50.0,65.56){$\mathrm Q_7$};
+\node[term,right=.67mm]at(50.0,71.50){$\overline{\mathrm G}$};
+
+% 74HCT138 decoder and A5–A9 AND gate into its G input.
+\draw[wire](86.45,3.4)rectangle(98.7,36.5);
+\node[term,above=1pt]at(92.58,3.4){74HCT138};
+\node[term,right=.5mm]at(86.45,7.25){$\overline{\mathrm G}_{2\mathrm A}$};
+\foreach \i/\y/\letter in {1/12.10/A,2/16.90/B,3/21.70/C,4/26.50/{\overline{\mathrm G}_{2\mathrm B}}}{
+ \draw[wire](79.20,\y)--(86.45,\y);
+ \node[term,left=.6mm]at(79.2,\y){$\mathrm A_{\i}$};
+ \node[term,right=.60mm]at(86.45,\y){$\mathrm{\letter}$};
+}
+\node[term,right=.60mm]at(86.45,32.7){G};
+\draw[wire](86.45,32.7)--(83.1,32.7)--(83.1,40.3)--(98.45,40.3)--(98.45,53.6)--(91.75,53.6);
+\draw[wire](86.65,49.8)rectangle(91.75,57.25);
+\node[term,below=.66mm]at(89.2,49.8){\&};
+\foreach \i/\y/\j/\yy in {5/46.6/84.16/51.14,6/50.18/82.02/52.25,
+ 7/53.75/80.32/53.75,8/57.30/82.02/55.0,9/60.85/84.16/56.11}{
+ \node[term,left=.58mm]at(79.2,\y){$\mathrm A_{\i}$};
+ \draw[wire](79.20,\y)--(\j,\y)|-(86.65,\yy);
+}
+\foreach \i in {0,...,7}{
+ \pgfmathsetmacro{\y}{7.25+3.64*\i}
+ \node[term,left=.53mm]at(98.70,\y){$\overline{\mathrm Y}_{\i}$};
+ \draw[wire](99.2,\y)circle[radius=.48mm];
+ \draw[wire](99.68,\y)--(105.86,\y);
+}
+\end{tikzpicture}

@@ -1,0 +1,13 @@
+\begin{tikzpicture}[x=.91mm,y=-.88mm]
+ \node[cc9box,minimum width=21mm](a)at(-14,6.8){离线硬件联调};
+ \node[cc9box,minimum width=21mm](b)at(14,6.8){离线软件联调};
+ \node[cc9box,minimum width=26mm](c)at(0,23.7){离线硬件软件统调};
+ \node[cc9box,minimum width=10.5mm](d)at(0,36.7){考机};
+ \draw[control arrow](0,-6.1)--(0,-1.7);
+ \draw[control arrow](0,-1.7)-|(a.north);
+ \draw[control arrow](0,-1.7)-|(b.north);
+ \draw[control wire](a.south)|-(0,15.15)-|(b.south);
+ \draw[control arrow](0,15.15)--(c.north);
+ \draw[control arrow](c.south)--(d.north);
+ \draw[control arrow](d.south)--(0,45);
+\end{tikzpicture}

@@ -1,0 +1,48 @@
+\bookpage{122}
+\CCFolioPace{16.12}{4.20}
+\noindent 式\bookeqref{eq0424}便是利用后向差分法求取 \(D(z)\) 的计算公式。
+
+后向差分法也同样可由数值微分计算中得到。对式\bookeqref{eq0418}采用后向差分近似可得
+\begin{equation}\label{eq0425}
+ u(k)\approx\frac{e(k)-e(k-1)}{T}
+\end{equation}
+\noindent 式\bookeqref{eq0425}两边求 \(Z\) 变换后可推导得数字控制器为
+\begin{equation}\label{eq0426}
+ D(z)=\frac{U(z)}{E(z)}=\frac{z-1}{Tz}
+ =\left.D(s)\right|_{s=\frac{z-1}{Tz}}
+\end{equation}
+双线性变换的优点在于，它把左半 \(S\) 平面转换到单位圆内。如果使用双线性变换，一个稳定的连续控制系统在变换之后仍将是稳定的，可是使用前向差分法，就可能把它变换为一个不稳定的离散控制系统。
+
+\bookmajoritem{设计由计算机实现的控制算法}{itm04020104}
+设数字控制器 \(D(z)\) 的一般形式为
+\begin{equation}\label{eq0427}
+ D(z)=\frac{U(z)}{E(z)}
+ =\frac{b_0+b_1z^{-1}+\cdots+b_mz^{-m_{\mathrm{D}}}}
+        {1+a_1z^{-1}+\cdots+a_nz^{-n_{\mathrm{D}}}}
+ =\frac{\displaystyle\sum_{i=0}^{m_{\mathrm{D}}}b_i z^{-i}}
+        {1+\displaystyle\sum_{i=1}^{n_{\mathrm{D}}}a_i z^{-i}}
+\end{equation}
+\noindent 式中，\(n_{\mathrm{D}}\geq m_{\mathrm{D}}\)，各系数 \(a_i\)、\(b_i\) 为实数，且有 \(n_{\mathrm{D}}\) 个极点和 \(m_{\mathrm{D}}\) 个零点。
+
+式\bookeqref{eq0427}可改写为
+\[
+ U(z)=\sum_{i=0}^{m_{\mathrm{D}}} b_i z^{-i}E(z)-\sum_{i=1}^{n_{\mathrm{D}}}a_i z^{-i}U(z)
+\]
+\noindent 上式用时域的差分方程可表示为
+\begin{equation}\label{eq0428}
+ u(k)=\sum_{i=0}^{m_{\mathrm{D}}}b_i e(k-i)-\sum_{i=1}^{n_{\mathrm{D}}}a_i u(k-i)
+\end{equation}
+\noindent 利用式\bookeqref{eq0428}即可实现计算机编程，因此式\bookeqref{eq0428}称为数字控制器 \(D(z)\) 的控制算法。
+
+\bookmajoritem{校验}{itm04020105}
+控制器 \(D(z)\) 设计完并求出控制算法后，须按\bookfigref{fig0402}所示的计算机控制系统检验其闭环特性是否符合设计要求，这一步可由计算机控制系统的数字仿真计算或实验来验证，如果满足设计要求设计结束，否则应修改设计。
+
+\booksubsection{理想数字 PID 控制器的设计}{sub040202}
+根据偏差的比例（P）、积分（I）、微分（D）进行控制（简称 PID 控制），是控制系统中应用最为广泛的一种控制规律。实际运行的经验和理论的分析都表明，使用这种控制规律对许多工业过程进行控制时，都能得到满意的效果。不过，用计算机实现 PID 控制，不是简单地把模拟 PID 控制规律数字化，而是进一步与计算机的逻辑判断功能结合，使 PID 控制更加灵活，更能满足生产过程提出的要求。
+
+\bookmajoritem{理想模拟 PID 控制器算式}{itm04020201}
+在工业控制系统中，理想模拟 PID 调节器常采用如\bookfigref{fig0404}所示的系统结构，其控制规律为
+\begin{equation}\label{eq0429}
+ u(t)=K_{\mathrm{P}}\left[e(t)+\frac1{T_{\mathrm{I}}}\int_0^t e(t)\,\mathrm{d}t+
+ T_{\mathrm{D}}\frac{\mathrm d e(t)}{\mathrm dt}\right]
+\end{equation}

@@ -1,0 +1,27 @@
+\begin{tikzpicture}[x=1mm,y=1mm]
+ \node[ccl flow,minimum width=30.7mm] (pre) at (24,79.6) {离线计算 \(q'_0,q'_1,q'_2,\alpha\)};
+ \node[ccl flow,minimum width=30.7mm,minimum height=11.5mm] (init) at (24,65.5)
+   {设置初值\\\(e(k-1)=e(k-2)=0\)\\\(u_{\mathrm D}(k-1)=u_{\mathrm D}(k-2)=0\)};
+ \node[ccl flow,minimum width=30.7mm] (get) at (24,51.8) {将 A-D 结果赋给 \(y(k)\)};
+ \node[ccl flow,minimum width=30.7mm] (error) at (24,39.6) {求 \(e(k)=r(k)-y(k)\)};
+ \node[ccl flow,minimum width=30.7mm,minimum height=9mm] (delta) at (24,26.7)
+ {按式\bookeqref{eq0453}计算\\控制增量 \(\Delta u(k)\)};
+ \node[ccl flow,minimum width=30.7mm] (put) at (24,13.8) {将 \(\Delta u(k)\) 输出给 D-A};
+ \node[ccl flow,minimum width=30.7mm] (shift) at (24,-1)
+   {\(e(k-2)=e(k-1)\)\\\(e(k-1)=e(k)\)\\
+    \(u_{\mathrm D}(k-2)=u_{\mathrm D}(k-1)\)\\\(u_{\mathrm D}(k-1)=u_{\mathrm D}(k)\)};
+ \node[ccl branch,minimum width=31.7mm,minimum height=11.8mm] (time) at (24,-18.6) {采样时刻\\到否？};
+ \node[ccl flow,minimum width=8mm,minimum height=6.3mm,inner sep=.65mm] (ad) at (48,51.8) {A-D};
+ \node[ccl flow,minimum width=8mm,minimum height=6.3mm,inner sep=.65mm] (da) at (48,13.8) {D-A};
+ \node[ccl flow,minimum width=6.8mm,minimum height=48mm,inner sep=.72mm] (plant) at (61.3,32.8) {被\\[2mm]控\\[2mm]对\\[2mm]象};
+ \foreach \a/\b in {pre/init,init/get,get/error,error/delta,delta/put,put/shift,shift/time}
+   \draw[control arrow] (\a.south)--(\b.north);
+ \draw[control arrow] (plant.west |- ad.center)--(ad.east);
+ \draw[control arrow] (ad.west)--(get.east);
+ \draw[control arrow] (put.east)--(da.west);
+ \draw[control arrow] (da.east)--(plant.west |- da.center);
+ \draw[control arrow] (time.east)--++(6.0,0)|-(24,-10.0);
+ \draw[control arrow] (time.south)--++(0,-6.0)--(1.2,-30.5)|-(24,57.7);
+ \node[ccl lab,above] at ([xshift=2.1mm]time.east) {N};
+ \node[ccl lab,right] at ([yshift=-2.0mm]time.south) {Y};
+\end{tikzpicture}

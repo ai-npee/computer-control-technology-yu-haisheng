@@ -1,0 +1,26 @@
+\begin{tikzpicture}[x=1mm,y=-1mm]
+\path[use as bounding box](0,0)rectangle(57.3,60.25);
+\draw[cc ink](18.65,4.3)rectangle(34.75,51.0);
+\node[cc lab,above=.32mm]at(26.70,4.3){74HCT244};
+\foreach \i in {1,...,8}{
+ \pgfmathsetmacro\y{8.7+5.18*(\i-1)}
+ \pgfmathtruncatemacro\bus{\i-1}
+ \draw[cc ink](12.7,\y)--(18.65,\y)(34.75,\y)--(43.53,\y);
+ \node[cc lab,right=.56mm]at(18.65,\y){$\mathrm A_{\i}$};
+ \node[cc lab,left=.54mm]at(34.75,\y){$\mathrm Y_{\i}$};
+ \node[cc lab,right=.48mm]at(43.53,\y){$\mathrm D_{\bus}$};
+}
+\draw[cc ink,decorate,decoration={brace,amplitude=2.05mm,mirror}] (7.3,8.1)--(7.3,47.62);
+\node[cc lab,align=center,left=1.55mm]at(6.65,27.2){接\\输\\入\\信\\号\\调\\理\\电\\路};
+\draw[cc ink,decorate,decoration={brace,amplitude=2.05mm}] (49.82,5.75)--(49.82,58.20);
+\node[cc lab,align=center,right=.72mm]at(51.0,30.6){PC\\总\\线};
+\ccTerm{24.75}{51.5}\ccTerm{29.55}{51.5}
+\node[cc tiny,left=.54mm]at(24.75,53.05){$\overline{2\mathrm G}$};
+\node[cc tiny,right=.45mm]at(25.0,53.13){$\overline{1\mathrm G}$};
+\draw[cc ink](24.75,51.99)--(24.75,57.64)--(32.01,57.64)
+ (29.55,51.99)--(29.55,57.64);
+\ccClosedBlock{32.01}{54.81}{38.0}{59.93}{$\ge1$}
+\draw[cc ink](38.0,56.05)--(43.68,56.05)(38.0,58.88)--(43.68,58.88);
+\node[cc tiny,right=.48mm]at(43.68,56.05){$\overline{\mathrm{CS}}$};
+\node[cc tiny,right=.48mm]at(43.68,58.88){$\overline{\mathrm{IOR}}$};
+\end{tikzpicture}

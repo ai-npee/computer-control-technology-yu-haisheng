@@ -1,0 +1,13 @@
+% 图 3-5，保留三动点与两条坐标投影。
+\begin{tikzpicture}[x=8.91mm,y=9.7mm,>=latex,font=\small]
+ \draw[->] (0,0)--(4.30,0) node[below left] {$x$};
+ \draw[->] (0,0)--(0,3.57) node[left] {$y$};
+ \node[below left] at (0,0) {$O$};
+ \draw[semithick] (0,0)--(3.14,2.80) node[above right=-1pt] {$A(x_e,y_e)$};
+ \draw[dashed] (1.67,0) node[below] {$x_m$} -- (1.67,2.24);
+ \draw (0,1.49) node[left] {$y_m$} -- (1.67,1.49);
+ \fill (1.67,2.24) circle (1.15pt) node[above] {$m'$};
+ \fill (1.67,1.49) circle (1.15pt) node[right] {$m(x_m,y_m)$};
+ \fill (1.67,.85) circle (1.15pt) node[right] {$m''$};
+\end{tikzpicture}
+

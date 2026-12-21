@@ -1,0 +1,42 @@
+\bookpage{157}%
+\CCFPage{15.7}{3.0}
+\begin{equation}\label{eq04138}
+ =\phi_1y_{2\mathrm d}(k-1)+\phi_2y_2(k)-\phi_3y_2(k-1)
+\end{equation}
+\noindent 式中，$\phi_1=\dfrac{\alpha T_2}{\alpha T_2+T}$；$\phi_2=\dfrac{T_2+T}{\alpha T_2+T}$；$\phi_3=\dfrac{T_2}{\alpha T_2+T}$。
+
+系数 $\phi_1$、$\phi_2$、$\phi_3$ 可先离线计算，并存入内存指定单元，以备控制计算时调用。下面给出副回路微分先行的串级控制算法。
+\bookstepstart
+\bookstepitem{step040503-main-error} 计算主回路的偏差 $e_1(k)$
+\begin{equation}\label{eq04139}
+ e_1(k)=r_1(k)-y_1(k)
+\end{equation}
+\bookstepitem{step040503-main-output} 计算主控制器的输出 $u_1(k)$
+\begin{equation}\label{eq04140}
+ \Delta u_1(k)=K_{\mathrm P_1}[e_1(k)-e_1(k-1)]+K_{\mathrm I_1}e_1(k)
+      +K_{\mathrm D_1}[e_1(k)-2e_1(k-1)+e_1(k-2)]
+\end{equation}
+\begin{equation}\label{eq04141}
+ u_1(k)=u_1(k-1)+\Delta u_1(k)
+\end{equation}
+\bookstepitem{step040503-differential-output} 计算微分先行部分的输出 $y_{2\mathrm d}(k)$
+\begin{equation}\label{eq04142}
+ y_{2\mathrm d}(k)=\phi_1y_{2\mathrm d}(k-1)+\phi_2y_2(k)-\phi_3y_2(k-1)
+\end{equation}
+\bookstepitem{step040503-secondary-error} 计算副回路的偏差 $e_2(k)$
+\begin{equation}\label{eq04143}
+ e_2(k)=u_1(k)-y_{2\mathrm d}(k)
+\end{equation}
+\bookstepitem{step040503-secondary-output} 计算副控制器的输出 $u_2(k)$
+\begin{equation}\label{eq04144}
+ \Delta u_2(k)=K_{\mathrm P_2}[e_2(k)-e_2(k-1)]+K_{\mathrm I_2}e_2(k)
+\end{equation}
+\begin{equation}\label{eq04145}
+ u_2(k)=u_2(k-1)+\Delta u_2(k)
+\end{equation}
+
+串级控制系统中，副回路给系统带来了一系列的优点：串级控制较单回路控制系统有更强的抑制扰动的能力，通常副回路抑制扰动的能力比单回路控制高出十几倍乃至上百倍，因此设计此类系统时应把主要的扰动包含在副回路中；对象的纯滞后比较大时，若用单回路控制，则过渡过程时间长，超调量大，参数恢复较慢，控制质量较差，采用串级控制可以克服对象纯滞后的影响，改善系统的控制性能；对于具有非线性的对象，采用单回路控制，在负荷变化时，不相应地改变控制器参数，系统的性能很难满足要求，若采用串级控制，把非线性对象包含在副回路中，由于副回路是随动系统，能够适应操作条件和负荷的变化，自动改变副控制器的给定值，因而控制系统仍有良好的控制性能。
+
+在串级控制系统中，主、副控制器的选型非常重要。对于主控制器，为了减少稳态误差，提高控制精度，应具有积分控制，为了使系统反应灵敏，动作迅速，应加入微分控制，因此主控制器应具有 PID 控制规律；对于副控制器，通常可以选用比例控制，当副控制器的比例系数不能太大时，则应加入积分控制，即采用 PI 控制规律，副回路较少采用 PID 控制规律。
+\booksection{前馈-反馈控制技术}{sec0406}
+按偏差的反馈控制能够产生作用的前提是，被控量必须偏离设定值。就是说，在干扰作用下，生产过程的被控量必然是先偏离设定值，然后通过对偏差进行控制，以抵消干扰的影响。如果干扰不断增加，则系统总是跟在干扰作用之后波动，特别是系统滞后严重时波动就更为严重。前馈控制则是按扰动量进行控制的，当系统出现扰动时，前馈控制就按扰动量直接产生校正作用，以抵消扰动的影响。这是一种开环控制形式，在控制算法和参数选择合适的情况下，可以达到很高的精度。

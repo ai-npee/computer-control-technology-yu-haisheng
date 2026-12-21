@@ -1,0 +1,19 @@
+\begin{tikzpicture}[x=.98mm,y=1mm,
+ b/.style={control block,minimum width=0mm,minimum height=5.2mm,inner sep=.35mm,
+   font=\fontsize{8.35bp}{9.45bp}\selectfont}]
+\node[b,minimum width=29.1mm] (root) at (36.7,43.4) {运动控制系统的任务};
+\node[b,minimum width=15mm] (manage) at (16.85,28.2) {管理};
+\node[b,minimum width=15mm] (operate) at (59.8,28.2) {控制};
+\draw[control arrow] (root.south)--(36.7,35.9);
+\draw[control arrow] (36.7,35.9)--(16.85,35.9)--(manage.north);
+\draw[control arrow] (36.7,35.9)--(59.8,35.9)--(operate.north);
+\draw[control arrow] (manage.south)--(16.85,20.7);
+\draw[control arrow] (operate.south)--(59.8,20.7);
+\draw[control wire] (2.4,20.7)--(29.3,20.7) (41.85,20.7)--(76.5,20.7);
+\foreach \xx/\txt in {2.4/{输\\入},11.35/{I/O\\处\\理},20.4/{显\\示},29.3/{诊\\断},41.85/{译\\码},50.25/{预\\处\\理},59.8/{速\\度\\处\\理},68.15/{插\\补},76.5/{位\\置\\控\\制}}{
+ \node[b,minimum width=6.1mm,minimum height=16.4mm,anchor=north] (task) at (\xx,16.6) {};
+ \node[control graph label,align=center,anchor=north,inner sep=0,
+       font=\fontsize{8.25bp}{9.2bp}\selectfont] at (\xx,15.4) {\txt};
+ \draw[control arrow] (\xx,20.7)--(task.north);
+}
+\end{tikzpicture}

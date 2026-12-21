@@ -1,0 +1,212 @@
+% ISA 总线端口扩展原理图。左侧 A3 导线脚注按原扫印作 A20（非 A28）。
+\begin{tikzpicture}[x=1mm,y=-1mm]
+\path[use as bounding box](0,0)rectangle(145,168);
+% Six-way address switch and resistor pull-ups (PR1).
+\draw[cc ink](9.4,5.6)rectangle(16.45,21.25);
+\node[cc tiny,above=.45mm]at(12.92,5.6){W};
+\node[cc tiny,below=.13mm]at(10.25,5.65){1};
+\node[cc tiny,below=.13mm]at(15.52,5.65){2};
+\node[cc tiny,above=.10mm]at(10.33,21.24){11};
+\node[cc tiny,above=.10mm]at(15.49,21.24){12};
+\draw[cc ink](4.1,8.34)--(4.1,28.5);\ccGnd{4.1}{28.5}
+\draw[cc ink](49.25,2.70)rectangle(60.65,21.6);
+\node[cc tiny,above=.25mm]at(53.10,2.7){PR1};
+\node[cc tiny,below=.22mm]at(54.33,21.6){10KX6--7};
+\node[cc tiny,above=.32mm]at(45.0,2.4){$\mathrm V_{\mathrm{CC}}$};
+\draw[cc ink](45.0,2.4)--(45.0,6.1)--(58.63,6.1)--(58.63,19.42);
+\node[cc tiny,above=.27mm]at(47.2,6.1){1};
+\foreach \i/\pin in {0/2,1/3,2/4,3/5,4/6,5/7}{
+ \pgfmathsetmacro\yy{8.34+2.216*\i}
+ \draw[cc ink](4.1,\yy)--(10.22,\yy);\ccTerm{10.74}{\yy}
+ \ccTerm{15.0}{\yy}\draw[cc ink](15.48,\yy)--(53.0,\yy)
+ (53.0,{\yy-.63})rectangle(56.2,{\yy+.63})(56.2,\yy)--(58.63,\yy);
+ \node[cc tiny,above=.12mm]at(47.5,\yy){\pin};
+}
+% Board-select comparator.
+\draw[cc ink](48.0,29.15)rectangle(63,82.68);
+\node[cc lab,above=.36mm]at(50.2,29.15){U1};
+\node[cc lab,rotate=90]at(56.7,55.45){74HCT688};
+\draw[cc ink](41.0,29.1)--(41,34.58)(39.23,29.1)--(42.76,29.1);
+\foreach \i/\pn in {0/2,1/4,2/6,3/8,4/11,5/13,6/15,7/17}{
+ \pgfmathsetmacro\yy{32.24+2.66*\i}
+ \node[cc tiny,right=.34mm]at(48.0,\yy){$\mathrm P_{\i}$};
+ \node[cc tiny,above=.22mm]at(45.67,\yy){\pn};
+ \ifnum\i<2 \draw[cc dir](41,\yy)--(48,\yy);
+ \else
+  \pgfmathsetmacro\xx{36.3-2.27*(\i-2)}
+  \pgfmathsetmacro\yyt{8.34+2.216*(\i-2)}
+  \draw[cc dir](\xx,\yyt)--(\xx,\yy)--(48,\yy);
+ \fi
+}
+\node[cc tiny,left=.56mm]at(63,32.24){$\overline{\mathrm P=\mathrm Q}$};
+\ccTerm{63.51}{32.24}
+\draw[cc dir](64.08,32.24)--(72.0,32.24);
+\node[cc tiny,above=.27mm]at(67.33,32.24){19};
+\draw[cc ink](72.0,32.24)--(72.0,115.76)--(29.75,115.76)--(29.75,110.87);
+\draw[cc ink](25.8,60.82)--(25.8,57.52)--(40.7,57.52)--(40.7,60.2);
+\ccGnd{25.8}{60.82}
+% Backplane outline.
+\draw[cc ink](.55,58.5)rectangle(9.75,165.65);
+\node[cc lab,above=.35mm]at(5.16,58.5){ISA BUS};
+\foreach \i/\pn in {0/3,1/5,2/7,3/9,4/12,5/14,6/16,7/18}{
+ \pgfmathsetmacro\yy{57.52+2.66*\i}
+ \node[cc tiny,right=.34mm]at(48,\yy){$\mathrm Q_{\i}$};
+ \node[cc tiny,above=.20mm]at(45.67,\yy){\pn};
+ \ifnum\i<2
+   \draw[cc dir](40.7,\yy)--(48,\yy);
+ \else
+   \pgfmathtruncatemacro{\adr}{11-\i}
+   \pgfmathtruncatemacro{\con}{20+\i}
+   \node[cc tiny,left=.48mm]at(9.75,\yy){$\mathrm A_{\adr}$};
+   \node[cc tiny,above=.22mm]at(14.4,\yy){$\mathrm A_{\con}$};
+   \draw[cc dir](9.75,\yy)--(48,\yy);
+   \draw[cc dir](9.75,\yy)--(13.45,\yy);
+ \fi
+}
+\node[cc tiny,left=.42mm]at(9.75,79.32){AEN};
+\node[cc tiny,above=.24mm]at(14.6,79.32){$\mathrm A_{11}$};
+\node[cc tiny,right=.37mm]at(48,80.75){$\overline{\mathrm G}$};
+\node[cc tiny,above=.21mm]at(45.6,80.75){1};
+\draw[cc dir](9.75,79.32)--(40.12,79.32)--(40.12,80.75)--(48,80.75);
+
+% Data-bus transceiver. B7...B0 run to the single SD bus fan line.
+\draw[cc ink](36.1,84.65)rectangle(51.65,113.28);
+\node[cc lab,above=.28mm]at(38.25,84.65){U2};
+\node[cc lab,rotate=90]at(44.0,98.75){74HCT245};
+\foreach \i in {0,...,7}{
+ \pgfmathsetmacro\yy{87.10+2.55*\i}
+ \pgfmathtruncatemacro\dr{7-\i}
+ \pgfmathtruncatemacro\apa{2+\i}
+ \pgfmathtruncatemacro\ap{9-\i}
+ \pgfmathtruncatemacro\bp{11+\i}
+ \node[cc tiny,left=.42mm]at(9.75,\yy){$\mathrm D_{\dr}$};
+ \node[cc tiny,right=.39mm]at(36.1,\yy){$\mathrm A_{\dr}$};
+ \node[cc tiny,left=.45mm]at(51.65,\yy){$\mathrm B_{\dr}$};
+ \node[cc tiny,above=.21mm]at(14.7,\yy){$\mathrm A_{\apa}$};
+ \node[cc tiny,above=.21mm]at(31.5,\yy){\ap};
+ \node[cc tiny,above=.22mm]at(56.25,\yy){\bp};
+ \draw[cc bidir](9.75,\yy)--(36.1,\yy);
+ \draw[cc bidir](11.7,\yy)--(34.3,\yy);
+ \draw[cc bidir](51.65,\yy)--(58.8,\yy);
+ \draw[cc ink](58.8,\yy)--(61.5,\yy)--(63.5,{\yy-2.12});
+}
+\draw[cc ink](63.5,84.98)--(63.5,102.83)(63.5,84.98)--(113.0,84.98);
+\node[cc lab,above=.28mm]at(84.5,84.98){$\mathrm{SD}_0\mathord{\sim}\mathrm{SD}_7$};
+\node[cc tiny,right=.45mm]at(36.1,108.1){DIR};
+\node[cc tiny,above=.20mm]at(32.4,108.1){1};
+\ccTerm{35.63}{110.87}
+\node[cc tiny,right=.46mm]at(36.1,110.87){$\overline{\mathrm E}$};
+\node[cc tiny,above=.21mm]at(32.3,110.87){19};
+\draw[cc dir](29.75,110.87)--(35.17,110.87);
+
+% Address fan into the on-board decoder; A20 is the literal original annotation.
+\foreach \i/\portpin in {0/20,1/29,2/30,3/31}{
+ \pgfmathsetmacro\yy{109.30+2.64*\i}
+ \pgfmathtruncatemacro\adr{3-\i}
+ \node[cc tiny,left=.44mm]at(9.75,\yy){$\mathrm A_{\adr}$};
+ \node[cc tiny,above=.20mm]at(13.73,\yy){$\mathrm A_{\portpin}$};
+ \draw[cc dir](9.75,\yy)--(13.05,\yy);
+ \draw[cc ink](13.06,\yy)--(15.15,\yy)--(18.38,{\yy-2.38});
+}
+\draw[cc ink](18.38,106.91)--(18.38,119.45)--(65.5,119.45);
+\draw[cc ink](65.5,119.45)--(65.5,128.80);
+\draw[cc ink](73.4,121.8)rectangle(84.65,145.58);
+\node[cc lab,above=.36mm]at(75.1,121.8){U5};
+\node[cc lab,below=.33mm]at(79.03,145.58){74HCT138};
+\foreach \i/\letter/\pin in {0/A/1,1/B/2,2/C/3}{
+ \pgfmathsetmacro\yy{124.75+2.68*\i}
+ \node[cc tiny,right=.44mm]at(73.4,\yy){\letter};
+ \node[cc tiny,above=.20mm]at(70.2,\yy){$\mathrm A_{\i}$};
+ \node[cc tiny,above=.21mm]at(72.30,\yy){\pin};
+ \draw[cc dir](65.5,{\yy-2.42})--(68.25,\yy)--(73.4,\yy);
+}
+\draw[cc ink](60.1,115.76)--(60.1,137.00)--(72.94,137.0)
+ (67.6,137.0)--(67.6,139.62)--(72.94,139.62)
+ (62.7,142.25)--(73.4,142.25);
+\node[cc tiny,left=.34mm]at(62.7,142.25){$\mathrm V_{\mathrm{CC}}$};
+\foreach \i/\yy in {1/137.0,2/139.62}{
+ \ccTerm{72.94}{\yy}
+ \node[cc tiny,right=.46mm]at(73.4,\yy){$\overline{\mathrm E}_{\i}$};
+}
+\node[cc tiny,right=.46mm]at(73.4,142.25){$\mathrm E_3$};
+\foreach \yy/\pin in {137/4,139.62/5,142.25/6}
+ \node[cc tiny,above=.22mm]at(71.45,\yy){\pin};
+% On-board control buffers.
+\node[cc tiny,left=.42mm]at(9.75,123.1){$\overline{\mathrm{IOR}}$};
+\node[cc tiny,above=.15mm]at(13.57,123.1){$\mathrm B_{14}$};
+\node[cc tiny,left=.42mm]at(9.75,126.9){$\overline{\mathrm{IOW}}$};
+\node[cc tiny,above=.15mm]at(13.57,126.9){$\mathrm B_{13}$};
+\ccTriR{27.0}{125.6}{9.1}{8.4}{}
+\node[cc lab,above=.53mm]at(31.1,122.70){U3A};
+\node[cc tiny,below=.79mm]at(38.4,128.4){74HCT125};
+\draw[cc dir](9.75,123.1)--(20.9,123.1)--(20.9,125.6)--(27.0,125.6);
+\node[cc tiny,above=.20mm]at(24.95,125.6){2};
+\node[cc tiny,above=.20mm]at(37.77,125.6){3};
+\draw[cc ink](36.10,125.6)--(46.95,125.6)--(46.95,115.0)--(27.1,115.0)--(27.1,108.1);
+\draw[cc dir](27.1,108.1)--(36.1,108.1);
+\draw[cc ink](46.95,125.6)--(55.0,125.6)--(55.0,110.05)--(97.65,110.05);
+\ccTerm{29.40}{128.86}
+\draw[cc ink](29.4,129.34)--(29.4,134.5)--(27.7,134.5)(27.7,132.95)--(27.7,136.1);
+\node[cc tiny,left=.37mm]at(29.4,132.3){1};
+
+\ccTriR{33.3}{143.15}{8.7}{8.45}{}
+\node[cc lab,above=.35mm]at(36.5,139.85){U3B};
+\node[cc tiny,below=.65mm]at(44.0,146.1){74HCT125};
+\draw[cc dir](9.75,126.9)--(18.1,126.9)--(18.1,143.15)--(33.3,143.15);
+\node[cc tiny,above=.21mm]at(30.65,143.15){5};
+\node[cc tiny,above=.21mm]at(44.2,143.15){6};
+\draw[cc ink](42.0,143.15)--(51.65,143.15)--(51.65,148.65)--(102.47,148.65);
+\ccTerm{35.68}{146.45}
+\draw[cc ink](35.68,146.91)--(35.68,154.45)--(37.95,154.45)
+ (37.95,152.85)--(37.95,156.0);
+\node[cc tiny,left=.35mm]at(35.68,151.0){4};
+
+\foreach \y/\pin/\sig in {132.0/B3/{+5V},134.35/B29/{+5V},136.7/B1/GND,139.05/B10/GND,
+ 141.4/B31/GND,143.75/B9/{+12V},146.1/B7/{-12V},149.20/D3/{\(\mathrm{IRQ}_{10}\)},
+ 151.55/D4/{\(\mathrm{IRQ}_{11}\)},153.90/D5/{\(\mathrm{IRQ}_{12}\)}}{
+ \node[cc tiny,left=.42mm]at(9.75,\y){\sig};
+ \node[cc tiny,above=.18mm]at(12.65,\y){\pin};
+ \draw[cc ink](9.75,\y)--(15.33,\y);
+}
+\node[cc tiny,left=.45mm]at(9.75,161.9){RST};
+\node[cc tiny,above=.16mm]at(12.65,161.9){$\mathrm B_2$};
+\ccTriR{23.00}{161.90}{9.1}{8.65}{}
+\node[cc lab,above=.46mm]at(26.8,158.6){U4A};
+\node[cc tiny,below=.65mm]at(31.5,164.10){74HC04};
+\draw[cc dir](9.75,161.9)--(23,161.9);
+\node[cc tiny,above=.22mm]at(20.53,161.9){1};
+\ccTerm{32.61}{161.9}
+\draw[cc dir](33.09,161.9)--(36.55,161.9);
+\draw[cc ink](36.55,161.9)--(49.5,161.9);
+\node[cc tiny,above=.23mm]at(35.6,161.9){2};
+\node[cc tiny,above=.25mm]at(45.5,161.9){$\overline{\mathrm{RST}}$};
+
+% Four individual ports, common SD and IOR/IOW rails, separate CS.
+\draw[cc ink](113.0,10.9)--(113.0,120.56)
+ (97.65,27.0)--(97.65,137.16)(102.47,31.55)--(102.47,148.65);
+\foreach \i/\base in {1/6.50,2/43.00,3/79.55,4/116.16}{
+ \pgfmathsetmacro\dy{\base+4.40}
+ \pgfmathsetmacro\cs{\base+16.04}
+ \pgfmathsetmacro\rd{\base+21.00}
+ \pgfmathsetmacro\wr{\base+25.53}
+ \draw[cc ink](126.25,\base)rectangle(143.83,{\base+29.82})
+ (113.0,\dy)--(126.25,\dy)(97.65,\rd)--(126.25,\rd)(102.47,\wr)--(126.25,\wr);
+ \node[cc tiny,right=.38mm]at(126.25,\dy){$\mathrm D_0\mathord{\sim}\mathrm D_7$};
+ \node[cc lab,right=.22mm]at(134.3,{\base+12.7}){端口\i};
+ \node[cc tiny,right=.38mm]at(126.25,\cs){$\overline{\mathrm{CS}}$};
+ \node[cc tiny,right=.38mm]at(126.25,\rd){$\overline{\mathrm{RD}}$};
+ \node[cc tiny,right=.38mm]at(126.25,\wr){$\overline{\mathrm{WR}}$};
+}
+\foreach \i/\pin in {0/15,1/14,2/13,3/12,4/11,5/10,6/9,7/7}{
+ \pgfmathsetmacro\yy{124.75+2.62*\i}
+ \node[cc tiny,left=.45mm]at(84.65,\yy){$\overline{\mathrm Y}_{\i}$};
+ \ccTerm{85.13}{\yy}
+ \draw[cc dir](85.61,\yy)--(88.95,\yy);
+ \node[cc tiny,above=.20mm]at(89.65,\yy){\pin};
+ \draw[cc ink](88.95,\yy)--(92.35,\yy);
+}
+\draw[cc ink](92.35,124.75)--(106.4,124.75)|-(126.25,22.54)
+ (92.35,127.37)--(109.7,127.37)|-(126.25,59.04)
+ (92.35,129.99)--(115.1,129.99)|-(126.25,95.59)
+ (92.35,132.61)--(117.6,132.61)--(117.6,132.20)--(126.25,132.20);
+\end{tikzpicture}

@@ -1,0 +1,10 @@
+\begin{tikzpicture}[x=1mm,y=-1mm]
+\path[use as bounding box](0,0)rectangle(30.2,39.2);
+\draw[cc ink](3.62,1.35)rectangle(20.18,33.36)
+ (6.36,5.56)rectangle(17.60,27.91);
+\node[cc lab,align=center]at(11.98,16.5){机\\芯};
+\draw[cc edge](20.18,20.75)--(27.25,11.70)(11.87,33.36)--(11.87,37.56);
+\ccEMGnd{11.87}{37.56}
+\node[cc board lab,align=center]at(25.06,8.43){主机\\外壳};
+\node[cc board lab,right=.73mm]at(13.36,38.09){大地};
+\end{tikzpicture}

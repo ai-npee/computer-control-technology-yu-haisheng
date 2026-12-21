@@ -1,0 +1,19 @@
+% 原印111（物理118）：两幅基于PC的民用运动控制框图；续110末句。
+\bookpage{111}
+\bookpace{15.95}
+\noindent \axiscall{callfig0337}{\axisfigref{fig0337}}所示。硬件系统由PC和运动控制器组成。无论是普通PC还是工业PC，其硬件平台都是通用的。运动控制器硬件模块是为完成特定任务而附加到PC硬件平台上的功能模块。
+
+\begin{bookfigure}{fig0337}{\bookref{callfig0337}{基于PC的运动控制系统基本结构}}
+ \input{controlfig-b04/figure-111-0337.tex}
+\end{bookfigure}
+
+\vspace{4.1mm}
+\axiscall{callfig0338}{\axisfigref{fig0338}}为典型的基于PC的运动控制系统硬件总体方案。该方案由PC、运动控制器（卡）、伺服单元、外围辅助器件和配电系统组成。
+
+\begin{bookfigure}{fig0338}{\bookref{callfig0338}{基于PC的运动控制系统硬件总体方案}}
+ \input{controlfig-b04/figure-111-0338.tex}
+\end{bookfigure}
+
+工控机通过通信总线与运动控制器进行通信。常用的通信接口有PCI/ISA接口、工业以太网、USB接口、RS-232/485接口、PC104总线接口等。
+
+运动控制器的功能可分为运动控制功能和I/O功能两大部分。运动控制功能部分通过编码器反馈通道、D-A输出通道以及脉冲输出通道与驱动控制器和伺服电动机构成控制回路。整个运动控制系统中所涉及的外部辅助器件，如限位开关、行程开关、编码器、光栅尺以及继电器、接触器、信号指示灯等都与运动控制器的I/O功能部分相连接。

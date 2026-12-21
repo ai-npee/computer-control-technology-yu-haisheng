@@ -1,0 +1,26 @@
+
+% 原印 6；计算机控制系统的主机的第 3、4 大项。
+\bookpage{6}
+\bookmajoritem{嵌入式系统}{itemEmbeddedSystem}
+根据 IEEE（电气与电子工程师协会）的定义，嵌入式系统是“控制、监视或者辅助装置、机器和设备运行的设备”（原文为 devices used to control, monitor, or assist the operation of equipment, machinery or plants）。嵌入式系统是软件和硬件的综合体，其中嵌入式系统的核心是嵌入式微处理器。嵌入式处理器可以分成下面几类：
+
+\bookparenitem{嵌入式微处理器（Micro Processor Unit，MPU）}{itemMPU}
+嵌入式微处理器是具有 32 位以上的处理器，具有较高的性能。与计算机处理器不同的是，在实际嵌入式应用中，只保留和嵌入式应用紧密相关的功能硬件，去除其他的冗余功能部分，这样就以最低的功耗和资源实现嵌入式应用的特殊要求。与工业控制计算机相比，嵌入式微处理器具有体积小、重量轻、成本低、可靠性高的优点。目前主要的嵌入式处理器类型有 Am186/88、386EX、SC-400、Power PC、68000、MIPS、ARM/Strong ARM 系列等。
+
+\bookparenitem{嵌入式微控制器（Microcontroller Unit，MCU）}{itemMCU}
+嵌入式微控制器的典型代表是单片机。微控制器的最大特点是单片化，体积大大减小，从而使功耗和成本下降、可靠性提高。微控制器是目前嵌入式系统工业的主流。微控制器的片上外设资源一般比较丰富，适合于控制。比较有代表性的包括 MCS-8051、MCS-251、MCS-96、P51XA、C166/167、68K 系列以及 MCU 8XC930/931、C540、C541，并且支持 \(\mathrm{I}^{2}\mathrm{C}\)、CAN-Bus、LCD 及众多专用 MCU 和兼容系列。
+
+\bookparenitem{数字信号处理器（Digital Signal Processor，DSP）}{itemDSP}
+DSP 是专门用于信号处理方面的处理器，其在系统结构和指令算法方面进行了特殊设计，具有很高的编译效率和指令执行速度。在数字滤波、FFT、谱分析等各种仪器上，DSP 获得了大规模的应用。
+
+目前最为广泛应用的是美国 TI 公司的 TMS320C2000/C5000 系列，另外如 Intel 的 MCS-296 和 Siemens 的 TriCore 也有各自的应用范围。
+
+\bookparenitem{嵌入式片上系统（System on Chip，SoC）}{itemSoC}
+SoC 最大的特点是成功实现了软硬件无缝结合，直接在处理器片内嵌入操作系统的代码模块。而且 SoC 具有极高的综合性，在一个硅片内部运用 VHDL 等硬件描述语言，实现一个\mbox{复杂的系统。}
+
+由于 SoC 往往是专用的，所以大部分都不为用户所知，比较典型的 SoC 产品是 Philips 的 Smart XA。少数通用系列如 Siemens 的 TriCore，Motorola 的 M-Core，某些 ARM 系列器件，Echelon 和 Motorola 联合研制的 Neuron 芯片等。
+
+\bookmajoritem{智能调节器}{itemIntelligentRegulator}
+智能调节器是一种数字化的过程控制仪表，以微处理器或单片微型计算机为核心，具有数据通信功能，能完成生产过程 1～4 个回路直接数字控制任务，在 DCS 的分散过程控制级中得到了广泛的应用。智能调节器不仅可接受 DC 4～20mA 电流信号输入的设定值，还具有异步通信接口 RS-422/485、RS-232、USB 和 LAN 等，可与上位机连成主从式通信网络，发送接收各种过程参数和控制参数。
+
+智能调节器在我国工业控制领域得到了广泛的应用，市场中常用的智能调节器，国外的品牌有：SHIMADEN（日本岛电）、YAKOGAWA（日本横河）、HONEYWELL（美国霍尼韦尔）、OMRON（日本欧姆龙）以及 RKC（日本理化）等；国内的品牌有：厦门宇电自动化科技有限公司（厦门宇光）的 AI 系列等。

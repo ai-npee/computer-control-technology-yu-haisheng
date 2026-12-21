@@ -1,0 +1,77 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{ccprocessart}[2026/12/21 Shared vector primitives for the chapter 2 process interface portions]
+\usetikzlibrary{decorations.pathreplacing}
+\newcolumntype{Z}{>{\centering\arraybackslash}X}
+\tikzset{
+ cc ink/.style={control wire,line width=.48bp},
+ cc lab/.style={font=\fontsize{8.25bp}{9.65bp}\selectfont,inner sep=.15mm,outer sep=0pt},
+ cc tiny/.style={cc lab,font=\fontsize{7.15bp}{8.3bp}\selectfont},
+ cc dir/.style={cc ink,-{Stealth[length=1.35mm,width=.88mm]}},
+ cc bidir/.style={cc ink,{Stealth[length=1.18mm,width=.78mm]}-{Stealth[length=1.18mm,width=.78mm]}},
+ cc break/.style={cc ink,dash pattern=on 3.9mm off .65mm on .4mm off .65mm},
+ cc hatch/.style={cc ink,dash pattern=on 1.7mm off 1.0mm}
+}
+\newenvironment{bookCCCode}{\par\noindent\hspace{2\ccwd}\begin{tabular}{@{}l@{\hspace{1.1em}}l@{\hspace{.8em}}l@{}}}{\end{tabular}\par}
+\newcommand\bookCCCodeLine[3]{#1&#2&#3\\}
+% Figure coordinates use x positive right and y positive downward.
+\newcommand\ccTerm[2]{\draw[cc ink,fill=white](#1,#2)circle[radius=.46mm];}
+\newcommand\ccJoint[2]{\fill[ControlGraph](#1,#2)circle[radius=.41mm];}
+\newcommand\ccGnd[2]{\draw[cc ink]({#1-1.8},#2)--({#1+1.8},#2);}
+\newcommand\ccMass[2]{\draw[cc ink]({#1-1.35},#2)--({#1+1.35},#2)--(#1,{#2+2.7})--cycle;}
+\newcommand\ccRh[4]{%
+ \pgfmathsetmacro\cctmp{(#1+#2)/2}%
+ \draw[cc ink](#1,#3)--({\cctmp-1.9},#3)
+ ({\cctmp-1.9},{#3-.62})rectangle({\cctmp+1.9},{#3+.62})
+ ({\cctmp+1.9},#3)--(#2,#3);
+ \node[cc lab,above=.69mm]at(\cctmp,#3){#4};}
+\newcommand\ccRv[4]{%
+ \pgfmathsetmacro\cctmp{(#1+#2)/2}%
+ \draw[cc ink](#3,#1)--(#3,{\cctmp-1.95})
+ ({#3-.62},{\cctmp-1.95})rectangle({#3+.62},{\cctmp+1.95})
+ (#3,{\cctmp+1.95})--(#3,#2);
+ \node[cc lab,left=.82mm]at(#3,\cctmp){#4};}
+\newcommand\ccCv[4]{%
+ \pgfmathsetmacro\cctmp{(#1+#2)/2}%
+ \draw[cc ink](#3,#1)--(#3,{\cctmp-.49})(#3,{\cctmp+.49})--(#3,#2)
+ ({#3-1.75},{\cctmp-.49})--({#3+1.75},{\cctmp-.49})
+ ({#3-1.75},{\cctmp+.49})--({#3+1.75},{\cctmp+.49});
+ \node[cc lab,right=1.70mm]at(#3,\cctmp){#4};}
+\newcommand\ccCh[4]{%
+ \pgfmathsetmacro\cctmp{(#1+#2)/2}%
+ \draw[cc ink](#1,#3)--({\cctmp-.49},#3)({\cctmp+.49},#3)--(#2,#3)
+ ({\cctmp-.49},{#3-1.75})--({\cctmp-.49},{#3+1.75})
+ ({\cctmp+.49},{#3-1.75})--({\cctmp+.49},{#3+1.75});
+ \node[cc lab,above=1.7mm]at(\cctmp,#3){#4};}
+\newcommand\ccTriR[5]{%
+ \draw[cc ink](#1,{#2-#4/2})--({#1+#3},#2)--(#1,{#2+#4/2})--cycle;
+ \node[cc lab]at({#1+.32*#3},#2){#5};}
+\newcommand\ccTriL[5]{%
+ \draw[cc ink](#1,{#2-#4/2})--({#1-#3},#2)--(#1,{#2+#4/2})--cycle;
+ \node[cc lab]at({#1-.32*#3},#2){#5};}
+\newcommand\ccDiodeH[3]{%
+ \begin{scope}[shift={(#1,#2)},xscale=#3]
+ \draw[cc ink](-1.30,-1.18)--(1.19,0)--(-1.30,1.18)--cycle
+ (1.19,-1.31)--(1.19,1.31);
+ \end{scope}}
+\newcommand\ccDiodeV[3]{%
+ \begin{scope}[shift={(#1,#2)},yscale=#3]
+ \draw[cc ink](-1.2,-1.30)--(0,1.19)--(1.2,-1.30)--cycle
+ (-1.32,1.19)--(1.32,1.19);
+ \end{scope}}
+\newcommand\ccWiggle[2]{%
+ \draw[cc ink,preaction={draw=white,line width=1.45mm}](#1,{#2-1.92})
+  ..controls ({#1-1.9},{#2-.28}) and ({#1+1.65},{#2+.22})..(#1,{#2+1.92});
+ \draw[cc ink]({#1+1.05},{#2-1.92})
+  ..controls ({#1-.85},{#2-.28}) and ({#1+2.70},{#2+.22})..({#1+1.05},{#2+1.92});}
+\newcommand\ccWideArrow[4]{%
+ % arrow along horizontal length #3, rotates when #4=180 or 90
+ \begin{scope}[shift={(#1,#2)},rotate=#4]
+ \draw[cc ink](0,-.57)--({#3-2.75},-.57)--({#3-2.75},-1.53)--(#3,0)--
+ ({#3-2.75},1.53)--({#3-2.75},.57)--(0,.57);
+ \end{scope}}
+\newcommand\ccClosedBlock[5]{%
+ \draw[cc ink](#1,#2)rectangle(#3,#4);
+ \node[cc lab,align=center]at({(#1+#3)/2},{(#2+#4)/2}){#5};}
+\newcommand\ccPartLegend[2]{%
+ \par\kern1.1mm{\centering\fontsize{8.85bp}{10.7bp}\selectfont\booksubcaption{#1}#2\par}}
+\endinput

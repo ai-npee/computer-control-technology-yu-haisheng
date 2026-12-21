@@ -1,0 +1,59 @@
+\begin{tikzpicture}[x=1mm,y=-1mm]
+\path[use as bounding box](0,0)rectangle(137.1,65.1);
+\ccClosedBlock{.95}{2.1}{8.75}{63.35}{ISA\\总\\线\\插\\槽}
+\ccClosedBlock{27.03}{2.04}{39.39}{11.18}{总线\\缓冲器}
+\ccClosedBlock{27.03}{16.21}{39.39}{30.53}{译码控\\制电路}
+\ccClosedBlock{27.28}{40.1}{39.89}{50.01}{总线\\收发器}
+\ccClosedBlock{27.03}{56.40}{39.39}{62.04}{DC/DC}
+\ccWideArrow{8.75}{6.8}{18.28}{0}
+\node[cc board lab,above=.73mm]at(16.42,6.8){\bookCCRange{A}{9}{0}};
+\ccWideArrow{33.21}{11.18}{5.03}{-90}
+\foreach \y/\t in {18.98/{\bookCCLow{IOW}},23.45/{\bookCCLow{IOR}},27.94/{RESET}}{
+ \draw[cc dir](8.75,\y)--(27.03,\y);
+ \node[cc board lab,above=.27mm]at(17.73,\y){\t};
+}
+\draw[cc dir](32.50,30.53)--(32.50,40.10);
+\ccBusBi{8.75}{44.66}{18.53}{0}
+\node[cc board lab,above=.86mm]at(18.40,44.66){\bookCCRange{D}{7}{0}};
+\ccBusBi{39.89}{44.66}{12.15}{0}
+\node[cc board lab,above=.86mm]at(45.86,44.66){DB};
+\ccBusBi{52.6}{3.70}{58.28}{-90}
+\draw[cc edge](8.75,59.25)--(27.03,59.25);
+\node[cc board lab,above=.29mm]at(17.65,59.25){\ccPV{CC}};
+\node[cc board lab,align=left,right=.48mm]at(39.39,59.32){+5V\\+15V\\$-15$V};
+% Isolated input row, signal paths point toward the bus.
+\ccClosedBlock{71.08}{2.04}{75.90}{23.12}{输\\入\\缓\\冲\\器}
+\ccClosedBlock{84.32}{2.04}{89.17}{23.12}{光\\电\\耦\\合\\器}
+\ccClosedBlock{98.32}{2.04}{103.19}{28.83}{开\\关\\量\\输\\入\\调\\理}
+\ccClosedBlock{112.26}{2.04}{117.09}{32.79}{开\\关\\量\\输\\入\\连\\接\\器}
+\ccWideArrow{71.08}{12.45}{18.48}{180}
+\ccWideArrow{84.32}{12.45}{8.42}{180}
+\ccWideArrow{98.32}{12.45}{9.15}{180}
+\ccWideArrow{112.26}{12.45}{9.07}{180}
+\draw[cc dir](39.39,26.95)--(73.43,26.95)--(73.43,23.12);
+\node[cc board small,above=.35mm]at(44.7,26.95){\bookCCLow{RD}};
+\node[cc board small,above=.35mm]at(56.47,26.95){\ccPB{CS}{1}};
+\node[cc board small,above=.35mm]at(65.75,26.95){\ccPB{CS}{2}};
+\foreach \y/\t in {6.49/0,10.55/1,30.49/15}{
+ \draw[cc dir](125.44,\y)--(117.09,\y);
+ \node[cc board lab,right=.57mm]at(125.44,\y){\bookCCPin{IDI}{\t}};}
+\ccVdots{122.34}{16.97}
+% Isolated output row. The drive block is printed dashed.
+\ccClosedBlock{71.08}{35.26}{75.90}{56.30}{输\\出\\锁\\存\\器}
+\ccClosedBlock{84.32}{35.26}{89.17}{56.30}{光\\电\\耦\\合\\器}
+\draw[cc hatch](98.32,34.87)rectangle(103.19,62.39);
+\ccBVert{100.76}{48.63}{开\\关\\量\\输\\出\\驱\\动}
+\ccClosedBlock{112.26}{33.55}{117.09}{63.35}{开\\关\\量\\输\\出\\连\\接\\器}
+\ccWideArrow{52.6}{47.97}{18.48}{0}
+\ccWideArrow{75.90}{47.97}{8.42}{0}
+\ccWideArrow{89.17}{47.97}{9.15}{0}
+\ccWideArrow{103.19}{47.97}{9.07}{0}
+\draw[cc dir](39.39,29.18)--(73.43,29.18)--(73.43,35.26);
+\node[cc board small,below=.35mm]at(45.9,29.18){\bookCCLow{WR}\ \bookCCLow{RST}};
+\node[cc board small,below=.35mm]at(56.74,29.18){\ccPB{CS}{1}};
+\node[cc board small,below=.35mm]at(65.99,29.18){\ccPB{CS}{2}};
+\foreach \y/\t in {35.75/0,39.60/1,60.26/15}{
+ \draw[cc dir](117.09,\y)--(125.44,\y);
+ \node[cc board lab,right=.57mm]at(125.44,\y){\bookCCPin{IDO}{\t}};}
+\ccVdots{122.35}{47.64}
+\end{tikzpicture}

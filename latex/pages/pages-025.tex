@@ -1,0 +1,21 @@
+% 原印第25页，末句承第26页图2-3下方接文。
+\bookpage{25}
+\noindent 该数据采集卡是在 CPU 控制下工作的。在 CPU 工作周期该扩展卡是可以被访问的，而在 DMA 控制周期数据采集系统是无效的。
+
+\bookcircitem{it020201CCb} 开关选择译码：固定译码方法的一个缺点是，它可能会与将来加入系统的同类板卡地址译码冲突。ISA 板卡的地址一般设计成用户可以设置的，通常采用数据比较器和一组逻辑开关来实现 ISA 板卡高位地址的设定。
+
+常用的数据比较器如 74HCT688，将比较器的一组数据输入端连接逻辑选择开关，另一组数据输入端连接到 ISA 总线的高位地址线上。逻辑选择开关可以设定成任意一组二进制编码，作为给该 ISA 板卡分配的高位地址。当 ISA 地址总线上发出地址时，数据比较器将它和开关设定的地址值相比较，如果相等，比较器的输出端（\(\mathrm P=\mathrm Q\)）输出有效的低电平，表示该板卡被选中。再将（\(\mathrm P=\mathrm Q\)）端连接板内的低位地址译码器，作为板内地址译码器的使能。\bookmarklocal{callFig0202}\bookfigref{fig0202} 中地址线 \bookCCRange{A}{15}{10} 和 \bookCCRange{A}{9}{4} 确定了板卡的基地址，\bookCCRange{A}{3}{1} 确定了板卡内各端口的地址。如果把连接 \bookCCRange{Q}{5}{0} 的逻辑开关全部设置为闭合状态，则该板卡的高 12 位地址为 03EXH。因此，由译码器 \(\overline{\mathrm{Y}}_0\) 端连接的端口地址为 03E0H，由 \(\overline{\mathrm{Y}}_1\) 连接的端口地址为 03E2H。
+
+\begin{bookfigure}{fig0202}{\bookref{callFig0202}{开关式译码电路}}
+\input{pages/figures/figure-025-002.tex}
+\end{bookfigure}
+
+应该指出，除了上述两种地址译码方法外，可编程逻辑器件（PLD）也被广泛地应用于译码电路，如通用阵列逻辑（GAL）、可编程阵列逻辑（PAL）器件、可擦除的可编程逻辑器件（EPLD）、现场可编程门阵列（FPGA）等。
+
+\bookmajoritem{总线端口扩展}{it020201D}
+以 ISA 总线为例，扩展 8 位数据传送的输入/输出端口模板线路原理如\bookfigref{fig0203}[2-3]所示。
+
+\bookparenitem{板选译码与板内译码}{it020201DA}
+板选译码采用开关式全译码电路，主要选用 74HCT688，\bookCCRange{P}{2}{7} 接开关 W，\bookCCRange{Q}{2}{7} 接地址线 \bookCCRange{A}{9}{4}，AEN 接 74HCT688 的有效控制端 \bookCCLow{G}，对模板操作时，AEN 为低电平，\bookCCRange{A}{9}{4} 的输出信息与开关状态须一致，即 \(\mathrm P=\mathrm Q\)，74HCT688 的输出为低电平，控制板内译码电路 74HCT138 和数据总线驱动器 74HCT245。此时，可对模板进行读/写操作。因此，开关状态决定模板的基地址。
+
+板内译码电路采用 74HCT138，板选译码输出控制 74HCT138 的使能控制端，ABC 译码

@@ -1,0 +1,30 @@
+\begin{tikzpicture}[x=7.1mm,y=6.35mm,cc6diagram]
+ \node[cc6sum] (F) at (1.82,0){};
+ \node[cc6box,minimum width=15.0mm] (C) at (4.41,0){NNC};
+ \node[cc6box,minimum width=14.7mm] (P) at (8.23,0){对象};
+ \node[cc6box,minimum width=19.1mm] (M) at (5.34,2.80){参考模型};
+ \node[cc6sum] (S) at (10.1,1.67){};
+ \node[cc6box,minimum width=14.7mm] (N) at (8.31,-2.48){NNI};
+ \node[cc6sum] (T) at (10.1,-1.09){};
+ \draw[cc6arr] (-.18,0)--node[pos=.26,above,draw=none]{\(r(t)\)}
+  node[pos=.83,above,draw=none,inner sep=.4pt]{\(+\)}(F.west);
+ \draw[cc6arr] (F.east)--node[above,draw=none]{\(e(t)\)}(C.west);
+ \draw[cc6arr] (C.east)--node[above,draw=none]{\(u(t)\)}(P.west);
+ \draw[cc6arr] (P.east)--(11.44,0)node[pos=.71,above,draw=none]{\(y(t)\)};
+ \draw[cc6arr] (.81,0)|-(M.west);
+ \draw[cc6arr] (M.east)--node[above,draw=none]{\(y^m(t)\)}(10.1,2.80)
+    --node[pos=.69,right,draw=none,inner sep=.45pt]{\(-\)}(S.north);
+ \draw[cc6arr] (10.1,0)--node[pos=.63,right,draw=none,inner sep=.45pt]{\(+\)}(S.south);
+ \draw[cc6arr] (10.1,0)--node[pos=.38,right,draw=none,inner sep=.45pt]{\(-\)}(T.north);
+ \draw[cc6arr] (10.88,0)--(10.88,-3.67)--(1.82,-3.67)
+   --node[pos=.92,left,draw=none,inner sep=.4pt]{\(-\)}(F.south);
+ \fill (10.1,0) circle (.60bp);
+ \draw (S.west)--node[pos=.34,above,draw=none,inner sep=.6pt]{\(e_c(t)\)}(4.80,1.67)--(4.33,.54);
+ \draw[cc6arr] (4.12,-.51)--(3.67,-1.31);
+ \draw[cc6arr] (6.10,0)--node[right,draw=none,inner sep=.50pt]{\(e_i(t)\)}(6.10,-2.48)--(N.west);
+ \node[anchor=north west,draw=none,inner sep=.35pt] at (9.38,-2.57){\(y_{\mathrm N}(t)\)};
+ \draw[cc6arr] (N.east)--(10.1,-2.48)
+    --node[pos=.75,right,draw=none,inner sep=.45pt]{\(+\)}(T.south);
+ \draw (T.west)--(8.66,-1.09)--(8.40,-1.96);
+ \draw[cc6arr] (8.01,-2.99)--(7.76,-3.43);
+\end{tikzpicture}

@@ -1,0 +1,23 @@
+% 图3-15：普通数控插补器的黑线框图。
+\begin{tikzpicture}[x=.91mm,y=1mm,>=latex,
+ fblock/.style={draw,minimum width=22mm,minimum height=5.4mm,align=center},
+ every node/.style={font=\scriptsize},every path/.style={line width=.40bp}]
+ \node[fblock] (rx) at (40,0) {\(J_{\mathrm{RX}}\)累加器};
+ \node[fblock] (xx) at (40,-10) {\(J_x\)寄存器};
+ \node[fblock] (yy) at (40,-19.5) {\(J_y\)寄存器};
+ \node[fblock] (ry) at (40,-29.5) {\(J_{\mathrm{RY}}\)累加器};
+ \node[fblock] (sum) at (40,-39.3) {\(J_\Sigma\)};
+ \draw[->] (xx.north)--(rx.south);
+ \draw[->] (yy.south)--(ry.north);
+ \draw[->] (0,-19.5)
+   --(15,-19.5) node[midway,above] {\(\Delta t\)时钟} node[midway,below] {频率为 \(f_C\)};
+ \draw (15,-4.9)--(15,-39.3);
+ \draw[->] (15,-4.9)--(40,-4.9);
+ \draw[->] (15,-24.7)--(40,-24.7);
+ \draw[->] (15,-39.3)--(sum.west);
+ \draw[->] (rx.east)--(73,0) node[midway,above] {\(x\)方向溢出脉冲}
+    node[midway,below] {频率为 \(f_x\)};
+ \draw[->] (ry.east)--(73,-29.5) node[midway,above] {\(y\)方向溢出脉冲}
+    node[midway,below] {频率为 \(f_y\)};
+\end{tikzpicture}
+

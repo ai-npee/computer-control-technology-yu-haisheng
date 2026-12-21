@@ -1,0 +1,51 @@
+\bookpage{173}
+\CCFivePace{11.05}{16.12}{3.95}
+\noindent 式中，\(T\) 为采样周期。若\CCFiveFigRef{05}中的控制规律为线性状态反馈，即
+\begin{equation}\label{eq0525}
+ \CCFiveV u(k)=-\CCFiveV L\CCFiveV x(k)
+\end{equation}
+\noindent 则要设计出反馈控制规律 \(\CCFiveV L\)，以使闭环系统具有所需要的极点配置。
+
+将式\CCFiveEq{25}代入式\CCFiveEq{23}得到闭环系统的状态方程为
+\begin{equation}\label{eq0526}
+ \CCFiveV x(k+1)=(\CCFiveV F-\CCFiveV G\CCFiveV L)\CCFiveV x(k)
+\end{equation}
+\noindent 显然，闭环系统的特征方程为
+\begin{equation}\label{eq0527}
+ \lvert z\CCFiveV I-\CCFiveV F+\CCFiveV G\CCFiveV L\rvert=0
+\end{equation}
+\noindent 设给定所需要的闭环系统的极点为 \(z_i\)（\(i=1,2,\ldots,n\)），则很容易求得要求的闭环系统特征方程为
+\begin{equation}\label{eq0528}
+\begin{aligned}[b]
+ \beta(z)&=(z-z_1)(z-z_2)\cdots(z-z_n)\\
+          &=z^n+\beta_1 z^{n-1}+\cdots+\beta_n=0
+\end{aligned}
+\end{equation}
+\noindent 由式\CCFiveEq{27}和式\CCFiveEq{28}可知，反馈控制规律 \(\CCFiveV L\) 应满足如下的方程
+\begin{equation}\label{eq0529}
+ \lvert z\CCFiveV I-\CCFiveV F+\CCFiveV G\CCFiveV L\rvert=\beta(z)
+\end{equation}
+\noindent 若将式\CCFiveEq{29}的行列式展开，并比较两边 \(z\) 的同次幂系数，则一共可得到 \(n\) 个代数方程。对于单输入的情况，\(\CCFiveV L\) 中未知元素的个数与方程的个数相等，因此一般情况下可获得 \(\CCFiveV L\) 的唯一解。而对于多输入的情况，仅根据式\CCFiveEq{29}并不能完全确定 \(\CCFiveV L\)，设计计算比较复杂，这时需同时附加其他的限制条件才能完全确定 \(\CCFiveV L\)。本节只讨论单输入的情况。
+
+可以证明，对于任意的极点配置，\(\CCFiveV L\) 具有唯一解的充分必要条件是被控对象完全能控，即
+\begin{equation}\label{eq0530}
+ \operatorname{rank}\bigl[\CCFiveV G\quad\CCFiveV F\CCFiveV G\quad\cdots\quad\CCFiveV F^{n-1}\CCFiveV G\bigr]=n
+\end{equation}
+\noindent 这个结论的物理意义也是很明显的，只有当系统的所有状态都是能控的，才能通过适当的状态反馈控制，使得闭环系统的极点配置在任意指定的位置。
+
+由于人们对于 \(S\) 平面中的极点分布与系统性能的关系比较熟悉，因此可先根据相应连续系统性能指标的要求来给定 \(S\) 平面中的极点，然后再根据 \(z_i=\mathrm e^{S_iT}\)（\(i=1,2,\ldots,n\)）的关系求得 \(Z\) 平面中的极点分布，其中 \(T\) 为采样周期。
+
+\begin{bookexample}{ex0502}
+被控对象的传递函数 \(G(s)=\dfrac{1}{s^2}\)，采样周期 \(T=0.1\,\mathrm s\)，采用零阶保持器。现要求闭环系统的动态响应相当于阻尼系数为 \(\xi=0.5\)，无阻尼自然振荡频率 \(\omega_n=3.6\) 的二阶连续系统，用极点配置方法设计状态反馈控制规律 \(\CCFiveV L\)，并求 \(u(k)\)。
+
+\bookmarklocal{ex0502sol}\begin{booksolution}
+被控对象的微分方程为 \(\ddot y(t)=u(t)\)，定义两个状态变量分别为 \(x_1(t)=y(t)\)，\(x_2(t)=\dot x_1(t)=\dot y(t)\)，得到 \(\dot x_1(t)=x_2(t)\)，\(\dot x_2(t)=\ddot y(t)=u(t)\)，故有
+\[
+ \begin{pmatrix}\dot x_1(t)\\\dot x_2(t)\end{pmatrix}
+ =\begin{pmatrix}0&1\\0&0\end{pmatrix}\begin{pmatrix}x_1(t)\\x_2(t)\end{pmatrix}
+  +\begin{pmatrix}0\\1\end{pmatrix}u(t)
+\]
+\[
+ y(t)=(1\quad0)\begin{pmatrix}x_1(t)\\x_2(t)\end{pmatrix}
+\]
+\noindent 对应的离散状态方程为

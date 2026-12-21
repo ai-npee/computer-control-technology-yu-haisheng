@@ -1,0 +1,9 @@
+\begin{tikzpicture}[x=.99mm,y=.99mm,every node/.append style={font=\fontsize{8.20bp}{9.4bp}\selectfont,inner sep=.43mm},
+ box/.style={draw=black!82,line width=.5pt,align=center,minimum width=29.5mm,minimum height=5.05mm}]
+\path[use as bounding box](-3,8.88)rectangle(37.55,44.25);
+\node[box](erp)at(13.6,40.85){企业资源计划系统};
+\node[box](pcs)at(13.6,12.0){生产过程控制系统};
+\draw[control wire,line width=.5pt](13.6,26.4)circle(11.76mm);
+\node at(13.6,26.4){生产执行系统};
+\node[right]at(29.1,40.85){ERP};\node[right]at(29.1,26.4){MES};\node[right]at(29.1,12){PCS};
+\end{tikzpicture}

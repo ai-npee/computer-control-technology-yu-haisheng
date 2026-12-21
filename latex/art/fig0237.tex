@@ -1,0 +1,58 @@
+
+\begin{tikzpicture}[cc analog picture]
+ \draw (0,0) rectangle (29.65,-66.22);
+ \node at (14.82,-17.4) {DAC0832};
+ \foreach \i/\p in {0/7,1/6,2/5,3/4,4/16,5/15,6/14,7/13}{
+    \pgfmathsetmacro\y{-3.87-\i*3.69}
+    \draw (-10.52,\y)--(0,\y);
+    \node[anchor=east] at (-11.05,\y) {\(\mathrm D_{\i}\)};
+    \node[anchor=south east,inner sep=.09mm] at (-3.0,\y) {\p};
+    \node[anchor=west] at (.26,\y) {\(\mathrm{DI}_{\i}\)};
+ }
+ \foreach \y/\pn/\tx/\tint in {-36.65/1/{$\overline{\mathrm Y}_0$}/{\CCABar{CS}},-44.05/2/{\CCABar{IOW}}/{\(\overline{\mathrm{WR}}_1\)},
+                             -47.75/19/{$V_{\mathrm{CC}}$}/ILE,-54.95/18/{}/{\(\overline{\mathrm{WR}}_2\)},-58.83/17/{}/{\CCABar{XFER}}}{
+    \draw (-8.62,\y)--(0,\y);
+    \node[anchor=east] at (-9.02,\y) {\tx};
+    \node[anchor=south east,inner sep=.09mm] at (-3.0,\y) {\pn};
+    \node[anchor=west] at (.32,\y) {\tint};
+ }
+ \draw (-8.62,-45.22)--(-8.62,-50.12);
+ \draw (-7.12,-54.95)--(-7.12,-62.45) (-8.62,-54.95)--(-7.12,-54.95)
+       (-8.62,-58.83)--(-7.12,-58.83);
+ \CCAGround{-7.12}{-62.45}
+ \foreach \y/\pin/\text in {-4.2/20/{$V_{\mathrm{DD}}$},-10.75/8/{$V_{\mathrm{REF}}$},-22.36/9/{$R_{\mathrm{FB}}$},
+ -36.68/11/{$I_{\mathrm{OUT1}}$},-44.22/12/{$I_{\mathrm{OUT2}}$},-54.98/3/AGND,-62.52/10/DGND}{
+    \node[anchor=east] at (29.35,\y) {\text};
+    \node[anchor=south west,inner sep=.15mm] at (32.45,\y) {\pin};
+ }
+ \draw (29.65,-4.2)--(40.25,-4.2)--(40.25,-.12);
+ \CCATGround{40.25}{-.12}
+ \node[anchor=south] at (40.25,.2) {$V_{\mathrm{CC}}$};
+ \draw (29.65,-10.75)--(47.6,-10.75)--(47.6,-6.9);
+ \CCATGround{47.6}{-6.9}
+ \node[anchor=south] at (47.6,-6.68) {$V_{\mathrm{REF}}$};
+ \draw (29.65,-22.36)--(71.68,-22.36)--(71.68,-40.86);
+ \CCAOp{51.55}{-40.86}{1.49}{A}
+ \draw (29.65,-36.68)--(51.55,-36.68);
+ \draw (29.65,-44.22)--(51.55,-44.22);
+ \draw (66.45,-40.86)--(76.76,-40.86) node[above left=.33mm] {$V_0$};
+ \node[anchor=north] at (66.9,-43.53) {LM741};
+ \node[anchor=south west,inner sep=.1mm] at (68.7,-40.58) {6};
+ \node[anchor=south east,inner sep=.1mm] at (49.22,-36.58) {2};
+ \node[anchor=south east,inner sep=.1mm] at (49.2,-44.2) {3};
+ \draw (53.85,-33.4)--(53.85,-25.8)--(49.8,-25.8) (49.8,-24.25)--(49.8,-27.35);
+ \node[anchor=east] at (49.48,-25.8) {+12V};
+ \node[anchor=south east] at (53.5,-31.70) {7};
+ \draw (59.1,-36.15)--(59.1,-27.3)
+       (63.85,-39.1)--(64.5,-36.0)--(64.5,-29.35);
+ \node[anchor=south east,inner sep=.06mm] at (58.83,-35.16) {1};
+ \node[anchor=south east,inner sep=.06mm] at (63.83,-37.94) {5};
+ \draw (59.1,-45.4)--(59.1,-53.55)--(63.05,-53.55) (63.05,-51.97)--(63.05,-55.13);
+ \node[anchor=west] at (63.35,-53.55) {−12V};
+ \node[anchor=north east,inner sep=.05mm] at (58.75,-46.67) {4};
+ \draw (29.65,-54.98)--(44.55,-54.98)--(44.55,-44.22)
+       (44.55,-54.98)--(44.55,-57.96);
+ \CCATriangleGround{44.55}{-57.96}
+ \draw (29.65,-62.52)--(41.3,-62.52)--(41.3,-65.82) (37.15,-62.52)--(37.15,-54.98);
+ \CCATGround{41.3}{-65.82}
+\end{tikzpicture}

@@ -1,0 +1,17 @@
+\begin{tikzpicture}[x=.96mm,y=.96mm,every node/.append style={font=\fontsize{8.30bp}{9.4bp}\selectfont,inner sep=.39mm}]
+\path[use as bounding box](0,-1) rectangle(85,24);
+\draw[control wire](14,6)rectangle(28,23)(43,6)rectangle(57,23)(64,9)rectangle(72.5,20.5);
+\draw[control arrow](5,19)--(14,19);\node[left]at(5,19){$SVC$};
+\draw[control arrow](5,11)--(14,11);\node[left]at(5,11){$SVS$};
+\draw[control wire](14,19)--(18,19)(14,11)--(18,11);
+\node[above right]at(18,17.25){$CAS$};\node[right]at(18,11){$SCC$};
+\draw[control arrow](18.3,17.7)--(23.2,15.2)--(35.3,15.2)|-(43,19);
+\draw[control arrow](5,.7)--(35.3,.7)|-(43,11);\node[left]at(5,.7){$SVL$};
+\draw[control wire](43,19)--(47,19)(43,11)--(47,11);
+\node[above right]at(47,17.25){$CR$};\node[right]at(47,11){$CL$};
+\draw[control arrow](47.1,17.6)--(52,15.2)--node[above,pos=.73]{$SV$}(64,15.2);
+\node at(68.25,14.75){$SR$};
+\draw[control arrow](72.5,15.2)--node[above]{$CSV$}(83.4,15.2);
+\draw[control arrow](60.35,15.2)|-(83.7,1);
+\node[above]at(78.8,1){$SV$};
+\end{tikzpicture}

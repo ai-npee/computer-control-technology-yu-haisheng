@@ -1,0 +1,44 @@
+\begin{minipage}[b]{.480\linewidth}\centering
+\begin{tikzpicture}[x=.91mm,y=-.94mm]
+\path[use as bounding box](0,0)rectangle(83.8,44.2);
+\ccTerm{2.1}{22.55}\node[cc board lab,above=.62mm]at(2.9,22.55){信号};
+\ccEMInv{14.44}{22.55}{A}\ccEMInv{73.50}{16.06}{B}
+\draw[cc edge](2.56,22.55)--(14.44,22.55)(19.63,22.55)--(30.73,22.55)--(34.35,24.07)
+ (34.35,24.07)--(32.57,25.49)--(32.57,42.50)
+ (47.78,24.07)--(50.11,22.55)--(52.26,22.55)--(52.26,16.06)--(73.50,16.06)
+ (47.78,24.07)--(50.11,25.61)--(52.26,25.61)--(52.26,42.50)
+ (78.69,16.06)--(84.42,16.06);
+\ccEMTwist{34.35}{47.78}{24.07}
+\node[cc board lab,above=1.45mm]at(41.08,24.07){双绞线};
+\node[cc board lab,below=1.37mm]at(41.21,24.07){$R_{\mathrm p}$};
+\draw[cc edge](63.08,16.06)--(63.08,42.50);
+\draw[cc edge,fill=white](62.45,21.57)rectangle(63.70,26.43);
+\node[cc board lab,right=.78mm]at(64.03,24.01){$R$};
+\ccGnd{32.57}{42.50}\ccGnd{52.26}{42.50}\ccGnd{63.08}{42.50}\ccTerm{84.42}{16.06}
+\end{tikzpicture}
+\CCEMLinkedOnlyPart{fig0265a}{figcall0265a}
+\end{minipage}\hfill
+\begin{minipage}[b]{.480\linewidth}\centering
+\begin{tikzpicture}[x=.91mm,y=-.94mm]
+\path[use as bounding box](0,0)rectangle(84.2,44.2);
+\ccTerm{2.1}{22.55}\node[cc board lab,above=.62mm]at(2.9,22.55){信号};
+\ccEMInv{14.44}{22.55}{A}\ccEMInv{73.50}{16.06}{B}
+\draw[cc edge](2.56,22.55)--(14.44,22.55)(19.63,22.55)--(30.73,22.55)--(34.35,24.07)
+ (34.35,24.07)--(32.57,25.49)--(32.57,42.50)
+ (47.78,24.07)--(50.11,22.55)--(52.26,22.55)--(52.26,16.06)--(73.50,16.06)
+ (47.78,24.07)--(50.11,25.61)--(52.26,25.61)--(52.26,42.50)
+ (78.69,16.06)--(84.42,16.06)
+ (63.08,1.29)--(63.08,42.50);
+\ccEMTwist{34.35}{47.78}{24.07}
+\node[cc board lab,above=1.45mm]at(41.08,24.07){双绞线};
+\node[cc board lab,below=1.37mm]at(41.21,24.07){$R_{\mathrm p}$};
+\draw[cc edge,fill=white](62.45,6.80)rectangle(63.70,11.50)
+ (62.45,21.45)rectangle(63.70,26.15);
+\node[cc board lab,left=.66mm]at(62.45,9.15){$R_1$};
+\node[cc board lab,left=.66mm]at(62.45,23.8){$R_2$};
+\ccJoint{63.08}{16.06}\ccTerm{63.08}{1.29}
+\node[cc board lab,right=.53mm]at(63.08,1.29){$E_{\mathrm c}$};
+\ccGnd{32.57}{42.50}\ccGnd{52.26}{42.50}\ccGnd{63.08}{42.50}\ccTerm{84.42}{16.06}
+\end{tikzpicture}
+\CCEMLinkedOnlyPart{fig0265b}{figcall0265b}
+\end{minipage}

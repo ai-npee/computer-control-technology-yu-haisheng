@@ -1,0 +1,21 @@
+
+\bookpage{62}
+\noindent 时性强，但界面编写麻烦，需要了解底层硬件的详细信息，不支持 Windows 2000 及以上操作系统，实际工程中一般不采用；第二种是调用 MSCOMM 控件，编程方便，具有更完善的发送和接收功能；第三种是调用 Windows API 函数，使用 Windows 提供的通信函数编写应用程序，要求对 Windows API 函数有深入了解，编程较难，但程序可移植性强。
+
+\booksubsection{其他测控装置}{sub020503}
+\bookmajoritem{智能调节器}{itemCh02IntelligentRegulator}
+智能调节器是一种智能化、数字化的过程控制仪表，不仅可接收 DC 4～20mA 电流信号，还具有数字通信接口 RS-422/485、RS-232 等，可与上位机连成主从式通信网络，能完成生产过程 1～4 个回路直接数字控制任务。除了在控制系统中作为常规的单机控制器使用外，智能调节器在现代工业控制中还可以作组态使用，常常与上位机一起使用构成计算机监督控制系统。常用的智能调节器国外品牌有 SHIMADEN（日本岛电）、YAKOGAWA（日本横河）、HONEYWELL（美国霍尼韦尔）、OMRON（日本欧姆龙）以及 RKC（日本理化）等；国内品牌有厦门宇电自动化科技有限公司（厦门宇光）的 AI 系列。
+
+\bookparenitem{硬件构成}{itemIntelligentRegulatorHardware}
+智能调节器也被称为单回路数字调节器（Single Strategy Controller，SSC），其结构原理如\CCBFirstFig{fig0254}所示。
+\begin{bookfigure}{fig0254}{\CCBFigureReturn{fig0254}{智能调节器的结构原理}}
+  \input{art/fig0254.tex}
+\end{bookfigure}
+
+SSC 的硬件主要由 MPU 单元、过程 I/O 单元、PIA 单元、面板单元、编程单元、通信单元和硬手操单元等组成。
+
+MPU 单元是调节器的核心，它包括微处理器（或单片微机）、系统存储器（PROM/EPROM、EAPROM、RAM）、时钟、看门狗和接口电路等。PROM/EPROM 中固化有调节器的监控程序和功能程序。监控程序负责面板（键盘、显示器等）管理和巡回采样控制等。功能程序即各种运算、控制、通信子程序（模块）的集合。EAPROM 用来存放系统组态程序。系统组态程序是根据系统控制流程，抽取所需的运算、控制模块（固化在 PROM/EPROM 中）进行软连接而形成的。系统组态用编程单元完成，组态结果即系统组态程序写入 EAPROM。有些单回路数字调节器的系统组态程序固化在 EPROM 中。
+
+PIA（Peripheral Interface Adapter）单元是过程 I/O 单元、键盘及显示单元与 MPU 连接的桥梁电路，实现电气隔离与数据缓冲、锁存等功能。
+
+不同的系统组态程序能实现不同的控制过程，SSC 能通过编程组态的方法，方便地组建和修改控制系统，故又称为可编程序调节器。

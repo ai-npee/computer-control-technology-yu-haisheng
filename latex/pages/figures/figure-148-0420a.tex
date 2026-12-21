@@ -1,0 +1,12 @@
+\begin{tikzpicture}[x=6.75mm,y=88mm]
+ \draw[control arrow] (0,0)--(6.28,0) node[cce label,below] {\(t\)};
+ \draw[control arrow] (0,0)--(0,.46) node[cce label,left] {\(u\)};
+ \node[cce tick,below left] at (0,0) {\(0\)};
+ \foreach \x in {1,2,3,4,5}{
+  \draw[cce axis] (\x,0)--(\x,.014);
+  \node[cce tick,below] at(\x,0){\(\x T\)};}
+ \foreach \v in {.1,.2,.3,.4}{
+  \draw[cce axis] (0,\v)--(.20,\v);
+  \node[cce tick,left] at(0,\v){\(\pgfmathprintnumber[fixed,precision=1]{\v}\)};}
+ \draw[cce trace] (1,0)--(1,.38)--(2,.38)--(2,.02)--(3,.02)--(3,.09)--(5.72,.09);
+\end{tikzpicture}

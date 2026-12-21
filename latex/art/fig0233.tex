@@ -1,0 +1,70 @@
+
+\begin{minipage}[t]{.475\linewidth}
+\centering\vspace{0pt}
+\begin{tikzpicture}[cc analog picture]
+ \draw (0,0) rectangle(14.48,-54.5);
+ \node at (7.24,-8.75) {AD574A};
+ \foreach \y/\p/\lbl in {-17.13/10/,-23.45/8/,-30.2/12/{BIP OFF},-36.35/13/{$10\mathrm V_{\mathrm{IN}}$},-42.65/14/{$20\mathrm V_{\mathrm{IN}}$},-48.85/9/AGND}{
+   \node[anchor=west] at (.26,\y) {\p};
+   \node[anchor=south east,inner sep=.24mm] at (-.15,\y) {\lbl};
+ }
+ \draw (-24.1,-17.13)--(-15.45,-17.13) (-11.15,-17.13)--(0,-17.13)
+       (-24.1,-17.13)|-(0,-23.45) (-13.3,-17.13)--(-13.3,-10.95)--(-6.25,-10.95)--(-6.25,-17.13);
+ \draw (-15.45,-17.86) rectangle(-11.15,-16.4);
+ \draw[cc analog arrow] (-13.3,-11.3)--(-13.3,-16.42);
+ \node[anchor=south east,inner sep=.15mm] at (-14.23,-16.30) {100\(\Omega\)};
+ \node[anchor=north] at (-13.3,-18.03) {量程调整};
+ \draw (-40,-5.35)--(-32.6,-5.35) (-28.25,-5.35)--(-21.1,-5.35);
+ \draw (-32.6,-6.08) rectangle(-28.25,-4.62);
+ \CCAOpen{(-40,-5.35)}\CCAOpen{(-21.1,-5.35)}
+ \node[anchor=east] at(-40.55,-5.35){12V};
+ \node[anchor=west] at(-20.55,-5.35){−12V};
+ \node[anchor=south] at(-30.45,-4.42){零点调整};
+ \node[anchor=north east] at(-31.24,-6.18){100k\(\Omega\)};
+ \draw (-30.45,-18.3)--(-30.45,-30.2) (-30.45,-13.95)--(-30.45,-8.71);
+ \draw[cc analog arrow](-30.45,-8.71)--(-30.45,-6.03);
+ \draw (-31.18,-18.3) rectangle(-29.72,-13.95);
+ \node[anchor=east] at(-31.44,-16.12){100k\(\Omega\)};
+ \draw (-45.05,-36.25)--(-45.05,-30.2)--(-39.6,-30.2) (-35.2,-30.2)--(0,-30.2);
+ \draw (-39.6,-30.93) rectangle(-35.2,-29.47);
+ \node[anchor=south] at(-37.4,-29.3){100\(\Omega\)};
+ \CCATriangleGround{-45.05}{-36.25}
+ \draw (-14.75,-36.35)--(0,-36.35) (-14.75,-42.65)--(0,-42.65) (-14.75,-48.85)--(0,-48.85);
+ \foreach \yy in {-36.35,-42.65,-48.85}{\CCAOpen{(-14.75,\yy)}}
+ \node[anchor=east] at(-15.5,-36.35){0～10V 输入};
+ \node[anchor=east] at(-15.5,-42.65){0～20V 输入};
+ \draw (-14.75,-48.85)--(-14.75,-52.2);
+ \CCATriangleGround{-14.75}{-52.2}
+\end{tikzpicture}\par\CCASubcap{fig0233a}{figcall0233}{单极性}
+\end{minipage}\hfill
+\begin{minipage}[t]{.475\linewidth}
+\centering\vspace{0pt}
+\begin{tikzpicture}[cc analog picture]
+ \draw (0,0) rectangle (14.55,-54.5);
+ \node at (7.27,-8.4) {AD574A};
+ \foreach \y/\p/\lbl in {-17.13/10/{REF IN},-23.45/8/{REF OUT},-30.2/12/{BIP OFF},-36.35/13/{$10\mathrm V_{\mathrm{IN}}$},-42.65/14/{$20\mathrm V_{\mathrm{IN}}$},-48.85/9/AGND}{
+   \node[anchor=west] at (.26,\y) {\p};
+   \node[anchor=south east,inner sep=.24mm] at (-.15,\y) {\lbl};
+ }
+ \draw (-39.15,-17.13)--(-33.8,-17.13) (-29.3,-17.13)--(0,-17.13)
+       (-39.15,-17.13)--(-39.15,-30.2) (-39.15,-23.45)--(0,-23.45)
+       (-39.15,-30.2)--(-33.8,-30.2) (-29.3,-30.2)--(0,-30.2);
+ \draw (-33.8,-17.86) rectangle(-29.3,-16.4)
+       (-33.8,-30.93) rectangle(-29.3,-29.47);
+ \draw (-22.2,-17.13)--(-22.2,-21.15)--(-31.56,-21.15) (-22.2,-30.2)--(-22.2,-34.2)--(-31.56,-34.2);
+ \draw[cc analog arrow] (-31.56,-21.15)--(-31.56,-17.78);
+ \draw[cc analog arrow] (-31.56,-34.2)--(-31.56,-30.84);
+ \node[anchor=south] at (-31.56,-16.28) {量程调整};
+ \node[anchor=north east] at (-30.96,-17.85) {\phantom{100\(\Omega\)}};
+ \node[overlay,anchor=north east] at (-32.33,-18.27) {100\(\Omega\)};
+ \node[anchor=south] at (-31.56,-29.35) {零点调整};
+ \node[anchor=north east] at (-30.96,-30.92) {\phantom{100\(\Omega\)}};
+ \node[overlay,anchor=north east] at (-32.33,-31.34) {100\(\Omega\)};
+ \draw (-14.75,-36.35)--(0,-36.35) (-14.75,-42.65)--(0,-42.65) (-14.75,-48.85)--(0,-48.85);
+ \foreach \yy in {-36.35,-42.65,-48.85}{\CCAOpen{(-14.75,\yy)}}
+ \node[anchor=east] at(-15.52,-36.35){−5～5V 输入};
+ \node[anchor=east] at(-15.52,-42.65){−10～10V 输入};
+ \draw (-14.75,-48.85)--(-14.75,-52.2);
+ \CCATriangleGround{-14.75}{-52.2}
+\end{tikzpicture}\par\CCASubcap{fig0233b}{figcall0233}{双极性}
+\end{minipage}

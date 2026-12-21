@@ -1,0 +1,21 @@
+\begin{tikzpicture}[cc soft picture,x=1mm,y=-1mm]
+\path[use as bounding box] (0,-1.6) rectangle(96.5,30.4);
+\draw[cc soft wire] (23.9,.9) rectangle(32.9,20.15);
+\node[anchor=east,inner sep=.20mm] at (14.6,2.65){输入电压 \(V\)};
+\node[anchor=east,inner sep=.20mm] at (14.6,8.34){基准电压 \(V_{\mathrm R}\)};
+\draw[cc soft wire] (14.75,2.65)--(26.12,2.65);
+\draw[cc soft wire] (14.75,8.34)--(26.12,8.34);
+\draw[cc soft wire] (26.12,15.75)--(19.57,15.75)--(19.57,18.98);
+\draw[cc soft wire] (18.17,18.98)--(20.97,18.98)--(19.57,21.72)--cycle;
+\foreach \y in {2.65,8.34,15.75}\fill[ControlGraph] (26.12,\y) circle[radius=.43mm];
+\draw[cc soft arrow] (32.9,9.95)--(27.6,4.45);
+\foreach \x in {25.3,28.1,30.74}
+ \draw[cc soft wire] (\x,20.15)--(\x,26.2);
+\node[anchor=north,inner sep=0pt] at (28.1,26.6){控制信号};
+\node[cc soft box,minimum width=23.2mm,minimum height=5.35mm] (amp) at (48.77,9.95){输入及放大电路};
+\node[cc soft box,minimum width=14.3mm,minimum height=5.35mm] (ad) at (72.06,9.95){A-D转换};
+\node[cc soft box,minimum width=11.49mm,minimum height=5.35mm] (cpu) at (89.66,9.95){计算机};
+\draw[cc soft arrow] (32.9,9.95)--(amp.west);
+\draw[cc soft arrow] (amp.east)--(ad.west);
+\draw[cc soft arrow] (ad.east)--(cpu.west);
+\end{tikzpicture}

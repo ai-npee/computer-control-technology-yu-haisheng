@@ -1,0 +1,26 @@
+
+% 原印 39；续孔径误差算例（无例牌），页尾保持器下降率续 40。
+\bookpage{39}
+\noindent 换精度内，则允许转换的正弦波模拟信号的最大频率为
+\[
+ f=\frac{0.1}{2\pi\times10\times10^{-6}\times100\mathrm s}\approx16\mathrm{Hz}
+\]
+
+为了提高模拟量输入信号的频率范围，以适应某些随时间变化较快的信号的要求，可采用带有保持电路的采样器，即采样保持器。
+
+\bookstepitem{stepSampleHoldPrinciple}采样保持原理
+
+\CCAShape{3}{2}{80mm}\CCASideFigure{77mm}{19.3mm}{fig0228}{\bookref{figcall0228}{采样保持器的组成}}{art/fig0228.tex}%
+A-D 转换过程（即采样信号的量化过程）需要时间，这个时间称为 A-D 转换时间。在 A-D 转换期间，如果输入信号变化较大，就会引起转换误差。所以，一般情况下采样信号都不直接送至 A-D 转换器转换，还需加保持器作信号保持。保持器把 \(t=kT\) 时刻的采样值保持到 A-D 转换结束。\(T\) 为采样周期，\(k=0,\ 1,\ 2,\ \ldots\)，为采样序号。
+
+\CCAShape{0}{6}{80mm}%
+采样保持器的基本组成电路如\CCAFirstFig{fig0228}{figcall0228}所示，由输入/输出缓冲器 \(\mathrm A_1\)、\(\mathrm A_2\) 和采样开关 S、保持电容 \(C_{\mathrm H}\) 等组成。采样时，S 闭合，\(V_{\mathrm{IN}}\) 通过 \(\mathrm A_1\) 对 \(C_{\mathrm H}\) 快速充电，\(V_{\mathrm{OUT}}\) 跟随 \(V_{\mathrm{IN}}\)；保持期间，S 断开，由于 \(\mathrm A_2\) 的输入阻抗很高，理想情况下 \(V_{\mathrm{OUT}}=V_{\mathrm C}\) 保持不变，采样保持器一旦进入保持期，便应立即启动 A-D 转换器，保证 A-D 转换期间输入恒定。
+
+\bookstepitem{stepCommercialHold}常用的采样保持器
+
+常用的集成采样保持器有 AD582（原理结构如\CCAFirstFig{fig0229a}{figcall0229a}所示）、LF398（原理结构如\CCAFirstFig{fig0229b}{figcall0229b}所示）。采用 TTL 逻辑电平控制采样和保持。LF398 的采样控制电平为“1”，保持电平为“0”，AD582 相反。OFFSET 用于零位调整。保持电容 \(C_{\mathrm H}\) 通常是外接的，其取值与采样频率和精度有关，常选 510～1000pF。减小 \(C_{\mathrm H}\) 可提高采样频率，但会降低精度。一般选用聚苯乙烯、聚四氟乙烯等高质量电容器作 \(C_{\mathrm H}\)。逻辑电平基准输入端（AD582 的第 11 引脚、LF398 的第 7 引脚）能使逻辑电平采样保持控制输入端（AD582 的第 12 引脚、LF398 的第 8 引脚）与各种逻辑电平兼容。当逻辑电平基准输入端接地时，逻辑电平采样保持控制输入端与 TTL 电平兼容。
+
+选择采样保持器的主要因素有获取时间、电压下降率等。LF398 的 \(C_{\mathrm H}\) 取 \(0.01\mu\mathrm F\) 时，信号达到 0.01\% 精度所需的获取时间（采样时间）为 \(25\mu\mathrm s\)，保持期间的输出电压下降率为
+\begin{bookfigure}{fig0229}{常用集成采样保持器的原理结构}
+  \input{art/fig0229.tex}
+\end{bookfigure}

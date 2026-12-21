@@ -1,0 +1,57 @@
+\bookpage{221}%
+\CCHPage{15.18}{2.25}\CCHDenseVectors
+\noindent 影响的预测。
+
+式\bookeqref{eq0627}可进一步写成向量的形式：
+\begin{equation}\label{eq0628}
+ \CCHb y_{\mathrm m}(k+1)=\hat a_{\mathrm s}\CCHb u(k)
+     +\CCHb A_1\Delta\CCHb u_1(k)+\CCHb A_2\Delta\CCHb u_2(k+1)
+\end{equation}
+\noindent 式中
+\[
+ \begin{aligned}
+ \CCHb y_{\mathrm m}(k+1)&=(y_{\mathrm m}(k+1),y_{\mathrm m}(k+2),\cdots,y_{\mathrm m}(k+P))^{\mathrm T}\\
+ \CCHb u(k)&=(u(k-N),u(k-N+1),\cdots,u(k-N+P-1))^{\mathrm T}\\
+ \Delta\CCHb u_1(k)&=(\Delta u(k-N+1),\Delta u(k-N+2),\cdots,\Delta u(k-1))^{\mathrm T}\\
+ \Delta\CCHb u_2(k)&=(\Delta u(k),\Delta u(k+1),\cdots,\Delta u(k+P-1))^{\mathrm T}
+ \end{aligned}
+\]
+\[
+ \CCHb A_1=\CCHHistory{a}_{P\times(N-1)}\qquad
+ \CCHb A_2=\CCHTriangular{a}_{P\times P}
+\]
+\bookmajoritem{基于脉冲响应的开环预测模型}{item060402-impulse-prediction}
+针对\CCHPartRef{fig0618b}{6-18b}所示的被控对象脉冲响应，设预测步长为 $P$，预测模型的输出为 $y_{\mathrm m}$，则根据内部模型计算获得从 $k$ 时刻起到 $P$ 时刻的预测输出 $y_{\mathrm m}(k+i)$ 为
+\begin{equation}\label{eq0629}
+ y_{\mathrm m}(k+i)=\sum_{j=1}^N\hat h_j u(k+i-j),\quad i=1,2,\cdots,P
+\end{equation}
+\noindent 也可写成
+\begin{equation}\label{eq0630}
+ y_{\mathrm m}(k+i-1)=\sum_{j=1}^N\hat h_j u(k+i-j-1),\quad i=1,2,\cdots,P-1
+\end{equation}
+由式\bookeqref{eq0629}减去式\bookeqref{eq0630}，则可得到控制增量式
+\begin{equation}\label{eq0631}
+ y_{\mathrm m}(k+i)=y_{\mathrm m}(k+i-1)+\sum_{j=1}^N\hat h_j\Delta u(k+i-j)
+\end{equation}
+\noindent 式中，被控对象输入增量 $\Delta u(k+i-j)=u(k+i-j)-u(k+i-j-1)$。
+
+式\bookeqref{eq0631}可进一步写成向量的形式：
+\begin{equation}\label{eq0632}
+ \CCHb y_{\mathrm m}(k+1)=\CCHb H_1\CCHb u_1(k)+\CCHb H_2\CCHb u_2(k+1)
+\end{equation}
+\noindent 式中
+\[
+ \begin{aligned}
+ \CCHb y_{\mathrm m}(k+1)&=(y_{\mathrm m}(k+1),y_{\mathrm m}(k+2),\cdots,y_{\mathrm m}(k+P))^{\mathrm T}\\
+ \CCHb u_1(k)&=(u(k-N+1),u(k-N+2),\cdots,u(k-1))^{\mathrm T}\\
+ \CCHb u_2(k+1)&=(u(k),u(k+1),\cdots,u(k+P-1))^{\mathrm T}
+ \end{aligned}
+\]
+\[
+ \CCHb H_1=\CCHHistory{h}_{P\times(N-1)}\qquad
+ \CCHb H_2=\CCHTriangular{h}_{P\times P}
+\]
+上述式\bookeqref{eq0628}和式\bookeqref{eq0632}是分别根据被控对象阶跃响应和脉冲响应得到的 $k$ 时刻的预测模型，它们完全依赖于被控对象的内部模型，而与被控对象的 $k$ 时刻的实际输出无关，所以称为开环预测模型。
+
+\bookmajoritem{闭环预测模型}{item060402-feedback-prediction}
+由于被控制对象的非线性、时变及随机干扰，使得预测模型的预测输出值 $y_{\mathrm m}(k)$ 与被%

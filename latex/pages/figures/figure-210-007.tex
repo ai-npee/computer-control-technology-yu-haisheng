@@ -1,0 +1,20 @@
+\begin{tikzpicture}[x=10.6mm,y=9mm,cc6diagram]
+ \node[cc6sum] (a) at (2.72,1.37){};
+ \node[cc6sum] (b) at (6.43,1.37){};
+ \node[cc6box,minimum width=14.1mm] (nc) at (4.60,2.71){NNC};
+ \node[cc6box,minimum width=14.1mm] (base) at (4.60,1.37){控制器};
+ \node[cc6box,minimum width=13.0mm] (obj) at (8.19,1.37){对象};
+ \draw[cc6arr] (.52,1.37)--node[above,pos=.2]{\(r(t)\)}(a.west);
+ \draw[cc6arr] (1.67,1.37)|-(nc.west);
+ \draw[cc6arr] (a.east)--node[above]{\(e(t)\)}(base.west);
+ \draw[cc6arr] (base.east)--node[below]{\(u_1(t)\)}(b.west);
+ \draw[cc6arr] (nc.east)--(6.43,2.71)--(b.north);
+ \node[anchor=west] at (6.47,2.08){\(u_2(t)\)};
+ \draw[cc6arr] (b.east)--node[below]{\(u(t)\)}(obj.west);
+ \draw[cc6arr] (obj.east)--node[above]{\(y(t)\)}(10.24,1.37);
+ \draw[cc6arr] (9.50,1.37)--(9.50,.14)--(2.72,.14)--(a.south);
+ \draw (5.58,1.37)--(5.58,2.12)--(5.00,2.41);
+ \draw[cc6arr] (4.10,3.05)--(3.69,3.40);
+ \node at (2.37,1.59){\(+\)}; \node at (2.50,1.00){\(-\)};
+ \node at (6.10,1.60){\(+\)}; \node at (6.60,1.82){\(+\)};
+\end{tikzpicture}

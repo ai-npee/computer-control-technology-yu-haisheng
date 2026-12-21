@@ -1,0 +1,28 @@
+% 原印第27页。前条续完，另启第2.2.2小节。
+\bookpage{27}
+控制总线中，\bookCCLow{IOR}、\bookCCLow{IOW} 通过 74HCT125 驱动，控制板内有关信号。
+
+\bookparenitem{端口及其读/写控制}{it020201DC}
+输入/输出端口的读/写控制，由 \(\overline{\mathrm Y}_0\)、\(\overline{\mathrm Y}_1\)、\(\overline{\mathrm Y}_2\)、\(\overline{\mathrm Y}_3\) 等译码输出信号与 \bookCCLow{IOR}、\bookCCLow{IOW} 组合控制端口的读/写操作。
+
+\booksubsection{外部总线接口扩展技术}{sub020202}
+\bookmajoritem{平衡与不平衡传输方式}{it020202A}
+串行数据传输的线路通常有两种方式，即平衡方式与不平衡方式，其电气接口电路如\par
+\noindent
+\begin{minipage}[t]{.392\linewidth}
+\noindent\bookmarklocal{callFig0204}\bookfigref{fig0204}所示。不平衡方式是用单线传输信号，以地线作为信号的回路，接收器是用单线输入信号的；平衡方式是用双绞线传输信号，信号在双绞线中自成回路不通过地线，接收器是用双端差分方式输入信号的。在不平衡方式中，信号线上所感应到的干扰和地线上的干扰将叠加后影响到接收信号；而在平衡方式中，双绞线上所感应的干扰相互抵消，地线上的干扰又不影响接收端。因此平衡传输方式在抗干扰方面有较良好的性能，并适合较远距离的数据传输。
+\end{minipage}\hfill
+\begin{minipage}[t]{.583\linewidth}
+\vspace{0pt}\bookfigurestart{fig0204}\centering
+\input{pages/figures/figure-027-004.tex}
+\bookfigurecaption{\bookref{callFig0204}{串行数据传输的电气接口电路}}
+\end{minipage}\par
+
+RS-232C 的电气接口使用了不平衡的发送器和接收器，是单端双极性电源供电电路，其原理如\bookfigref{fig0204a}所示。每个信号只有一根导线，两个传输方向仅有一个信号地线；可能在各信号成分间产生干扰。这种电路有较大的局限性，其速度和距离均受到限制。所以 RS-232C 规定其最高速率为 19.2\,kbit/s，最大距离为 15\,m。
+
+\bookmajoritem{RS-422A/RS-485}{it020202B}
+为了解决上述地电平的电位差问题，RS-422A 采用平衡驱动和差分接收方法，从根本上消除信号地线。这种驱动器相当于两个单端驱动器，它们的输入是同一个信号，而其中一个驱动器的输出正好与另一个反相。当干扰信号作为共模信号出现时，接收器则接收差分输入电压。只要接收器具有足够的抗共模电压工作范围，它就能识别这两种信号而正确接收传送信息。
+
+RS-422A 标准规定了差分平衡的电气接口，如\bookfigref{fig0204b}所示。它能够在较长距离内明显地提高数据速率，能够在 1200\,m 距离内把速率提高到 100\,kbit/s，或在较短距离内提高到 10\,Mbit/s。这种性能的改善是由于平衡结构的优点而产生的，这种差分平衡结构能从地线的干扰中分离出有效信号。实际上，差分接收器可以区分 0.20\,V 以上的电位差，因此，可不受对地参考系统之地电位的波动和共模电路电磁干扰的影响。
+
+采用 RS-422A，实现两点之间远程通信时，其连接方式如\bookmarklocal{callFig0205A}\bookfigref{fig0205a}所示，需要两对平衡差分电路形成全双工传输电路。

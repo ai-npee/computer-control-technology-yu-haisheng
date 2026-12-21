@@ -1,0 +1,28 @@
+\begin{tikzpicture}[x=1mm,y=1mm,
+ b/.style={control block,minimum width=0mm,minimum height=5.75mm,inner sep=.38mm,
+          font=\fontsize{8.75bp}{9.65bp}\selectfont}]
+\node[b,minimum width=38mm] (top) at (47.9,54.7) {总控模块};
+\node[b,minimum width=37.6mm] (routine) at (19.45,39.9) {非实时管理类模块};
+\node[b,minimum width=37.6mm] (urgent) at (74.65,39.9) {实时控制类模块};
+\draw[control wire] (top.south)--(47.9,47.25)
+ (17.5,47.25)--(76,47.25)
+ (17.5,47.25)--(17.5,42.775)
+ (76,47.25)--(76,42.775);
+\draw[control wire] (routine.south)--(19.45,32.8)
+ (2.6,32.8)--(35.1,32.8)
+ (76,37.025)--(76,32.8)
+ (53.6,32.8)--(96.3,32.8);
+\foreach \x/\y/\txt in {
+ 2.6/27.2/{系\\统\\参\\数\\设\\置},
+ 13.55/18.4/{系\\统\\诊\\断},
+ 24.55/18.4/{系\\统\\通\\信},
+ 35.1/27.2/{NC\\程\\序\\编\\辑},
+ 53.6/27.2/{加\\工\\程\\序\\解\\释},
+ 65.3/18.4/{伺\\服\\运\\动},
+ 76.0/18.4/{运\\动\\计\\算},
+ 86.65/18.4/{数\\据\\采\\集},
+ 96.3/27.2/{PLC\\逻\\辑\\控\\制}}{
+ \node[b,minimum width=5.5mm,minimum height=\y mm,anchor=north] (leaf) at (\x,28.95) {\txt};
+ \draw[control wire] (\x,32.8)--(leaf.north);
+}
+\end{tikzpicture}

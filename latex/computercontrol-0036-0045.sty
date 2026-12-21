@@ -1,0 +1,58 @@
+
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{computercontrol-0036-0045}[2026/12/21 Analogue process-channel vector and diagram flow support]
+\RequirePackage{tikz,tabularx,booktabs,array,multirow}
+\usetikzlibrary{arrows.meta,calc,positioning}
+\tikzset{
+  cc analog picture/.style={x=1mm,y=1mm,line width=.38pt,
+    line cap=round,line join=round,every node/.style={inner sep=.22mm,
+       outer sep=0pt,font=\fontsize{8.25bp}{9.6bp}\selectfont,align=center}},
+  cc analog arrow/.style={-{Stealth[length=1.52mm,width=.96mm]}},
+  cc analog block/.style={draw,align=center,inner sep=.5mm},
+  cc analog dash/.style={dash pattern=on 9mm off .65mm on .65mm off .65mm},
+}
+\newcommand\CCAOpen[1]{\draw[fill=white] #1 circle[radius=.55mm];}
+\newcommand\CCADot[1]{\fill #1 circle[radius=.40mm];}
+\newcommand\CCATriangleGround[2]{\draw (#1,#2)--++(-1.6,0)--++(1.6,-2.9)--++(1.6,2.9)--cycle;}
+\newcommand\CCAGround[2]{\draw (#1-1.55,#2)--(#1+1.55,#2) (#1-1.00,#2-.65)--(#1+1.00,#2-.65) (#1-.52,#2-1.25)--(#1+.52,#2-1.25);}
+\newcommand\CCATGround[2]{\draw (#1-1.55,#2)--(#1+1.55,#2);}
+\newcommand\CCAOp[4]{%
+  \begin{scope}[shift={(#1,#2)},scale=#3]%
+  \draw (0,6)--(0,-6)--(10,0)--cycle;
+  \node[anchor=west] at (.18,2.75) {$-$};
+  \node[anchor=west] at (.18,-2.75) {$+$};
+  \node at (4.25,0){#4};
+  \end{scope}%
+}
+\newcommand\CCABar[1]{\ensuremath{\overline{\mathrm{#1}}}}
+\newcommand\CCAFirstFig[2]{\bookmarklocal{#2}\bookfigref{#1}}
+\newcommand\CCAFirstTab[2]{\bookmarklocal{#2}\booktabref{#1}}
+\newcommand\CCASubcap[3]{\booksubcaption{#1}\bookref{#2}{\,#3}}
+% Original right-side figures occupy a rectangle; these opt-in paragraphs wrap it
+% without giving its anchors false pages or shrinking unrelated formulas.
+\ExplSyntaxOn
+\NewDocumentCommand \CCAShape {mmm}
+ {
+  \tex_parshape:D \int_eval:n {#1+#2+1}~
+  \prg_replicate:nn {#1}{0pt~\dim_use:N\linewidth~}
+  \prg_replicate:nn {#2}{0pt~\dim_eval:n{\linewidth-#3}~}
+  0pt~\dim_use:N\linewidth~
+ }
+\ExplSyntaxOff
+\NewDocumentCommand \CCASideFigure {O{\parindent} m m m m m}{%
+  \leavevmode\makebox[0pt][l]{%
+    \hspace*{\dimexpr\linewidth-#1-#2\relax}%
+    \raisebox{\dimexpr-#3-\height\relax}[0pt][0pt]{%
+      \begin{minipage}[t]{#2}%
+        \begin{bookfigure}{#4}{#5}\input{#6}\end{bookfigure}%
+      \end{minipage}}%
+  }\ignorespaces
+}
+\newenvironment{analogasm}{%
+  \par\noindent\hspace*{2\ccwd}%
+  \begingroup\setlength{\tabcolsep}{0pt}%
+  \fontsize{11.05bp}{16.12bp}\selectfont
+  \begin{tabular}{@{}p{21mm}p{16mm}l@{}}%
+}{%
+  \end{tabular}\endgroup\par\ignorespacesafterend
+}

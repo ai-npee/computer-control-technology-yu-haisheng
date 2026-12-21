@@ -1,0 +1,47 @@
+\bookpage{223}%
+\CCHPage{16.1}{2.85}
+由预测控制算法求出一组 $M$ 个控制量 $\CCHb u(k)=[u(k),u(k+1),\cdots,u(k+M-1)]^{\mathrm T}$，使选定的目标函数最优，此处 $M$ 称为控制步长。目标函数可以取不同形式，如
+\begin{equation}\label{eq0638}
+ J=\sum_{i=1}^P[y_{\mathrm p}(k+i)-y_{\mathrm r}(k+i)]^2\omega_i
+\end{equation}
+\noindent 式中，$\omega_i$ 为非负的加权系数，用来调整将来各采样时刻误差在品质指标 $J$ 中所占的比例。
+
+由于参考轨迹已定，可以选取常用的优化方法，如最小二乘法、梯度法等。通过优化求解得到现时刻的一组最优控制输入 $[u(k),u(k+1),\cdots,u(k+M-1)]$，只将其中第一个控制输入 $u(k)$ 作用于被控对象。等到下一个采样时刻（$k+1$），再根据采集到的被控对象输出 $y(k+1)$，重新进行优化求解，又得到一组最优控制输入，也只将其中第一个控制输入 $u(k+1)$ 作用于被控对象。如此类推，不断滚动优化，始终把优化建立在实际的基础上，有效地克服对象中一些不确定的因素，使系统具有较好的鲁棒性。尽管这种滚动优化在有限时域内进行，优化目标有一定的局限性，得到的是全局次优解，但能够及时考虑到模型失配等不确定的因素，这一点对复杂的工业生产过程的应用尤为重要。
+
+\bookmajoritem{动态矩阵控制（DMC）}{item060403-dmc}
+动态矩阵控制具有算法简单、计算量小和鲁棒性强等特点。动态矩阵控制算法首先要建立 DMC 预测模型，然后按照滚动优化和反馈校正的步骤实现预测控制。
+
+动态矩阵控制算法的脉冲响应离散卷积模型为
+\[
+ \CCHb y_{\mathrm p}(k+1)=\CCHb h_0 y(k)+\CCHb p+\CCHb A\Delta\CCHb u(k+1)
+\]
+\noindent 设预测步长为 $P$，控制步长为 $M$，取 $M<P$，则式中 $\CCHb A\Delta\CCHb u(k+1)$ 项分别表示为
+\begin{equation}\label{eq0639}
+ \Delta\CCHb u=(\Delta u(k),\Delta u(k+1),\cdots,\Delta u(k+M-1))^{\mathrm T}
+\end{equation}
+\[
+ \CCHb A=\begin{CCHMatrix}
+ \hat a_1&&&\\
+ \hat a_2&\hat a_1&0&\\
+ \vdots&\vdots&\ddots&\\
+ \hat a_M&\hat a_{M-1}&\cdots&\hat a_1\\
+ \vdots&\vdots&\ddots&\\
+ \hat a_P&\hat a_{P-1}&\cdots&\hat a_{P-M+1}
+ \end{CCHMatrix}_{P\times M}
+\]
+若采用式\bookeqref{eq0627}中的参考轨迹，则系统的误差方程为
+\begin{equation}\label{eq0640}
+ \CCHb e=\CCHb y_{\mathrm r}-\CCHb y_{\mathrm p}=
+ \begin{CCHMatrix}1-\alpha\\1-\alpha^2\\\vdots\\1-\alpha^P\end{CCHMatrix}
+ [y_{\mathrm{sp}}-y(k)]-\CCHb A\Delta\CCHb u-\CCHb p
+\end{equation}
+令
+\[
+ \CCHb e'=\begin{CCHMatrix}(1-\alpha)e_k-p_1\\(1-\alpha^2)e_k-p_2\\\vdots\\(1-\alpha^P)e_k-p_P\end{CCHMatrix}
+\]
+\noindent 式中，$e_k=y_{\mathrm{sp}}-y(k)$，表示 $k$ 时刻设定值与实际输出值之差。
+
+则式\bookeqref{eq0640}可改写为
+\begin{equation}\label{eq0641}
+ \CCHb e=-\CCHb A\Delta\CCHb u+\CCHb e'
+\end{equation}

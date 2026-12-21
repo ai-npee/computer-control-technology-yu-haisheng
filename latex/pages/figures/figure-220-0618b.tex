@@ -1,0 +1,19 @@
+\begin{tikzpicture}[x=1mm,y=.946mm]
+ \draw[cch axis](0,0)--(47.0,0);
+ \draw[cch axis](0,0)--(0,43);
+ \draw[cch dash](0,32.9)--(12.0,32.9)--(12.0,0)
+   (0,15.9)--(2.4,15.9)--(2.4,0);
+ \draw[cch curve](0,0)
+  .. controls(.42,5.3)and(1.20,11.22)..(2.4,15.9)
+  .. controls(3.52,22.4)and(5.35,33.9)..(7.51,36.86)
+  .. controls(9.27,38.05)and(10.65,35.35)..(12.0,32.9)
+  .. controls(15.24,26.5)and(20.10,13.3)..(27.8,6.15)
+  .. controls(32.0,1.90)and(37.7,.79)..(43.0,.28);
+ \node[cch label,below left]at(0,0){\(0\)};
+ \node[cch label,below]at(2.4,0){\(1\)};
+ \node[cch label,below]at(12,0){\(j\)};
+ \node[cch label,below right]at(42.1,0){\(t(nT)\)};
+ \node[cch label,left]at(0,41.15){\(y(t)\)};
+ \node[cch label,left]at(0,33.05){\(\hat h_j\)};
+ \node[cch label,left]at(0,15.95){\(\hat h_1\)};
+\end{tikzpicture}

@@ -1,0 +1,33 @@
+\bookpage{164}%
+\CCFPage{16.1}{3.5}
+\booksubsection{数字解耦控制算法}{sub040702}
+当采用计算机控制时，\bookfigref{fig0438}所对应的离散化形式如\bookmarklocal{fig0440-call}\bookfigref{fig0440}所示。图中，$D_1(z)$、$D_2(z)$ 分别为回路 1 和回路 2 的控制器脉冲传递函数，$F_{11}(z)$、$F_{12}(z)$、$F_{21}(z)$、$F_{22}(z)$ 为解耦补偿装置的脉冲传递函数，$H(s)$ 为零阶保持器的传递函数，并有广义对象的脉冲传递函数为
+\[
+ \begin{aligned}
+ G_{11}(z)&=Z[H(s)G_{11}(s)],\quad &G_{12}(z)&=Z[H(s)G_{12}(s)]\\
+ G_{21}(z)&=Z[H(s)G_{21}(s)],\quad &G_{22}(z)&=Z[H(s)G_{22}(s)]
+ \end{aligned}
+\]
+\CCFArt{fig0440}{figure-164-0440}{\bookref{fig0440-call}{计算机解耦控制系统框图}}
+\noindent 由\bookfigref{fig0440}可得
+\begin{equation}\label{eq04166}
+ \CCFColumn{Y}{z}=\CCFMat{G}{z}\CCFColumn{P}{z}
+\end{equation}
+\begin{equation}\label{eq04167}
+ \CCFColumn{P}{z}=\CCFMat{F}{z}\CCFColumn{U}{z}
+\end{equation}
+\noindent 由式\bookeqref{eq04166}和式\bookeqref{eq04167}可得
+\begin{equation}\label{eq04168}
+ \CCFColumn{Y}{z}=\CCFMat{G}{z}\CCFMat{F}{z}\CCFColumn{U}{z}
+\end{equation}
+\noindent 根据解耦控制的条件，知
+\begin{equation}\label{eq04169}
+ \CCFMat{G}{z}\CCFMat{F}{z}=\CCFDiag{G}{z}
+\end{equation}
+\noindent 由此，可求得解耦补偿矩阵为
+\begin{equation}\label{eq04170}
+ \CCFMat{F}{z}=\CCFMat{G}{z}^{-1}\CCFDiag{G}{z}
+\end{equation}
+\noindent 将式\bookeqref{eq04170}的解耦补偿矩阵 $\bm F(z)$ 化为差分方程形式，即可用计算机编程来实现。
+
+以上解耦控制方法，虽然是以两变量控制系统为例来讨论的，但对三变量以上相联系的系统，解耦控制方法同样适用。

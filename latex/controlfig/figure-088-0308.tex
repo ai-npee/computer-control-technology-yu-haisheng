@@ -1,0 +1,16 @@
+% 图 3-8；10 步及各格坐标与原题解的表 3-3 一致。
+\begin{tikzpicture}[x=6.75mm,y=6.10mm,>=latex,font=\small]
+ \draw[->] (0,0)--(7.02,0) node[below left] {$x$};
+ \draw[->] (0,0)--(0,5.1) node[left] {$y$};
+ \node[below left,inner sep=0.5pt] at (0,0) {$0$};
+ \foreach \a in {1,...,6}{\draw (\a,.16)--(\a,0) node[below] {\a};}
+ \foreach \b in {1,...,4}{\draw (.20,\b)--(0,\b) node[left] {\b};}
+ \draw[semithick] (0,0)--(6,4) node[right] {$A$};
+ \foreach \xa/\ya/\xb/\yb/\at [count=\s] in {0/0/1/0/below,1/0/1/1/right,
+   1/1/2/1/above,2/1/2/2/below right,2/2/3/2/above,
+   3/2/4/2/below,4/2/4/3/right,4/3/5/3/above left,
+   5/3/5/4/right,5/4/6/4/above left}{
+   \draw[->] (\xa,\ya)--(\xb,\yb) node[pos=.47,\at,inner sep=.65pt] {\scriptsize\s};
+ }
+\end{tikzpicture}
+

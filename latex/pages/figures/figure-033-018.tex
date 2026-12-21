@@ -1,0 +1,27 @@
+\begin{tikzpicture}[x=1mm,y=-1mm]
+\path[use as bounding box](0,0)rectangle(116.3,40.55);
+\draw[cc break](26.55,.65)rectangle(108.88,39.85);
+\draw[cc ink](9.4,4.0)rectangle(22.55,25.45);
+\node[cc lab,font=\fontsize{7.6bp}{8.0bp}\selectfont,align=center]at(15.98,14.72){传\\感\\器\\或\\变\\送\\器};
+\ccClosedBlock{30.02}{5.25}{47.38}{23.97}{信号调理或\\I/V变换}
+\ccClosedBlock{51.57}{5.25}{62.71}{23.97}{多\\路\\转\\换\\器}
+\ccClosedBlock{66.35}{5.25}{78.22}{23.97}{采\\样\\保\\持\\器}
+\ccClosedBlock{81.68}{5.25}{92.9}{23.97}{A-D\\转\\换\\器}
+\draw[cc ink](96.53,5.25)rectangle(107.3,23.97);
+\node[cc lab,font=\fontsize{7.65bp}{8.15bp}\selectfont,align=center]at(101.91,14.61){接\\口\\逻\\辑\\电\\路};
+\node[cc lab,align=center,left=.67mm]at(4.87,14.18){过\\程\\参\\数};
+\node[cc lab,align=center,right=.55mm]at(111.9,14.55){总\\线};
+\foreach \y in {8.48,11.22,19.86}{
+ \draw[cc dir](4.87,\y)--(9.4,\y); \draw[cc dir](22.55,\y)--(30.02,\y); \draw[cc dir](47.38,\y)--(51.57,\y);
+}
+\foreach \x in {6.47,25.44,49.56}{
+ \foreach \y in {14.18,15.58,16.98}\fill[ControlGraph](\x,\y)circle[radius=.22mm];
+}
+\draw[cc dir](62.71,13.82)--(66.35,13.82); \draw[cc dir](78.22,13.82)--(81.68,13.82);
+\ccWideArrow{92.9}{14.96}{3.63}{0}
+\ccWideArrow{107.3}{14.96}{5.20}{0}
+\draw[cc dir](97.85,23.97)--(97.85,28.47)--(87.75,28.47)--(87.75,23.97);
+\draw[cc dir](101.63,23.97)--(101.63,30.79)--(72.07,30.79)--(72.07,23.97);
+\draw[cc dir](105.64,23.97)--(105.64,32.22)--(57.10,32.22)--(57.10,23.97);
+\node[cc lab,right=.47mm]at(29.45,36.1){模拟输入接口与过程通道};
+\end{tikzpicture}

@@ -1,0 +1,11 @@
+\begin{tikzpicture}[x=11.6mm,y=13.3mm,cc9continuation]
+ \draw[cc9arr] (0,0)--(4.52,0);
+ \draw[cc9arr] (0,0)--(0,2.91);
+ \draw[line width=.55bp] (0,1.55)--(.82,1.97)--(2.03,1.97)--(2.24,1.38)--(2.84,1.38)--(3.48,0)--(3.87,0);
+ \draw (3.87,0)--(3.87,.11);
+ \node[anchor=east] at (0,2.82) {\(T/\)℃};
+ \node[anchor=north] at (4.40,.01) {\(t/\mathrm h\)};
+ \node[anchor=north east] at (.035,0) {\(O\)};
+ \foreach \xx/\yy/\loc/\txt in {0/1.55/left/a,.82/1.97/above/b,2.03/1.97/above/c,2.24/1.38/below/d,2.84/1.38/above/e,3.48/0/above/f,3.87/0/below/g}
+  \node[\loc=1.0pt,inner sep=.4pt] at (\xx,\yy) {\(\txt\)};
+\end{tikzpicture}

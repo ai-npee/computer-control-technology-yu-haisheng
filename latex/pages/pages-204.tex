@@ -1,0 +1,45 @@
+\bookpage{204}\CCSixPace{11.05}{15.15}{3.2}
+\noindent 具体情况而定。如误差等的语言变量的语言值一般取为 \(\{\)负大，负中，负小，负零，正零，正小，正中，正大\(\}\)。
+
+\bookcircitem{circFuzzyMembershipFunctions}语言值隶属函数的确定。语言值的隶属函数又称为语言值的语义规则，它有时以连续函数的形式出现，有时以离散的量化等级形式出现。连续的隶属函数描述比较准确，而离散的量化等级简洁直观。
+
+\bookcircitem{circFuzzyControlRuleConstruction}模糊控制规则的建立。模糊控制规则的建立常采用经验归纳法和推理合成法。所谓经验归纳法，就是根据人的控制经验和直觉推理，经整理、加工和提炼后构成模糊规则的方法，它实质上是从感性认识上升到理性认识的一个飞跃过程。推理合成法是根据已有的输入/输出数据对，通过模糊推理合成，求取模糊控制规则。
+
+\bookparenitem{模糊推理}{itemFuzzyInferenceForms}
+模糊推理有时也称为似然推理，其一般形式为
+\bookcircstart
+\bookcircitem{circFuzzyInferenceOneDim}一维形式
+\CCSixRule{\text{if }X\text{ is }A\text{ then }Y\text{ is }B}
+\CCSixRule{\text{if }X\text{ is }A_1\text{ then }Y\text{ is ?}}
+\bookcircitem{circFuzzyInferenceTwoDim}二维形式
+\CCSixRule{\text{if }X\text{ is }A\text{ and }Y\text{ is }B\text{ then }Z\text{ is }C}
+
+\bookmajoritem{清晰化}{itemFuzzyDefuzzification}
+清晰化的目的是根据模糊推理的结果，求得最能反映控制量的真实分布。目前常用的方法有3种，即\bookref{itemDefuzzyMaximum}{最大隶属度法}、\bookref{itemDefuzzyWeightedMean}{加权平均原则}和\bookref{itemDefuzzyMedian}{中位数判决法}。
+
+\bookmajoritem{模糊控制器论域及比例因子的确定}{itemFuzzyDomainScale}
+众所周知，任何系统的信号都是有界的。在模糊控制系统中，这个有限界一般称为该变量的基本论域，它是实际系统的变化范围。以两输入单输出的模糊控制系统为例，设定误差的基本论域为 \((-|e_{\max}|,\ |e_{\max}|)\)，误差变化率的基本论域为 \((-|ec_{\max}|,\ |ec_{\max}|)\)，控制量的变化范围为 \((-|u_{\max}|,\ |u_{\max}|)\)。类似地，设误差的模糊论域为
+\[
+ E=\{-l,-(l-1),\ldots,0,1,2,\ldots,l\}
+\]
+误差变化率的论域为
+\[
+ E_{\mathrm C}=\{-m,-(m-1),\ldots,0,1,2,\ldots,m\}
+\]
+控制量所取的论域为
+\[
+ N=\{-n,-(n-1),\ldots,0,1,2,\ldots,n\}
+\]
+\noindent 若用 \(\alpha_e,\ \alpha_c,\ \alpha_u\) 分别表示误差、误差变化率和控制量的比例因子，则有
+\begin{gather}
+ \alpha_e=l/|e_{\max}|\label{eq0619}\\
+ \alpha_c=m/|ec_{\max}|\label{eq0620}\\
+ \alpha_u=n/|u_{\max}|\label{eq0621}
+\end{gather}
+
+一般说来，\(\alpha_e\) 越大，系统的超调越大，过渡过程就越长；\(\alpha_e\) 越小，则系统变化越慢，稳态精度降低。\(\alpha_c\) 越大，则系统输出变化率越小，系统变化越慢；若 \(\alpha_c\) 越小，则系统反应越加快，但超调增大。
+
+\bookmajoritem{编写模糊控制器的算法程序}{itemFuzzyControllerProgram}
+\CCSixStepStart
+\CCSixStep{stepFuzzyProgram01}设置输入、输出变量及控制量的基本论域，即 \(e\in(-|e_{\max}|,\ |e_{\max}|)\)，\(ec\in\)\newline\((-|ec_{\max}|,\ |ec_{\max}|)\)，\(u\in(-|u_{\max}|,\ |u_{\max}|)\)。预置量化常数 \(\alpha_e,\ \alpha_c,\ \alpha_u\)、采样周期 \(T\)。
+\CCSixStep{stepFuzzyProgram02}判断采样时间到否，若时间已到，则转第三步，否则转第二步。

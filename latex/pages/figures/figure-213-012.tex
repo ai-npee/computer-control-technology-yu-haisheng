@@ -1,0 +1,22 @@
+\begin{tikzpicture}[x=7.2mm,y=6.6mm,cc6diagram]
+ \node[cc6sum] (S) at (1.72,0){};
+ \node[cc6box,minimum width=14mm] (F) at (4.03,0){滤波器};
+ \node[cc6box,minimum width=14.7mm,minimum height=8.7mm] (N) at (6.69,0){神经网络\\控制器};
+ \node[cc6box,minimum width=14.5mm] (P) at (10.26,0){对象};
+ \node[cc6box,minimum width=18.9mm,minimum height=8.7mm] (M) at (9.99,-1.89){神经网络\\正向模型};
+ \node[cc6sum] (T) at (12.48,-1.72){};
+ \node[below,draw=none,inner sep=1.0pt] at (N.south){NN1};
+ \node[below,draw=none,inner sep=1.0pt] at (M.south){NN2};
+ \draw[cc6arr] (-.43,0)--node[pos=.42,above,draw=none]{\(r(t)\)}
+   node[pos=.88,above,draw=none,inner sep=.45pt]{\(+\)}(S.west);
+ \draw[cc6arr] (S.east)--node[above,draw=none,inner sep=.50pt]{\(e(t)\)}(F.west);
+ \draw[cc6arr] (F.east)--(N.west);
+ \draw[cc6arr] (N.east)--node[above,draw=none]{\(u(t)\)}(P.west);
+ \draw[cc6arr] (P.east)--(13.51,0) node[pos=.57,above,draw=none]{\(y(t)\)};
+ \draw[cc6arr] (10.26,1.25)--node[pos=.22,right,draw=none,inner sep=.45pt]{\(d\)}(P.north);
+ \draw[cc6arr] (8.13,0)|-(M.west);
+ \draw[cc6arr] (12.48,0)--node[pos=.83,right,draw=none,inner sep=.36pt]{\(+\)}(T.north);
+ \node[anchor=south west,draw=none,inner sep=.38pt] at (11.27,-1.29){\(y^m(t)\)};
+ \draw[cc6arr] (11.30,-1.72)--node[pos=.75,below,draw=none,inner sep=.32pt]{\(-\)}(T.west);
+ \draw[cc6arr] (T.south)--(12.48,-3.61)--(1.72,-3.61)--node[pos=.93,left,draw=none,inner sep=.42pt]{\(-\)}(S.south);
+\end{tikzpicture}

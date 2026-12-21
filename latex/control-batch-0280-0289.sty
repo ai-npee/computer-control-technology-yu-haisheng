@@ -1,0 +1,17 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{control-batch-0280-0289}[2026/12/21 Control Chapter Eight middle/end]
+\RequirePackage{refcount}
+\usetikzlibrary{shapes.geometric}
+\newcommand\CCEightNo[1]{\par\noindent#1\par}
+\newcommand\CCEightKeyNum[1]{\ifcsname r@#1\endcsname\getrefnumber{#1}\else\booklabelnumber{#1}\fi}
+\newcommand\CCEightFig[1]{\bookref{fig#1}{\hbox{图\,\CCEightKeyNum{fig#1}}}}
+\newcommand\CCEightFigCall[1]{\leavevmode\bookmarklocal{figcall#1}\CCEightFig{#1}}
+\newcommand\CCEightFigBack[2]{\bookref{figcall#1}{#2}}
+\newenvironment{CCEightLateSide}[2]{%
+ \par\noindent\def\CCEightAsideWidth{#2\linewidth}%
+ \begin{minipage}[t]{#1\linewidth}\vspace{0pt}\setlength\parindent{2\ccwd}%
+}{\end{minipage}\par}
+\newcommand\CCEightAside{\end{minipage}\hfill\begin{minipage}[t]{\CCEightAsideWidth}\vspace{0pt}}
+\newcommand\CCEightGap[1]{\par\vskip#1\relax}
+\newcommand\CCEightBullet[1]{\par\leavevmode\textbullet\enspace#1\par}
+\endinput

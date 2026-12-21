@@ -1,0 +1,14 @@
+% 图 3-3。
+\begin{tikzpicture}[x=1mm,y=1mm,>=latex,
+  node font=\small,ctrlblock/.style={draw,align=center,inner sep=1.2mm},
+  every path/.style={line width=.32pt}]
+  \node[ctrlblock,minimum width=16.6mm,minimum height=7mm] (computer) at (19,0) {计算机};
+  \node[ctrlblock,minimum width=20.5mm,minimum height=12.4mm] (driver) at (50.5,0) {步进电动机\\驱动器};
+  \node[ctrlblock,minimum width=13.6mm,minimum height=12.4mm] (motor) at (75.2,0) {步进\\电动机};
+  \node[ctrlblock,minimum width=15.3mm,minimum height=7mm] (work) at (96,0) {工作台};
+  \draw[->] (0,0)--(computer.west);
+  \draw[->] (computer.east)--(driver.west);
+  \draw[->] (driver.east)--(motor.west);
+  \draw[->] (motor.east)--(work.west);
+\end{tikzpicture}
+

@@ -1,0 +1,45 @@
+
+% 原印 41；接原印40之圆码②，随后③和第二小项真实继续。
+\bookpage{41}
+\noindent 辑）了解 A-D 转换过程是否结束。
+
+\bookcircitem{circADBuffer}三态输出锁存缓冲器。用于存放转换结果 \(D\)，输出允许信号 OE 为高电平时，\(D\) 由 \(\mathrm{DO}_7\mathord{\sim}\mathrm{DO}_0\) 上输出；OE 为低电平输入时，数据输出线 \(\mathrm{DO}_7\mathord{\sim}\mathrm{DO}_0\) 为高阻态。
+
+ADC0809 的量化单位：\(q=\dfrac{V_{\mathrm{REF}(+)}-V_{\mathrm{REF}(-)}}{2^8}\)。
+
+通常基准电压 \(V_{\mathrm{REF}(+)}=5.12\mathrm V\)，\(V_{\mathrm{REF}(-)}=0\mathrm V\)，此时 \(q=20\mathrm{mV}\)，则转换结果为
+\[
+ D=\frac{V_{\mathrm{IN}}(\mathrm{mV})}{q(\mathrm{mV})}
+\]
+如 \(V_{\mathrm{IN}}=2.5\mathrm V\) 时，\(D=125\)。\(V_{\mathrm{CC}}\)（+5V）、GND（0V）分别为 ADC0809 的工作电源和电源地。
+
+\bookstepitem{stepAD0809Interface}ADC0809 与工控机接口
+
+A-D 转换器通常都具有三态数据输出缓冲器，因而允许 A-D 转换器直接同系统总线相连接。\CCAFirstFig{fig0231}{figcall0231}给出了 ADC0809 与工控机的接口原理，ALE 与 START 引脚相连接，转换结束信号 EOC 接 \(\mathrm{IRQ}_{10}\)。
+\begin{bookfigure}{fig0231}{\bookref{figcall0231}{ADC0809 与工控机接口原理图}}
+  \input{art/fig0231.tex}
+\end{bookfigure}
+
+下列过程是 ADC0809 的模拟量采集程序。
+
+若 I/O 操作时，对于输入端 \(\mathrm{IN}_0\)，A-D 启动输入的端口地址为 BASE，则 A-D 结束后进入中断服务程序，读取 A-D 结果的端口地址为 BASE。
+
+A-D 转换的子程序段如下：
+
+\bookcircstart
+\bookcircitem{circADStartProgram}启动子程序
+\begin{analogasm}
+ADSTART: & MOV & DX, BASE\\
+ & OUT & DX, AL\\
+ & NOP & \\
+ & RET &
+\end{analogasm}
+
+\bookcircitem{circADReadProgram}读数子程序
+\begin{analogasm}
+ADREAD: & MOV & DX, BASE\\
+ & IN & AL, DX\\
+ & RET &
+\end{analogasm}
+
+若需要 8 路模拟量采集程序时，则再加上循环并修改输入通道号的端口地址和 A-D 结果存储地址即可。

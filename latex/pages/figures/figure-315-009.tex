@@ -1,0 +1,54 @@
+\begin{tikzpicture}[x=11.4mm,y=-9.03mm,cc9continuation]
+ \draw (3.54,.09)--(3.23,.86)--(3.39,.86)--(3.39,15.13)--(3.24,15.13)--
+ (3.63,15.94)--(3.97,15.13)--(3.82,15.13)--(3.82,.86)--(3.96,.86)--cycle;
+ \node[cc9rack,minimum height=40mm,minimum width=14.6mm] (host) at (1.65,6.67) {IPC-8500\\工\\业\\控\\制\\机};
+ \node[cc9rack,minimum width=14.6mm] (crt) at (1.65,3.62) {CRT};
+ \node[cc9rack,minimum width=14.6mm] (prn) at (1.65,9.76) {打印机};
+ \node[cc9rack,minimum height=13.6mm,minimum width=5.6mm] (key) at (.23,6.67) {键\\盘};
+ \draw[cc9both] (host.north)--(crt.south);
+ \draw[cc9both] (host.south)--(prn.north);
+ \draw[cc9both] (host.west)--(key.east);
+ \draw (host.east)--(2.56,6.31)--(2.56,6.52)--(3.17,6.52)--(3.17,6.31)--(3.39,6.67)--
+  (3.17,7.03)--(3.17,6.83)--(2.56,6.83)--(2.56,7.03)--cycle;
+ \foreach \yy/\name in {1.88/upper,4.94/lower}{
+  \node[cc9rack,minimum height=16.9mm,minimum width=17.1mm] (\name ad) at (5.65,\yy) {32路A-D板\\IPC 5488};
+  \draw (\name ad.west) ++(0,-.135)--(4.06,{\yy-.135})--(4.06,{\yy-.35})--(3.82,\yy)--
+        (4.06,{\yy+.35})--(4.06,{\yy+.135})--(4.895,{\yy+.135});
+ }
+ \node[cc9rack,minimum height=16.9mm,minimum width=17.1mm,font=\fontsize{8.08bp}{9.95bp}\selectfont] (iva) at (7.77,1.88) {32路I/V板\\CMB5419-1B};
+ \node[cc9rack,minimum height=21.3mm,minimum width=17.1mm,font=\fontsize{8.08bp}{9.95bp}\selectfont] (ivb) at (7.77,4.94) {32路I/V板\\CMB5419-1B};
+ \foreach \yy/\id in {1.37/1,2.40/30}{
+   \node[cc9rack,minimum width=17.4mm] (tr) at (9.86,\yy) {RTTB-EKT};
+   \node[cc9rack,minimum width=5.9mm] (rs) at (11.44,\yy) {Rpt};
+   \node[anchor=west] (tt) at (12.23,\yy) {\(T_{\id}\)};
+   \draw[cc9arr] (tt.west)--(rs.east);
+   \draw[cc9arr] (rs.west)--(tr.east);
+   \coordinate (inputrow) at (0,\yy); \draw[cc9arr] (tr.west)--(iva.east|-inputrow);
+   \draw[cc9arr] (iva.west|-inputrow)--(upperad.east|-inputrow);
+ }
+ \foreach \xx in {6.73,8.83,11.99}\node at(\xx,1.89){\(\vdots\)};
+ \foreach \yy/\tag/\v in {3.39/CECY-150G/P_1,4.40/CECY-150G/P_{10},5.43/CECY-341G/H_1,6.45/CECY-341G/H_{10}}{
+   \node[cc9rack,minimum width=17.4mm] (trans) at (9.86,\yy) {\tag};
+   \node[anchor=west] (inp) at (11.15,\yy) {\(\v\)};
+   \draw[cc9arr] (inp.west)--(trans.east);
+   \pgfmathsetmacro{\yyy}{max(4.10,min(5.77,\yy))}
+   \draw[cc9arr] (trans.west)--(8.84,\yy)--(8.84,\yyy)--(8.52,\yyy);
+ }
+ \foreach \yy in {4.43,5.45}\draw[cc9arr] (7.02,\yy)--(6.40,\yy);
+ \node at(6.73,4.96){\(\vdots\)};
+ \foreach \yy in {3.93,5.96}\node at(10.94,\yy){\(\vdots\)};
+ \foreach \cy/\ya/\yb/\ii/\jj in {7.96/7.47/8.49/1/8,9.98/9.49/10.51/9/16,12.01/11.52/12.54/17/24,14.05/13.57/14.59/25/30}{
+  \node[cc9rack,minimum height=16.9mm,minimum width=17.1mm] (da) at (5.65,\cy) {8路D-A板\\IPC 5486};
+  \draw (3.82,{\cy-.135})--(4.66,{\cy-.135})--(4.66,{\cy-.36})--(da.west)--(4.66,{\cy+.36})--
+       (4.66,{\cy+.135})--(3.82,{\cy+.135});
+  \foreach \yy/\idx in {\ya/\ii,\yb/\jj}{
+   \node[cc9rack,minimum width=17.4mm] (d) at (7.77,\yy) {DFQ-2100};
+   \node[cc9rack,minimum width=17.4mm] (s) at (9.86,\yy) {ZDLP-6B};
+   \node[anchor=west] (tv) at (11.20,\yy) {\(\mathrm{TV}_{\idx}\)};
+   \draw[cc9arr] (6.40,\yy)--(d.west);
+   \draw[cc9arr] (d.east)--(s.west);
+   \draw[cc9arr] (s.east)--(tv.west);
+  }
+  \foreach \xxx in {6.73,8.82,10.94}\node at(\xxx,\cy){\(\vdots\)};
+ }
+\end{tikzpicture}

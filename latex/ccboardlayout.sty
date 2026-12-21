@@ -1,0 +1,53 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{ccboardlayout}[2026/12/21 Process-board reference code, signals and vector layout]
+\RequirePackage{ccbuslayout,ccprocessart}
+\newcommand\ccPB[2]{\ensuremath{\overline{\mathrm{#1}_{#2}}}}
+\newcommand\ccPByte{\ensuremath{\mathrm{BYTE}_1/\overline{\mathrm{BYTE}}_2}}
+\newcommand\ccPO[1]{\ensuremath{I_{\mathrm{OUT}#1}}}
+\newcommand\ccPV[1]{\ensuremath{V_{\mathrm{#1}}}}
+\newcommand\ccPR[1]{\ensuremath{R_{\mathrm{#1}}}}
+\newcommand\ccPVar[2]{\ensuremath{#1_{\mathrm{#2}}}}
+\newcommand\CCBoardCodeLeading{15.90}
+\newcommand\CCBoardCWidth{61mm}
+\newenvironment{CCBoardAsm}{\par%
+ \begingroup\setlength{\tabcolsep}{0pt}\renewcommand\arraystretch{1}\fontsize{11.05bp}{\CCBoardCodeLeading bp}\selectfont
+ \noindent\hspace*{2\ccwd}\tabularx{\dimexpr\linewidth-2\ccwd\relax}{@{}p{20.55mm}p{19mm}p{35.3mm}X@{}}%
+}{\endtabularx\endgroup\par}
+\newcommand\CCBoardAsmLine[4]{#1&#2&#3&#4\\}
+\newenvironment{CCBoardC}{\par%
+ \begingroup\setlength{\tabcolsep}{0pt}\renewcommand\arraystretch{1}\fontsize{11.05bp}{\CCBoardCodeLeading bp}\selectfont
+ \noindent\hspace*{2\ccwd}\tabularx{\dimexpr\linewidth-2\ccwd\relax}{@{}p{\CCBoardCWidth}X@{}}%
+}{\endtabularx\endgroup\par}
+\newcommand\CCBoardCLine[2]{#1&#2\\}
+\newcounter{ccboardstep}
+\newcommand\CCBoardStepStart{\setcounter{ccboardstep}{0}}
+\newcommand\CCBoardStep[2]{\par\stepcounter{ccboardstep}\bookmarklocal{#1}%
+ 第\space\arabic{ccboardstep}\space 步：#2\par}
+\newcommand\CCBoardTwin[4]{\noindent
+ \begin{minipage}[b]{.485\linewidth}\centering #1\bookfigurecaption{#2}\end{minipage}\hfill
+ \begin{minipage}[b]{.485\linewidth}\centering #3\bookfigurecaption{#4}\end{minipage}\par}
+\tikzset{
+ cc board lab/.style={cc lab,font=\fontsize{7.85bp}{8.9bp}\selectfont},
+ cc board small/.style={cc board lab,font=\fontsize{7.0bp}{8.2bp}\selectfont},
+ cc edge/.style={cc ink,line width=.43bp},
+ cc align center/.style={align=center,inner sep=.15mm},
+}
+% Horizontal and vertical pin labels retain separate editable type.
+\newcommand\ccBPinLR[6]{%
+ \draw[cc edge](#1,#3)--(#2,#3);
+ \node[cc board lab,#4=.37mm]at(#2,#3){#5};
+ \node[cc board small,above=.14mm]at({(#1+#2)/2},#3){#6};}
+\newcommand\ccBVert[3]{\node[cc board lab,align=center]at(#1,#2){#3};}
+\newcommand\ccBOp[5]{%
+ \draw[cc ink](#1,{#2-#4/2})--({#1+#3},#2)--(#1,{#2+#4/2})--cycle;
+ \node[cc board lab]at({#1+.40*#3},#2){#5};
+ \node[cc board small,anchor=west]at({#1+.35},{#2-#4*.245}){$-$};
+ \node[cc board small,anchor=west]at({#1+.35},{#2+#4*.245}){$+$};}
+\newcommand\ccBusBi[4]{%
+ \begin{scope}[shift={(#1,#2)},rotate=#4]
+ \draw[cc ink](0,0)--(2.75,-1.56)--(2.75,-.56)--({#3-2.75},-.56)--
+ ({#3-2.75},-1.56)--(#3,0)--({#3-2.75},1.56)--({#3-2.75},.56)--
+ (2.75,.56)--(2.75,1.56)--cycle;
+ \end{scope}}
+\newcommand\ccVdots[2]{\foreach \yy in {0,1.22,2.44}\fill[ControlGraph](#1,{#2+\yy})circle[radius=.18mm];}
+\endinput

@@ -1,0 +1,40 @@
+\begin{tikzpicture}[x=1mm,y=1mm]
+ \draw[ccf process,rounded corners=5.1mm](8.5,-9.0)rectangle(18.9,24.8);
+ \node[ccf tiny] at(13.6,7.7){\shortstack{精\\馏\\塔}};
+ \fill[ControlInk](13.8,22.9)circle[radius=.34mm] (13.8,-4.48)circle[radius=.34mm];
+ \CCFSum{s1}{(36.8,22.9)}
+ \CCFSum{s2}{(36.8,-4.48)}
+ \node[draw=ControlInk,circle,line width=.4bp,minimum size=6.25mm,
+   inner sep=.30mm,font=\fontsize{8.3bp}{9.0bp}\selectfont](d1)at(53.3,22.9){\(D_1\)};
+ \node[draw=ControlInk,circle,line width=.4bp,minimum size=6.25mm,
+   inner sep=.30mm,font=\fontsize{8.3bp}{9.0bp}\selectfont](d2)at(53.3,-4.48){\(D_2\)};
+ \draw[ccf arrow](1.0,10.0)--(8.5,10.0);
+ \node[ccf tiny,above]at(3.6,10.0){进料};
+ \draw[ccf arrow](13.8,22.9)--(s1.west);
+ \draw[ccf arrow](13.8,-4.48)--(s2.west);
+ \draw[ccf wire](s1.east)--(d1.west) (s2.east)--(d2.west);
+ \draw[ccf arrow](65.2,22.9)--(d1.east);
+ \draw[ccf arrow](65.2,-4.48)--(d2.east);
+ \draw[ccf arrow](d1.south)--(53.3,16.0);
+ \draw[ccf arrow](d2.south)--(53.3,-11.4);
+ \CCFValve{53.3}{10.65}{\(\mathrm{RV}_1\)}
+ \CCFValve{53.3}{-16.8}{\(\mathrm{RV}_2\)}
+ \draw[ccf arrow](50.95,10.65)--(18.9,10.65);
+ \draw[ccf arrow](65.1,10.65)--(55.65,10.65);
+ \draw[ccf arrow](65.1,-16.8)--(55.65,-16.8);
+ \draw[ccf process](13.8,24.8)--(13.8,33.1)--(63.6,33.1);
+ \draw[ccf arrow](13.8,-9.0)--(13.8,-14.3);
+ \node[ccf tiny,right]at(63.6,33.1){\(y_1\)};
+ \node[ccf tiny,below right]at(13.8,-13.7){\(y_2\)};
+ \node[ccf tiny,right]at(64.8,22.9){\(r_1\)};
+ \node[ccf tiny,right]at(64.8,-4.48){\(r_2\)};
+ \node[ccf tiny,right]at(53.3,17.65){\(u_1\)};
+ \node[ccf tiny,right]at(53.3,-10.0){\(u_2\)};
+ \node[ccf tiny,right]at(64.8,10.65){\(q_{\mathrm r}\)};
+ \node[ccf tiny,right]at(64.8,-16.8){\(q_{\mathrm s}\)};
+ \draw[ccf process](33.6,-19.0)circle[radius=5.0mm];
+ \draw[ccf process](50.95,-16.8)--(29.2,-16.8)--(37.15,-19.0)--(29.2,-21.2)--(45,-21.2);
+ \draw[ccf arrow](45,-21.2)--(45,-25.15);
+ \draw[ccf arrow](33.6,-14.0)--(33.6,-7.55)--(17.65,-7.55);
+ \node[ccf tiny,left]at(28.45,-19.0){\shortstack{再\\沸\\器}};
+\end{tikzpicture}

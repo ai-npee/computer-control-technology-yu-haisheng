@@ -1,0 +1,33 @@
+\bookpage{220}%
+\CCHPage{15.67}{2.8}
+\CCHArt{fig0617}{figure-220-0617}{\bookref{callfig0617}{预测控制系统结构图}}
+\begin{bookfigure}{fig0618}{\bookref{callfig0618}{被控对象的阶跃响应或脉冲响应}}
+ \begin{minipage}[t]{.446\linewidth}
+  \centering\input{pages/figures/figure-220-0618a}\par
+  \CCHSubfig{fig0618a}{callfig0618a}{阶跃响应}
+ \end{minipage}
+ \hspace{.025\linewidth}
+ \begin{minipage}[t]{.446\linewidth}
+  \centering\input{pages/figures/figure-220-0618b}\par
+  \CCHSubfig{fig0618b}{callfig0618b}{脉冲响应}
+ \end{minipage}
+\end{bookfigure}
+被控对象的阶跃响应如\bookmarklocal{callfig0618a}\CCHPartRef{fig0618a}{6-18a}所示，采样周期为 $T$，对每个采样时刻 $jT$ 有对应的响应值 $\hat a_j$，从 $t=0$ 开始变化直到 $t=NT$ 时刻对象趋向稳态值 $\hat a_{\mathrm s}$，其中 $N$ 为截断步长。这有限个响应信息 $\hat a_j(j=1,2,\cdots,N)$ 的集合就是被控对象的内部模型。
+
+被控对象的脉冲响应如\bookmarklocal{callfig0618b}\CCHPartRef{fig0618b}{6-18b}所示，采样周期为 $T$，对每个采样时刻 $jT$ 有对应的响应值 $\hat h_j$，从 $t=0$ 开始变化直到 $t=NT$ 时刻对象趋向稳态值 $\hat h_{\mathrm s}=0$，其中 $N$ 为截断步长。这有限个响应信息 $\hat h_j(j=1,2,\cdots,N)$ 的集合就是被控对象的内部模型。
+
+\booksubsection{预测模型}{sub060402}
+根据内部模型的信息，预测未来的控制量及响应，即构成预测模型。
+\bookmajoritem{基于阶跃响应的开环预测模型}{item060402-step-prediction}
+针对\CCHPartRef{fig0618a}{6-18a}所示的被控对象阶跃响应，设预测步长为 $P$，预测模型的输出为 $y_{\mathrm m}$，则根据内部模型计算获得从 $k$ 时刻起到 $P$ 时刻的预测输出 $y_{\mathrm m}(k+i)$ 为
+\begin{equation}\label{eq0627}
+ \begin{aligned}
+ y_{\mathrm m}(k+i)
+  &=\hat a_{\mathrm s}u(k-N+i-1)+\sum_{j=1}^N\hat a_j\Delta u(k+i-j)\\
+  &=\hat a_{\mathrm s}u(k-N+i-1)+\sum_{j=1}^N\hat a_j\Delta u(k+i-j)\,\big|_{i<j}+\\
+  &\qquad \sum_{j=1}^N\hat a_j\Delta u(k+i-j)\,\big|_{i\ge j},\qquad i=1,2,L,P
+ \end{aligned}
+\end{equation}
+\noindent 式中，被控对象输入增量 $\Delta u(k+i-j)=u(k+i-j)-u(k+i-j-1)$。
+
+式\bookeqref{eq0627}中第一、二项相加是 $k$ 时刻以前输入变化序列对输出变量 $y_{\mathrm m}$ 作用的预测；第三项是 $k$ 时刻以后输入变化序列对输出变量的作用，也就是对输出变量受到未来输入序列%

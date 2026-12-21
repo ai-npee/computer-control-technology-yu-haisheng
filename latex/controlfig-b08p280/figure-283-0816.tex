@@ -1,0 +1,52 @@
+\begin{tikzpicture}[x=1.00mm,y=.98mm,every node/.append style={font=\fontsize{8.40bp}{9.4bp}\selectfont,inner sep=.45mm},
+ work/.style={draw=black!82,line width=.46pt,minimum width=15.4mm,minimum height=5mm},
+ term/.style={draw=black!81,line width=.43pt,minimum width=1.75mm,minimum height=4.6mm,inner sep=0pt}]
+\path[use as bounding box](-1.1,-1.7) rectangle(118,68);
+\foreach \x/\name in {14.9/工程师站,31.3/操作员站,47.4/计算机站,71.0/工程师站,87.4/操作员站,103.75/计算机站}{
+  \node[work] (w\x) at(\x,64.55){\name};
+  \draw[control wire](\x,62.0)--(\x,57.35);
+}
+\draw[control wire](14.3,57.35)--(116.4,57.35);
+\node[draw=black!80,fill=white,minimum width=1.8mm,minimum height=1.45mm,inner sep=0pt](gw)at(59.85,57.35){};
+\node[above=.2mm] at(gw.north){网关};
+\draw[control wire](35.9,57.35)--(35.9,51.1)(75.1,57.35)--(75.1,51.1);
+\foreach \lx/\rx/\u/\v in {18.3/41.15/44.4/51.1,18.3/41.15/31/37.7,58.55/81.35/44.4/51.1}{
+  \draw[control wire](\lx,\u)rectangle(\rx,\v);
+  \foreach \i in {1,...,5}{\draw[control wire]({\lx+(\rx-\lx)*\i/6},\u)--({\lx+(\rx-\lx)*\i/6},\v);}
+}
+\node[align=center,right]at(41.5,47.65){控制单元\\(CU)};
+\node[align=center,right]at(41.5,34.4){输入/输出单元\\(IOU)};
+\node[align=center,right]at(81.55,48.1){现场总线服务器\\(FS)};
+\draw[control wire](18.3,48.9)--(13.5,48.9)--(13.5,22.4)(13.5,35.55)--(18.3,35.55);
+\draw[control wire](11.85,21.45)rectangle(15.15,22.95);
+\node[align=center,left]at(13,36){I/O\\[1.55mm]总\\[1.55mm]线};
+\newcommand\CCEightMeterX[2]{\draw[control wire](#1,#2)circle(1.68mm)(#1-1.12,#2-1.12)--(#1+1.12,#2+1.12)(#1-1.12,#2+1.12)--(#1+1.12,#2-1.12);}
+\newcommand\CCEightValve[2]{%
+ \draw[control wire](#1-1.47,#2+3.1)arc[start angle=180,end angle=0,radius=1.47mm]--(#1-1.47,#2+3.1)
+ (#1,#2+3.1)--(#1,#2)(#1-2.8,#2-1.4)--(#1-2.8,#2+1.4)--(#1+2.8,#2-1.4)--(#1+2.8,#2+1.4)--cycle;}
+\foreach \x in {23.4,39.27}{\draw[control wire](\x,31)--(\x,26.6);\CCEightMeterX{\x}{24.9}}
+\draw[control wire](31.3,31)--(31.3,26.3);\CCEightValve{31.3}{21.8}
+\node at(29.3,17.35){常规模拟仪表};
+\draw[control wire](60.35,44.4)--(60.35,22.5)--(79.35,22.5);
+\foreach \x in {67.25,74.65}{\draw[control wire](\x,44.4)--(\x,39.05);\node[below]at(\x,39.03){H1};}
+\draw[control wire](78.45,44.4)|-(96.65,39.15);
+\node[above] at(85.8,39.15){H2};
+\node[term]at(97.55,39.15){};
+\node[right]at(99.0,39.15){终端器};
+\node[term]at(80.1,22.5){};
+\draw[control wire](92.05,39.15)--(92.05,34.75);
+\node[work,minimum width=8mm,minimum height=5.65mm]at(92.05,31.9){网桥};
+\draw[control wire](90.70,29.05)--(90.70,20.4)(94.3,29.05)|-(113.65,22.3);
+\node[below]at(90.70,20.4){H1};\node[term]at(114.45,22.3){};
+\node[above]at(68.15,22.4){H1};\node[above]at(104.6,22.3){H1};
+\foreach \x/\y in {62.75/22.5,73.6/22.5,98.75/22.3,109.55/22.3}{
+ \draw[control wire](\x,\y)--(\x,\y-4.6);\CCEightMeterX{\x}{\y-6.3}}
+\foreach \x/\y in {68.25/22.5,104.2/22.3}{\draw[control wire](\x,\y)--(\x,\y-4.5);\CCEightValve{\x}{\y-9.25}}
+\node at(86.5,7.0){现场总线数字仪表};
+\foreach \x/\lab in {2.2/DCS,117.3/FCS}{
+ \draw[control wire](\x-2.5,67.2)--(\x+2.5,67.2)(\x-2.5,1)--(\x+2.5,1);
+ \draw[control arrow](\x,36.7)--(\x,67.2);
+ \draw[control arrow](\x,33.0)--(\x,1);
+ \node at(\x,34.85){\lab};
+}
+\end{tikzpicture}

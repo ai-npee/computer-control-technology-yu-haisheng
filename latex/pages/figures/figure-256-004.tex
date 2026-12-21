@@ -1,0 +1,15 @@
+\begin{tikzpicture}[cc8graph,x=1mm,y=-1mm]
+ \draw (0,0) rectangle (21.4,43.4);
+ \foreach \i in {1,...,6}{\draw (0,{6.2*\i})--(21.4,{6.2*\i});}
+ \foreach \n/\slug/\txt in {0/Application/应用层,1/Presentation/表示层,2/Session/会话层,3/Transport/传输层,4/Network/网络层,5/DataLink/数据链路层,6/Physical/物理层}
+  {\node at (10.70,{6.2*(\n+.5)}){\bookref{itemOSI\slug}{\txt}};}
+ \node[above,cc8min] at (10.70,-.6){OSI};
+ \draw (42.8,25.90) rectangle (81.25,43.4);
+ \draw (42.8,31.74)--(81.25,31.74) (42.8,37.57)--(81.25,37.57);
+ \node[above,cc8min] at (62.025,25.05){对应的IEEE 802局域网标准};
+ \node[cc8min] at (62.025,28.82){逻辑链路控制（LLC）层};
+ \node[cc8min] at (62.025,34.655){介质存取控制（MAC）层};
+ \node[cc8min] at (62.025,40.485){物理信号层};
+ \draw (21.4,32.4)--(35.8,32.4)--(35.8,28.82)--(42.8,28.82)
+       (21.4,34.655)--(42.8,34.655) (21.4,40.485)--(42.8,40.485);
+\end{tikzpicture}

@@ -1,0 +1,30 @@
+\begin{tikzpicture}[x=1mm,y=1mm]
+ \node[cch box,minimum width=12.5mm,minimum height=5.9mm](console)at(9.0,0){操作台};
+ \node[cch box,minimum width=19.5mm,minimum height=10.8mm](acquire)at(37.1,0){知识获取\\子系统};
+ \node[cch box,minimum width=12.8mm,minimum height=5.9mm](knowledge)at(61.8,0){知识库};
+ \node[cch box,minimum width=18.1mm,minimum height=5.9mm](processor)at(84.5,0){信息处理器};
+ \node[cch box,minimum width=15.4mm,minimum height=5.9mm](sensor)at(109.2,0){传感器};
+ \node[cch box,minimum width=16.4mm,minimum height=5.9mm](expert)at(37.8,17.5){控制专家};
+ \node[cch box,minimum width=18.2mm,minimum height=5.9mm](learn)at(64.1,17.5){学习子系统};
+ \node[cch box,minimum width=15.6mm,minimum height=5.9mm](iface)at(10.7,-20.0){用户接口};
+ \node[cch box,minimum width=16mm,minimum height=5.9mm](explain)at(36.3,-20.0){解释机制};
+ \node[cch box,minimum width=17.8mm,minimum height=5.9mm](engine)at(61.9,-20.0){接口引擎};
+ \node[cch box,minimum width=18.4mm,minimum height=5.9mm](smart)at(84.5,-20.0){智能控制器};
+ \node[cch box,minimum width=19.3mm,minimum height=5.9mm](amp)at(109.0,-20.0){信号放大器};
+ \node[cch box,minimum width=8.65mm,minimum height=25.9mm](plant)at(128.5,-10.0){\shortstack{对\\象\\装\\置}};
+ \draw[cch arrow](console.east)--(acquire.west);
+ \draw[cch arrow](acquire.east)--(knowledge.west);
+ \draw[cch arrow](processor.west)--(knowledge.east);
+ \draw[cch arrow](sensor.west)--(processor.east);
+ \draw[cch arrow](124.175,0)--(sensor.east);
+ \draw[cch arrow](expert.south)--(37.8,5.4);
+ \draw[cch arrow](64.1,14.55)--(64.1,2.95);
+ \draw[cch arrow](processor.north)--(84.5,17.5)--(learn.east);
+ \draw[cch arrow](knowledge.south)--(engine.north);
+ \draw[cch arrow](engine.west)--(explain.east);
+ \draw[cch arrow](explain.west)--(iface.east);
+ \draw[cch arrow](engine.east)--(smart.west);
+ \draw[cch arrow](smart.east)--(amp.west);
+ \draw[cch arrow](amp.east)--(124.175,-20);
+ \draw[cch twoway](9.8,-2.95)--(9.8,-17.05);
+\end{tikzpicture}

@@ -1,0 +1,27 @@
+% 续73「典型时为」，到「在掉」承75，未另开题解环境。
+\bookpage{74}
+\begingroup\fontsize{11.48bp}{16.85bp}\selectfont
+\noindent 4.62\,V，10\% 容限时的电压典型时为 4.37\,V）就输出并保持复位信号。选择 5\% 的容许极限时，TOL 端接地；选择 10\% 的容许极限时，TOL 端接 \(V_{\mathrm{CC}}\)。当 \(V_{\mathrm{CC}}\) 恢复到容许极限内，复位输出信号至少保持 250\,ms 的宽度，才允许电源供电并使微处理器稳定工作。RST 输出吸收和提供电流。当 \bookCCLow{RST} 端输出时，形成一个开路漏电极 MOSFET（即金属氧化物半导体场效应晶体管），该端降低并吸收电流，因而该端必须被拉高。
+
+\bookparenitem{按钮复位输入}{it020602BB}
+MAX1232 的 \bookCCLow{PB\,RST} 端靠手动强制复位输出，该端保持 \(t_{\mathrm{PBD}}\) 是按钮复位延迟时间，当 \bookCCLow{PB\,RST} 升高到大于一定的电压值后，复位输出保持至少 250\,ms 的宽度。
+
+一个机械按钮或一个有效的逻辑信号都能驱动 \bookCCLow{PB\,RST}，无锁按钮输入至少忽略了 1\,ms 的输入抖动，并且被保证能识别出 20\,ms 或更大的脉冲宽度。该 \bookCCLow{PB\,RST} 在芯片内部被上拉到大约 \(100\,\mu\mathrm A\) 的 \(V_{\mathrm{CC}}\) 上，因而不需要附加上拉电阻。
+
+\bookparenitem{监控定时器（Watchdog）}{it020602BC}
+Watchdog 俗称“看门狗”，是工业控制机普遍采用的抗干扰措施。尽管系统采用各种抗干扰措施，仍然难以保证万无一失，Watchdog 则有看守大门的作用，刚好弥补了这一缺憾。Watchdog 有多种用法，但其最主要的应用则是用于因干扰引起的系统“飞程序”等出错的检测和自动恢复。微处理器用一根 I/O 线来驱动 \bookCCLow{ST} 输入，微处理器必须在一定时间内触发 \bookCCLow{ST} 端（其时间取决于 TD），以便来检测正常的软件执行。如果一个硬件或软件的失误导致 \bookCCLow{ST} 没被触发，在一个最小超时间隔内，\bookCCLow{ST} 的触发只仅仅被脉冲的下降沿作用，这时 MAX1232 的复位输出至少保持 250\,ms 的宽度。
+
+\CCEMWrap{.474}{%
+ \bookmarklocal{figcall0269}\bookfigref{fig0269}是一个典型的启动微处理器的例子。如果这个中断继续，那么在每一个超时间隔内将产生一个新的复位脉冲，直到 \bookCCLow{ST} 被触发为止。这个超时时间取决于 TD 输入的连接，当 TD 接地时，Watchdog 为 150\,ms；当 TD 悬空时，Watchdog 为 600\,ms；TD 接 \(V_{\mathrm{CC}}\) 时，Watchdog 为 1.2\,s。
+
+ 触发 \bookCCLow{ST} 的软件例行程序是非常关键的，这个代码必须是在循环执行的软件中，并且这个时间（工作步长）至少要比所定的
+}{%
+ \bookfigurestart{fig0269}
+ \input{pages/figures/figure-074-069.tex}
+ \bookfigurecaption{\bookref{figcall0269}{监控电路 MAX1232 的典型应用}}
+}
+\noindent Watchdog 的时间短。一个普通的技术是从程序中的两个部分来控制微处理器的 I/O 线。当软件工作在前台时，可以设置 I/O 线为高，当软件工作在后台方式或中断方式时，可以设置为低，如果这两种模式都不能正确执行，那么监控定时器即 Watchdog 就会产生复位脉冲信号。
+
+\bookmajoritem{掉电保护和恢复运行}{it020602C}
+电网瞬间断电或电压突然下降将使微机系统陷入混乱状态，电网电压恢复正常后，微机系统难以恢复正常。掉电信号由监控电路 MAX1232 检测得到，加到微处理器（CPU）的外部中断输入端。软件中将掉电中断规定为高级中断，使系统能够及时对掉电做出响应。在掉
+\par\endgroup

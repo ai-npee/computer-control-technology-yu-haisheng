@@ -1,0 +1,24 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{ccsoftlayout}[2026/12/21 Chapter 7 program and measurement typography]
+\usetikzlibrary{shapes.geometric}
+\tikzset{cc soft picture/.style={line cap=round,line join=round,draw=ControlGraph,text=ControlInk,font=\fontsize{8.75bp}{10.6bp}\selectfont},
+ cc soft wire/.style={draw=ControlGraph,line width=.39bp},
+ cc soft arrow/.style={cc soft wire,-{Stealth[length=1.28mm,width=.96mm]}},
+ cc soft box/.style={draw=ControlGraph,line width=.44bp,inner xsep=1.4mm,inner ysep=.6mm,align=center},
+ cc soft choice/.style={diamond,aspect=2.15,draw=ControlGraph,line width=.44bp,inner sep=.28mm,align=center}}
+\newcommand\CCSoftAsidePart[2]{\par\noindent
+ \begin{minipage}[t]{.768\linewidth}\vspace{0pt}\setlength\parindent{2\ccwd}#1\end{minipage}\hfill
+ \begin{minipage}[t]{.215\linewidth}\vspace{0pt}#2\end{minipage}\par}
+\newcommand\CCSoftTemperature[1]{\ensuremath{#1\,{}^\circ\mathrm C}}
+\newcommand\CCSoftDenseDisplays{%
+ \setlength\abovedisplayskip{5.8bp plus 1.4bp minus 1.5bp}%
+ \setlength\belowdisplayskip{5.8bp plus 1.4bp minus 1.5bp}%
+ \setlength\abovedisplayshortskip{4.8bp plus 1.2bp minus .9bp}%
+ \setlength\belowdisplayshortskip{4.8bp plus 1.2bp minus .9bp}}
+\newcommand\CCSoftPortExamples[3]{\par\noindent
+ \hspace*{2\ccwd}\makebox[42mm][l]{#1}%
+ \begin{tabular}[t]{@{}l@{}}\rmfamily #2\\\rmfamily #3\end{tabular}\par}
+\newenvironment{bookprogramfeatures}{%
+ \begin{itemize}[leftmargin=0pt,itemindent=2.9\ccwd,label={\scalebox{1.13}{\textbullet}},
+ labelwidth=.63em,labelsep=.30em,topsep=0pt,parsep=0pt,partopsep=0pt,itemsep=0pt]}{\end{itemize}}
+\endinput

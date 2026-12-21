@@ -1,0 +1,28 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{control-batch-0090-0099}[2026/12/21 Exact-page layout for source folios 90--99]
+\RequirePackage{multirow,refcount}
+\usetikzlibrary{shapes.geometric}
+\newcommand\cncarc[1]{\overset{\frown}{#1}}
+\newcommand\cnccall[2]{\leavevmode\bookmarklocal{#1}#2}
+% Latin glyph boxes preserve the source p90 reference spacing whether the
+% preceding print batch is present or not; \bookref still owns each GoTo.
+\newcommand\cncnumber[1]{\ifcsname r@#1\endcsname\getrefnumber{#1}\else\booklabelnumber{#1}\fi}
+\newcommand\cnceqcompact[1]{\leavevmode\hbox{\bookref{#1}{\hbox{(\cncnumber{#1})}}}}
+
+\newenvironment{cncside}[2]{%
+ \par\noindent\def\cncsidewidth{#2\linewidth}%
+ \begin{minipage}[t]{#1\linewidth}\vspace{0pt}%
+ \setlength\parindent{2\ccwd}%
+}{\end{minipage}\par}
+\newcommand\cncaside{\end{minipage}\hfill\begin{minipage}[t]{\cncsidewidth}\vspace{0pt}}
+\newcounter{cncrow}
+\newcommand\cnctabrow{\stepcounter{cncrow}\arabic{cncrow}}
+\newsavebox\cncheldfigure
+\newcommand\cncholdfigure[3]{%
+ \global\setbox\cncheldfigure=\hbox{%
+  \begin{minipage}[t]{.292\linewidth}\vspace{0pt}%
+   \begin{bookfigure}{#1}{#2}#3\end{bookfigure}%
+  \end{minipage}}}
+\newcommand\cncplacefigure{\usebox{\cncheldfigure}}
+\endinput
+

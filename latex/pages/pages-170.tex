@@ -1,0 +1,68 @@
+\bookpage{170}\enlargethispage{1.7mm}
+\CCFivePace{10.55}{14.45}{1.35}
+\setlength\jot{1.35bp}
+\begin{equation}\label{eq0517}
+ \left(
+ \begin{array}{@{}c@{\,}c@{\,}c@{\,}c@{\,}c@{\,}c@{\,}c@{\,}c@{\,}c@{}}
+  \CCFiveV C\CCFiveV F^{N-1}\CCFiveV G&\smash{\vdots}&
+  \CCFiveV C\CCFiveV F^{N-2}\CCFiveV G&\smash{\vdots}&&\smash{\vdots}&\CCFiveV C\CCFiveV G&\smash{\vdots}&\CCFiveV 0\\
+  &\smash{\vdots}&&\smash{\vdots}&\cdots&\smash{\vdots}&&\smash{\vdots}&\\
+  \CCFiveV A\CCFiveV F^{N-1}\CCFiveV G&\smash{\vdots}&
+  \CCFiveV A\CCFiveV F^{N-2}\CCFiveV G&\smash{\vdots}&&\smash{\vdots}&\CCFiveV A\CCFiveV G&\smash{\vdots}&\CCFiveV B
+ \end{array}\right)
+ \begin{pmatrix}\CCFiveV u(0)\\\CCFiveV u(1)\\\vdots\\\CCFiveV u(N-1)\\\CCFiveV u(N)\end{pmatrix}
+ =\begin{pmatrix}\CCFiveV r_0\\\vdots\\\CCFiveV 0\end{pmatrix}
+\end{equation}
+\noindent 若方程式\CCFiveEq{17}有解，并设解为
+\begin{equation}\label{eq0518}
+ \CCFiveV u(j)=\CCFiveV P(j)\CCFiveV r_0,\quad j=0,1,\ldots,N
+\end{equation}
+\noindent 当 \(k=N\) 时，控制信号 \(\CCFiveV u(k)\) 应满足
+\[
+ \CCFiveV u(k)=\CCFiveV u(N)=\CCFiveV P(N)\CCFiveV r_0,\quad k\geq N
+\]
+\noindent 这样就由跟踪条件求得了控制序列 \(\lvert\CCFiveV y(k)\rvert\)，其 \(Z\) 变换为
+\begin{equation}\label{eq0519}
+\begin{aligned}[b]
+ \CCFiveV U(z)&=\sum_{k=0}^{\infty}\CCFiveV u(k)z^{-k}
+ =\bigl[\sum_{k=0}^{N-1}\CCFiveV P(k)z^{-k}+\CCFiveV P(N)\sum_{k=N}^{\infty}z^{-k}\bigr]\CCFiveV r_0\\
+ &=\bigl[\sum_{k=0}^{N-1}\CCFiveV P(k)z^{-k}+\frac{\CCFiveV P(N)z^{-N}}{1-z^{-1}}\bigr]\CCFiveV r_0
+\end{aligned}
+\end{equation}
+\bookparenitem{求取误差序列 \texorpdfstring{\(\lvert\CCFiveV e(k)\rvert\)}{|e(k)|} 的 \texorpdfstring{\(Z\)}{Z} 变换 \texorpdfstring{\(\CCFiveV E(z)\)}{E(z)}}{paren05010303}
+误差向量为
+\[
+ \CCFiveV e(k)=\CCFiveV r(k)-\CCFiveV y(k)=\CCFiveV r_0-\CCFiveV C\CCFiveV x(k)
+\]
+\noindent 假定 \(\CCFiveV x(0)=\CCFiveV 0\)，将式\CCFiveEq{13}代入上式，得
+\[
+ \CCFiveV e(k)=\CCFiveV r_0-\sum_{j=0}^{k-1}\CCFiveV C\CCFiveV F^{(k-j-1)}\CCFiveV G\CCFiveV u(j)
+\]
+\noindent 再将式\CCFiveEq{18}代入上式，则
+\[
+ \CCFiveV e(k)=\bigl[\CCFiveV I-\sum_{j=0}^{k-1}\CCFiveV C\CCFiveV F^{(k-j-1)}
+ \CCFiveV G\CCFiveV P(j)\bigr]\CCFiveV r_0
+\]
+\noindent 误差序列 \(\lvert\CCFiveV e(k)\rvert\) 的 \(Z\) 变换为
+\[
+ \CCFiveV E(z)=\sum_{k=0}^{\infty}\CCFiveV e(k)z^{-k}
+ =\sum_{k=0}^{N-1}\CCFiveV e(k)z^{-k}+\sum_{k=N}^{\infty}\CCFiveV e(k)z^{-k}
+\]
+\noindent 式中，\(\textstyle\sum\limits_{k=N}^{\infty}\CCFiveV e(k)z^{-k}=0\)。因为满足跟踪条件式\CCFiveEq{08}和附加条件式\CCFiveEq{09}，即当 \(k\geq N\) 时误差信号应消失，因此
+\begin{equation}\label{eq0520}
+ \CCFiveV E(z)=\sum_{k=0}^{N-1}\CCFiveV e(k)z^{-k}
+ =\sum_{k=0}^{N-1}\bigl[\CCFiveV I-\sum_{j=0}^{k-1}\CCFiveV C\CCFiveV F^{(k-j-1)}
+ \CCFiveV G\CCFiveV P(j)\bigr]\CCFiveV r_0z^{-k}
+\end{equation}
+\bookparenitem{求控制器的脉冲传递函数 \texorpdfstring{\(\CCFiveV D(z)\)}{D(z)}}{paren05010304}
+根据式\CCFiveEq{19}和式\CCFiveEq{20}可求得 \(\CCFiveV D(z)\) 为
+\begin{equation}\label{eq0521}
+ \CCFiveV D(z)=\frac{\CCFiveV U(z)}{\CCFiveV E(z)}
+\end{equation}
+\begin{bookexample}{ex0501}
+设二阶单输入单输出系统，其状态方程为
+\[
+ \CCFiveCont
+\]
+\noindent 其中 \(\CCFiveV A=\bigl(\begin{smallmatrix}-1&0\\1&0\end{smallmatrix}\bigr)\)，
+\(\CCFiveV B=\bigl(\begin{smallmatrix}1\\0\end{smallmatrix}\bigr)\)，\(\CCFiveV C=(0\quad1)\)，采样周期 \(T=1\,\mathrm s\)，试设计最少拍无纹波控制器

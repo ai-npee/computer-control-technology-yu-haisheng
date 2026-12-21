@@ -1,0 +1,53 @@
+
+\begin{tikzpicture}[ccb visual,yscale=1.029]
+ \CCBRect{0}{0}{8.3}{62}{ISA\\总\\线\\插\\槽}
+ \CCBRect{21.2}{52.35}{35.0}{62}{总线\\缓冲器}
+ \CCBRect{21.2}{33.2}{35.0}{47.8}{译码控\\制电路}
+ \CCBRect{21.2}{14.2}{35.0}{24.4}{总线\\收发器}
+ \CCBRect{21.8}{.8}{35.2}{7.4}{DC/DC}
+ \CCBRect{46.3}{7.0}{53.8}{62}{驱\\动\\及\\光\\电\\耦\\合}
+ \CCBRect{122.6}{0}{128.7}{62}{连\\接\\器}
+ \CCBHRight{8.3}{56.8}{21.2}
+ \node[overlay,above=.07mm] at (14.16,59.23) {\(\mathrm A_9\sim\mathrm A_0\)};
+ \draw[ccb hair] (26.65,52.35)--(26.65,49.7)--(25.75,49.7)--(28.0,47.8)
+   --(30.25,49.7)--(29.35,49.7)--(29.35,52.35);
+ \foreach \y/\lbl in {44.85/{\CCBLow{IOW}},40.4/{\CCBLow{IOR}},35.95/{RESET}}{
+   \draw[ccb out] (8.3,\y)--(21.2,\y);
+   \node[anchor=south west] at (10.0,\y+.12) {\lbl};
+ }
+ \draw[ccb out] (28.1,33.2)--(28.1,24.4);
+ \CCBHBoth{8.3}{19.25}{21.2}
+ \node[above] at (14.86,21.65) {\(\mathrm D_7\sim\mathrm D_0\)};
+ \CCBHRight{35}{19.25}{46.3}\node[above=.24mm] at (40.7,20.72) {DB};
+ \draw[ccb out] (35,40.1)--(46.3,40.1);
+ \node[anchor=south] at (40.5,40.37) {\CCBLow{CS}};
+ \node[anchor=north] at (40.5,39.85) {WR};
+ \draw[ccb hair] (8.3,4.1)--(21.8,4.1);
+ \node[anchor=south] at (15.15,4.21) {\(V_{\mathrm{CC}}\)};
+ \node[anchor=west,align=left,font=\fontsize{7.6bp}{8.0bp}\selectfont] at (35.8,4.0) {+5V\\+15V\\−15V};
+ \draw[ccb hair]
+  (62.2,2.0)--(62.2,58.9)--(61.0,58.9)--(63.3,61.3)--(65.6,58.9)--(64.35,58.9)
+  --(64.35,2.0)--(65.6,2.0)--(63.3,-.42)--(61.0,2.0)--(62.2,2.0);
+ \foreach \y/\mark in {58.9/1,45.55/2,3.0/6}{
+   \CCBRect{73.0}{\y-2.9}{88.6}{\y+2.9}{D-A 转换}
+   \CCBRect{98.1}{\y-2.9}{113.5}{\y+2.9}{V/I 转换}
+   \draw[ccb out] (88.6,\y)--(98.1,\y);
+   \draw[ccb out] (113.5,\y)--(122.6,\y);
+   \node[above=.15mm] at (118.0,\y) {\(I_{\mathrm{out}\mark}\)};
+   \draw[ccb out] (128.7,\y)--(137.8,\y);
+   \CCBHRight{64.35}{\y}{73.0}
+ }
+ \CCBHRight{53.8}{19.25}{62.2}
+ \node[anchor=south west] at (54.64,21.5) {SDB};
+ \draw[ccb hair] (53.8,56.2)--(71.54,56.2) (53.8,43.1)--(72.0,43.1)
+  (53.8,50.2)--(80.7,50.2) (64.35,53.5)--(64.35,37.0)--(80.7,37.0);
+ \draw[ccb out] (80.7,50.2)--(80.7,56.0);
+ \draw[ccb out] (80.7,37.0)--(80.7,42.64);
+ \draw[ccb out] (66.3,42.85)|-(80.7,9.45)--(80.7,5.93);
+ \draw[ccb hair] (53.8,12.55)--(57.0,12.55)--(57.0,.15)--(72.95,.15);
+ \node[anchor=south west] at (54.56,56.46) {\(\overline{\mathrm{CS}}_0\)};
+ \node[anchor=south west] at (54.56,50.49) {\CCBLow{SWR}};
+ \node[anchor=south west] at (54.56,43.38) {\(\overline{\mathrm{CS}}_1\)};
+ \node[anchor=south west] at (54.56,12.83) {\(\overline{\mathrm{CS}}_6\)};
+ \foreach \x in {81.0,106.1,136.4}{\node at (\x,25.3) {\(\vdots\)};}
+\end{tikzpicture}

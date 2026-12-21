@@ -1,0 +1,16 @@
+\begin{tikzpicture}[x=1mm,y=-.95mm]
+\path[use as bounding box](0,0)rectangle(90.5,29.0);
+\draw[cc edge](4.25,22.96)--(4.25,25.65)(4.25,22.96)--(79.29,22.96);
+\ccEMGnd{4.25}{25.65}
+\foreach \i/\x/\n in {1/28.63/A,2/53.75/B,3/79.29/C}{
+ \ccClosedBlock{\x-8.32}{1.56}{\x+8.32}{11.62}{电路\i}
+ \draw[cc edge](\x,11.62)--(\x,22.96);
+ \draw[cc dir]({\x+1.80},13.25)--({\x+1.80},20.08);
+ \node[cc board lab,right=.55mm]at({\x+1.80},16.61){$I_{\i}$};
+ \node[cc board lab,below=.42mm]at(\x,22.96){\n};
+}
+\foreach \x/\n/\i in {16.43/1/{I_1+I_2+I_3},41.11/2/{I_2+I_3},66.51/3/{I_3}}{
+ \node[cc board lab,above=.57mm]at(\x,22.96){$r_{\n}$};
+ \node[cc board lab,below=.41mm]at(\x,22.96){$\i$};
+}
+\end{tikzpicture}

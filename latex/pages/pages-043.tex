@@ -1,0 +1,18 @@
+
+% 原印 43；接 42 的 D11～ 至本叶 D4，真表 2-6、图 2-34。
+\bookpage{43}
+\noindent \(\mathrm D_4\) 与低 4 位 \(\mathrm D_3\mathord{\sim}\mathrm D_0\) 分时输出。
+
+\bookcircitem{circAD12Logic}控制逻辑。控制逻辑的任务包含：启动转换、控制转换过程和控制转换结果 \(D\) 的输出。控制信号的作用如\CCAFirstTab{tab0206}{tabcall0206}所示。CE、\CCABar{CS} 均为片选信号，\(\mathrm R/\overline{\mathrm C}\) 为读/启动控制信号。STS 为 AD574A 的状态输出信号。启动后，STS 为高电平表示正在转换；\(25\mu\mathrm s\) 后转换结束，STS 为低电平。CPU 可用查询或中断方式了解转换过程是否结束。
+
+\(V_{\mathrm{LOGIC}}\) 为逻辑电源端（5V），\(V_{\mathrm{CC}}\)（12～15V）、\(V_{\mathrm{EE}}\)（−15V～−12V）分别为工作电源正、负端。
+\begin{booktable}{tab0206}{\bookref{tabcall0206}{AD574A 控制信号真值表}}
+  \input{art/tab0206.tex}
+\end{booktable}
+
+\bookstepitem{stepAD1674Interface}AD1674/AD574A 与工控机接口
+
+12 位 A-D 转换器 AD1674（AD574A 也可参考，但其输入 \(V_{\mathrm{IN0}}\) 或 \(V_{\mathrm{IN1}}\) 需接采样保持器）与工控机接口原理如\CCAFirstFig{fig0234}{figcall0234}所示。如模拟输入电压信号接 \(V_{\mathrm{IN0}}\)（−5V～5V 双极性输入），A-D 数据输出线接 ISA 总线的 \(\mathrm D_7\mathord{\sim}\mathrm D_0\)，8 位输出方式。转换结束信号 STS 经反相后接 \(\mathrm{IRQ}_{10}\)。
+\begin{bookfigure}{fig0234}{\bookref{figcall0234}{AD1674 与工控机接口原理图}}
+  \input{art/fig0234.tex}
+\end{bookfigure}

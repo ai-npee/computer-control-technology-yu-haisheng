@@ -1,0 +1,94 @@
+
+\begin{minipage}[t]{.46\linewidth}
+\centering\vspace{0pt}
+\begin{tikzpicture}[cc analog picture]
+  \draw (0,0) rectangle (33.8,-49.8);
+  \node at (27.1,-3.65) {AD526};
+  \foreach \x/\pin/\sig in {4.1/14/{\CCABar{CS}},8.05/15/{$\mathrm A_0$},12.0/16/{$\mathrm A_1$},15.9/12/{$\mathrm A_2$},19.8/11/B,23.7/7/{$\mathrm V_-$},27.6/10/{$\mathrm V_+$},31.5/13/{\CCABar{CLK}}}{
+     \draw (\x,0)--(\x,6.4);\CCAOpen{(\x,6.5)}
+     \node[anchor=south,font=\fontsize{7.2bp}{8.2bp}\selectfont,inner sep=.02mm] at ({\x+(\pin==13?1.0:0)},7.55) {\sig};
+     \node[anchor=south,font=\fontsize{7.25bp}{8.15bp}\selectfont,inner sep=.09mm] at (\x,.25) {\pin};
+  }
+  \draw (7.65,-6.75) rectangle (25.4,-12.5);
+  \node at (16.97,-9.65) {逻辑与锁存};
+  \foreach \x in {8.05,12.0,15.9,19.8}{\draw (\x,0)--(\x,-6.75);}
+  \draw[cc analog arrow] (25.4,-10.2)--(30.8,-10.2)|-(25.3,-20.7);
+  \draw (8.55,-25.9) rectangle (25.4,-31.7);
+  \node at (16.97,-28.8) {增益网络};
+  \draw (8.55,-38.2)--(5.78,-38.2)|-(22.5,-19);
+  \foreach \x/\g in {11.35/16,14.15/8,16.95/4,19.65/2,22.45/1}{
+     \draw (\x,-19)--(\x,-21.1) (\x-1.1,-23.45)--(\x-1.1,-25.9) (\x-1.1,-23.45)--(\x+.2,-21.4);
+     \node[inner sep=.08mm,anchor=east,font=\fontsize{7.15bp}{8bp}\selectfont] at (\x-1.55,-24.5) {\g};
+  }
+  \CCAOp{15.55}{-40.55}{.66}{}
+  \draw (8.55,-38.2)--(15.55,-38.2);
+  \draw (15.55,-42.37)--(-4.05,-42.37);
+  \draw (22.15,-40.55)--(33.8,-40.55);
+  \draw (25.4,-29.15)--(33.8,-29.15);
+  \foreach \yy/\number/\nm in {-8.42/2/NULL,-16.7/4/NULL,-42.37/3/IN}{
+      \draw (0,\yy)--(-3.9,\yy);\CCAOpen{(-4.1,\yy)}
+      \node[anchor=east] at (-4.8,\yy) {\nm};
+      \node[anchor=south east] at (-.22,\yy) {\number};
+  }
+  \foreach \yy/\number/\nm in {-8.42/1/DGND,-14.05/6/{$\mathrm{AGND}_1$},-21.2/5/{$\mathrm{AGND}_2$},-29.15/8/SOUT,-40.55/9/FOUT}{
+      \draw (33.8,\yy)--(37.75,\yy);\CCAOpen{(37.88,\yy)}
+      \node[anchor=west] at (38.55,\yy) {\nm};
+      \node[anchor=south west] at (34.02,\yy) {\number};
+  }
+\end{tikzpicture}\par
+\CCASubcap{fig0222a}{figcall0222a}{内部结构}
+\end{minipage}\hspace{.035\linewidth}%
+\begin{minipage}[t]{.46\linewidth}
+\centering\vspace{0pt}
+\begin{tikzpicture}[cc analog picture]
+  \draw (0,0) rectangle (23.2,-30);
+  \node at (11.6,-14.9) {AD526};
+  \foreach \yy/\xx/\code/\signal in {12.25/15.25/13/{\CCABar{CLK}},9.5/11.15/12/{$\mathrm A_2$},6.7/7.5/16/{$\mathrm A_1$},3.95/3.76/15/{$\mathrm A_0$}}{
+     \draw (-3.7,\yy)--(27.1,\yy);
+     \CCAOpen{(-3.7,\yy)}
+     \draw (\xx,\yy)--(\xx,0);
+     \node[anchor=east] at (-4.4,\yy) {\signal};
+     \node[anchor=south east,inner sep=.13mm] at (\xx-.1,0) {\code};
+  }
+  \draw (0,-3.6)--(-8,-3.6)--(-8,-7.1);
+  \draw (0,-7.1)--(-4.0,-7.1)--(-4,-3.6);
+  \CCATGround{-8}{-7.1}
+  \node[anchor=south east] at (-.3,-3.6) {1};
+  \node[anchor=south east] at (-.3,-7.1) {14};
+  \draw (23.2,-7.5)--(28,-7.5);\CCAOpen{(28,-7.5)}
+  \node[anchor=west] at (28.65,-7.5) {5V};
+  \node[anchor=south west] at (23.45,-7.5) {11};
+  \draw (23.2,-15.0)--(27.0,-15.0)--(27.0,-18.7) (23.2,-18.7)--(30,-18.7);
+  \CCAOpen{(30,-18.7)}
+  \node[anchor=west] at (30.6,-18.7) {$V_{\mathrm o}$};
+  \node[anchor=south west] at (23.45,-15.0) {8};
+  \node[anchor=south west] at (23.45,-18.7) {9};
+  \draw (-13.8,-18.7)--(0,-18.7);\CCAOpen{(-14,-18.7)}
+  \node[anchor=east] at (-14.7,-18.7) {IN};
+  \draw (-11.4,-16.65)..controls(-13.25,-17.4)and(-11.13,-18.25)..(-11.4,-18.7)
+    ..controls(-11.28,-19.1)and(-13.2,-20.05)..(-11.4,-20.7) --(-7.65,-20.7)
+    (-11.4,-16.65)--(-7.65,-16.65);
+  \draw (-7.65,-18.7) ellipse[x radius=1.05mm,y radius=2.06mm];
+  \draw (-7.65,-20.7)--(-7.65,-22.85)--(-4.0,-26.15)--(0,-26.15);
+  \draw (0,-22.45)--(-4.0,-22.45)--(-4,-40.4);
+  \CCADot{(-4,-26.15)}
+  \CCATriangleGround{-4}{-40.4}
+  \foreach \y/\n in {-18.7/3,-22.45/6,-26.15/5}{
+      \node[anchor=south east] at (-.12,\y) {\n};
+  }
+  \draw (7.65,-30)--(7.65,-41.6) (15.38,-30)--(15.38,-41.6);
+  \CCAOpen{(7.65,-41.6)}\CCAOpen{(15.38,-41.6)}
+  \node[anchor=north] at (7.65,-42.35) {15V};
+  \node[anchor=north] at (15.38,-42.35) {−15V};
+  \node[anchor=north east] at (7.64,-30) {10};
+  \node[anchor=north east] at (15.3,-30) {7};
+  \draw (7.65,-37)--(5.65,-37) (4.7,-37)--(2.25,-37)--(2.25,-40.4);
+  \draw (5.65,-35.7)--(5.65,-38.3) (4.70,-35.7)--(4.70,-38.3);
+  \node[anchor=south] at (4.8,-35.8) {0.1};
+  \draw (15.38,-37)--(17.5,-37) (18.45,-37)--(20.7,-37)--(20.7,-40.4);
+  \draw (17.5,-35.7)--(17.5,-38.3) (18.45,-35.7)--(18.45,-38.3);
+  \node[anchor=south] at (18.0,-35.8) {0.1};
+  \CCATriangleGround{2.25}{-40.4}\CCATriangleGround{20.7}{-40.4}
+\end{tikzpicture}\par
+\vspace{1.45mm}\CCASubcap{fig0222b}{figcall0222b}{基本接法}
+\end{minipage}

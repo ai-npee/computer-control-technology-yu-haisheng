@@ -1,0 +1,49 @@
+\bookpage{243}
+\bookpace{15.47}\CCSevenDisplays{3.2}
+当 $ICM=2$，代表减补偿，此时 $CDV=DVC-ICV$；
+
+当 $ICM=3$，代表置换补偿，此时 $CDV=ICV$。
+
+利用加、减输入补偿，可以分别实现前馈控制和纯滞后补偿（Smith）控制。
+\begin{CCSevenSide}{.651}{.337}
+\bookmajoritem{非线性特性}{major07040204}
+为了实现非线性 PID 控制或带死区的 PID 控制，设置了非线性区 $-A$ 至 $+A$ 和非线性增益 $K$，非线性特性如\CCSevenCall{fig0711}所示。即
+
+当 $K=0$ 时，则为带死区的 PID 控制；
+
+当 $0<K<1$ 时，则为非线性 PID 控制；
+
+当 $K=1$ 时，则为正常的 PID 控制。
+
+偏差处理数据区共存放 $1$ 个输入补偿量 $ICV$，$2$ 个输出量 $DLA$ 和 $CDV$，$2$ 个状态量 $D/R$ 和 $ICM$，以及 $4$ 个参数 $DL$、$-A$、$+A$ 和 $K$。
+\CCSevenAside
+\begin{bookfigure}{fig0711}{\CCSevenBack{fig0711}{非线性特性}}
+\input{controlfig-b07p237/figure-243-0711.tex}
+\end{bookfigure}
+\end{CCSevenSide}
+
+\booksubsection{控制算法的实现}{sub070403}
+在自动状态下，需要进行控制计算，即按照各种控制算法的差分方程，计算控制量 $U$，
+\begin{CCSevenSide}{.615}{.373}
+\CCSevenNo{并进行上、下限限幅处理，如\CCSevenCall{fig0712}所示。以 PID 控制算法为例，当软开关 $DV/PV$ 切向 $DV$ 位置时，则选用偏差微分方式；当软开关 $DV/PV$ 切向 $PV$ 位置时，则选用测量（即被控量）微分方式。}
+
+在 PID 计算数据区，不仅要存放 PID 参数（$K_{\mathrm P}$ 或 $\delta$，$T_{\mathrm I}$，$T_{\mathrm D}$）和采样控制周期 $T$，还要存放微分方式 $DV/PV$、积分分离值 $\varepsilon$，控制量上限限值 $MH$ 和下限限值 $ML$，以
+\CCSevenAside
+\begin{bookfigure}{fig0712}{\CCSevenBack{fig0712}{PID 计算}}
+\input{controlfig-b07p237/figure-243-0712.tex}
+\end{bookfigure}
+\end{CCSevenSide}
+\CCSevenNo{及控制量 $U_k$。为了进行递推运算，还应保存历史数据，如 $e(k-1)$、$e(k-2)$ 和 $u(k-1)$。}
+
+\booksubsection{控制量处理}{sub070404}
+一般情况下，在输出控制量 $U_k$ 以前，还应经过\CCSevenCall{fig0713}所示的各项处理和判断，以便扩展控制功能，实现安全平稳操作。
+\begin{bookfigure}{fig0713}{\CCSevenBack{fig0713}{控制量处理}}
+\input{controlfig-b07p237/figure-243-0713.tex}
+\end{bookfigure}
+
+\bookmajoritem{输入补偿}{major07040401}
+根据输出补偿方式 $OCM$ 的状态，决定控制量 $U_k$ 与输出补偿量 $OCV$ 之间的关系，即
+
+当 $OCM=0$，代表无补偿，此时 $U_{\mathrm c}=U_k$；
+
+当 $OCM=1$，代表加补偿，此时 $U_{\mathrm c}=U_k+OCV$；

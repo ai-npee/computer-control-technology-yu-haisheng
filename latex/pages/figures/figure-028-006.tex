@@ -1,0 +1,18 @@
+\begin{tikzpicture}[x=1mm,y=-1mm]
+\path[use as bounding box](0,0)rectangle(85,35);
+\ccClosedBlock{.6}{4.8}{9.1}{30.7}{计\\算\\机\\甲}
+\ccClosedBlock{75.9}{4.8}{84.4}{30.7}{计\\算\\机\\乙}
+\foreach \x in {19.45,58.65}{
+ \draw[cc ink](\x,7.7)rectangle({\x+8.3},25.8)(\x,25.8)--({\x+8.3},7.7);
+ \node[cc tiny,above=.35mm]at({\x+4.15},4.05){RS-232C/RS-422A转换};
+}
+\draw[cc ink](9.1,12.7)--(19.45,12.7)(9.1,20.25)--(19.45,20.25)
+ (66.95,12.7)--(75.9,12.7)(66.95,20.25)--(75.9,20.25);
+\foreach \y in {12.65,22.2}{
+ \draw[cc ink] plot[samples=78,domain=27.75:58.65](\x,{\y+1.77*sin(23*(\x-27.75))});
+ \draw[cc ink] plot[samples=78,domain=27.75:58.65](\x,{\y-1.77*sin(23*(\x-27.75))});
+}
+\node[cc tiny]at(15.55,31.2){RS-232};
+\node[cc tiny]at(42.78,31.2){RS-422};
+\node[cc tiny]at(71.05,31.2){RS-232};
+\end{tikzpicture}

@@ -1,0 +1,38 @@
+\bookpage{246}
+\bookpace{16.38}\CCSevenDisplays{2.88}
+\CCSevenNo{响。后者为随机信号，它不是周期信号。对于随机干扰，可以用数字滤波方法予以削弱或滤除。所谓数字滤波，就是通过一定的计算或判断程序减少干扰在有用信号中的比重，故实质上它是一种程序滤波。数字滤波克服了模拟滤波器的不足，它与模拟滤波器相比，有以下几个优点：}
+\CCSevenBullet{数字滤波是用程序实现的，不需要增加硬设备，所以可靠性高，稳定性好。}
+\CCSevenBullet{数字滤波可以对频率很低（如 $0.01\,\mathrm{Hz}$）的信号实现滤波，克服了模拟滤波器的缺陷。}
+\CCSevenBullet{数字滤波器可以根据信号的不同，采用不同的滤波方法或滤波参数，具有灵活、方便、功能强的特点。}
+
+由于数字滤波器具有以上优点，所以数字滤波在微机应用系统中得到了广泛的应用。
+\bookmajoritem{算术平均值法}{major07050101}
+算术平均值法是要按输入的 $N$ 个采样数据 $x_i(i=1\sim N)$，寻找这样一个 $y$，使 $y$ 与各采样值间的偏差的二次方和为最小，即
+\begin{equation}\label{eq0727}
+E=\min\mathopen{\CCSevenActualMath{005B}{\Bigl[}}\CCSevenSum_{i=1}^{N}(y-x_i)^2\mathclose{\CCSevenActualMath{005D}{\Bigr]}}
+\end{equation}
+\CCSevenNo{由一元函数求极值原理可得}
+\begin{equation}\label{eq0728}
+y=\frac1N\CCSevenSum_{i=1}^{N}x_i
+\end{equation}
+\CCSevenNo{这时，可满足式\CCSevenEq{27}。式\CCSevenEq{28}即是算术平均值的算法。}
+
+设第二次测量的测量值包括信号成分 $s_i$ 和噪声成分 $c_i$，则进行 $N$ 次测量信号成分之和为
+\begin{equation}\label{eq0729}
+\CCSevenSum_{i=1}^{N}s_i=NS
+\end{equation}
+\CCSevenNo{噪声的强度是用均方根来衡量的，当噪声为随机信号时，进行 $N$ 次测量的噪声强度之和为}
+\begin{equation}\label{eq0730}
+\CCSevenActualMath{221A00282211005F007B0069003D0031007D005E004E00200063005F0069005E00320029}{\sqrt{\sum_{i=1}^{N}c_i^{2}}}=\sqrt N\, C
+\end{equation}
+\CCSevenNo{式\CCSevenEq{29}和式\CCSevenEq{30}中，$S$、$C$ 分别表示进行 $N$ 次测量后信号和噪声的平均幅度。}
+
+这样对 $N$ 次测量进行算术平均后的信噪比为
+\begin{equation}\label{eq0731}
+\frac{NS}{\sqrt N\,C}=\sqrt N\,\frac S C
+\end{equation}
+\CCSevenNo{式中，$S/C$ 是求算术平均值前的信噪比。因此采用算术平均值法后，使信噪比提高了 $\sqrt{N}$ 倍。}
+
+算术平均值法适用于对一般的具有随机干扰信号的滤波。它特别适于信号本身在某一数值范围附近作上下波动的情况，如流量、液平面等信号的测量。由式\CCSevenEq{30}可知，算术平均值法对信号的平滑滤波程度完全取决于 $N$。当 $N$ 较大时，平滑度高，但灵敏度低，即外界信号的变化对测量计算结果 $y$ 的影响小；当 $N$ 较小时，平滑度较低，但灵敏度高。应按具体情况选取 $N$，如对一般流量测量，可取 $N=8\sim16$；对压力等测量，可取 $N=4$。
+\bookmajoritem{中位值滤波法}{major07050102}
+中位值滤波法的原理是对被测参数连续采样 $m$ 次（$m\ge3$）且是奇数，并按大小顺序排列；再取中间值作为本次采样的有效数据。中位值滤波法和平均值滤波法结合起来使用，滤\par

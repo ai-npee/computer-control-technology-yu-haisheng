@@ -1,0 +1,25 @@
+% 原印278（扫描物理285），FF应用层/用户层后真实开8.4及8.4.1。
+\begin{CCFieldPage}{278}{16.47}
+\bookparenitem{应用层（Application Layer）}{partFieldbusApplication}
+现场总线访问子层（Fieldbus Access Sublayer，FAS）和现场总线报文规范（Fieldbus\linebreak Messaging Specification，FMS）两部分构成了应用层。
+
+FAS提供三类服务：发布/索取（Publisher/Subscriber），客户机/服务器（Client/Serv\-er），报告分发（Report Distribution），这三类服务被称为虚拟通信关系（Virtual Communica\-tion Relationships，VCR）。
+
+FMS规定了访问应用进程（Application Process，AP）的报文格式及服务。FMS与对象字典（Object Dictionary，OD）配合，为现场设备规定了功能接口。FMS通过调用VCR，在现场设备之间传递报文。
+
+\bookparenitem{用户层}{partFieldbusUser}
+用户层规定了标准的“功能块”供用户组态成为系统，利用功能块数据结构执行数据采集、控制和输出功能。每一个功能块包含一种对数据进行处理的算法，用户为每一个功能块定义一个名称，称为块标记，在同一网络中名称必须唯一。数据被分解成输入、输出和内部变量。
+
+利用句法、标记、参数名称在整个现场总线网络中寻找功能块。现场装置对用户在功能块中读/写的数据按预先的算法进行处理，并具有将改变了的特性下装到整个现场总线网络的应用层的能力。
+
+FF规定了如下基本功能块：模入（AI）；控制选择（CS）；模出（AO）；开入（DI）；P、PD控制；开出（DO）；手动（ML）；PID、PI、I控制；偏置/增益（BG）；比率（RA）。它还规定了如下先进功能块：脉冲输入、步进输出PID、输入选择、复杂模出、装置控制、信号特征、复杂开关出、设定值程序发生、定时、分离器、运算、模拟接口、超前滞后补偿、积算、开关量接口、死区、模拟报警、算术运算、开关量报警等。
+
+\booksection{工业以太网测控系统}{sec0804}
+
+\booksubsection{工业以太网概述}{sub080401}
+\bookmajoritem{以太网概述}{itemIndustrialEthernetReview}
+以太网是当今现有局域网采用的最通用的通信协议标准，组建于20世纪70年代早期。\linebreak Ethernet（以太网）是一种传输速率为\(10\mathrm M\sim10\,\mathrm{Gbit/s}\)的常用局域网（LAN）标准。在以太\linebreak 网中，所有计算机被连接到一条同轴电缆上，采用具有冲突检测的载波监听多路访问（Carrier Sense Multiple Access/Collision Detection，CSMA/CD）技术，采用竞争机制和总线拓扑结构。以太网由共享传输媒体，如双绞线电缆或同轴电缆和多端口集线器、网桥或交换机构成。在星形或总线型配置结构中，集线器/交换机/网桥通过电缆使得计算机、打印机和工作站彼此之间相互连接。
+
+\bookmajoritem{工业以太网}{itemIndustrialEthernet}
+所谓工业以太网（Industrial Ethernet），就是应用于工业自动化领域的以太网技术，是基于IEEE 802.3（Ethernet）的强大的区域和单元网络。近几年来，随着工业互联网技术的普及与推广，以太网也得到了飞速发展，特别是以太网通信速率的提高、交换技术的发展，给解决以太网的非确定性问题带来了新的契机。首先，以太网的通信速率从\(10\,\mathrm{Mbit/s}\)发展到\(10\,\mathrm{Gbit/s}\)，在相同通信量的条件下，通信速率的提高意味着网络负荷的减轻和碰撞的减
+\end{CCFieldPage}

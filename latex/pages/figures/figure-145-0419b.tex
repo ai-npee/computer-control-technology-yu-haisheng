@@ -1,0 +1,20 @@
+\begin{tikzpicture}[x=7.0mm,y=6.15mm]
+ \draw[control arrow] (0,0)--(6.85,0) node[ccd graphtext,below] {\(t\)};
+ \draw[control arrow] (0,0)--(0,6.43) node[ccd graphtext,left] {\(y\)};
+ \node[ccd tick,below left] at (0,0) {\(0\)};
+ \foreach \x/\lab in {1/T,2/2T,3/3T,4/4T,5/5T,6/6T}{
+   \draw[ccd axis] (\x,0)--(\x,.20);
+   \node[ccd tick,below] at (\x,0) {\(\lab\)};}
+ \foreach \y in {1,3,5}{
+  \draw[ccd axis] (0,\y)--(.22,\y);
+  \node[ccd tick,left] at (0,\y) {\(\y\)};}
+ \draw[ccd plotted] (0,0)--(5.77,5.77);
+ \draw[ccd compare] (0,0)--(1,0)
+  ..controls(1.37,.41)and(1.80,1.12)..(2,2)
+  ..controls(2.19,2.69)and(2.72,3.14)..(3,3)
+  ..controls(3.34,2.95)and(3.89,3.41)..(4,4)
+  ..controls(4.19,4.77)and(4.74,5.23)..(5,5)
+  ..controls(5.12,4.99)and(5.26,5.10)..(5.43,5.43);
+ \foreach \x/\y in {1/0,2/2,3/3,4/4,5/5}
+  \node[control dot,minimum size=.72mm] at (\x,\y) {};
+\end{tikzpicture}

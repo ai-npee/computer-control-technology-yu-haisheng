@@ -1,0 +1,39 @@
+\begin{minipage}[t]{.49\linewidth}
+ \centering\begin{tikzpicture}[x=8.4mm,y=8.3mm,cc6diagram]
+ \path[use as bounding box] (0,-.1) rectangle (5.85,5.0);
+ \foreach \h/\y in {a/.98,b/2.45,c/3.92}{
+  \foreach \col/\x in {1/.67,2/2.67,3/4.78}{
+   \node[cc6unit] (\h\col) at(\x,\y){};
+  }
+  \node at (3.79,\y){\(\cdots\)};
+ }
+ \foreach \i in {1,2,3}{
+  \foreach \j in {1,2,3}{
+   \draw[cc6arr] (a\i)--(b\j);
+   \draw[cc6arr] (b\i)--(c\j);
+  }
+  \coordinate (xaxis) at (0,.16);
+  \coordinate (xend) at (0,4.76);
+  \draw[cc6arr] (a\i|-xaxis)--(a\i.south);
+  \draw[cc6arr] (c\i.north)--(c\i|-xend);
+ }
+ \end{tikzpicture}\par\smallskip\CCChSixDiagramPanel{06}{a}
+\end{minipage}\hfill
+\begin{minipage}[t]{.49\linewidth}
+ \centering\begin{tikzpicture}[x=8.4mm,y=8.3mm,cc6diagram]
+ \path[use as bounding box] (-.1,-.1) rectangle (6.04,5.0);
+ \foreach \i/\x in {1/1.55,2/3.37,3/5.30}{
+  \node[cc6unit] (n\i) at (\x,1.68){};
+  \draw[cc6arr] (\x,.17)--(n\i.south);
+  \draw[cc6arr] (n\i.north)--(\x,3.2);
+ }
+ \node at (4.31,1.68){\(\cdots\)};
+ \draw[cc6arr] (n1) --(.57,1.26)--(.57,2.26)--(4.64,2.26)--(n3);
+ \draw[cc6arr] (n1.south west)--(.65,1.30);
+ \draw[cc6arr] (n2)--(2.58,1.10)--(.36,1.10)--(.36,2.52)--(4.48,2.52)--(n3);
+ \draw[cc6arr] (n3)--(4.37,.92)--(.10,.92)--(.10,2.86)--(2.33,2.86)--(n2);
+ \draw[cc6arr] (n2.south west)--(2.62,1.13);
+ \draw[cc6arr] (n3.south west)--(4.43,.97);
+ \draw[cc6arr] (2.12,2.52)--(n2); \draw[cc6arr] (.65,2.52)--(n1); \draw[cc6arr] (.53,2.86)--(n1);
+ \end{tikzpicture}\par\smallskip\CCChSixDiagramPanel{06}{b}
+\end{minipage}

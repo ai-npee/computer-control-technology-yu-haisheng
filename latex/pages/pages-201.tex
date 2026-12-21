@@ -1,0 +1,46 @@
+
+\bookpage{201}
+\begingroup\bookpace{15.65}
+\CCFFuzzyRule{1}{NL}{NL}{PL}
+\CCFFuzzyRule{2}{NL}{NM}{PL}
+\CCFFuzzyRule{3}{NL}{NS}{PM}
+\CCFFuzzyRule{4}{NL}{ZO}{PM}
+\CCFFuzzyRule{5}{NM}{NL}{PL}
+\CCFFuzzyRule{6}{NM}{NM}{PL}
+\CCFFuzzyRule{7}{NM}{NS}{PM}
+\CCFFuzzyRule{8}{NM}{ZO}{PM}
+\CCFFuzzyRule{9}{NS}{NL}{PL}
+\CCFFuzzyRule{10}{NS}{NM}{PL}
+\CCFFuzzyRule{11}{NS}{NS}{PM}
+\CCFFuzzyRule{12}{NS}{ZO}{PS}
+\CCFFuzzyRule{13}{ZO}{NL}{PL}
+\CCFFuzzyRule{14}{ZO}{NM}{PM}
+\CCFFuzzyRule{15}{ZO}{NS}{PM}
+\CCFFuzzyRule{16}{ZO}{ZO}{ZO}
+通常把 if\ldots 部分称为“前提部”；而 then\ldots 部分称为“结论部”，语言变量 E 与 EC 为输入变量，而 U 为输出变量。
+
+\bookmajoritem{推理机}{itemFuzzyInferenceEngine}
+推理机是模糊控制器中，根据输入模糊量和知识库（数据库、规则库）完成模糊推理，并求解模糊关系方程，从而获得模糊控制量的功能部分。模糊控制规则也就是模糊决策，它是人们在控制生产过程中的经验总结。这些经验可以写成下列形式：
+
+“如 \(A\) 则 \(B\)”型，也可以写成 if \(A\) then \(B\)。
+
+“如 \(A\) 则 \(B\) 否则 \(C\)”型，也可以写成 if \(A\) then \(B\) else \(C\)。
+
+“如 \(A\) 且 \(B\) 则 \(C\)”型，也可以写成 if \(A\) and \(B\) then \(C\)。
+
+对于更复杂的系统，控制语言可能更复杂。例如，“如 \(A\) 且 \(B\) 且 \(C\) 则 \(D\)”等。
+
+最简单的单输入单输出的控制系统如下所示：
+\CCFUnnumberedArt{art/fuzzy-p201-siso.tex}
+\noindent 则控制决策可用“如 \(A\) 则 \(B\)”语言来描述，即若输入为 \(A_1\)，则输出为
+\begin{equation}\label{eq0611}
+ B_1=A_1\circ R=A_1\circ(A\times B)
+\end{equation}
+双输入单输出的控制系统表示如下：
+\CCFUnnumberedArt{art/fuzzy-p201-diso.tex}
+\noindent 其控制决策可用“如 \(A\) 且 \(B\) 则 \(C\)”型控制语言来描述。如果输入为 \(A_1\)、\(B_1\)，则输出 \(C_1\) 为
+\begin{equation}\label{eq0612}
+ C_1=(A_1\times B_1)\circ R=(A_1\times B_1)\circ(A\times B\times C)
+\end{equation}
+确定一个控制系统的模糊规则就是要求得模糊关系 \(R\)，而模糊关系 \(R\) 的求得又取决于控制的模糊语言。
+\par\endgroup

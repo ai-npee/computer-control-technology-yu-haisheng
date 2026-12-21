@@ -1,0 +1,27 @@
+\begin{tikzpicture}[x=.93mm,y=-.875mm]
+ \node[cc9one](a)at(0,5){组成设计队伍};
+ \node[cc9two](b)at(-16.8,22){硬件总体设计};
+ \node[cc9two](c)at(16.8,22){软件总体设计};
+ \node[cc9one](d)at(0,39){系统总体方案};
+ \node[cc9one](e)at(0,51.5){方案论证与评审};
+ \node[cc9two](f)at(-16.8,69){硬件细化设计};
+ \node[cc9two](g)at(16.8,69){软件细化设计};
+ \node[cc9two](h)at(-16.8,81.6){硬件调试};
+ \node[cc9two](i)at(16.8,81.6){软件调试};
+ \node[cc9one](j)at(0,99){系统总装};
+ \draw[control arrow](0,-3.5)--(a.north);
+ \draw[control arrow](a.south)--(0,13.2);
+ \draw[control arrow](0,13.2)-|(b.north);
+ \draw[control arrow](0,13.2)-|(c.north);
+ \draw[control wire](b.south)|-(0,31.1)-|(c.south);
+ \draw[control arrow](0,31.1)--(d.north);
+ \draw[control arrow](d.south)--(e.north);
+ \draw[control arrow](e.south)--(0,60.9);
+ \draw[control arrow](0,60.9)-|(f.north);
+ \draw[control arrow](0,60.9)-|(g.north);
+ \draw[control arrow](f.south)--(h.north);
+ \draw[control arrow](g.south)--(i.north);
+ \draw[control wire](h.south)|-(0,90.4)-|(i.south);
+ \draw[control arrow](0,90.4)--(j.north);
+ \draw[control arrow](j.south)--(0,108.5);
+\end{tikzpicture}

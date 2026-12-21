@@ -1,0 +1,61 @@
+\bookpage{156}
+\CCEPage{15.25}{2.65}
+\bookstepstart
+\bookstepitem{itm04050201} 计算主回路的偏差 \(e_1(k)\)
+\begin{equation}\label{eq04129}
+ e_1(k)=r_1(k)-y_1(k)
+\end{equation}
+\bookstepitem{itm04050202} 计算主回路控制器 \(D_1(z)\) 的输出 \(u_1(k)\)
+\begin{equation}\label{eq04130}
+ \Delta u_1(k)=K_{\mathrm P_1}[\,e_1(k)-e_1(k-1)\,]+K_{\mathrm I_1}e_1(k)
+   +K_{\mathrm D_1}[\,e_1(k)-2e_1(k-1)+e_1(k-2)\,]
+\end{equation}
+\begin{equation}\label{eq04131}
+ u_1(k)=u_1(k-1)+\Delta u_1(k)
+\end{equation}
+\noindent 式中，\(K_{\mathrm P_1}\) 为比例增益；\(K_{\mathrm I_1}=K_{\mathrm P_1}\dfrac{T}{T_{\mathrm I_1}}\) 为积分系数；\(K_{\mathrm D_1}=K_{\mathrm P_1}\dfrac{T_{\mathrm D_1}}T\) 为微分系数。
+
+\bookstepitem{itm04050203} 计算副回路的偏差 \(e_2(k)\)
+\begin{equation}\label{eq04132}
+ e_2(k)=u_1(k)-y_2(k)
+\end{equation}
+\bookstepitem{itm04050204} 计算副回路控制器 \(D_2(z)\) 的输出 \(u_2(k)\)
+\begin{equation}\label{eq04133}
+ \Delta u_2(k)=K_{\mathrm P_2}[\,e_2(k)-e_2(k-1)\,]+K_{\mathrm I_2}e_2(k)
+   +K_{\mathrm D_2}[\,e_2(k)-2e_2(k-1)+e_2(k-2)\,]
+\end{equation}
+\noindent 式中，\(K_{\mathrm P_2}\) 为比例增益；\(K_{\mathrm I_2}=K_{\mathrm P_2}\dfrac{T}{T_{\mathrm I_2}}\) 为积分系数；\(K_{\mathrm D_2}=K_{\mathrm P_2}\dfrac{T_{\mathrm D_2}}T\) 为微分系数。
+
+\noindent 且
+\begin{equation}\label{eq04134}
+ u_2(k)=u_2(k-1)+\Delta u_2(k)
+\end{equation}
+
+\booksubsection{副回路微分先行串级控制算法}{sub040503}
+为了防止主控制器输出（也就是副控制器的给定值）过大而引起副回路的不稳定，同时，也为了克服副对象惯性较大而引起调节品质的恶化，在副回路的反馈通道中加入微分控制，称为副回路微分先行，系统的结构如\bookfigref{fig0428}所示。
+\begin{bookfigure}{fig0428}{副回路微分先行的串级控制系统}
+ \input{pages/figures/figure-156-0428}
+\end{bookfigure}
+
+微分先行部分的传递函数为
+\begin{equation}\label{eq04135}
+ D_{2\mathrm d}(s)=\frac{Y_{2\mathrm d}(s)}{Y_2(s)}
+ =\frac{T_2(s)}{\alpha T_2(s)+1}
+\end{equation}
+\noindent 式中，\(\alpha\) 为微分放大系数。式\bookeqref{eq04135}相应的微分方程为
+\begin{equation}\label{eq04136}
+ \alpha T_2\frac{\mathrm{d}y_{2\mathrm d}(t)}{\mathrm{d}t}+y_{2\mathrm d}(t)
+ =T_2\frac{\mathrm{d}y_2(t)}{\mathrm{d}t}+y_2(t)
+\end{equation}
+\noindent 写成差分方程为
+\begin{equation}\label{eq04137}
+ \frac{\alpha T_2}{T}[\,y_{2\mathrm d}(k)-y_{2\mathrm d}(k-1)\,]+y_{2\mathrm d}(k)
+ =\frac{T_2}{T}[\,y_2(k)-y_2(k-1)\,]+y_2(k)
+\end{equation}
+\noindent 整理得
+\[
+ y_{2\mathrm d}(k)=\frac{\alpha T_2}{\alpha T_2+T}y_{2\mathrm d}(k-1)
+ +\frac{T_2+T}{\alpha T_2+T}y_2(k)
+ -\frac{T_2}{\alpha T_2+T}y_2(k-1)
+\]
+\normalsize

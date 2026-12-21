@@ -1,0 +1,32 @@
+\bookpage{172}
+\CCFivePace{11.05}{16.12}{3.92}
+\CCFiveFig{02}{计算机控制系统的典型结构}{figure-172-002}
+\CCFiveFig{03}{简化的离散系统结构}{figure-172-003}
+
+\noindent 设计控制规律，首先讨论调节系统 \([\CCFiveV r(k)=\CCFiveV 0]\) 的情况，然后讨论跟踪系统，即如何引入外界参考输入 \(\CCFiveV r(k)\)。
+
+按极点配置设计的控制器通常由两部分组成：一部分是状态观测器，它根据所量测到的输出量 \(\CCFiveV y(k)\) 重构出全部状态 \(\hat{\CCFiveV x}(k)\)；另一部分是控制规律，它直接反馈重构的全部状态。\CCFiveFigMention{04}给出了调节系统的情况［即 \(\CCFiveV r(k)=\CCFiveV 0\)］。
+
+\CCFiveFig{04}{调节系统［\(\CCFiveV r(k)=\CCFiveV 0\)］中控制器的结构}{figure-172-004}
+
+\booksubsection{按极点配置设计控制规律}{sub050201}
+为了按极点配置设计控制规律，暂设控制规律反馈的是实际对象的全部状态，而不是重构的状态，如\CCFiveFigMention{05}所示。
+
+\CCFiveFig{05}{按极点配置设计控制规律}{figure-172-005}
+
+设连续被控对象的状态方程为
+\begin{equation}\label{eq0522}
+ \CCFiveCont
+\end{equation}
+\noindent 由\bookref{sub050101}{5.1.1节}知，相应的离散状态方程为
+\begin{equation}\label{eq0523}
+ \CCFiveDisc
+\end{equation}
+\noindent 且
+\begin{equation}\label{eq0524}
+ \begin{cases}
+ \CCFiveV F=\mathrm e^{\CCFiveV AT}\\
+ \CCFiveV G=\int_0^T\mathrm e^{\CCFiveV A\tau}\,\mathrm d\tau\,\CCFiveV B
+ \end{cases}
+\end{equation}
+\par\normalsize

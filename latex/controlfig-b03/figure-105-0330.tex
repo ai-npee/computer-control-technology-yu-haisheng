@@ -1,0 +1,50 @@
+\begin{tikzpicture}[x=.92mm,y=.94mm]
+\draw[control wire] (-1,48)--(3,48)--(3,51)--(4.6,51)--(4.6,48)--(11,48);
+\draw[control dashed,line width=.29bp] (3,48)--(3,10.4) (4.6,48)--(4.6,10.4);
+\draw[control wire] (0,10.4)--(3.25,10.4)--(3.25,13.3)--(8.3,13.3)--(8.3,10.4)--(11.6,10.4);
+\draw[control wire] (20,48)--(20,51.6);
+\draw[control wire] (20,52.15) circle[radius=.55];
+\node[control graph label] at (20,54.5) {\(U_1\)};
+\drivetransistor{20}{45.8}{48}{42.9}
+\draw[control wire] (11.3,45.8) circle[radius=.55] (11.85,45.8)--(17.2,45.8);
+\node[control graph label] at (11.4,43.25) {\(V_h\)};
+\node[control graph label,anchor=west] at (19.6,45.9) {\(\mathrm{VT}_1\)};
+\draw[control wire] (20,42.9)--(20,39.9) (20,42.3)--(25.8,42.3) (28,42.3)--(30.1,42.3)--(30.1,39);
+\begin{scope}[shift={(26.9,42.3)},rotate=90]\drivediodevertical{0}{0}{1.15}\end{scope}
+\draw[control wire] (30.1,38.45) circle[radius=.55];
+\node[control graph label] at (30.2,36) {\(U_2\)};
+\node[control graph label] at (30.15,46.1) {\(\mathrm{VD}_1\)};
+\drivecoilvertical{20}{39.9}{33.3}{0.92}{5}
+\node[control graph label] at (17.1,36.3) {\(L\)};
+\draw[control arrow] (12.8,33.5)--(12.8,27.8);
+\node[control graph label] at (12.8,35.5) {\(i_1\)};
+\draw[control wire] (20,33.3)--(20,28.8) (20,22.8)--(20,20) (20,14)--(20,10.2);
+\driveresistorvertical{20}{28.8}{22.8}{1.05}
+\driveresistorvertical{20}{20}{14}{1.05}
+\node[control graph label] at (16.4,25.7) {\(R_1\)};
+\node[control graph label] at (16.4,17) {\(R_C\)};
+\drivetransistor{20}{8.2}{10.2}{5.1}
+\draw[control wire] (20,5.1)--(20,.5) (18.4,.5)--(21.6,.5);
+\draw[control wire] (11.7,8.2) circle[radius=.55] (12.25,8.2)--(17.2,8.2);
+\node[control graph label] at (11.85,5.65) {\(V_1\)};
+\node[control graph label,anchor=west] at (20.1,8.3) {\(\mathrm{VT}_2\)};
+\draw[control wire] (20,50.3)--(34.6,50.3)--(34.6,32.2) (34.6,30)--(34.6,12.2)--(20,12.2);
+\drivediodevertical{34.6}{31.1}{1.5}
+\node[control graph label,anchor=east] at (32.3,31.1) {\(\mathrm{VD}_2\)};
+\foreach \yy/\lab in {36/V_h,20/V_1,4/i_1}{
+ \draw[control arrow] (45,\yy)--(72.8,\yy);
+ \draw[control arrow] (45,\yy)--(45,\yy+13.65);
+ \node[control graph label,anchor=east,inner sep=.25mm] at (41.55,\yy+12.2) {\(\lab\)};
+ \node[control graph label,anchor=north,inner sep=.25mm] at (71.9,\yy) {\(t\)};
+ \node[control graph label,anchor=north east,inner sep=.25mm] at (45,\yy) {\(O\)};
+}
+\draw[control wire,line width=.6bp] (45,36)--(47.9,36)--(47.9,45.9)--(50.3,45.9)--(50.3,36);
+\draw[control wire,line width=.6bp] (45,20)--(47.9,20)--(47.9,30.3)--(65,30.3)--(65,20);
+\draw[control dashed,line width=.28bp] (47.9,35.8)--(47.9,4) (50.3,35.8)--(50.3,4) (65,19.8)--(65,4);
+\draw[control wire,line width=.6bp] (47.9,4) .. controls (49.2,10) and (49.8,15.7) .. (50.3,17.2)
+ .. controls (53.0,13) and (57.4,13.1) .. (62.7,15.1)
+ .. controls (68.4,17.2) and (64.7,7.1) .. (68.3,4);
+\foreach \xx/\lab in {47.5/t_1,51.2/t_2,65/t_3}{
+ \node[control graph label,anchor=north,inner sep=.1mm,font=\fontsize{7.4bp}{8.5bp}\selectfont] at (\xx,3.55) {\(\lab\)};
+}
+\end{tikzpicture}

@@ -1,0 +1,68 @@
+\begin{tikzpicture}[x=1mm,y=-0.89mm]
+\path[use as bounding box](0,0)rectangle(139.0,63.2);
+% Input divider, shunt capacitors and the antiparallel protection pair.
+\ccTerm{.7}{20.15}\ccTerm{.7}{43.59}
+\ccRh{1.17}{24.65}{20.15}{$R_1$}
+\ccRh{1.17}{24.65}{43.59}{$R_2$}
+\ccRv{20.15}{43.59}{5.6}{$R_i$}
+\draw[cc ink](10.56,20.15)--(10.56,14.46)(24.65,20.15)--(24.65,14.46)
+ (10.56,43.59)--(10.56,49.45)(24.65,43.59)--(24.65,49.45);
+\ccCh{10.56}{24.65}{14.46}{$C_1$}
+\ccCh{10.56}{24.65}{49.45}{$C_2$}
+\draw[cc ink](24.65,20.15)--(24.65,29.60)(24.65,32.19)--(24.65,43.59)
+ (32.70,20.15)--(32.70,29.60)(32.70,32.19)--(32.70,43.59)
+ (24.65,20.15)--(40.70,20.15)(24.65,43.59)--(40.70,43.59);
+\ccDiodeV{24.65}{30.92}{1}\ccDiodeV{32.70}{30.92}{-1}
+\foreach \x/\y in {24.65/20.15,24.65/43.59,32.70/20.15,32.70/43.59}{\ccJoint{\x}{\y}}
+% Original first amplifier is labelled ILC7650 (not silently regularized).
+\ccTriR{40.70}{31.84}{26.5}{29.44}{ILC7650}
+\node[cc tiny,right=.50mm]at(40.70,20.15){$+$};
+\node[cc tiny,right=.50mm]at(40.70,43.59){$-$};
+\node[cc tiny,above=.27mm]at(39.45,20.15){5};
+\node[cc tiny,above=.27mm]at(39.45,43.59){4};
+% Pins 3 and 6 meet at the upper junction, with parallel R3/C3.
+\draw[cc ink](32.7,20.15)--(32.7,4.35)(56.61,4.35)--(56.61,25.97)
+ (56.61,9.43)--(61.91,9.43)--(61.91,28.90);
+\ccRh{32.7}{56.61}{4.35}{$R_3$}
+\ccCh{32.7}{56.61}{9.43}{}
+\node[cc lab,below=2.14mm]at(44.65,9.43){$C_3$};
+\ccJoint{56.61}{9.43}
+\node[cc tiny,above right=.21mm and .19mm]at(56.61,25.97){3};
+\node[cc tiny,above right=.21mm and .17mm]at(61.91,28.90){6};
+% Pins 1, 8, 2 to C5/C6 beneath the first op-amp.
+\draw[cc ink](48.63,42.15)--(48.63,46.98)(56.59,37.73)--(56.59,46.98)
+ (62.91,34.20)--(62.91,46.98);
+\ccCh{48.63}{56.59}{46.98}{}
+\ccCh{56.59}{62.91}{46.98}{}
+\node[cc lab,below=2.06mm]at(52.6,46.98){$C_5$};
+\node[cc lab,below=2.06mm]at(60.22,46.98){$C_6$};
+\node[cc tiny,below right=.26mm and .17mm]at(48.63,42.15){1};
+\node[cc tiny,below right=.26mm and .17mm]at(56.59,37.73){8};
+\node[cc tiny,below right=.26mm and .17mm]at(62.91,34.20){2};
+% Feedback loop and two-series-resistor network into the buffer.
+\draw[cc ink](32.7,43.59)--(32.7,60.00)(51.40,55.17)--(51.40,60.00)
+ (51.40,60.00)--(72.45,60.00)--(72.45,31.84)(67.2,31.84)--(74.98,31.84);
+\ccRh{32.7}{51.40}{60.00}{}
+\node[cc lab,below=.64mm]at(42.05,60.00){$R_4$};
+\ccCh{32.7}{51.40}{55.17}{$C_4$}
+\node[cc tiny,above=.21mm]at(72.45,31.84){10};
+\ccRh{74.98}{88.16}{31.84}{$R_5$}
+\ccRh{88.16}{101.65}{31.84}{$R_6$}
+\draw[cc ink](101.65,31.84)--(111.10,31.84)
+ (88.16,31.84)--(88.16,23.12)(104.15,23.12)--(132.65,23.12)--(132.65,49.79)
+ (132.65,49.79)--(108.68,49.79)--(108.68,43.63)--(111.10,43.63);
+\ccCh{88.16}{104.15}{23.12}{$C_{\mathrm d}$}
+\ccCv{31.84}{47.40}{103.60}{}
+\ccGnd{103.60}{47.40}
+\node[cc lab,left=1.66mm]at(103.60,39.63){$C_7$};
+\ccTriR{111.10}{37.7}{16.54}{17.60}{OP07}
+\node[cc tiny,above=.21mm]at(109.8,31.84){3};
+\node[cc tiny,above=.21mm]at(109.8,43.63){2};
+\node[cc tiny,right=.46mm]at(111.10,31.84){$+$};
+\node[cc tiny,right=.46mm]at(111.10,43.63){$-$};
+\draw[cc ink](127.64,37.70)--(136.58,37.70)(137.06,45.18)--(137.06,52.38);
+\ccJoint{132.65}{37.70}\ccTerm{137.06}{37.70}\ccTerm{137.06}{44.69}
+\ccMass{137.06}{52.38}
+\node[cc tiny,above=.19mm]at(128.55,37.70){6};
+\node[cc lab]at(137.06,41.19){$V_{\mathrm o}$};
+\end{tikzpicture}

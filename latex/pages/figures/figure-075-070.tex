@@ -1,0 +1,13 @@
+\begin{tikzpicture}[x=1mm,y=-1mm]
+\path[use as bounding box](0,0)rectangle(112.5,14.7);
+\ccClosedBlock{16.5}{1.19}{32.33}{13.77}{交\enspace 流\\稳压器}
+\ccClosedBlock{41.51}{1.19}{58.24}{13.77}{低\enspace 通\\滤波器}
+\ccClosedBlock{66.63}{1.19}{83.25}{13.77}{直\enspace 流\\稳压器}
+\ccClosedBlock{92.32}{1.19}{109.04}{13.77}{计算机}
+\foreach \y in {4.19,10.69}{
+ \ccTerm{11.32}{\y}
+ \draw[cc edge](11.78,\y)--(16.5,\y)(32.33,\y)--(41.51,\y)
+ (58.24,\y)--(66.63,\y)(83.25,\y)--(92.32,\y);
+}
+\node[cc board lab,left=.31mm]at(11.0,7.55){AC 220V};
+\end{tikzpicture}

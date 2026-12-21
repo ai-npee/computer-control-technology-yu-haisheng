@@ -1,0 +1,21 @@
+\begin{tikzpicture}[x=.89mm,y=.88mm,every node/.append style={font=\fontsize{8.25bp}{9.25bp}\selectfont,inner sep=.45mm},
+ box/.style={draw=black!80,line width=.43pt,align=center,minimum width=13mm,minimum height=14mm}]
+\path[use as bounding box](0,-.8) rectangle(89,39.5);
+\node[box](calc)at(15.4,29.55){计算\\偏差};
+\node[box,minimum width=10mm,minimum height=6.6mm](dr)at(16.4,11.65){$D/R$};
+\node[box,minimum width=10mm,minimum height=6.6mm](dl)at(43.3,35.4){$DL$};
+\node[box](non)at(44.2,17.5){非线性\\特性};
+\node[box](proc)at(73.8,17.5){偏差\\处理};
+\node[box,minimum width=10mm,minimum height=5.0mm](icm)at(73.8,2.8){$ICM$};
+\draw[control arrow](.1,34.45)--node[above,pos=.42]{$CSV$}(calc.west|-0,34.45);
+\draw[control arrow](.1,24.6)--node[above,pos=.42]{$CPV$}(calc.west|-0,24.6);
+\draw[control arrow](dr.north)--([xshift=.89mm]calc.south);
+\draw[control wire](calc.east)--node[above,pos=.51]{$DV$}(32.5,29.55);
+\draw[control arrow](32.5,29.55)|-(dl.west);
+\draw[control arrow](32.5,29.55)|-(non.west);
+\draw[control arrow](dl.east)--node[above,pos=.84]{$DLA$}(89,35.4);
+\draw[control arrow](non.east)--node[above]{$DVC$}(proc.west);
+\draw[control arrow](proc.east)--node[above,pos=.65]{$CDV$}(91,17.5);
+\draw[control arrow](.3,.55)--node[above,pos=.04]{$ICV$}(59.65,.55)|-(proc.west|-0,12.95);
+\draw[control arrow](icm.north)--(proc.south);
+\end{tikzpicture}

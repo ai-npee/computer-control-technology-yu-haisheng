@@ -1,0 +1,28 @@
+% 原印第34页。
+\bookpage{34}
+用热电阻测温时，工业设备距离计算机很远，引线将很长，若采用两线制连接，由于导线电阻容易产生误差，为此，热电阻采用三线制与调理电路相连，如\bookmarklocal{callFig0220}\bookfigref{fig0220}所示。引线 A 和引线 B 分别接在两个可抵消的桥臂上，引线的常值误差及随温度变化引起的误差一起被补偿掉，这种方法简单、价廉，实践中可用于百米以上距离。
+
+\noindent
+\begin{minipage}[b]{.466\linewidth}
+\bookfigurestart{fig0219}\centering
+\input{pages/figures/figure-034-019.tex}
+\bookfigurecaption{\bookref{callFig0219}{热电阻测量电桥电路}}
+\end{minipage}\hfill
+\begin{minipage}[b]{.473\linewidth}
+\bookfigurestart{fig0220}\centering
+\input{pages/figures/figure-034-020.tex}
+\bookfigurecaption{\bookref{callFig0220}{热电阻三线制接线图}}
+\end{minipage}\par
+
+\bookstepitem{it020302BAB} 信号放大电路
+
+信号放大电路是最常用的电路，如上述电桥输出电压一般达不到要求的电平，需要运算放大器放大。运算放大器的选择主要考虑精度要求（失调及失调温漂）、速度要求（带宽、上升率）、幅度要求（工作电压范围及增益）及共模抑制要求。常用于前置放大器的有 \(\mu\mathrm A741\)，LF347（低精度）；OP-07，OP-27（中等精度）；ILC7650，AD526（高精度）等。
+
+\bookcircstart
+\bookcircitem{it020302BABa} 基于 ILC7650 的前置放大电路。基于 ILC7650 的前置放大电路如\bookmarklocal{callFig0221}\bookfigref{fig0221}所示。第一级差分放大电路采用了性能优良的自校零放大器（ILC7650），该放大器失调电压（\(V_{\mathrm o}\)）为 \(0.7\,\mu\mathrm V\)，失调电压平均温度系数（\(\Delta V_{\mathrm{os}}/\Delta T\)）为 \(0.01\,\mu\mathrm V/{}^\circ\mathrm C\)，输入电流（\(I_i\)）为 \(35\,\mu\mathrm A\)，输入电阻（\(R_i\)）为 \(10^{12}\,\Omega\)，输出电压摆幅为 \(-4.85\mathord{\sim}4.95\)\,V，共模抑制比（CMRR）为 130\,dB，单位增益带宽为 2\,MHz，放大器增益可以设置为 \(K=1\mathord{\sim}500\) 倍，输出电压精度 \(\leqslant0.2\%\)，输出噪声 \(\leqslant5\)\,mV。
+
+对于热电偶信号调理可用前述信号放大电路。
+
+\begin{bookfigure}{fig0221}{\bookref{callFig0221}{ILC7650 的前置放大电路}}
+\input{pages/figures/figure-034-021.tex}
+\end{bookfigure}

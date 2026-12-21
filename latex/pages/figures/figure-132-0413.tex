@@ -1,0 +1,14 @@
+\begin{tikzpicture}[x=1mm,y=1mm]
+ \draw[control arrow] (0,0)--(55.7,0) node[ccl lab,below] {$t$};
+ \draw[control arrow] (0,0)--(0,36.4) node[ccl lab,left] {$y$};
+ \node[ccl lab,below left] at (0,0) {$O$};
+ \draw[ccl dash] (0,30.3)--(52.3,30.3) (31.7,30.3)--(31.7,0);
+ \draw[ccl dash] (9.9,0)--(31.7,30.3);
+ \draw[control plot curve] (4.0,0)
+  ..controls(9.0,.25)and(11.6,3.5)..(14.0,6.8)
+  ..controls(19.4,14.8)and(25.1,21.1)..(31.7,24.5)
+  ..controls(39.8,28.55)and(47.9,29.9)..(52.3,30.3);
+ \draw[control wire] (0,0)--(0,-4.5) (9.9,0)--(9.9,-4.5) (31.7,0)--(31.7,-4.5);
+ \draw[ccl dim] (0,-3.4)--(9.9,-3.4) node[ccl small,midway,above] {$\tau$};
+ \draw[ccl dim] (9.9,-3.4)--(31.7,-3.4) node[ccl small,midway,above] {$T_{\tau}$};
+\end{tikzpicture}

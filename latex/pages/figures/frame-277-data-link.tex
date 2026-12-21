@@ -1,0 +1,8 @@
+% 原印未编号的链路层帧格式；不递增图、表计数。
+\begin{tikzpicture}[x=1mm,y=1mm]
+ \draw[field strong] (0,0)rectangle(130.2,6.3);
+ \foreach \i/\txt in {0/格式控制,1/目标地址,2/源地址,3/参数,4/数据,5/校验}{
+  \node[field label]at({21.7*\i+10.85},3.15){\txt};
+  \ifnum\i>0\draw[field gray]({21.7*\i},0)--({21.7*\i},6.3);\fi
+ }
+\end{tikzpicture}

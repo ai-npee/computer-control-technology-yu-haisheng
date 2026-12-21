@@ -1,0 +1,24 @@
+\begin{tikzpicture}[x=10.1mm,y=8.0mm,cc5diagram]
+ \draw[cc5frame] (.08,.48) rectangle (5.49,3.48);
+ \node[cc5node,minimum width=14.6mm,minimum height=11.3mm] (obs) at (2.17,2.45){观测器};
+ \node[cc5node,minimum width=14.3mm,minimum height=11.5mm] (law) at (4.28,2.45){控制\\规律};
+ \node[cc5held] (hold) at (7.35,2.45){零阶\\保持器};
+ \node[cc5node,minimum width=13.3mm,minimum height=12.1mm] (plant) at (9.45,2.45){被控\\对象};
+ \draw[cc5drawarrow] (obs.east)--node[above]{\(\hat{\CCFiveV x}(k)\)}(law.west);
+ \draw (law.east)--(5.61,2.45)--(6.03,2.88);
+ \draw (5.88,2.92)--(6.21,2.45);
+ \draw[cc5drawarrow] (6.21,2.45)--(hold.west);
+ \node[above] at (6.04,3.09){\(\CCFiveV u(k)\)};
+ \node[below] at (5.77,2.47){\(T\)};
+ \draw[cc5drawarrow] (hold.east)--node[above]{\(\CCFiveV u(t)\)}(plant.west);
+ \draw[cc5drawarrow] (plant.east)--(11.01,2.45);
+ \node[anchor=west] at (11.04,2.44){\(\CCFiveV y(t)\)};
+ \draw (10.58,2.45)--(10.58,1.04)--(6.77,1.04);
+ \draw (6.80,1.49)--(6.28,1.04);
+ \draw (6.50,1.49)--(6.77,1.04);
+ \draw[cc5drawarrow] (6.28,1.04)--(.43,1.04)--(.43,2.69)--([yshift=1.85mm]obs.west);
+ \draw[cc5drawarrow] (5.29,2.45)--(5.29,1.53)--(.84,1.53)--(.84,2.24)--([yshift=-1.68mm]obs.west);
+ \node[above,anchor=south west] at (.45,2.69){\(\CCFiveV y(k)\)};
+ \node[below] at (6.45,1.05){\(T\)};
+ \node[below] at (3.25,1.00){控制器};
+\end{tikzpicture}

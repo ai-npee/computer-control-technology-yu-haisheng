@@ -1,0 +1,8 @@
+\begin{tikzpicture}[ccloop,x=1mm,y=1mm]
+ \path[use as bounding box](-.4,-6) rectangle (57.4,7.5);
+ \node[ccblock,minimum width=15.4mm,minimum height=10.75mm](control)at(16,0){理想模拟\\PID调节器};
+ \node[ccblock,minimum width=15.2mm,minimum height=10.75mm](lag)at(41.8,0){\(D_{\mathrm f}(s)\)};
+ \draw[ccsignal] (.4,0)--node[cctext]{$e(t)$}(control.west);
+ \draw[ccsignal] (control.east)--node[cctext]{$u'(t)$}(lag.west);
+ \draw[ccsignal] (lag.east)--node[cctext]{$u(t)$}(57.1,0);
+\end{tikzpicture}

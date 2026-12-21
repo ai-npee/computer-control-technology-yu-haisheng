@@ -1,0 +1,54 @@
+\bookpage{124}
+\CCFolioPace{14.90}{2.60}
+\begin{equation}\label{eq0435}
+ \begin{aligned}[b]
+ \Delta u(k)&=u(k)-u(k-1)\\
+ &=K_{\mathrm P}[\,e(k)-e(k-1)\,]+K_{\mathrm I}e(k)
+   +K_{\mathrm D}[\,e(k)-2e(k-1)+e(k-2)\,]
+ \end{aligned}
+\end{equation}
+\noindent 式中，\(K_{\mathrm P}=1/\delta\) 称为比例增益；\(K_{\mathrm I}=K_{\mathrm P}T/T_{\mathrm I}\) 称为积分系数；\(K_{\mathrm D}=K_{\mathrm P}T_{\mathrm D}/T\) 称为微分系数。
+
+为了编程方便，可将理想数字 PID 增量型控制算式整理成如下形式
+\begin{equation}\label{eq0436}
+ \Delta u(k)=q_0e(k)+q_1e(k-1)+q_2e(k-2)
+\end{equation}
+\noindent 其中
+\begin{equation}\label{eq0437}
+ \left\{
+ \begin{aligned}
+ q_0&=K_{\mathrm P}\left(1+\frac T{T_{\mathrm I}}+\frac{T_{\mathrm D}}T\right)\\
+ q_1&=-K_{\mathrm P}\left(1+\frac{2T_{\mathrm D}}T\right)\\
+ q_2&=K_{\mathrm P}\frac{T_{\mathrm D}}T
+ \end{aligned}
+ \right.
+\end{equation}
+
+\booksubsection{实际数字 PID 控制器的设计}{sub040203}
+事实上，无论是模拟 PID 调节器还是数字 PID 控制器，其中的微分作用都不是理想微分，而是实际微分（不完全微分）。因为在实际系统中，理想微分作用难以实现，且微分作用对生产过程和误差信号 \(e(t)\) 的高频扰动响应过于灵敏，容易引起控制过程振荡，降低调节品质。另外，计算机对每个控制回路输出时间是短暂的，而执行器具有惯性，驱动执行器动作又需要一定时间，如果输出较大，在短暂时间内执行器达不到应有的相应开度，会使输出失真，从而使理想 PID 控制的实际效果并不理想。所以必须使用实际数字 PID 控制算法。实际数字 PID 控制算法主要有以下两种形式。
+
+\bookmajoritem{实际微分 PID 控制器算式}{itm04020301}
+\bookparenitem{实际微分模拟 PID 控制器算式}{itm0402030101}
+实际微分模拟 PID 调节器的传递函数为
+\begin{equation}\label{eq0438}
+ D(s)=\frac{U(s)}{E(s)}
+ =K_{\mathrm P}\left(1+\frac1{T_{\mathrm I}s}+
+     \frac{T_{\mathrm D}s}{\dfrac{T_{\mathrm D}}{K_{\mathrm D}}s+1}\right)
+\end{equation}
+\noindent 这里，\(K_{\mathrm D}\) 是微分增益，一般 \(K_{\mathrm D}\) 取 \(3\)～\(20\)。
+
+\bookparenitem{实际微分数字 PID 控制器算式}{itm0402030102}
+\CCRightItemStart
+\CCRightItem{itm040203010201} 实际微分数字 PID 位置型控制算法\par
+由于比例积分项为
+\begin{equation}\label{eq0439}
+ U_{\mathrm{PI}}(s)=K_{\mathrm P}\left(1+\frac1{T_{\mathrm I}s}\right)E(s)
+\end{equation}
+\noindent 实际微分项为
+\begin{equation}\label{eq0440}
+ U_{\mathrm D}(s)=K_{\mathrm P}\frac{T_{\mathrm D}s}{\dfrac{T_{\mathrm D}}{K_{\mathrm D}}s+1}E(s)
+\end{equation}
+\noindent 因此比例积分项的差分方程为
+\begin{equation}\label{eq0441}
+ u_{\mathrm{PI}}(k)=K_{\mathrm P}\left[e(k)+\frac T{T_{\mathrm I}}\sum_{i=0}^k e(i)\right]
+\end{equation}

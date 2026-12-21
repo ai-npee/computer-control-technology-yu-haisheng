@@ -1,0 +1,53 @@
+\bookpage{222}%
+\CCHPage{15.52}{2.48}\CCHDenseVectors
+\noindent 控对象的实际输出值 $y(k)$ 之间存在偏差。因此，需要对开环预测模型进行修正。修正的方法之一是将第 $k$ 步的实际输出值 $y(k)$ 与预测输出值 $y_{\mathrm m}(k)$ 之间的偏差加到模型的预测输出值 $\CCHb y_{\mathrm m}(k+1)$，得到闭环预测模型 $\CCHb y_{\mathrm p}(k+1)$ 为
+\begin{equation}\label{eq0633}
+ \CCHb y_{\mathrm p}(k+1)=\CCHb y_{\mathrm m}(k+1)+\CCHb h_0[y(k)-y_{\mathrm m}(k)]
+\end{equation}
+\noindent 式中
+\[
+ \begin{aligned}
+ \CCHb y_{\mathrm p}(k+1)&=(y_{\mathrm p}(k+1),y_{\mathrm p}(k+2),\cdots,y_{\mathrm p}(k+P))^{\mathrm T}\\
+ \CCHb h_0&=(1,1,\cdots,1)^{\mathrm T}
+ \end{aligned}
+\]
+以被控对象的脉冲响应预测模型为例，其闭环预测模型为
+\begin{equation}\label{eq0634}
+ \begin{aligned}
+ y_{\mathrm p}(k+1)&=y_{\mathrm m}(k+i)+[y(k)-y_{\mathrm m}(k)]\\
+  &=y(k)+[y_{\mathrm m}(k+i)-y_{\mathrm m}(k)]\\
+  &=y(k)+\sum_{j=1}^N\hat h_j[\Delta u(k+i-j)+\Delta u(k+i-j-1)+\cdots+\\
+  &\qquad\Delta u(k+2-j)+\Delta u(k+1-j)],\qquad i=1,2,\cdots,P
+ \end{aligned}
+\end{equation}
+考虑到脉冲响应和阶跃响应之间的关系为
+\begin{equation}\label{eq0635}
+ \hat a_i=\sum_{j=1}^i\hat h_j
+\end{equation}
+则由式\bookeqref{eq0634}可得被控对象的脉冲响应的闭环预测模型为
+\begin{equation}\label{eq0636}
+ \CCHb y_{\mathrm p}(k+1)=\CCHb h_0 y(k)+\CCHb p+\CCHb A\Delta\CCHb u(k+1)
+\end{equation}
+式中
+\[
+ \begin{aligned}
+ \CCHb y_{\mathrm p}(k+1)&=(y_{\mathrm p}(k+1),y_{\mathrm p}(k+2),\cdots,y_{\mathrm p}(k+P))^{\mathrm T}\\
+ \CCHb h_0&=(1,1,\cdots,1)^{\mathrm T}\\
+ \CCHb p&=(P_1,P_2,\cdots,P_p)^{\mathrm T}\\
+ \Delta\CCHb u(k+1)&=(\Delta u(k),\Delta u(k+1),\cdots,\Delta u(k+P-1))^{\mathrm T}\\
+ \CCHb A&=\CCHTriangular{a}
+ \end{aligned}
+\]
+式\bookeqref{eq0636}为动态矩阵控制（DMC）算法的闭环预测模型，矩阵 $\CCHb A$ 称为动态矩阵。
+
+从以上闭环预测模型可以看出，由于在每个预测时刻都引入被控对象的实际输出值闭环 $y(k)$ 和预测输出值 $y_{\mathrm m}(k)$ 之间的偏差，使闭环预测模型不断得到及时修正，从而有效克服模型的不精确性和对象存在的不确定性。
+
+\booksubsection{预测控制算法}{sub060403}
+预测控制的目的是使被控制对象的输出变量 $y(t)$ 沿着一条预定的曲线逐渐到达设定值 $y_{\mathrm{sp}}$，这条预定的曲线称为参考轨迹 $y_{\mathrm r}$。考虑到被控对象的动态特性，减小过量的控制作用使被控对象的输出能平滑地到达设定值，通常选用一阶指数形式的参考轨迹
+\begin{equation}\label{eq0637}
+ \left\{\begin{aligned}
+  y_{\mathrm r}(k+1)&=\alpha^i y(k)+(1-\alpha^i)y_{\mathrm{sp}},\qquad i=1,2,\cdots,P\\
+  y_{\mathrm r}(k)&=y(k)
+ \end{aligned}\right.
+\end{equation}
+\noindent 式中，$\alpha=\exp(-T/\tau)$；$T$ 为采样周期；$\tau$ 为参考轨迹的时间常数。通常 $0\le\alpha<1$。

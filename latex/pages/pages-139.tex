@@ -1,0 +1,60 @@
+\bookpage{139}
+\CCDFolio{15.50}{3.00}
+\[
+ r(t)=\frac12 t^2,\ R(z)=\frac{T^2z^{-1}(1+z^{-1})}{2(1-z^{-1})^3}
+\]
+\[
+ \begin{aligned}
+ Y(z)&=R(z)\Phi(z)=\frac{T^2z^{-1}(1+z^{-1})}{2(1-z^{-1})^3}(2z^{-1}-z^{-2})\\
+ &=T^2z^{-2}+3.5T^2z^{-3}+7T^2z^{-4}+11.5T^2z^{-5}+\cdots
+ \end{aligned}
+\]
+对于上述三种情况，进行 \(Z\) 反变换后得到输出序列，如\bookfigref{fig0417}所示。从图中可见，阶跃输入时，超调严重（达 100\%），加速输入时有静差。
+\begin{bookfigure}{fig0417}{按等速输入设计的最少拍控制器对不同输入的响应}
+ \begin{minipage}[t]{.278\linewidth}\centering
+  \input{pages/figures/figure-139-0417a}\par\smallskip
+  \CCDSubfig{fig0417a}{case0403020301step}{阶跃输入}
+ \end{minipage}\hspace{.028\linewidth}%
+ \begin{minipage}[t]{.278\linewidth}\centering
+  \input{pages/figures/figure-139-0417b}\par\smallskip
+  \CCDSubfig{fig0417b}{case0403020301ramp}{等速输入}
+ \end{minipage}\hspace{.028\linewidth}%
+ \begin{minipage}[t]{.278\linewidth}\centering
+  \input{pages/figures/figure-139-0417c}\par\smallskip
+  \CCDSubfig{fig0417c}{case0403020301acceleration}{等加速度输入}
+ \end{minipage}
+\end{bookfigure}
+
+一般来说，针对一种典型的输入函数 \(R(z)\) 设计得到系统的闭环脉冲传递函数 \(\Phi(z)\)，用于次数较低的输入函数 \(R(z)\) 时，系统将出现较大的超调，响应时间也会增加，但稳态时在采样时刻的误差为零。反之，当一种典型的最少拍特性用于次数较高的输入函数时，输出将不能完全跟踪输入以致产生稳态误差。由此可见，一种典型的最少拍闭环脉冲传递函数 \(\Phi(z)\) 只适应一种特定的输入而不能适应于各种输入。
+
+\bookparenitem{最少拍控制器的可实现性问题}{itm0403020302}
+设\bookfigref{fig0416}和式\CCDEqRef{eq0460}所示的广义对象的脉冲传递函数为
+\begin{equation}\label{eq0477}
+ G(z)=\frac{B(z)}{A(z)}
+\end{equation}
+\noindent 若用 \(\deg A(z)\) 和 \(\deg B(z)\) 分别表示 \(A(z)\) 和 \(B(z)\) 的阶数，显然有
+\begin{equation}\label{eq0478}
+ \deg A(z)>\deg B(z)
+\end{equation}
+
+设数字控制器 \(D(z)\) 为
+\begin{equation}\label{eq0479}
+ D(z)=\frac{Q(z)}{P(z)}
+\end{equation}
+\noindent 要使 \(D(z)\) 物理上是可实现的，则必须要求
+\begin{equation}\label{eq0480}
+ \deg P(z)\geq\deg Q(z)
+\end{equation}
+\noindent 式\CCDEqRef{eq0480}的含义是：要产生 \(k\) 时刻的控制量 \(u(k)\)，最多只能利用直到 \(k\) 时刻的误差 \(e(k)\)，\(e(k-1)\)，\(\cdots\) 以及过去时刻的控制量 \(u(k-1)\)，\(u(k-2)\)，\(\cdots\)。
+
+闭环系统的脉冲传递函数为
+\begin{equation}\label{eq0481}
+ \Phi(z)=\frac{D(z)G(z)}{1+D(z)G(z)}
+ =\frac{B(z)Q(z)}{A(z)P(z)+B(z)Q(z)}
+ =\frac{B_{\mathrm m}(z)}{A_{\mathrm m}(z)}
+\end{equation}
+\noindent 由式\CCDEqRef{eq0481}可得
+\[
+ \deg A_{\mathrm m}(z)-\deg B_{\mathrm m}(z)
+ =\deg[\,A(z)P(z)+B(z)Q(z)\,]-\deg[\,B(z)Q(z)\,]
+\]

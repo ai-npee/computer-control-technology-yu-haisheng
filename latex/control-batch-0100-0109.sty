@@ -1,0 +1,48 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{control-batch-0100-0109}[2026/12/21 Control chapter 3 exact folios 100--109]
+\RequirePackage{refcount}
+\usetikzlibrary{shapes.geometric}
+\newcommand\drivecall[2]{\leavevmode\bookmarklocal{#1}#2}
+\newcommand\drivenumber[1]{%
+ \ifcsname r@#1\endcsname\getrefnumber{#1}\else\booklabelnumber{#1}\fi}
+\newcommand\drivefigcompact[1]{\bookref{#1}{\hbox{图\,\drivenumber{#1}}}}
+\newcommand\drivefigpart[2]{\bookref{#1#2}{\hbox{图\,\booklabelnumber{#1}#2}}}
+\newcommand\drivespeedrow[2]{%
+ \par\noindent\hspace*{2\ccwd}\makebox[.33\linewidth][l]{#1}%
+ \makebox[.245\linewidth][c]{\(\displaystyle #2\)}\par}
+\newenvironment{driveside}[2]{%
+ \par\noindent\def\drivesidewidth{#2\linewidth}%
+ \begin{minipage}[t]{#1\linewidth}\vspace{0pt}%
+ \setlength\parindent{2\ccwd}%
+}{\end{minipage}\par}
+\newcommand\driveaside{\end{minipage}\hfill\begin{minipage}[t]{\drivesidewidth}\vspace{0pt}}
+\newcolumntype{Q}{>{\centering\arraybackslash}X}
+\newenvironment{driveocttable}{\tabularx{\linewidth}{Q|Q|Q|Q}\hline}{\endtabularx}
+\newcommand\driveoutputrow[3]{%
+ \(\mathrm{ADX}_{#1}\)&\(#2=\mathrm{#3H}\)&\(\mathrm{ADY}_{#1}\)&\(#2=\mathrm{#3H}\)\\\hline}
+\newcommand\drivetabcontinued[2]{%
+ \par\smallskip\noindent\makebox[\linewidth][r]{\bookref{#1}{（续）}\hspace*{5mm}}\par
+ {\fontsize{9.65bp}{13.05bp}\selectfont
+ \setlength\tabcolsep{3.1mm}\setlength\arrayrulewidth{.34bp}\renewcommand\arraystretch{1.12}%
+ \noindent#2\par}\smallskip}
+% Bare circuit glyphs: local, numeric TikZ geometry in the surrounding units.
+\newcommand\driveresistorvertical[4]{%
+ \draw[control wire] ({#1-#4},#2) rectangle ({#1+#4},#3);}
+\newcommand\drivecoilvertical[5]{%
+ \foreach \drivesegment in {1,...,#5}{%
+  \pgfmathsetmacro{\drivetop}{#2-(\drivesegment-1)*(#2-#3)/#5}
+  \pgfmathsetmacro{\drivebottom}{#2-\drivesegment*(#2-#3)/#5}
+  \pgfmathsetmacro{\drivehalf}{.5*(\drivetop+\drivebottom)}
+  \draw[control wire] (#1,\drivetop) .. controls ({#1+#4},\drivetop) and ({#1+#4},\drivebottom) .. (#1,\drivebottom);}}
+\newcommand\drivecapvertical[3]{%
+ \draw[control wire] ({#1-#3},{#2+.62})--({#1+#3},{#2+.62})
+                    ({#1-#3},{#2-.62})--({#1+#3},{#2-.62});}
+\newcommand\drivediodevertical[3]{%
+ \draw[control wire] ({#1-#3},{#2+1.10})--({#1+#3},{#2+1.10});
+ \draw[control wire] ({#1-#3},{#2-1.10})--({#1+#3},{#2-1.10})--(#1,{#2+1.10})--cycle;}
+\newcommand\drivetransistor[4]{%
+ \draw[control wire] ({#1-2.8},{#2-1.8})--({#1-2.8},{#2+1.8});
+ \draw[control wire] ({#1-2.8},{#2+.7})--(#1,{#2+1.9})--(#1,#3);
+ \draw[control wire] ({#1-2.8},{#2-.7})--(#1,{#2-1.9})--(#1,#4);
+ \draw[control arrow,line width=.33bp,-{Stealth[length=1.15mm,width=.75mm]}] ({#1-2.3},{#2-.92})--({#1-.55},{#2-1.67});}
+\endinput

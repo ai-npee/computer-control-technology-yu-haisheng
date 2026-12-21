@@ -1,0 +1,41 @@
+% 图8-8：按原扫接线和元件，线条、节点和中文均为可编辑矢量。
+\begin{tikzpicture}[x=1mm,y=1mm]
+ \path[use as bounding box] (0,0) rectangle (111,67.8);
+ \draw[field line] (14.5,57.5)--(87.7,57.5) (47.6,61.6)--(47.6,53.1);
+ \node[field block,minimum width=18.7mm] at(47.6,64.9){操作站};
+ \node[field block,minimum width=18.7mm] at(47.6,50.1){服务器};
+ \node[field label,anchor=south] at(70.9,58.07){局域网络 LAN};
+ \draw[field line] (57.0,50.3)--(108.9,50.3);
+ \node[field label,anchor=south] at(72.6,50.55){现场总线 \CCFieldH{2}};
+ \foreach \u in {69.1,72.45,91.35,94.5}
+    \draw[field gray] (\u,50.3)--++(0,-4.1);
+ \node[field label]at(81.8,48.4){\(\cdots\)};
+ \node[field label]at(81.5,44.05){现场设备};
+ \draw[field line] (41.5,47.05)--(41.5,42.55)--(0,42.55)
+                   (44.7,47.05)--(44.7,30.38)--(0,30.38);
+ \foreach \y in {42.55,30.38}{
+   \foreach \x in {11.1,14.3,32,35.25}\draw[field gray](\x,\y)--++(0,-4.2);
+   \node[field label,anchor=south] at(18.0,\y+.4){现场总线 \CCFieldH{1}};
+   \node[field label] at(23.4,\y-1.85){\(\cdots\)};
+   \node[field label] at(23.4,\y-6.12){现场设备};
+ }
+ \draw[field line] (51.0,47.05)--(51.0,38.25)--(57.1,38.25);
+ \node[field block,minimum width=12.35mm] at(63.25,37.06){网桥};
+ \draw[field line] (69.43,38.2)--(108.88,38.2) (63.25,34.0)--(63.25,25.75)--(108.88,25.75);
+ \foreach \y in {38.2,25.75}{
+   \foreach \x in {80.2,83.4,101.0,104.2}\draw[field gray](\x,\y)--++(0,-4.1);
+   \node[field label,anchor=south] at(86.1,\y+.32){现场总线 \CCFieldH{1}};
+   \node[field label] at(91.5,\y-1.65){\(\cdots\)};
+   \node[field label] at(92.0,\y-5.75){现场设备};
+ }
+ \draw[field line] (47.6,47.05)--(47.6,14.0) (18.0,14.0)--(100.0,14.0);
+ \draw[field gray,dash pattern=on 9.5mm off .4mm on .7mm off .4mm] (11.7,.4)rectangle(104.0,18.22);
+ \node[field label,anchor=south] at(61.0,14.05){现场总线 \CCFieldH{1}};
+ \foreach \x/\left/\txt in {44.7/37.3/现场设备,84.6/77.4/工业对象}{
+   \draw[field gray] (\left,14.0)--(\left,9.0) (\x,14.0)--(\x,11.18);
+   \CCFieldMotor{(\left,7.35)}
+   \CCFieldRegValve{(\x,6.15)}
+   \node[field label,anchor=west]at(\x+3.67,6.15){\txt};
+ }
+ \node[field label]at(60.7,11.5){\(\cdots\)};
+\end{tikzpicture}

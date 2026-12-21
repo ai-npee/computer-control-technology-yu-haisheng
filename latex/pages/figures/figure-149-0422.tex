@@ -1,0 +1,24 @@
+\begin{tikzpicture}[x=1mm,y=1mm]
+ \CCESum{s1}{(14,0)}
+ \CCESum{s2}{(28.8,0)}
+ \node[cce node,minimum width=17mm](ctrl)at(45.3,0){\(D(s)\)};
+ \node[cce node,minimum width=17.5mm](plant)at(72.6,0){\(G_{\mathrm P}(s)\mathrm{e}^{-\tau s}\)};
+ \node[cce node,minimum width=23.8mm,minimum height=8.9mm](pred)at(44.9,-12.5)
+   {\(G_{\mathrm P}(s)(1-\mathrm{e}^{-\tau s})\)};
+ \draw[control arrow] (1.6,0)--(s1.west);
+ \draw[control arrow] (s1.east)--(s2.west);
+ \draw[control arrow] (s2.east)--(ctrl.west);
+ \draw[control arrow] (ctrl.east)--(plant.west);
+ \draw[control arrow] (plant.east)--(94.3,0);
+ \draw[control arrow] (87.2,0)--(87.2,-23.5)--(14,-23.5)--(s1.south);
+ \draw[control arrow] (60.3,0)--(60.3,-12.5)--(pred.east);
+ \draw[control arrow] (pred.west)--(28.8,-12.5)--(s2.south);
+ \node[cce label,above] at(5.2,0){\(r(t)\)};
+ \node[cce label,above] at(20.1,0){\(e(t)\)};
+ \node[cce label,above] at(59.2,0){\(u(t)\)};
+ \node[cce label,above] at(90.6,0){\(y(t)\)};
+ \node[cce label,above left]at(28.8,-12.2){\(y_\tau(t)\)};
+ \foreach \x in {14,28.8}{
+  \node[cce tick]at({\x-3.3},1.35){\(+\)};
+  \node[cce tick]at({\x-1.3},-3.1){\(-\)};}
+\end{tikzpicture}

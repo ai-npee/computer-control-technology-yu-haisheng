@@ -1,0 +1,63 @@
+\bookpage{151}
+\CCEPage{15.30}{2.85}
+\begin{equation}\label{eq04114}
+ G_{\mathrm c}(s)=\frac{K}{(1+T_1s)(1+T_2s)}\,\mathrm{e}^{-\tau s}
+\end{equation}
+\noindent 式中，\(\tau\) 为纯滞后时间；\(T_1\)、\(T_2\) 为时间常数；\(K\) 为放大系数。
+
+达林（Dahlin）算法的设计目标是使整个闭环系统所期望的传递函数 \(\Phi(s)\) 相当于一个延迟环节和一个惯性环节相串联，即
+\begin{equation}\label{eq04115}
+ \Phi(s)=\frac1{T_\tau s+1}\,\mathrm{e}^{-\tau s}
+\end{equation}
+\noindent 并期望整个闭环系统的纯滞后时间和被控对象 \(G_{\mathrm c}(s)\) 的纯滞后时间 \(\tau\) 相同。式\bookeqref{eq04115}中 \(T_\tau\) 为闭环系统的时间常数，纯滞后时间 \(\tau\) 与采样周期 \(T\) 有整数倍关系，即
+\[
+ \tau=NT,\qquad N=1,2,\cdots
+\]
+由计算机组成的控制系统如\bookfigref{fig0416}所示。用脉冲传递函数近似法求得与 \(\Phi(s)\) 对应的闭环脉冲传递函数 \(\Phi(z)\)
+\[
+ \Phi(z)=\frac{Y(z)}{R(z)}
+  =Z\left[\frac{1-\mathrm{e}^{-Ts}}{s}\cdot\frac{\mathrm{e}^{-\tau s}}{T_\tau s+1}\right]
+\]
+\noindent 将 \(\tau=NT\) 代入，并进行 \(Z\) 变换
+\begin{equation}\label{eq04116}
+ \Phi(z)=\frac{(1-\mathrm{e}^{-T/T_\tau})z^{-N-1}}{1-\mathrm{e}^{-T/T_\tau}z^{-1}}
+\end{equation}
+\noindent 由式\bookeqref{eq0462}有
+\begin{equation}\label{eq04117}
+ \begin{aligned}[b]
+ D(z)&=\frac1{G(z)}\frac{\Phi(z)}{1-\Phi(z)}\\
+ &=\frac1{G(z)}
+   \frac{z^{-N-1}(1-\mathrm{e}^{-T/T_\tau})}
+        {1-\mathrm{e}^{-T/T_\tau}z^{-1}-(1-\mathrm{e}^{-T/T_\tau})z^{-N-1}}
+ \end{aligned}
+\end{equation}
+
+假若已知被控对象的脉冲传递函数 \(G(z)\)，就可由式\bookeqref{eq04117}求出数字控制器的脉冲传递函数 \(D(z)\)。
+
+\bookstepstart
+\bookstepitem{itm0404020101} 被控对象为带纯滞后的一阶惯性环节，其脉冲传递函数为
+\[
+ G(z)=Z\left[\frac{1-\mathrm{e}^{-Ts}}s\cdot\frac{K\mathrm{e}^{-\tau s}}{T_1s+1}\right]
+\]
+\noindent 将 \(\tau=NT\) 代入，得
+\begin{equation}\label{eq04118}
+ G(z)=Z\left[\frac{1-\mathrm{e}^{-Ts}}s\cdot\frac{K\mathrm{e}^{-\tau s}}{T_1s+1}\right]
+ =Kz^{-N-1}\frac{1-\mathrm{e}^{-T/T_1}}{1-\mathrm{e}^{-T/T_1}z^{-1}}
+\end{equation}
+\noindent 将式\bookeqref{eq04118}代入式\bookeqref{eq04117}得到数字控制器的算式
+\[
+ D(z)=
+ \frac{(1-\mathrm{e}^{-T/T_\tau})(1-\mathrm{e}^{-T/T_1}z^{-1})}
+      {K(1-\mathrm{e}^{-T/T_1})[\,1-\mathrm{e}^{-T/T_\tau}z^{-1}-(1-\mathrm{e}^{-T/T_\tau})z^{-N-1}\,]}
+\]
+
+\bookstepitem{itm0404020102} 被控对象为带纯滞后的二阶惯性环节，其脉冲传递函数为
+\[
+ G(z)=Z\left[\frac{1-\mathrm{e}^{-Ts}}{s}\cdot
+             \frac{K\mathrm{e}^{-\tau s}}{(T_1s+1)(T_2s+1)}\right]
+\]
+\noindent 将 \(\tau=NT\) 代入，并进行 \(Z\) 变换，得到
+\begin{equation}\label{eq04119}
+ G(z)=\frac{K(C_1+C_2 z^{-1})z^{-N-1}}
+       {(1-\mathrm{e}^{-T/T_1}z^{-1})(1-\mathrm{e}^{-T/T_2}z^{-1})}
+\end{equation}
