@@ -1,39 +1,50 @@
 [CmdletBinding()]
-param([string]$OutputRoot='')
+param([string]$OutputRoot='', [string]$SignedOriginal='')
 $ErrorActionPreference='Stop'
 [Console]::OutputEncoding=[Text.Encoding]::UTF8
 $here=$PSScriptRoot
-$src=(Resolve-Path -LiteralPath (Join-Path $here 'latex')).Path
 if(!$OutputRoot){$OutputRoot=Join-Path $here ('tmp\build-'+[Guid]::NewGuid().ToString('N').Substring(0,12))}
 $out=[IO.Path]::GetFullPath($OutputRoot)
-if(Test-Path -LiteralPath $out){throw 'Choose an empty new output directory to avoid replacing a verified PDF.'}
+if(Test-Path -LiteralPath $out){throw 'Choose a new output directory; no existing output will be replaced.'}
+$xelatex=(Get-Command xelatex.exe -CommandType Application | Select-Object -First 1).Source
+$py=(Get-Command python -CommandType Application | Select-Object -First 1).Source
+& $py -c "import pymupdf, pypdf"
+if($LASTEXITCODE -ne 0){throw 'Install PyMuPDF and pypdf in the Python environment used to build.'}
 [void][IO.Directory]::CreateDirectory($out)
-$exe=(Get-Command xelatex.exe -CommandType Application | Select-Object -First 1).Source
-if(!$exe){throw 'Install XeLaTeX (TeX Live) and the document fonts first.'}
+$scratch=Join-Path $out 'information-page'
+[void][IO.Directory]::CreateDirectory($scratch)
+function Get-BookSha([string]$File) {
+ $algo=[System.Security.Cryptography.SHA256]::Create()
+ $S=[System.IO.File]::OpenRead($File)
+ try { [BitConverter]::ToString($algo.ComputeHash($S)).Replace('-','').ToLowerInvariant() }
+ finally {$S.Dispose();$algo.Dispose()}
+}
+$origHash='376de15bc7ef224107a4e6021ebc60347ce187bcd3e8f7ab30214df837ce99e0'
+if($SignedOriginal) {
+ $inputPdf=(Resolve-Path -LiteralPath $SignedOriginal).Path
+ if((Get-BookSha $inputPdf) -ne $origHash){throw 'The explicit reference PDF must be the original 333-page v1.0.0 release.'}
+} else {
+ $baseDir=Join-Path $out 'compiled-book-before-information-page'
+ & (Join-Path $here 'build-body.ps1') -OutputRoot $baseDir | Out-Null
+ $inputPdf=Join-Path $baseDir 'control-printed-001-325.pdf'
+}
+if(!(Test-Path -LiteralPath $inputPdf -PathType Leaf)){throw 'Missing original book output.'}
+$iHere=Join-Path $here 'information-page'
 $old=$env:TEXINPUTS
-$oldGlyph=$env:TEXFONTMAPS
 $env:TEXINPUTS='.;'
-Push-Location -LiteralPath $src
-try {
- . (Join-Path $here 'tools\control-cmex-unicode.ps1')
- $map=New-ControlCMEXUnicodeMap -OutputDirectory $out
- $env:TEXFONTMAPS=(Split-Path -Parent $map)+';'+$oldGlyph
-  1..3 | ForEach-Object {
-    $pass=$_
-    $log=Join-Path $out "pass-$pass.txt"
-    & $exe -no-shell-escape -halt-on-error -interaction=nonstopmode -file-line-error -recorder "-output-directory=$out" '-jobname=control-printed-001-325' main.tex *> $log
-    if($LASTEXITCODE -ne 0) {Get-Content -LiteralPath $log -Tail 25; throw "XeLaTeX pass $pass failed."}
+Push-Location -LiteralPath $iHere
+try{
+  1..2 | ForEach-Object {
+    $log=Join-Path $scratch "pass-$_.txt"
+    & $xelatex -no-shell-escape -halt-on-error -interaction=nonstopmode -file-line-error -recorder "-output-directory=$scratch" book-info.tex *> $log
+    if($LASTEXITCODE -ne 0){Get-Content -LiteralPath $log -Tail 20;throw "Information-page XeLaTeX pass $_ failed."}
   }
-  $book=Join-Path $out 'control-printed-001-325.pdf'
-  if(!(Test-Path -LiteralPath $book -PathType Leaf)){throw 'No compiled PDF.'}
-  $body=(Get-Item -LiteralPath $book).FullName
-  $hasher=[System.Security.Cryptography.SHA256]::Create()
-  $stream=[IO.File]::OpenRead($body)
-  try { $digest=[BitConverter]::ToString($hasher.ComputeHash($stream)).Replace('-','').ToLowerInvariant() }
-  finally { $stream.Dispose(); $hasher.Dispose() }
-  [ordered]@{pdf=$body;sha256=$digest;output_root=$out} | ConvertTo-Json -Compress
 } finally {
   Pop-Location
   $env:TEXINPUTS=$old
-  $env:TEXFONTMAPS=$oldGlyph
 }
+$sheet=Join-Path $scratch 'book-info.pdf'
+$book=Join-Path $out 'control-printed-001-325.pdf'
+$sha=(Get-BookSha $inputPdf)
+& $py -X utf8 (Join-Path $here 'tools\insert-book-information.py') --input $inputPdf --sheet $sheet --output $book --input-sha $sha --info-physical 333
+if($LASTEXITCODE -ne 0){throw 'The validated information leaf could not be inserted without changing the old page labels and objects.'}
