@@ -95,7 +95,7 @@ def add_one(source,companion,output,expected_sha,info_physical,label="开源信�
         boxes=(fitz.Rect(prev.mediabox),fitz.Rect(prev.cropbox))
         link_pre=[z for z in q.get_links()]
 
-        uris = ["https://github.com/ai-npee/computer-control-technology-yu-haisheng", "https://qm.qq.com/q/aqbX3nQoWA", "https://qm.qq.com/q/aqbX3nQoWA"]
+        uris = ["https://github.com/ai-npee/computer-control-technology-yu-haisheng", "https://qm.qq.com/q/saxNRxmHaC", "https://qm.qq.com/q/saxNRxmHaC"]
         if (len(link_pre)!=3 or any(z.get("kind")!=fitz.LINK_URI for z in link_pre)
             or sorted(z.get("uri") for z in link_pre)!=sorted(uris)):
             raise ValueError("The three approved URI targets must match exactly.")
