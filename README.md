@@ -1,10 +1,12 @@
 # 《计算机控制技术（第3版）》LaTeX 重建
 
+> **最新修正版 [v1.0.3](https://github.com/ai-npee/computer-control-technology-yu-haisheng/releases/tag/v1.0.3)**：已更正信息页 QQ 群邀请链接及二维码，其他内容保持原样。旧 Release 保留。
+
 于海生等编著，机械工业出版社，第3版（2023）。本项目保留原书版权页，是基于原版的可编辑 LaTeX 重建，并非出版社勘订版。
 
 ## 下载
 
-整册 PDF 和 SHA256 校验清单在 [v1.0.2 Release](https://github.com/ai-npee/computer-control-technology-yu-haisheng/releases/tag/v1.0.2)，不纳入 Git。成品共 **334 页**：原卷前 7 页、原印 1–325，以及唯一新增的「开源信息与交流」卷前页（物理第 2 页，真封面后）、末尾保留原无号封底。正文原印第 n 页对应 PDF 物理第 n+8 页；物理第 6–8 页是完整目录。正文、公式、书签和图表导航均可用，图表由可编辑 LaTeX/TikZ 绘制，不以扫描页充当底图。
+整册 PDF 和 SHA256 校验清单在 [v1.0.3 Release](https://github.com/ai-npee/computer-control-technology-yu-haisheng/releases/tag/v1.0.3)，不纳入 Git。成品共 **334 页**：原卷前 7 页、原印 1–325，以及唯一新增的「开源信息与交流」卷前页（物理第 2 页，真封面后）、末尾保留原无号封底。正文原印第 n 页对应 PDF 物理第 n+8 页；物理第 6–8 页是完整目录。正文、公式、书签和图表导航均可用，图表由可编辑 LaTeX/TikZ 绘制，不以扫描页充当底图。
 
 ## 从源码构建
 
